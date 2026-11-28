@@ -459,6 +459,22 @@
               </a>
             </li>
             <li role="none">
+              <a href="/conversion/pan-india-federal-desk.html" class="menu-item-card" role="menuitem">
+                <div class="menu-item-body">
+                  <strong class="item-title">Pan-India Federal Desk</strong>
+                  <span class="item-desc">Remote MCA V3, RoC, DPIIT, GST &amp; Trademark portals</span>
+                </div>
+              </a>
+            </li>
+            <li role="none">
+              <a href="/conversion/cross-border-retainer.html" class="menu-item-card" role="menuitem">
+                <div class="menu-item-body">
+                  <strong class="item-title">Kerala–NRI &amp; FEMA Desk</strong>
+                  <span class="item-desc">India-side NRI structuring, RBI FLA/FC-GPR &amp; export LUT/IEC</span>
+                </div>
+              </a>
+            </li>
+            <li role="none">
               <a href="/knowledge/index.html" class="menu-item-card" role="menuitem">
                 <div class="menu-item-body">
                   <strong class="item-title">Knowledge Library &amp; FAQs</strong>
@@ -592,6 +608,8 @@
         <div class="if-mobile-sublinks">
           <a href="/about.html"><span>About CraftEgon CCS</span></a>
           <a href="/contact.html"><span>Contact &amp; Kerala Offices</span></a>
+          <a href="/conversion/pan-india-federal-desk.html"><span>Pan-India Federal Desk</span></a>
+          <a href="/conversion/cross-border-retainer.html"><span>Kerala–NRI &amp; FEMA Desk</span></a>
           <a href="/knowledge/index.html"><span>Knowledge Resources</span></a>
           <a href="/index.html#founder-faqs"><span>Frequently Asked Questions</span></a>
         </div>
@@ -605,7 +623,6 @@
     </div>
   </div>
 </header>
-
 </div>
 
   <main id="main-content" class="container" style="width: 100%; padding: 3rem 1.5rem; max-width: 800px; box-sizing: border-box;">
@@ -628,6 +645,26 @@
     <div class="retainer-form-wrapper" style="background: var(--bg-main); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 2.5rem; box-shadow: var(--shadow-sm);">
       <form id="retainer-desk-form" class="if-lead-form" method="POST" action="/api/v1/enquiries" style="display: flex; flex-direction: column; gap: 1.25rem;">
         
+        <div class="form-grid-2col">
+          <div>
+            <label for="ret-jurisdiction" style="display: block; font-size: var(--text-sm); font-weight: 500; margin-bottom: 0.25rem;">Jurisdiction Corridor *</label>
+            <select id="ret-jurisdiction" name="jurisdiction" required style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); background: white;">
+              <option value="Kerala Ground Ops" selected>Kerala Ground Ops</option>
+              <option value="Pan-India Federal">Pan-India Federal</option>
+              <option value="Kerala-NRI & FEMA Corridor">Kerala-NRI &amp; FEMA Corridor</option>
+            </select>
+          </div>
+          <div>
+            <label for="ret-stage" style="display: block; font-size: var(--text-sm); font-weight: 500; margin-bottom: 0.25rem;">Lifecycle Stage *</label>
+            <select id="ret-stage" name="lifecycle_stage" required style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); background: white;">
+              <option value="Stage 1: Launch & Risk Shield">Stage 1: Launch &amp; Risk Shield</option>
+              <option value="Stage 2: Steady-State Compliance" selected>Stage 2: Steady-State Compliance</option>
+              <option value="Stage 3: Scale & Capital Readiness">Stage 3: Scale &amp; Capital Readiness</option>
+              <option value="Stage 4: Protection & Succession">Stage 4: Protection &amp; Succession</option>
+            </select>
+          </div>
+        </div>
+
         <div class="form-grid-2col">
           <div>
             <label style="display: block; font-size: var(--text-sm); font-weight: 500; margin-bottom: 0.25rem;">Corporate Entity / Business Name</label>
@@ -854,10 +891,13 @@
           <li><a href="/conversion/calculator.html">RoC, GST &amp; Tax Calculators</a></li>
           <li><a href="/index.html#entity-selector">Entity Selector</a></li>
           <li><a href="/conversion/retainer-desk.html">Retainer Scope Assessment</a></li>
+          <li><a href="/conversion/pan-india-federal-desk.html">Pan-India Federal Desk</a></li>
+          <li><a href="/conversion/cross-border-retainer.html">Kerala–NRI &amp; FEMA Desk</a></li>
+          <li><a href="/locations/kozhikode-corporate-services.html">Kozhikode Desk</a> &bull; <a href="/locations/malappuram-nri-business-desk.html" style="display:inline;padding:0;">Malappuram NRI Desk</a></li>
           <li><a href="/search/">Trademark &amp; GSTIN Search</a></li>
           <li><a href="/search/index.html">CIN, LLPIN &amp; Entity Lookup</a></li>
           <li><a href="/knowledge/index.html">Knowledge Resources</a></li>
-          <li><a href="/conversion/partner-ecosystems.html">Marketplace &amp; Resolution Kits</a></li>
+          <li><a href="/conversion/partner-ecosystems.html">Ecosystem, Marketplace &amp; Resolution Kits</a></li>
           <li><a href="/about.html">About CCS</a> &bull; <a href="/contact.html" style="display:inline;padding:0;">Contact</a></li>
         </ul>
       </div>
@@ -904,7 +944,6 @@
     <span>Scoped Quote</span>
   </a>
 </nav>
-
 </div>
   <script src="/assets/js/navigation.js"></script>
   <script src="/assets/js/attribution.js"></script>

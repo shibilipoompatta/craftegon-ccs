@@ -422,6 +422,7 @@ const publicRedirects = `# =====================================================
 /conversion/             /conversion/index.html  200
 /conversion/*            /conversion/:splat      200
 /legal/*                 /legal/:splat           200
+/locations/*             /locations/:splat       200
 /search                  /search/index.html      200
 /search/                 /search/index.html      200
 

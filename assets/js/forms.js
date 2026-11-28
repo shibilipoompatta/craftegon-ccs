@@ -282,6 +282,7 @@ function initLeadCaptureForms() {
   const forms = document.querySelectorAll(".if-lead-form, .if-enquiry-form");
 
   forms.forEach(form => {
+    ensureIntakeQualifiers(form);
     ensureLeadFormConsent(form);
     addFunnelContext(form);
     
@@ -391,6 +392,8 @@ function initLeadCaptureForms() {
         service_name: (data.service_name || data.service || data.service_id || routeContext.service_id || "Corporate Compliance").trim(),
         service_id: data.service_id || form.dataset.serviceId || routeContext.service_id || "V01-SVC-007",
         vertical_id: data.vertical_id || data.service_category || form.dataset.verticalId || routeContext.vertical_id || "V01",
+        jurisdiction: (data.jurisdiction || "").trim(),
+        lifecycle_stage: (data.lifecycle_stage || "").trim(),
         scope_description: (data.scope || data.scope_description || data.incident_summary || data.context || data.custom_clauses || data.notes || data.message || "").trim(),
         scope: (data.scope || data.scope_description || data.incident_summary || data.context || data.custom_clauses || data.notes || data.message || "").trim(),
         source_url: window.location.pathname,
@@ -699,12 +702,16 @@ function showFormFallbackNotice(form, data, options = {}) {
   const email = (data && data.email) || "";
   const company = (data && (data.company_name || data.entity_name || data.startup_name || data.org_name || data.platform_name)) || "";
   const entityType = (data && (data.entity_type || data.entityType || data.state)) || "";
+  const jurisdiction = (data && data.jurisdiction) || (form && form.elements && form.elements.jurisdiction && form.elements.jurisdiction.value) || "";
+  const lifecycleStage = (data && (data.lifecycle_stage || data.lifecycleStage)) || (form && form.elements && form.elements.lifecycle_stage && form.elements.lifecycle_stage.value) || "";
 
   const scope = (data && (data.scope || data.scope_description || data.incident_summary || data.context || data.custom_clauses || data.notes || data.message)) || "";
 
   let waText = `Hello CraftEgon Compliance Desk, I would like to consult on: ${serviceName}.`;
   if (contactName) waText += `\nName: ${contactName}`;
   if (company) waText += `\nEntity: ${company}`;
+  if (jurisdiction) waText += `\nJurisdiction: ${jurisdiction}`;
+  if (lifecycleStage) waText += `\nStage: ${lifecycleStage}`;
 
   if (phone) waText += `\nPhone: ${phone}`;
   if (email) waText += `\nEmail: ${email}`;
@@ -716,6 +723,8 @@ function showFormFallbackNotice(form, data, options = {}) {
   let mailBody = `Hello CraftEgon Compliance Desk,\n\nI would like to consult on: ${serviceName}.\n\n`;
   if (contactName) mailBody += `Name: ${contactName}\n`;
   if (company) mailBody += `Entity: ${company}\n`;
+  if (jurisdiction) mailBody += `Jurisdiction: ${jurisdiction}\n`;
+  if (lifecycleStage) mailBody += `Stage: ${lifecycleStage}\n`;
 
   if (phone) mailBody += `Phone: ${phone}\n`;
   if (email) mailBody += `Email: ${email}\n`;
@@ -760,6 +769,117 @@ function showFormFallbackNotice(form, data, options = {}) {
   form.prepend(alertBox);
 }
 
+const JURISDICTION_OPTIONS = [
+  "Kerala Ground Ops",
+  "Pan-India Federal",
+  "Kerala-NRI & FEMA Corridor"
+];
+
+const LIFECYCLE_STAGE_OPTIONS = [
+  "Stage 1: Launch & Risk Shield",
+  "Stage 2: Steady-State Compliance",
+  "Stage 3: Scale & Capital Readiness",
+  "Stage 4: Protection & Succession"
+];
+
+function getContextualIntakeDefaults() {
+  const path = (typeof window !== "undefined" && window.location && window.location.pathname || "").toLowerCase();
+  const params = new URLSearchParams(typeof window !== "undefined" && window.location ? window.location.search : "");
+  const qJur = (params.get("jurisdiction") || "").trim().toLowerCase();
+  const qStage = (params.get("lifecycle_stage") || params.get("stage") || "").trim().toLowerCase();
+
+  let defaultJurisdiction = "Kerala Ground Ops";
+  if (qJur.includes("pan") || qJur.includes("federal")) {
+    defaultJurisdiction = "Pan-India Federal";
+  } else if (qJur.includes("nri") || qJur.includes("fema") || qJur.includes("cross")) {
+    defaultJurisdiction = "Kerala-NRI & FEMA Corridor";
+  } else if (qJur.includes("kerala")) {
+    defaultJurisdiction = "Kerala Ground Ops";
+  } else if (path.includes("pan-india-federal")) {
+    defaultJurisdiction = "Pan-India Federal";
+  } else if (path.includes("cross-border") || path.includes("fema") || path.includes("malappuram-nri") || path.includes("rbi-fla")) {
+    defaultJurisdiction = "Kerala-NRI & FEMA Corridor";
+  } else if (path.includes("bundles") || path.includes("kozhikode")) {
+    defaultJurisdiction = "Kerala Ground Ops";
+  }
+
+  let defaultStage = "Stage 1: Launch & Risk Shield";
+  if (qStage.includes("stage 2") || qStage === "compliance" || qStage === "governance") {
+    defaultStage = "Stage 2: Steady-State Compliance";
+  } else if (qStage.includes("stage 3") || qStage === "scale" || qStage === "restructuring") {
+    defaultStage = "Stage 3: Scale & Capital Readiness";
+  } else if (qStage.includes("stage 4") || qStage === "protection" || qStage === "dispute") {
+    defaultStage = "Stage 4: Protection & Succession";
+  } else if (qStage.includes("stage 1") || qStage === "launch" || qStage === "formation") {
+    defaultStage = "Stage 1: Launch & Risk Shield";
+  } else if (path.includes("retainer") || path.includes("roc") || path.includes("tax") || path.includes("hr-audit") || path.includes("dpdp") || path.includes("secretarial")) {
+    defaultStage = "Stage 2: Steady-State Compliance";
+  } else if (path.includes("ma-advisory") || path.includes("venture")) {
+    defaultStage = "Stage 3: Scale & Capital Readiness";
+  } else if (path.includes("dispute") || path.includes("strike-off")) {
+    defaultStage = "Stage 4: Protection & Succession";
+  }
+
+  return { defaultJurisdiction, defaultStage, params };
+}
+
+function ensureIntakeQualifiers(form) {
+  if (!form || typeof document === "undefined") return;
+  const { defaultJurisdiction, defaultStage } = getContextualIntakeDefaults();
+  const hasJur = form.querySelector('select[name="jurisdiction"], input[name="jurisdiction"]');
+  const hasStage = form.querySelector('select[name="lifecycle_stage"], input[name="lifecycle_stage"]');
+  if (hasJur && hasStage) {
+    if (hasJur.tagName === "SELECT" && !hasJur.dataset.userEdited) {
+      hasJur.value = defaultJurisdiction;
+    }
+    if (hasStage.tagName === "SELECT" && !hasStage.dataset.userEdited) {
+      hasStage.value = defaultStage;
+    }
+    return;
+  }
+
+  const wrapper = document.createElement("div");
+  wrapper.className = "if-qualifier-row";
+  wrapper.style.cssText = "display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0.85rem;margin:0.5rem 0 0.75rem;";
+
+  const createSelectBlock = (name, labelText, options, selectedValue) => {
+    const col = document.createElement("div");
+    const label = document.createElement("label");
+    const uid = (form.id || "lead-form") + "-" + name;
+    label.htmlFor = uid;
+    label.textContent = labelText;
+    label.style.cssText = "display:block;font-size:0.82rem;font-weight:600;margin-bottom:0.35rem;color:var(--text-dark,#17251F);";
+    const select = document.createElement("select");
+    select.id = uid;
+    select.name = name;
+    select.required = true;
+    select.style.cssText = "width:100%;padding:0.65rem 0.75rem;border:1px solid var(--border-color,#DCE8E5);border-radius:6px;background:#FFFFFF;font-size:0.88rem;color:var(--text-main,#22342C);";
+    options.forEach(optText => {
+      const opt = document.createElement("option");
+      opt.value = optText;
+      opt.textContent = optText;
+      if (optText === selectedValue) opt.selected = true;
+      select.appendChild(opt);
+    });
+    col.append(label, select);
+    return col;
+  };
+
+  if (!hasJur) {
+    wrapper.appendChild(createSelectBlock("jurisdiction", "Jurisdiction Corridor *", JURISDICTION_OPTIONS, defaultJurisdiction));
+  }
+  if (!hasStage) {
+    wrapper.appendChild(createSelectBlock("lifecycle_stage", "Lifecycle Stage *", LIFECYCLE_STAGE_OPTIONS, defaultStage));
+  }
+
+  const anchorNode = form.querySelector('.if-consent-field') || form.querySelector('button[type="submit"],input[type="submit"]');
+  if (anchorNode && anchorNode.parentNode) {
+    anchorNode.parentNode.insertBefore(wrapper, anchorNode);
+  } else {
+    form.appendChild(wrapper);
+  }
+}
+
 function addFunnelContext(form) {
   if (!form.dataset.renderTime) {
     form.dataset.renderTime = String(Date.now() - 3000);
@@ -775,7 +895,7 @@ function addFunnelContext(form) {
     form.appendChild(hp);
   }
 
-  const params = new URLSearchParams(window.location.search);
+  const { defaultJurisdiction, defaultStage, params } = getContextualIntakeDefaults();
   const pathParts = window.location.pathname.split("/").filter(Boolean);
   const pageType = pathParts[0];
   const pageId = pathParts[pathParts.length - 1]?.replace(/\.(html|htm)$/i, "");
@@ -796,6 +916,20 @@ function addFunnelContext(form) {
   addHiddenValue(form, "estimate_addons", params.get("estimate_addons"));
   addHiddenValue(form, "bundle_id", params.get("bundle"));
   addHiddenValue(form, "bundle_tier", params.get("tier"));
+
+  const jurField = form.querySelector('select[name="jurisdiction"]');
+  if (jurField && params.get("jurisdiction")) {
+    jurField.value = defaultJurisdiction;
+  } else if (!form.elements.namedItem("jurisdiction")) {
+    addHiddenValue(form, "jurisdiction", defaultJurisdiction);
+  }
+
+  const stageField = form.querySelector('select[name="lifecycle_stage"]');
+  if (stageField && (params.get("lifecycle_stage") || params.get("stage"))) {
+    stageField.value = defaultStage;
+  } else if (!form.elements.namedItem("lifecycle_stage")) {
+    addHiddenValue(form, "lifecycle_stage", defaultStage);
+  }
 
   // Phase 3: Auto-prefill consultation forms from Kerala Bundle Readiness Estimator
   const reqBundle = (params.get("bundle") || "").trim();

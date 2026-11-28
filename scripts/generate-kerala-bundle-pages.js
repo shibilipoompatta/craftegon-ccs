@@ -835,6 +835,25 @@ ${ssgNavbar}
                     </select>
                   </div>
                 </div>
+                <div class="intake-field-row">
+                  <div class="intake-field">
+                    <label for="bundle-lead-jurisdiction">Jurisdiction Corridor <span class="required-star">*</span></label>
+                    <select id="bundle-lead-jurisdiction" name="jurisdiction" required>
+                      <option value="Kerala Ground Ops" selected>Kerala Ground Ops</option>
+                      <option value="Pan-India Federal">Pan-India Federal</option>
+                      <option value="Kerala-NRI & FEMA Corridor">Kerala-NRI &amp; FEMA Corridor</option>
+                    </select>
+                  </div>
+                  <div class="intake-field">
+                    <label for="bundle-lead-stage">Lifecycle Stage <span class="required-star">*</span></label>
+                    <select id="bundle-lead-stage" name="lifecycle_stage" required>
+                      <option value="Stage 1: Launch & Risk Shield" selected>Stage 1: Launch &amp; Risk Shield</option>
+                      <option value="Stage 2: Steady-State Compliance">Stage 2: Steady-State Compliance</option>
+                      <option value="Stage 3: Scale & Capital Readiness">Stage 3: Scale &amp; Capital Readiness</option>
+                      <option value="Stage 4: Protection & Succession">Stage 4: Protection &amp; Succession</option>
+                    </select>
+                  </div>
+                </div>
                 <div class="intake-field">
                   <label for="bundle-lead-notes">District, Premises &amp; Requirement Notes</label>
                   <textarea id="bundle-lead-notes" name="message" rows="3" placeholder="Share your district in Kerala, entity status, premises type, and timeline..."></textarea>

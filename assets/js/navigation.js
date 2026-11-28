@@ -136,6 +136,8 @@ document.addEventListener("DOMContentLoaded", async function () {
             <div class="if-mobile-drawer-body">
               <a href="/index.html#kerala-bundles" class="if-mobile-nav-link">Industry Solutions</a>
               <a href="/services.html" class="if-mobile-nav-link">Services (57)</a>
+              <a href="/conversion/pan-india-federal-desk.html" class="if-mobile-nav-link">Pan-India Federal Desk</a>
+              <a href="/conversion/cross-border-retainer.html" class="if-mobile-nav-link">Kerala–NRI &amp; FEMA Desk</a>
               <a href="/conversion/calculator.html#readiness" class="if-mobile-nav-link">Diagnostic Tools</a>
               <a href="/about.html" class="if-mobile-nav-link">About</a>
               <a href="/contact.html" class="if-mobile-nav-link">Contact</a>
@@ -207,8 +209,10 @@ document.addEventListener("DOMContentLoaded", async function () {
                 <h4 class="if-footer-heading">Tools &amp; Governance</h4>
                 <ul class="if-footer-list">
                   <li><a href="/conversion/calculator.html#readiness">Check Business Readiness</a></li>
+                  <li><a href="/conversion/pan-india-federal-desk.html">Pan-India Federal Desk</a></li>
+                  <li><a href="/conversion/cross-border-retainer.html">Kerala–NRI &amp; FEMA Desk</a></li>
                   <li><a href="/conversion/retainer-desk.html">Retainer Scope Assessment</a></li>
-                  <li><a href="/conversion/partner-ecosystems.html">Marketplace &amp; Resolution Kits</a></li>
+                  <li><a href="/conversion/partner-ecosystems.html">Ecosystem, Marketplace &amp; Resolution Kits</a></li>
                   <li><a href="/knowledge/index.html">Knowledge Resources</a></li>
                   <li><a href="/conversion/calculator.html">Statutory Calculators</a></li>
                   <li><a href="/contact.html">Contact CCS</a></li>
@@ -586,6 +590,11 @@ function injectContextualReturnTrail() {
       '/knowledge/index.html': 'Knowledge Centre',
       '/conversion/': 'Diagnostic Tools & AI Suite',
       '/conversion/index.html': 'Diagnostic Tools & AI Suite',
+      '/conversion/pan-india-federal-desk.html': 'Pan-India Federal Desk',
+      '/conversion/cross-border-retainer.html': 'Kerala–NRI & FEMA Desk',
+      '/conversion/partner-ecosystems.html': 'Kerala Ecosystem & Partner Desk',
+      '/locations/kozhikode-corporate-services.html': 'Kozhikode & Malabar Desk',
+      '/locations/malappuram-nri-business-desk.html': 'Malappuram NRI Desk',
       '/verticals/01-entity-formation.html': 'Business Formation & Structuring',
       '/verticals/02-roc-compliance.html': 'Corporate Governance & RoC Filings',
       '/verticals/03-tax-compliance.html': 'Corporate Taxation & GST',

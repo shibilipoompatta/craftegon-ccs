@@ -1576,10 +1576,19 @@ function renderKeralaReadinessScope() {
     needRetainer ? 'Ongoing Compliance Retainer' : null
   ].filter(Boolean).join(', ');
 
-  const scopeBrief = `Kerala Readiness Estimate — Solution: ${spec.bundleName} (${spec.id}) | Tier: ${tier.name} (${tier.tierId}) | Stage: ${stageLabelMap[stage] || stage} | LSGD: ${lsgd} | Premises: ${premises} | Team: ${staff} | Activity: ${activity} | Scale: ${scale} | Focus: ${focusFlags || 'Baseline Setup'}. Requesting separated CCS coordination and statutory outlay quotation.`;
+  const corridorJurisdiction = activity === 'export-fdi'
+    ? 'Kerala-NRI & FEMA Corridor'
+    : 'Kerala Ground Ops';
+  const corridorStage = (stage === 'new-pvt' || stage === 'new-llp')
+    ? 'Stage 1: Launch & Risk Shield'
+    : (scale === 'enterprise' && !needRetainer)
+      ? 'Stage 3: Scale & Capital Readiness'
+      : 'Stage 2: Steady-State Compliance';
+
+  const scopeBrief = `Kerala Readiness Estimate — Solution: ${spec.bundleName} (${spec.id}) | Tier: ${tier.name} (${tier.tierId}) | Jurisdiction: ${corridorJurisdiction} | Lifecycle Stage: ${corridorStage} | Path: ${stageLabelMap[stage] || stage} | LSGD: ${lsgd} | Premises: ${premises} | Team: ${staff} | Activity: ${activity} | Scale: ${scale} | Focus: ${focusFlags || 'Baseline Setup'}. Requesting separated CCS coordination and statutory outlay quotation.`;
 
   if (intakeCta) {
-    const intakeUrl = `/contact.html?bundle=${encodeURIComponent(spec.id)}&tier=${encodeURIComponent(tier.tierId)}&entity=${encodeURIComponent(entityParamMap[stage] || 'pvt_ltd')}&scope=${encodeURIComponent(scopeBrief)}`;
+    const intakeUrl = `/contact.html?bundle=${encodeURIComponent(spec.id)}&tier=${encodeURIComponent(tier.tierId)}&entity=${encodeURIComponent(entityParamMap[stage] || 'pvt_ltd')}&jurisdiction=${encodeURIComponent(corridorJurisdiction)}&lifecycle_stage=${encodeURIComponent(corridorStage)}&scope=${encodeURIComponent(scopeBrief)}`;
     intakeCta.href = appendAttribution(intakeUrl);
   }
   if (bundleCta) {

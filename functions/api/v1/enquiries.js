@@ -77,6 +77,8 @@ export async function onRequestPost(context) {
   const email = String(body.email || '').trim().toLowerCase();
   const phone = String(body.phone || '').trim().replace(/[^0-9]/g, '');
   const service = String(body.service_name || body.service_id || 'General Corporate Advisory').trim();
+  const jurisdiction = String(body.jurisdiction || '').trim();
+  const lifecycle_stage = String(body.lifecycle_stage || '').trim();
   const notes = String(body.scope_description || body.scope || body.message || body.notes || body.comments || '').trim();
   const dpdp_consent = body.dpdp_consent === true || body.dpdp_consent === 'yes' || body.dpdp_consent === 'true';
 
@@ -144,6 +146,8 @@ export async function onRequestPost(context) {
     entity_type: String(body.entity_type || '').trim(),
     service_id: String(body.service_id || '').trim(),
     service,
+    jurisdiction,
+    lifecycle_stage,
     notes,
     source_url: String(body.source_url || body.page_url || '').trim(),
     utm_source: String(body.utm_source || '').trim(),
@@ -212,6 +216,8 @@ export async function onRequestPost(context) {
             `Email: ${email}`,
             recordPayload.company_name ? `Entity: ${recordPayload.company_name}` : null,
             recordPayload.entity_type ? `Entity Type: ${recordPayload.entity_type}` : null,
+            jurisdiction ? `Jurisdiction: ${jurisdiction}` : null,
+            lifecycle_stage ? `Lifecycle Stage: ${lifecycle_stage}` : null,
             `Service: ${service}`,
             `Source Page: ${recordPayload.source_url || '/'}`,
             notes ? `\nScope / Notes:\n${notes}` : ''
@@ -234,6 +240,8 @@ export async function onRequestPost(context) {
         `Client: ${name}\n` +
         `Phone: ${phone}\n` +
         `Email: ${email}\n` +
+        (jurisdiction ? `Jurisdiction: ${jurisdiction}\n` : '') +
+        (lifecycle_stage ? `Stage: ${lifecycle_stage}\n` : '') +
         `Service: ${service}\n` +
         (notes ? `Notes: ${notes}\n` : '') +
         `Source: ${recordPayload.source_url || '/'}`;
@@ -260,7 +268,7 @@ export async function onRequestPost(context) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          text: `New CCS Lead [${lead_reference}]: ${name} (${phone} | ${email}) — ${service}${notes ? ` | ${notes}` : ''}`
+          text: `New CCS Lead [${lead_reference}]: ${name} (${phone} | ${email})${jurisdiction ? ` | ${jurisdiction}` : ''}${lifecycle_stage ? ` | ${lifecycle_stage}` : ''} — ${service}${notes ? ` | ${notes}` : ''}`
         })
       });
       if (res.ok) deliveredCount++;
