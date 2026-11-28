@@ -915,16 +915,16 @@ table {
 /* I. Fluid Typography and Small Mobile Hardening */
 @media (max-width: 1024px) {
   .container {
-    padding: 0 1.25rem;
+    padding: 0 1.2rem;
   }
   .section {
-    padding: 3.25rem 1.25rem;
+    padding: 2.85rem 1.2rem;
   }
   .section-header {
-    margin-bottom: 2.25rem;
+    margin-bottom: 2rem;
   }
   .section-header p {
-    font-size: 0.96rem;
+    font-size: 0.91rem;
   }
 }
 
@@ -933,51 +933,51 @@ table {
     padding: 0 1rem;
   }
   .section {
-    padding: 2.75rem 1rem;
+    padding: 2.35rem 1rem;
   }
   .if-pricing-price {
-    font-size: clamp(1.3rem, 3.6vw, 1.6rem) !important;
+    font-size: clamp(1.18rem, 3.2vw, 1.45rem) !important;
   }
   .btn, .if-btn-primary, .if-btn-secondary {
-    font-size: 0.88rem;
-    padding: 0.65rem 1.1rem;
+    font-size: 0.85rem;
+    padding: 0.62rem 1.05rem;
   }
 }
 
 @media (max-width: 640px) {
   body {
-    font-size: 0.90625rem;
+    font-size: 0.865rem;
   }
   p, li {
-    font-size: 0.90625rem;
-    line-height: 1.58;
+    font-size: 0.865rem;
+    line-height: 1.56;
   }
   [style*="grid-template-columns"],
   .grid-auto-fit {
     grid-template-columns: 1fr !important;
-    gap: 1rem !important;
+    gap: 0.95rem !important;
   }
 }
 
 @media (max-width: 640px) {
   h1, .hero-title, .hero-headline, .section-title-large {
-    font-size: clamp(1.36rem, 5vw, 1.62rem) !important;
+    font-size: clamp(1.22rem, 4.4vw, 1.42rem) !important;
     line-height: 1.24 !important;
     word-break: break-word;
     hyphens: auto;
   }
   h2, .section-title, .kl-h2 {
-    font-size: clamp(1.12rem, 4vw, 1.32rem) !important;
+    font-size: clamp(1.03rem, 3.5vw, 1.18rem) !important;
     line-height: 1.28 !important;
     word-break: break-word;
   }
   h3 {
-    font-size: clamp(0.98rem, 3.5vw, 1.12rem) !important;
+    font-size: clamp(0.92rem, 3.1vw, 1.03rem) !important;
     line-height: 1.34 !important;
   }
   .hero-lead, .section-lead, .kl-lead, .desk-hero-lead {
-    font-size: 0.92rem !important;
-    line-height: 1.55 !important;
+    font-size: 0.875rem !important;
+    line-height: 1.54 !important;
   }
   .if-lead-form input,
   .if-lead-form select,
@@ -998,10 +998,10 @@ table {
     padding: 0 0.75rem;
   }
   .section {
-    padding: 2.25rem 0.75rem;
+    padding: 2rem 0.75rem;
   }
   h1, .hero-title, .hero-headline, .section-title-large {
-    font-size: 1.32rem !important;
+    font-size: 1.2rem !important;
   }
 }
 

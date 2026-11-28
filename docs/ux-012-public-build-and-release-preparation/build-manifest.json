@@ -1,7 +1,7 @@
 {
   "projectName": "CraftEgon Corporate Services (CCS)",
   "buildTarget": "Cloudflare Pages Static Production Distribution",
-  "buildTimestamp": "2026-11-28T14:33:06.215Z",
+  "buildTimestamp": "2026-11-28T14:47:58.673Z",
   "buildStatus": "SUCCESS",
   "environment": {
     "nodeVersion": "v24.20.0",
@@ -11,8 +11,8 @@
   },
   "metrics": {
     "totalFilesIncluded": 238,
-    "totalOutputSizeBytes": 19274779,
-    "totalOutputSizeFormatted": "18.38 MB",
+    "totalOutputSizeBytes": 19291828,
+    "totalOutputSizeFormatted": "18.40 MB",
     "sanitizedResidualLinksCount": 0,
     "preRenderedSSGPagesCount": 0,
     "filesByExtension": {
@@ -69,7 +69,7 @@
     },
     {
       "path": "about.html",
-      "bytes": 69305
+      "bytes": 70002
     },
     {
       "path": "anti-slop/audit-001-2026-11-20.md",
@@ -81,11 +81,11 @@
     },
     {
       "path": "assets/css/article-navigation.css",
-      "bytes": 4995
+      "bytes": 5564
     },
     {
       "path": "assets/css/bundles.css",
-      "bytes": 23733
+      "bytes": 23765
     },
     {
       "path": "assets/css/chat-widget.css",
@@ -97,7 +97,7 @@
     },
     {
       "path": "assets/css/conversion-desks.css",
-      "bytes": 5006
+      "bytes": 5029
     },
     {
       "path": "assets/css/home-animations.css",
@@ -105,7 +105,7 @@
     },
     {
       "path": "assets/css/home-unique.css",
-      "bytes": 81961
+      "bytes": 82007
     },
     {
       "path": "assets/css/navbar.css",
@@ -113,19 +113,19 @@
     },
     {
       "path": "assets/css/service-page.css",
-      "bytes": 17216
+      "bytes": 17236
     },
     {
       "path": "assets/css/theme.css",
-      "bytes": 18312
+      "bytes": 18310
     },
     {
       "path": "assets/css/tokens.css",
-      "bytes": 6203
+      "bytes": 6212
     },
     {
       "path": "assets/css/vertical-hub.css",
-      "bytes": 6174
+      "bytes": 6204
     },
     {
       "path": "assets/images/apple-touch-icon.png",
@@ -361,55 +361,55 @@
     },
     {
       "path": "contact.html",
-      "bytes": 68543
+      "bytes": 68564
     },
     {
       "path": "conversion/ai-document-generator.html",
-      "bytes": 86713
+      "bytes": 87514
     },
     {
       "path": "conversion/calculator.html",
-      "bytes": 138908
+      "bytes": 139643
     },
     {
       "path": "conversion/contract-intake.html",
-      "bytes": 64146
+      "bytes": 64925
     },
     {
       "path": "conversion/cross-border-retainer.html",
-      "bytes": 66964
+      "bytes": 66975
     },
     {
       "path": "conversion/csr-audit-form.html",
-      "bytes": 64262
+      "bytes": 65031
     },
     {
       "path": "conversion/dispute-consultation.html",
-      "bytes": 65987
+      "bytes": 66756
     },
     {
       "path": "conversion/dpdp-audit-request.html",
-      "bytes": 64687
+      "bytes": 65466
     },
     {
       "path": "conversion/fema-consultation.html",
-      "bytes": 65354
+      "bytes": 65365
     },
     {
       "path": "conversion/hr-audit.html",
-      "bytes": 64439
+      "bytes": 65218
     },
     {
       "path": "conversion/index.html",
-      "bytes": 121496
+      "bytes": 121478
     },
     {
       "path": "conversion/license-qualification.html",
-      "bytes": 64656
+      "bytes": 65435
     },
     {
       "path": "conversion/ma-advisory-enquiry.html",
-      "bytes": 64582
+      "bytes": 65361
     },
     {
       "path": "conversion/pan-india-federal-desk.html",
@@ -417,11 +417,11 @@
     },
     {
       "path": "conversion/partner-ecosystems.html",
-      "bytes": 106955
+      "bytes": 106953
     },
     {
       "path": "conversion/post-incorporation-checkout.html",
-      "bytes": 64968
+      "bytes": 65733
     },
     {
       "path": "conversion/ppc-annual-compliance.html",
@@ -437,15 +437,15 @@
     },
     {
       "path": "conversion/retainer-desk.html",
-      "bytes": 65590
+      "bytes": 65601
     },
     {
       "path": "conversion/secretarial-audit-scope.html",
-      "bytes": 64332
+      "bytes": 65111
     },
     {
       "path": "conversion/tax-intake.html",
-      "bytes": 64477
+      "bytes": 65256
     },
     {
       "path": "conversion/trademark-search.html",
@@ -453,7 +453,7 @@
     },
     {
       "path": "conversion/venture-deal-booking.html",
-      "bytes": 64268
+      "bytes": 65047
     },
     {
       "path": "data/ccfs-2026.json",
@@ -529,7 +529,7 @@
     },
     {
       "path": "knowledge/director-disqualification-guide.html",
-      "bytes": 70439
+      "bytes": 71309
     },
     {
       "path": "knowledge/dpiit-startup-india-gsr108e-sec140-handbook.html",
@@ -657,7 +657,7 @@
     },
     {
       "path": "legal/confidentiality.html",
-      "bytes": 54833
+      "bytes": 55555
     },
     {
       "path": "legal/disclaimer.html",
@@ -665,15 +665,15 @@
     },
     {
       "path": "legal/privacy.html",
-      "bytes": 58308
+      "bytes": 59073
     },
     {
       "path": "legal/refund.html",
-      "bytes": 63840
+      "bytes": 64784
     },
     {
       "path": "legal/terms.html",
-      "bytes": 59306
+      "bytes": 60140
     },
     {
       "path": "llms.txt",
@@ -681,11 +681,11 @@
     },
     {
       "path": "locations/kozhikode-corporate-services.html",
-      "bytes": 63506
+      "bytes": 63536
     },
     {
       "path": "locations/malappuram-nri-business-desk.html",
-      "bytes": 64028
+      "bytes": 64058
     },
     {
       "path": "schema/d1-compliance-schema.sql",
@@ -809,7 +809,7 @@
     },
     {
       "path": "services/index.html",
-      "bytes": 96077
+      "bytes": 96738
     },
     {
       "path": "services/ip-enforcement-cease-desist.html",
@@ -929,7 +929,7 @@
     },
     {
       "path": "services.html",
-      "bytes": 96096
+      "bytes": 96760
     },
     {
       "path": "site.webmanifest",

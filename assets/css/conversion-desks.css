@@ -115,7 +115,7 @@
 
 .desk-form-heading {
   font-family: var(--font-heading, 'Manrope', sans-serif);
-  font-size: 1.25rem;
+  font-size: clamp(1rem, 1.2vw, 1.12rem);
   font-weight: 700;
   color: var(--desk-navy-deep);
   margin: 0;
@@ -125,11 +125,11 @@
 }
 
 .desk-sla-pill {
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 700;
   color: var(--desk-mint-primary);
   background: var(--desk-mint-soft);
-  padding: 0.3rem 0.75rem;
+  padding: 0.28rem 0.7rem;
   border-radius: 9999px;
   display: inline-flex;
   align-items: center;
@@ -140,10 +140,10 @@
 .desk-form-card label {
   display: block;
   font-family: var(--font-body, 'Inter', sans-serif);
-  font-size: 0.86rem;
+  font-size: 0.82rem;
   font-weight: 600;
   color: var(--desk-navy-deep);
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.35rem;
 }
 
 .desk-form-card input[type="text"],
@@ -153,9 +153,9 @@
 .desk-form-card select,
 .desk-form-card textarea {
   width: 100%;
-  padding: 0.82rem 1rem;
+  padding: 0.72rem 0.9rem;
   font-family: var(--font-body, 'Inter', sans-serif);
-  font-size: 0.95rem;
+  font-size: 0.89rem;
   color: var(--desk-navy-deep);
   background: #FFFFFF;
   border: 1.5px solid var(--desk-border);
@@ -185,9 +185,9 @@
   justify-content: center;
   gap: 0.6rem;
   width: 100%;
-  padding: 1rem 1.75rem;
+  padding: 0.88rem 1.4rem;
   font-family: var(--font-heading, 'Manrope', sans-serif);
-  font-size: 1.05rem;
+  font-size: 0.95rem;
   font-weight: 700;
   color: #FFFFFF;
   background: linear-gradient(135deg, #176B4A 0%, #175242 100%);

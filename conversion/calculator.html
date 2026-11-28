@@ -47,15 +47,15 @@
     .calc-container { max-width: 1200px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
     .calc-badge { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0.85rem; background: var(--surface-mint-white); border: 1px solid var(--border-color); border-radius: 999px; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; color: var(--brand-gold); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem; }
     .calc-tabs { display: flex; gap: 0.5rem; border-bottom: 2px solid var(--silver-border); margin-bottom: 2rem; overflow-x: auto; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
-    .calc-tab-btn { background: transparent; border: none; padding: 0.85rem 1.35rem; font-family: var(--font-body); font-size: 0.92rem; font-weight: 600; color: var(--text-secondary); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -2px; white-space: nowrap; transition: all 0.2s ease; }
+    .calc-tab-btn { background: transparent; border: none; padding: 0.72rem 1rem; font-family: var(--font-body); font-size: 0.84rem; font-weight: 600; color: var(--text-secondary); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -2px; white-space: nowrap; transition: all 0.2s ease; }
     .calc-tab-btn:hover { color: var(--charcoal); }
     .calc-tab-btn.active { color: var(--charcoal); border-bottom-color: var(--brand-gold); font-weight: 700; }
     .calc-tab-content { display: none; }
     .calc-tab-content.active { display: block; }
     .calc-grid { display: grid; grid-template-columns: 1fr 380px; gap: 2.25rem; align-items: start; }
     @media (max-width: 900px) { .calc-grid { grid-template-columns: 1fr; } }
-    .calc-card { background: #FFFFFF; border: 1px solid var(--silver-border); border-radius: 12px; padding: 2rem; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03); }
-    .calc-summary-card { background: var(--surface-mint-white); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem; position: sticky; top: 2rem; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04); }
+    .calc-card { background: #FFFFFF; border: 1px solid var(--silver-border); border-radius: 12px; padding: clamp(1.15rem, 2.5vw, 1.75rem); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03); }
+    .calc-summary-card { background: var(--surface-mint-white); border: 1px solid var(--border-color); border-radius: 12px; padding: clamp(1.15rem, 2.5vw, 1.75rem); position: sticky; top: 2rem; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04); }
     .form-group { margin-bottom: 1.5rem; }
     .form-group label { display: flex; justify-content: space-between; align-items: center; font-size: 0.88rem; font-weight: 600; color: var(--charcoal); margin-bottom: 0.5rem; }
     .form-group select, .form-group input[type="number"], .form-group input[type="text"] { width: 100%; padding: 0.75rem 1rem; border: 1px solid var(--silver-border); border-radius: 8px; background: #FFFFFF; font-family: var(--font-body); font-size: 0.92rem; color: var(--charcoal); transition: border-color 0.2s ease; }
@@ -70,7 +70,7 @@
     .metric-row:last-child { border-bottom: none; }
     .metric-value { font-family: var(--font-mono); font-weight: 700; color: var(--charcoal); }
     .total-banner { background: #FFFFFF; border: 1px solid var(--border-color); border-radius: 8px; padding: 1.25rem; margin: 1.25rem 0; text-align: center; }
-    .total-number { font-family: var(--font-mono); font-size: 1.85rem; font-weight: 800; color: var(--brand-gold); }
+    .total-number { font-family: var(--font-mono); font-size: clamp(1.3rem, 2vw, 1.58rem); font-weight: 800; color: var(--brand-gold); }
     .tracker-row { display: flex; justify-content: space-between; align-items: center; padding: 0.75rem; background: #FFFFFF; border: 1px solid var(--silver-border); border-radius: 8px; margin-bottom: 0.75rem; }
     .tracker-row.overdue { border-color: #EF4444; background: #FEF2F2; }
     .tracker-row.due-soon { border-color: #F59E0B; background: #FFFBEB; }
@@ -780,7 +780,7 @@
       <span class="if-return-badge">Originating Desk</span>
     </div>
       <div class="calc-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg> Statutory Intelligence Engine v4.2 • Companies Act 2013, GST Act 2017, Income Tax Act 1961, MSMED Act 2006</div>
-      <h1 style="font-family: var(--font-heading); font-size: clamp(1.48rem, 2.2vw, 2.05rem); font-weight: 700; line-height: 1.2; margin: 0.5rem 0 0.85rem; color: var(--charcoal);">Executive Financial & Statutory Calculator Suite</h1>
+      <h1 style="font-family: var(--font-heading); font-size: var(--type-display); font-weight: 700; line-height: 1.2; margin: 0.5rem 0 0.85rem; color: var(--charcoal);">Executive Financial & Statutory Calculator Suite</h1>
       <p style="width: 100%; font-size: 1.05rem; color: #475569; max-width: 820px; line-height: 1.6; margin: 0; box-sizing: border-box;">Interactive estimates for company formation outlays, RoC statutory fee exposure, manually compared GSTR-2B values, tax scenarios, MSME payment dates, startup EMI, cap-table dilution, and treasury forecasts.</p>
     </div>
   </header>
@@ -1469,7 +1469,7 @@
         </p>
       </div>
 
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 275px), 1fr)); gap: 1.5rem;">
         <!-- Left Box: Verified SLA Timelines -->
         <div style="background: #FFFFFF; border: 1.5px solid #10B981; border-radius: 10px; padding: 1.5rem; display: flex; flex-direction: column;">
           <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem;">

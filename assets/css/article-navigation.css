@@ -234,32 +234,55 @@ article h1,
 
 .article-main-col p,
 .article-content p,
-article p {
+article p,
+.article-main-col li,
+.article-content li {
   max-width: var(--measure-prose, 68ch);
-  line-height: 1.68;
+  line-height: 1.65;
   color: var(--text-main, #22342C);
-  font-size: var(--type-body);
+  font-size: var(--type-body) !important;
 }
 
 .article-main-col h2,
 .article-content h2 {
-  font-family: var(--font-heading, 'Manrope', sans-serif);
-  font-size: var(--type-h2);
-  font-weight: 700;
+  font-family: var(--font-heading, 'Manrope', sans-serif) !important;
+  font-size: var(--type-h2) !important;
+  font-weight: 700 !important;
   color: var(--navy-900, #17251F);
-  margin-top: 2.5rem;
-  margin-bottom: 1rem;
+  margin-top: 2rem !important;
+  margin-bottom: 0.85rem !important;
   letter-spacing: -0.015em;
 }
 
 .article-main-col h3,
 .article-content h3 {
-  font-family: var(--font-heading, 'Manrope', sans-serif);
-  font-size: 1.15rem;
-  font-weight: 700;
+  font-family: var(--font-heading, 'Manrope', sans-serif) !important;
+  font-size: var(--type-h3) !important;
+  font-weight: 700 !important;
   color: var(--navy-800, #17251F);
-  margin-top: 2rem;
-  margin-bottom: 0.75rem;
+  margin-top: 1.6rem !important;
+  margin-bottom: 0.65rem !important;
+}
+
+@media (max-width: 640px) {
+  .article-main-col h1,
+  article h1 {
+    font-size: clamp(1.22rem, 4.4vw, 1.4rem) !important;
+  }
+  .article-main-col h2,
+  .article-content h2 {
+    font-size: clamp(1.03rem, 3.5vw, 1.16rem) !important;
+  }
+  .article-main-col h3,
+  .article-content h3 {
+    font-size: clamp(0.92rem, 3vw, 1.02rem) !important;
+  }
+  .article-main-col p,
+  .article-content p,
+  .article-main-col li,
+  .article-content li {
+    font-size: 0.865rem !important;
+  }
 }
 
 .statutory-callout {
