@@ -38,7 +38,7 @@ const SERVICES_DATA = [
   { name: 'Form AOC-4 Financial Statements Filing', code: 'Section 137', url: '/services/form-aoc4.html', tags: 'aoc4 balance sheet financials roc annual' },
   { name: 'Form MGT-7 Annual Return Filing', code: 'Section 92', url: '/services/form-mgt7.html', tags: 'mgt7 annual return shareholders roc' },
   { name: 'AOC-4 XBRL Financial Tagging & Filing', code: 'XBRL Taxonomy', url: '/services/aoc4-xbrl.html', tags: 'xbrl aoc-4 taxonomy listed' },
-  { name: 'DIR-3 KYC Annual Director Verification', code: 'Rule 12A', url: '/services/dir3-kyc.html', tags: 'dir-3 kyc din director' },
+  { name: 'DIR-3 KYC Director Verification (Rule 12A)', code: 'Rule 12A', url: '/services/dir3-kyc.html', tags: 'dir-3 kyc din director' },
   { name: 'Form ADT-1 Statutory Auditor Appointment', code: 'Section 139', url: '/services/form-adt1.html', tags: 'adt1 auditor appointment 5 years' },
   { name: 'Form BEN-2 Significant Beneficial Ownership', code: 'Section 90 SBO', url: '/services/form-ben2.html', tags: 'ben2 sbo beneficial ownership shares' },
   { name: 'Form DPT-3 Return of Deposits & Loans', code: 'Rule 16', url: '/services/form-dpt3.html', tags: 'dpt3 deposits loans exempt' },
@@ -402,15 +402,15 @@ function initStatutoryDeadlines() {
     gstrElem.textContent = `${diffDays} Days Remaining (${next20th.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })})`;
   }
 
-  // DIR-3 KYC: Sept 30th
+  // DIR-3 KYC: Amended Rule 12A (Triennial June 30th cycle)
   const dir3Elem = document.getElementById('radar-dir3-date');
   if (dir3Elem) {
-    let sept30 = new Date(now.getFullYear(), 8, 30);
-    if (now > sept30) {
-      sept30 = new Date(now.getFullYear() + 1, 8, 30);
+    let june30 = new Date(now.getFullYear(), 5, 30);
+    if (now > june30) {
+      june30 = new Date(now.getFullYear() + 1, 5, 30);
     }
-    const diffDays = Math.ceil((sept30 - now) / (1000 * 60 * 60 * 24));
-    dir3Elem.textContent = `${diffDays} Days (30 Sept Statutory)`;
+    const diffDays = Math.ceil((june30 - now) / (1000 * 60 * 60 * 24));
+    dir3Elem.textContent = `${diffDays} Days (30 June Rule 12A)`;
   }
 
   // RBI FLA Return: July 15th

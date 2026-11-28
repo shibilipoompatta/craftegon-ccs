@@ -40,11 +40,11 @@ class McaSourceAdapter extends BaseSourceAdapter {
       },
       {
         form_name: 'DIR-3 KYC / DIR-3 KYC-WEB',
-        purpose: 'Annual Director Identification Number KYC verification',
+        purpose: 'Triennial Director Identification Number KYC verification (amended Rule 12A)',
         section: 'Rule 12A, Companies (Appointment and Qualification of Directors) Rules',
-        standard_due_timeline: 'Annually on or before 30th September',
+        standard_due_timeline: 'Once in every third consecutive financial year by 30th June; 30 days for contact/address change',
         target_entities: ['pvt_ltd', 'public_ltd', 'opc', 'llp'],
-        official_fee_rule: 'Free if filed before 30th September; ₹5,000 late fee per DIN thereafter',
+        official_fee_rule: 'Verify DIN cycle status on MCA V3 under amended Rule 12A before computing reactivation fees',
         source_id: 'SRC-MCA-001'
       },
       {

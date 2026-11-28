@@ -423,7 +423,7 @@
   },
   {
     "id": "V02-SVC-002",
-    "name": "DIR-3 KYC Annual Director Verification",
+    "name": "DIR-3 KYC Director Verification (Rule 12A)",
     "route": "/services/dir3-kyc.html",
     "h1": "DIR-3 KYC and Director Particulars Update",
     "vertical_id": "V02",
@@ -457,7 +457,7 @@
       "penalty"
     ],
     "description": "DIR-3 KYC is governed by Rule 12A of the Companies (Appointment and Qualification of Directors) Rules, 2014. The current framework generally requires KYC once in every third consecutive financial year, by 30 June following that cycle. Changes to mobile number, email address or residential address must be intimated within 30 days. Check current MCA records and applicable rules before filing.",
-    "search_tokens": "dir-3 kyc annual director verification v02-svc-002 corporate compliance & secretarial annual governance dir-3 kyc filing director kyc online dir-3 kyc web director identification number kyc dir-3 kyc dir-3 kyc web dir3 kyc din director otp verification deactivation penalty din holders directors designated partners"
+    "search_tokens": "dir-3 kyc director verification rule 12a triennial june 30 v02-svc-002 corporate compliance & secretarial annual governance dir-3 kyc filing director kyc online dir-3 kyc web director identification number kyc dir-3 kyc dir-3 kyc web dir3 kyc din director otp verification deactivation penalty din holders directors designated partners"
   },
   {
     "id": "V02-SVC-003",

@@ -34,14 +34,14 @@
     },
     {
       "slug": "dir-3-kyc-annual-2026",
-      "title": "DIR-3 KYC Annual Compliance 2026: Biometric Verification, Deadlines & Reactivation",
+      "title": "DIR-3 KYC Compliance (Amended Rule 12A): Triennial Cycle, 30-Day Updates & Reactivation",
       "category": "mca",
       "verticalIds": ["V02"],
       "tags": ["DIR-3 KYC", "DIN", "Biometric", "Rule 12A", "Section 164", "2026"],
       "statutoryRefs": ["Rule 12A Companies (Appointment & Qualification of Directors) Rules 2014", "Section 164(2) Companies Act 2013", "General Circular 11/2020 (Fee Waiver)", "General Circular 04/2026 (CCFS-2026)"],
       "keyDates": {
-        "annualDueDate": "30 September every year",
-        "webFormWindow": "Available for previous year filers with no changes",
+        "annualDueDate": "Triennial cycle by 30 June (plus 30-day change updates)",
+        "webFormWindow": "DIR-3 KYC-Web verification per amended Rule 12A cycle",
         "ccfs2026Deadline": "2026-09-15"
       },
       "feeBenefit": "Under CCFS-2026: 10% of applicable additional fee for overdue DIR-3 KYC until 15 Sep 2026. Note: 2020 COVID waiver (Circular 11/2020) has expired.",
@@ -57,10 +57,10 @@
       "relatedServices": ["dir3-kyc", "roc-annual-compliance", "director-disqualification-guide", "ccfs-2026-eligibility"],
       "relatedBlueprints": ["director-disqualification-guide", "late-fee-calculator-guide", "mca-v3-filing-guide"],
       "faqSchema": [
-        { "q": "What is the due date for DIR-3 KYC filing?", "a": "The annual due date is 30 September every year. Directors who filed in the previous year with no changes can use the simplified web form DIR-3 KYC Web." },
-        { "q": "What happens if DIR-3 KYC is not filed on time?", "a": "The DIN is marked 'Deactivated due to non-filing of DIR-3 KYC'. Reactivation requires filing DIR-3 KYC with a penalty of ₹5,000. Prolonged non-compliance leads to disqualification under Section 164(2) for all directorships." },
-        { "q": "Is biometric verification mandatory for DIR-3 KYC?", "a": "Yes, from 2024 onwards, DSC-based biometric/OTP verification is mandatory. The director's unique mobile number and email must be verified via OTP annually." },
-        { "q": "Can disqualified directors file DIR-3 KYC?", "a": "Yes, disqualified directors must still file DIR-3 KYC to update their contact details. Failure to do so attracts an additional penalty of ₹5,000." },
+        { "q": "What is the due date for DIR-3 KYC filing?", "a": "Under amended Rule 12A, a DIN holder generally submits KYC once in every third consecutive financial year by 30 June following that cycle, and intimates mobile, email, or address changes within 30 days." },
+        { "q": "What happens if DIR-3 KYC is not filed on time?", "a": "Non-compliance leads to DIN deactivation on the MCA portal until overdue Rule 12A KYC reactivation formalities and applicable MCA portal fees are completed." },
+        { "q": "Is biometric verification mandatory for DIR-3 KYC?", "a": "Yes, from 2024 onwards, DSC-based biometric/OTP verification is mandatory. The director's unique mobile number and email must be verified via OTP for the applicable Rule 12A cycle or event update." },
+        { "q": "Can disqualified directors file DIR-3 KYC?", "a": "Yes, disqualified directors must still file DIR-3 KYC to update their contact details. Verify exact reactivation requirements and applicable MCA portal fees directly against the DIN status on MCA V3." },
         { "q": "Does CCFS-2026 cover DIR-3 KYC?", "a": "Yes, DIR-3 KYC is an eligible form under CCFS-2026. Overdue filings can be completed with only 10% of the additional fee until 15 September 2026." }
       ]
     },

@@ -204,7 +204,7 @@ function buildBundleFaqs(bundle) {
     },
     {
       q: `How do CraftEgon Corporate Services (CCS) and CraftEgon LLP operate under the Advocates Act?`,
-      a: `CraftEgon Corporate Services (CCS) operates under CraftEgon LLP (LLPIN: ACO-0239) to coordinate non-contentious corporate filings, commercial documentation, and ongoing compliance administration (with zero banking partnerships; external frameworks such as NIEG norms are referenced only where relevant on a non-affiliated basis). ${bundle.regulatoryHygiene.advocatesActBoundary}`
+      a: `CraftEgon Corporate Services (CCS) operates under CraftEgon LLP (LLPIN: ACO-0239) to coordinate non-contentious corporate filings, commercial documentation, and ongoing compliance administration (with zero banking partnerships). References to Periodic Governance and Ethical Compliance Audits represent a non-statutory CraftEgon diagnostic standard rather than an external regulatory certification. ${bundle.regulatoryHygiene.advocatesActBoundary}`
     }
   ];
 }
@@ -610,8 +610,8 @@ ${ssgNavbar}
             </ul>
           </div>
           <div class="kl-nieg-callout">
-            <strong>Optional Ethical Benchmark Reference &bull; ${esc(bundle.commercialAndRiskShield.niegTouchpoint.standardName)}</strong>
-            <p>${esc(bundle.commercialAndRiskShield.niegTouchpoint.applicationScope)} <em>(Provided solely as a non-affiliated contextual reference; CCS has no commercial or operational dependency on NIEG.)</em></p>
+            <strong>Periodic Governance and Ethical Compliance Audits &bull; ${esc(bundle.commercialAndRiskShield.niegTouchpoint.standardName)}</strong>
+            <p>${esc(bundle.commercialAndRiskShield.niegTouchpoint.applicationScope)} <em>(A non-statutory CraftEgon diagnostic standard for business governance hygiene; not an official government or statutory audit.)</em></p>
           </div>
         </div>
 

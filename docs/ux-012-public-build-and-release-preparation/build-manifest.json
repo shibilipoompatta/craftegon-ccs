@@ -1,7 +1,7 @@
 {
   "projectName": "CraftEgon Corporate Services (CCS)",
   "buildTarget": "Cloudflare Pages Static Production Distribution",
-  "buildTimestamp": "2026-11-28T06:13:02.531Z",
+  "buildTimestamp": "2026-11-28T12:25:54.967Z",
   "buildStatus": "SUCCESS",
   "environment": {
     "nodeVersion": "v24.20.0",
@@ -11,7 +11,7 @@
   },
   "metrics": {
     "totalFilesIncluded": 237,
-    "totalOutputSizeBytes": 18944166,
+    "totalOutputSizeBytes": 18947068,
     "totalOutputSizeFormatted": "18.07 MB",
     "sanitizedResidualLinksCount": 0,
     "preRenderedSSGPagesCount": 0,
@@ -221,7 +221,7 @@
     },
     {
       "path": "assets/js/calculator.js",
-      "bytes": 75993
+      "bytes": 76268
     },
     {
       "path": "assets/js/campaign-pixels.js",
@@ -229,7 +229,7 @@
     },
     {
       "path": "assets/js/chat-widget.js",
-      "bytes": 84143
+      "bytes": 84280
     },
     {
       "path": "assets/js/checkout.js",
@@ -261,7 +261,7 @@
     },
     {
       "path": "assets/js/home-interactive.js",
-      "bytes": 21579
+      "bytes": 21582
     },
     {
       "path": "assets/js/kerala-bundles.js",
@@ -277,11 +277,11 @@
     },
     {
       "path": "assets/js/search-index.js",
-      "bytes": 79869
+      "bytes": 79893
     },
     {
       "path": "assets/js/service-bundle-map.js",
-      "bytes": 23626
+      "bytes": 23630
     },
     {
       "path": "assets/js/service-search.js",
@@ -301,23 +301,23 @@
     },
     {
       "path": "bundles/clinics-diagnostics-kerala.html",
-      "bytes": 105105
+      "bytes": 105243
     },
     {
       "path": "bundles/edtech-academies-kerala.html",
-      "bytes": 102425
+      "bytes": 102563
     },
     {
       "path": "bundles/exim-cold-chain-kerala.html",
-      "bytes": 101836
+      "bytes": 101974
     },
     {
       "path": "bundles/food-spice-processing-kerala.html",
-      "bytes": 100264
+      "bytes": 100402
     },
     {
       "path": "bundles/hospitality-resorts-kerala.html",
-      "bytes": 101111
+      "bytes": 101249
     },
     {
       "path": "c7a4e8d21b9f4056a2e8c1d3f5b709a2.txt",
@@ -377,7 +377,7 @@
     },
     {
       "path": "conversion/cross-border-retainer.html",
-      "bytes": 62972
+      "bytes": 63189
     },
     {
       "path": "conversion/csr-audit-form.html",
@@ -393,7 +393,7 @@
     },
     {
       "path": "conversion/fema-consultation.html",
-      "bytes": 62868
+      "bytes": 63028
     },
     {
       "path": "conversion/hr-audit.html",
@@ -465,11 +465,11 @@
     },
     {
       "path": "data/kerala-bundles.json",
-      "bytes": 64418
+      "bytes": 64360
     },
     {
       "path": "data/learning-articles.json",
-      "bytes": 13197
+      "bytes": 13312
     },
     {
       "path": "data/msme-43bh.json",
@@ -477,15 +477,15 @@
     },
     {
       "path": "data/search-index.json",
-      "bytes": 89489
+      "bytes": 89513
     },
     {
       "path": "data/service-bundle-map.json",
-      "bytes": 39383
+      "bytes": 39387
     },
     {
       "path": "data/service-registry.json",
-      "bytes": 38777
+      "bytes": 38781
     },
     {
       "path": "data/sources.json",
@@ -513,7 +513,7 @@
     },
     {
       "path": "index.html",
-      "bytes": 112738
+      "bytes": 112350
     },
     {
       "path": "knowledge/angel-tax-abolition-sec56viib-sec68-fema-guide.html",
@@ -525,7 +525,7 @@
     },
     {
       "path": "knowledge/director-disqualification-guide.html",
-      "bytes": 69061
+      "bytes": 69142
     },
     {
       "path": "knowledge/dpiit-startup-india-gsr108e-sec140-handbook.html",
@@ -557,11 +557,11 @@
     },
     {
       "path": "knowledge/late-fee-calculator-guide.html",
-      "bytes": 71390
+      "bytes": 71475
     },
     {
       "path": "knowledge/llp-compliance-solvency-guide.html",
-      "bytes": 58143
+      "bytes": 58225
     },
     {
       "path": "knowledge/llp-incorporation-fillip-guide.html",
@@ -657,7 +657,7 @@
     },
     {
       "path": "legal/disclaimer.html",
-      "bytes": 56032
+      "bytes": 56635
     },
     {
       "path": "legal/privacy.html",
@@ -681,7 +681,7 @@
     },
     {
       "path": "locations/malappuram-nri-business-desk.html",
-      "bytes": 60139
+      "bytes": 60492
     },
     {
       "path": "schema/d1-compliance-schema.sql",
@@ -689,7 +689,7 @@
     },
     {
       "path": "search/index.html",
-      "bytes": 74402
+      "bytes": 73853
     },
     {
       "path": "services/aoc4-xbrl.html",
@@ -805,11 +805,11 @@
     },
     {
       "path": "services/index.html",
-      "bytes": 94831
+      "bytes": 94835
     },
     {
       "path": "services/ip-enforcement-cease-desist.html",
-      "bytes": 67139
+      "bytes": 67038
     },
     {
       "path": "services/itr7.html",
@@ -949,7 +949,7 @@
     },
     {
       "path": "verticals/05-contracts-legal.html",
-      "bytes": 59928
+      "bytes": 60092
     },
     {
       "path": "verticals/06-ipr-protection.html",
@@ -961,7 +961,7 @@
     },
     {
       "path": "verticals/08-fundraising-investment.html",
-      "bytes": 60162
+      "bytes": 60489
     },
     {
       "path": "verticals/09-ma-restructuring.html",
@@ -981,7 +981,7 @@
     },
     {
       "path": "verticals/13-cross-border-fema.html",
-      "bytes": 59996
+      "bytes": 60222
     },
     {
       "path": "verticals/15-it-digital.html",
@@ -1005,7 +1005,7 @@
     },
     {
       "path": "sitemap.xml",
-      "bytes": 28012
+      "bytes": 28428
     },
     {
       "path": "build-manifest.json",

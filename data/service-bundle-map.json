@@ -278,7 +278,7 @@
     {
       "canonicalRoute": "/services/dir3-kyc.html",
       "serviceId": "V02-SVC-002",
-      "serviceName": "DIR-3 KYC Annual Director Verification",
+      "serviceName": "DIR-3 KYC Director Verification (Rule 12A)",
       "recordStatus": "ACTIVE_SERVICE",
       "primaryVerticalId": "V02",
       "relatedVerticalIds": [],

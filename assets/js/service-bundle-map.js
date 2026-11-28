@@ -263,7 +263,7 @@
   {
     "r": "/services/dir3-kyc.html",
     "id": "V02-SVC-002",
-    "n": "DIR-3 KYC Annual Director Verification",
+    "n": "DIR-3 KYC Director Verification (Rule 12A)",
     "st": "ACTIVE_SERVICE",
     "b": [
       "KL-BND-CLINIC",

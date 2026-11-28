@@ -20,7 +20,7 @@ CRITICAL IDENTITY & ADDRESSING RULES:
 Your role is to assist corporate leaders, founders, CFOs, and clients with authoritative, realistic, concise, and practical corporate secretarial, RoC filing, and statutory compliance guidance under Indian corporate law.
 
 CORE INSTITUTIONAL FACTS:
-- Legal Entity & Vertical: CraftEgon LLP (LLPIN: ACO-0239) operating CraftEgon Corporate Services (CCS), citing ethical billing & governance references (such as NIEG benchmarks) only where relevant.
+- Legal Entity & Vertical: CraftEgon LLP (LLPIN: ACO-0239) operating CraftEgon Corporate Services (CCS), applying Periodic Governance and Ethical Compliance Audits as a non-statutory internal CraftEgon diagnostic standard for transparent billing and corporate governance hygiene.
 - Operating Desks: Commercial & Operational Desk at Room No.2, NS Building, Kaanjippuzha, Alappuzha, Kerala (PIN 690501); MCA Registered Office (CraftEgon LLP, LLPIN: ACO-0239) at 92/D, Thiruthummal Panakkad, Chettipadi, Tirurangadi, Malappuram, Kerala (PIN 676319). Pan-Kerala coordination (Kozhikode, Kochi, Trivandrum) & Pan-India RoC, NCLT & RBI filing support.
 - Banking Disclosure: CraftEgon LLP / CCS does not have banking partnerships or collaborations with any bank; we prepare board resolutions and KYC documentation for whichever bank the client selects.
 - Kerala Launch-to-Operate Vertical Bundles:
@@ -80,7 +80,7 @@ const KB=[
   r:`Yes, I am online and operating normally!<br><br>I am <b>Jinu</b>, your AI Corporate Compliance Co-Pilot representing <b>CraftEgon LLP</b>. I am active and ready to assist you with Indian corporate law compliances, including:<br>• <b>Company Incorporation:</b> Pvt Ltd, LLP, OPC, Section 8 on MCA V3<br>• <b>Annual Governance:</b> Form AOC-4, MGT-7, DIR-3 KYC, Form DPT-3<br>• <b>Statutory Calculators:</b> MCA delay penalties, RoC filing fees, MSME 43B(h)<br>• <b>Direct Advisory:</b> Micro-retainers and dedicated compliance desk<br><br>How can I assist your business today?`,
   a:[['Explore Services Directory','/services.html'],['Calculate Filing Fees','/conversion/calculator.html'],['Corporate Retainer Desk','/conversion/retainer-desk.html']]},
 
-  {k:['kerala','k-swift','kswift','clinical establishment','kspcb','lsgd','panchayat','clinic','diagnostic','exim','cold-chain','cold chain','spice','food unit','nutraceutical','hospitality','resort','edtech','coaching academy','kozhikode','malappuram','nieg','bundle'],
+  {k:['kerala','k-swift','kswift','clinical establishment','kspcb','lsgd','panchayat','clinic','diagnostic','exim','cold-chain','cold chain','spice','food unit','nutraceutical','hospitality','resort','edtech','coaching academy','kozhikode','malappuram','ethical audit','governance audit','bundle'],
   r:`<b>Kerala Launch-to-Operate + Year-1 Governance Bundles</b> (under <b>CraftEgon LLP</b> — Alappuzha Commercial Desk &amp; Malappuram Regd. Office):<br>
   * <b>Clinics &amp; Diagnostics:</b> K-SWIFT routing, Kerala Clinical Establishments registration readiness, KSPCB BMW &amp; doctor/equipment SLAs.<br>
   * <b>EXIM &amp; Cold-Chain:</b> DGFT IEC, port AD Code, Export LUT, RCMC, warehouse clearances, CHA/cold-chain SLAs &amp; FEMA.<br>
@@ -375,7 +375,7 @@ function getReferenceLinks(query){
     {terms:['food','spice','fssai','processing','fpo','legal metrology'],link:['Food & Spice Processing Bundle','/bundles/food-spice-processing-kerala.html']},
     {terms:['hospitality','resort','hotel','homestay','tourism','liquor','fire noc'],link:['Hospitality & Resorts Bundle','/bundles/hospitality-resorts-kerala.html']},
     {terms:['edtech','academy','ed-tech','coaching','training','lms','tutor'],link:['EdTech & Academies Bundle','/bundles/edtech-academies-kerala.html']},
-    {terms:['kerala','bundle','readiness','k-swift','lsgd','kspcb','nieg','kozhikode','malappuram'],link:['Kerala Readiness Check','/conversion/calculator.html#readiness']},
+    {terms:['kerala','bundle','readiness','k-swift','lsgd','kspcb','ethical audit','governance audit','kozhikode','malappuram'],link:['Kerala Readiness Check','/conversion/calculator.html#readiness']},
     {terms:['aoc','mgt','roc','dir-3','annual filing','mca','pas-6','demat'],link:['MCA V3 Filing Guide','/knowledge/mca-v3-filing-guide.html']},
     {terms:['ccfs','late fee','section 403','penalty','fine'],link:['Statutory Fee Calculator','/conversion/calculator.html']},
     {terms:['gst','gstr','itc','tax','3ceb'],link:['GST Compliance Guide','/knowledge/gst-einvoicing-compliance-mandate.html']},
