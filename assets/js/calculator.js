@@ -1298,6 +1298,10 @@ const KERALA_ESTIMATOR_SPECS = {
       'Monthly TDS (194J/194I/194C), EPF/ESIC nursing payroll & RoC/LLP compliance',
       'Renewal calendar for KSPCB BMW, Clinical Establishments, LSGD & Fire safety'
     ],
+    stage4: [
+      'Specialist exit non-solicit renewals, clinical trademark enforcement & DPDP incident triage',
+      'Counsel Referral Boundary: Consumer commission defense or formal legal notices referred solely to enrolled Indian Advocates'
+    ],
     nieg: 'Periodic Governance & Ethical Compliance Audit (Non-Statutory Diagnostic Standard): Clinical tariff-display transparency & conflict-of-interest hygiene.',
     tiers: {
       T1: { tierId: 'KL-CLINIC-T1', name: 'Launch + Core Licensing Readiness', quoteMode: 'Scoped Diagnostic Quote (Entity + Facility Footprint Assessment)' },
@@ -1325,6 +1329,10 @@ const KERALA_ESTIMATOR_SPECS = {
       'Statement & ledger reconciliation for e-BRC / EDPMS & IDPMS realization deadlines',
       'Monthly GSTR-1/3B zero-rated export returns, ITC refunds & LUT annual renewal',
       'Annual RBI FLA Return, Form 3CEB Transfer Pricing & RoC / RCMC compliance'
+    ],
+    stage4: [
+      'Cold-chain/CHA SLA renegotiations, EDPMS realization closures & export trademark protection',
+      'Counsel Referral Boundary: Customs adjudication or admiralty disputes referred solely to enrolled Indian Advocates'
     ],
     nieg: 'Periodic Governance & Ethical Compliance Audit (Non-Statutory Diagnostic Standard): Trade integrity, anti-facilitation & demurrage billing accountability.',
     tiers: {
@@ -1354,6 +1362,10 @@ const KERALA_ESTIMATOR_SPECS = {
       'Half-yearly Form MSME-1, EPF/ESIC factory payroll & Annual RoC/LLP filings',
       'Annual FSSAI Return (Form D-1), KSPCB CTO & Legal Metrology renewal calendar'
     ],
+    stage4: [
+      'OEM co-packing NDA renewals, trade-dress protection & family-plant succession charters',
+      'Counsel Referral Boundary: FSSAI/Legal Metrology show-cause litigation referred solely to enrolled Indian Advocates'
+    ],
     nieg: 'Periodic Governance & Ethical Compliance Audit (Non-Statutory Diagnostic Standard): Clean-label claim substantiation & timely small-supplier payments.',
     tiers: {
       T1: { tierId: 'KL-FOOD-T1', name: 'Plant Entity & Pre-Launch Licensing Pack', quoteMode: 'Scoped Diagnostic Quote (Plant Capacity & FSSAI Tier Assessment)' },
@@ -1382,6 +1394,10 @@ const KERALA_ESTIMATOR_SPECS = {
       'EPF/ESIC staff payroll, RoC/LLP annual filings & RBI FLA Return (for NRI SPVs)',
       'Annual LSGD trade license, Fire NOC, KSPCB consent & lease renewal calendar'
     ],
+    stage4: [
+      'Resort lease/operator KPI resets, Class 43 IP monitoring & NRI property SPV succession',
+      'Counsel Referral Boundary: Land-title opinions or CRZ/NGT tribunal proceedings referred solely to enrolled Indian Advocates'
+    ],
     nieg: 'Periodic Governance & Ethical Compliance Audit (Non-Statutory Diagnostic Standard): STP/water transparency, guest safety & fair staff practices.',
     tiers: {
       T1: { tierId: 'KL-HOSP-T1', name: 'Property SPV & Pre-Opening Licensing Pack', quoteMode: 'Scoped Diagnostic Quote (Room Key Count & Property Scope)' },
@@ -1409,6 +1425,10 @@ const KERALA_ESTIMATOR_SPECS = {
       'Payment-gateway/EMI ledger reconciliation, GST stream segregation & faculty TDS',
       'Monthly GST/EPF/ESIC filings & Annual RoC secretarial retainer + ESOP tracking',
       'Annual POSH report, DPDP privacy review & copyright piracy monitoring calendar'
+    ],
+    stage4: [
+      'Faculty exit IP clean-room audits, course piracy takedowns & CCPA refund policy updates',
+      'Counsel Referral Boundary: Injunctions, consumer litigation or legal opinions referred solely to enrolled Indian Advocates'
     ],
     nieg: 'Periodic Governance & Ethical Compliance Audit (Non-Statutory Diagnostic Standard): Ethical EdTech outcome disclosures & transparent refund terms.',
     tiers: {
@@ -1463,6 +1483,7 @@ function renderKeralaReadinessScope() {
   const p1El = document.getElementById('kl-scope-phase1');
   const p2El = document.getElementById('kl-scope-phase2');
   const p3El = document.getElementById('kl-scope-phase3');
+  const stage4El = document.getElementById('kl-scope-stage4');
   const niegEl = document.getElementById('kl-scope-nieg');
   const milestonesEl = document.getElementById('kl-scope-milestones');
   const intakeCta = document.getElementById('kl-scope-intake-cta');
@@ -1522,6 +1543,14 @@ function renderKeralaReadinessScope() {
     ? spec.phase3
     : ['Transition ready after setup into monthly/annual RoC, GST & licence renewal tracking'];
   fillList(p3El, p3Items);
+
+    if (stage4El) {
+    const s4Items = spec.stage4 || [
+      'Multi-class trademark protection, contract renegotiations & promoter succession charters',
+      'Counsel Referral Boundary: Formal legal notices, litigation & reserved opinions referred solely to enrolled Indian Advocates'
+    ];
+    fillList(stage4El, s4Items);
+  }
 
   if (niegEl) niegEl.textContent = spec.nieg;
 

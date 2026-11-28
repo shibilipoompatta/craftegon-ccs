@@ -66,17 +66,23 @@
   max-width: var(--measure-prose, 68ch);
 }
 
-/* --- Three-Phase Visual Stepper (Start Right -> Put the Essentials in Place -> Stay on Track) --- */
+/* --- 4-Stage Multi-Year Lifecycle Visual Stepper --- */
 .ccs-lifecycle-stepper {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.25rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.15rem;
   max-width: 1240px;
   margin: 0 auto;
   position: relative;
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 1120px) {
+  .ccs-lifecycle-stepper {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
   .ccs-lifecycle-stepper {
     grid-template-columns: 1fr;
   }

@@ -83,6 +83,8 @@
           "entityAndPreLaunchStack",
           "commercialAndRiskShield",
           "recurringAnnualRetainer",
+          "scaleAndCapitalReadiness",
+          "protectionAndSuccession",
           "pricingTiers",
           "catalogCrossReferences",
           "regulatoryHygiene"
@@ -199,6 +201,34 @@
                 "minItems": 2,
                 "items": { "type": "string", "minLength": 8 }
               }
+            }
+          },
+          "scaleAndCapitalReadiness": {
+            "type": "object",
+            "required": ["phaseTitle", "expansionItems", "governanceAuditReference"],
+            "additionalProperties": false,
+            "properties": {
+              "phaseTitle": { "type": "string", "minLength": 5 },
+              "expansionItems": {
+                "type": "array",
+                "minItems": 2,
+                "items": { "type": "string", "minLength": 8 }
+              },
+              "governanceAuditReference": { "type": "string", "minLength": 15 }
+            }
+          },
+          "protectionAndSuccession": {
+            "type": "object",
+            "required": ["phaseTitle", "protectionItems", "referralBoundaryNote"],
+            "additionalProperties": false,
+            "properties": {
+              "phaseTitle": { "type": "string", "minLength": 5 },
+              "protectionItems": {
+                "type": "array",
+                "minItems": 2,
+                "items": { "type": "string", "minLength": 8 }
+              },
+              "referralBoundaryNote": { "type": "string", "minLength": 15 }
             }
           },
           "pricingTiers": {

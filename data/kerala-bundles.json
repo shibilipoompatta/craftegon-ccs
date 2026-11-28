@@ -4,7 +4,7 @@
     "legalEntity": "CraftEgon LLP",
     "operatingVertical": "CraftEgon Corporate Services (CCS)",
     "primaryGeography": "Alappuzha Commercial Desk (PIN 690501) & Chettipadi, Tirurangadi, Malappuram MCA Registered Office (PIN 676319), Kerala — serving Pan-Kerala, NRI Founders, and Pan-India Corporate Filings",
-    "positioningStatement": "Kerala's Launch-to-Operate + Year-1 Governance business infrastructure partner integrating entity incorporation, local & statutory licensing coordination, sector-specific commercial contracts, and structured bookkeeping, tax ledger & recurring compliance.",
+    "positioningStatement": "Structured around an Inside-Out operating model—ground-level execution in Kerala, remote federal MCA/tax/IP compliance across India, and Kerala–NRI cross-border FEMA coordination—across four lifecycle stages.",
     "ecosystemPartners": [
       {
         "name": "CraftEgon LLP",
@@ -148,6 +148,24 @@
           "Kerala Clinical Establishments, LSGD Trade License, Fire NOC, and Equipment Calibration/AERB renewal calendar tracking."
         ]
       },
+      "scaleAndCapitalReadiness": {
+        "phaseTitle": "Stage 3 (Year 2+): Multi-Centre Expansion & Capital Readiness",
+        "expansionItems": [
+          "Satellite clinic / collection-centre K-SWIFT, Clinical Establishments, and BMW authorization extensions across Kerala districts",
+          "Multi-doctor equity induction, visiting-consultant ESOP/revenue-share updates & Form MGT-14 / PAS-3 share allotment filings",
+          "Equipment-finance bank readiness dossier (audited financials, GST GSTR-9, AERB/CEA licence continuity checks)"
+        ],
+        "governanceAuditReference": "Periodic Governance and Ethical Compliance Audits (non-statutory CraftEgon diagnostic standard) reviewing diagnostic tariff transparency, referral-conflict hygiene, and clinical SOP documentation."
+      },
+      "protectionAndSuccession": {
+        "phaseTitle": "Stage 4: Protection, Dispute Prevention & Succession",
+        "protectionItems": [
+          "Doctor departure non-solicit enforcement readiness, commercial lease renewals & vendor/equipment AMC SLA renegotiations",
+          "Multi-class clinical brand & research trademark monitoring (Class 44 & Class 42) and DPDP patient-data incident readiness",
+          "Founder shareholding succession planning and formal regulatory/consumer notice escalation triage"
+        ],
+        "referralBoundaryNote": "CraftEgon LLP coordinates non-contentious corporate renewals and documentation; formal medical-council replies, consumer commission defense, and legal notices/opinions are handled strictly on referral by independent enrolled Indian Advocates."
+      },
       "pricingTiers": [
         {
           "tierId": "KL-CLINIC-T1",
@@ -223,12 +241,35 @@
           "V11-SVC-002",
           "V12-SVC-002"
         ],
-        "primaryVerticalIds": ["V01", "V02", "V04", "V05", "V07", "V12"],
-        "calculatorTabs": [
-          { "tabId": "calc-tab-1", "mode": "formation", "label": "Entity Formation & Kerala Stamp Duty Estimator" },
-          { "tabId": "calc-tab-1", "mode": "annual", "label": "RoC Annual Retainer & Delay Exposure" }
+        "primaryVerticalIds": [
+          "V01",
+          "V02",
+          "V04",
+          "V05",
+          "V07",
+          "V12"
         ],
-        "dashboardMilestoneRules": ["AOC-4", "MGT-7 / MGT-7A", "ADT-1", "DIR-3 KYC", "DPT-3", "GSTR-1", "GSTR-3B"],
+        "calculatorTabs": [
+          {
+            "tabId": "calc-tab-1",
+            "mode": "formation",
+            "label": "Entity Formation & Kerala Stamp Duty Estimator"
+          },
+          {
+            "tabId": "calc-tab-1",
+            "mode": "annual",
+            "label": "RoC Annual Retainer & Delay Exposure"
+          }
+        ],
+        "dashboardMilestoneRules": [
+          "AOC-4",
+          "MGT-7 / MGT-7A",
+          "ADT-1",
+          "DIR-3 KYC",
+          "DPT-3",
+          "GSTR-1",
+          "GSTR-3B"
+        ],
         "relatedDiagnosticRoutes": [
           "/conversion/calculator.html",
           "/conversion/dpdp-audit-request.html",
@@ -364,6 +405,24 @@
           "DGFT IEC annual profile confirmation (Apr-Jun), RCMC renewals, and Warehouse KSPCB/Fire validity tracking."
         ]
       },
+      "scaleAndCapitalReadiness": {
+        "phaseTitle": "Stage 3 (Year 2+): Port Corridor Expansion & Working-Capital Readiness",
+        "expansionItems": [
+          "Additional port AD Code linkages (Vallarpadam ICTT, Beypore, Vizhinjam, air cargo) and new cold-storage GST Additional Place of Business filings",
+          "Export-credit / OD bank covenant compliance packs, APEDA/Spices Board RCMC tier upgrades, and FEMA/ODI expansion structuring",
+          "Workforce EPF/ESIC multi-warehouse scaling and Board Governance & Secretarial Health Checks"
+        ],
+        "governanceAuditReference": "Periodic Governance and Ethical Compliance Audits (non-statutory CraftEgon diagnostic standard) verifying demurrage-billing accountability, CHA SLA compliance, and anti-facilitation procurement controls."
+      },
+      "protectionAndSuccession": {
+        "phaseTitle": "Stage 4: Protection, Dispute Prevention & Succession",
+        "protectionItems": [
+          "Reefer cargo excursion SLA renegotiations, Incoterms supply-contract updates, and EDPMS/FEMA closure reconciliations",
+          "International export brand & packaging trademark enforcement readiness (Form TM-A & Madrid filings)",
+          "Promoter/partner succession governance in family export houses and regulatory/customs notice referral triage"
+        ],
+        "referralBoundaryNote": "CraftEgon LLP supports non-contentious export documentation and filings; formal customs adjudication pleadings, admiralty disputes, and reserved legal opinions are referred strictly to enrolled Indian Advocates."
+      },
       "pricingTiers": [
         {
           "tierId": "KL-EXIM-T1",
@@ -436,12 +495,35 @@
           "V13-SVC-002",
           "V13-SVC-003"
         ],
-        "primaryVerticalIds": ["V01", "V02", "V03", "V05", "V13"],
-        "calculatorTabs": [
-          { "tabId": "calc-tab-1", "mode": "formation", "label": "Entity & Capital Outlay Estimator" },
-          { "tabId": "calc-tab-2", "mode": "gst", "label": "GSTR-2B ITC & Export Cashflow Estimator" }
+        "primaryVerticalIds": [
+          "V01",
+          "V02",
+          "V03",
+          "V05",
+          "V13"
         ],
-        "dashboardMilestoneRules": ["AOC-4", "MGT-7 / MGT-7A", "GSTR-1", "GSTR-3B", "GSTR-9", "Form 3CEB", "RBI FLA Return", "FC-GPR"],
+        "calculatorTabs": [
+          {
+            "tabId": "calc-tab-1",
+            "mode": "formation",
+            "label": "Entity & Capital Outlay Estimator"
+          },
+          {
+            "tabId": "calc-tab-2",
+            "mode": "gst",
+            "label": "GSTR-2B ITC & Export Cashflow Estimator"
+          }
+        ],
+        "dashboardMilestoneRules": [
+          "AOC-4",
+          "MGT-7 / MGT-7A",
+          "GSTR-1",
+          "GSTR-3B",
+          "GSTR-9",
+          "Form 3CEB",
+          "RBI FLA Return",
+          "FC-GPR"
+        ],
         "relatedDiagnosticRoutes": [
           "/conversion/calculator.html#calc-tab-2",
           "/conversion/fema-consultation.html",
@@ -570,6 +652,24 @@
           "KSPCB Consent to Operate validity, Legal Metrology weight-scale stamping, and Fire NOC renewal reminders."
         ]
       },
+      "scaleAndCapitalReadiness": {
+        "phaseTitle": "Stage 3 (Year 2+): Plant Capacity Scaling & Modern-Trade Capital Readiness",
+        "expansionItems": [
+          "Central FSSAI / export-grade unit upgrades, additional factory line KSPCB CTE/CTO modifications, and new warehousing locations",
+          "Super-stockist/modern-trade working capital documentation, SIDBI/MSME financing hygiene, and cap-table/investor due-diligence readiness",
+          "Expanded SKU Legal Metrology declarations and factory headcount POSH IC / ESIC threshold management"
+        ],
+        "governanceAuditReference": "Periodic Governance and Ethical Compliance Audits (non-statutory CraftEgon diagnostic standard) covering clean-label claim substantiation, Section 43B(h) supplier settlement discipline, and factory SOP integrity."
+      },
+      "protectionAndSuccession": {
+        "phaseTitle": "Stage 4: Protection, Dispute Prevention & Succession",
+        "protectionItems": [
+          "Co-packing IP/formulation NDA renewals, distributor termination/credit recovery documentation, and raw-spice procurement contract resets",
+          "Multi-class food brand & trade-dress protection (Class 29/30/32) and counterfeit packaging takedown prep",
+          "Family-enterprise succession charters, buy-sell clauses, and FSSAI/Legal Metrology show-cause notice referral triage"
+        ],
+        "referralBoundaryNote": "CraftEgon LLP coordinates non-contentious contract updates and filings; formal Legal Metrology/FSSAI adjudication representation, IP litigation, and legal opinions are referred strictly to enrolled Indian Advocates."
+      },
       "pricingTiers": [
         {
           "tierId": "KL-FOOD-T1",
@@ -641,12 +741,35 @@
           "V07-SVC-001",
           "V07-SVC-002"
         ],
-        "primaryVerticalIds": ["V01", "V02", "V03", "V04", "V05", "V06", "V07"],
-        "calculatorTabs": [
-          { "tabId": "calc-tab-1", "mode": "formation", "label": "Entity & Kerala Stamp Duty Estimator" },
-          { "tabId": "calc-tab-3", "mode": "msme", "label": "MSME 43B(h) Supplier Payment Tracker" }
+        "primaryVerticalIds": [
+          "V01",
+          "V02",
+          "V03",
+          "V04",
+          "V05",
+          "V06",
+          "V07"
         ],
-        "dashboardMilestoneRules": ["AOC-4", "MGT-7 / MGT-7A", "MSME-1", "GSTR-1", "GSTR-3B", "GSTR-9"],
+        "calculatorTabs": [
+          {
+            "tabId": "calc-tab-1",
+            "mode": "formation",
+            "label": "Entity & Kerala Stamp Duty Estimator"
+          },
+          {
+            "tabId": "calc-tab-3",
+            "mode": "msme",
+            "label": "MSME 43B(h) Supplier Payment Tracker"
+          }
+        ],
+        "dashboardMilestoneRules": [
+          "AOC-4",
+          "MGT-7 / MGT-7A",
+          "MSME-1",
+          "GSTR-1",
+          "GSTR-3B",
+          "GSTR-9"
+        ],
         "relatedDiagnosticRoutes": [
           "/conversion/calculator.html#calc-tab-3",
           "/conversion/license-qualification.html",
@@ -768,6 +891,24 @@
           "Lease escalation/renewal notice dates & seasonal vendor contract reviews."
         ]
       },
+      "scaleAndCapitalReadiness": {
+        "phaseTitle": "Stage 3 (Year 2+): Multi-Property Scaling & NRI Capital Readiness",
+        "expansionItems": [
+          "Second-property SPV structuring, Kerala Tourism reclassification dossiers, and KSPCB STP capacity expansions",
+          "Institutional investor / NRI equity round allotment filings (Form PAS-3 / RBI FC-GPR) and hospitality operator SLA reviews",
+          "Seasonal staff EPF/ESIC scaling and multi-property GST tariff/F&B compliance harmonization"
+        ],
+        "governanceAuditReference": "Periodic Governance and Ethical Compliance Audits (non-statutory CraftEgon diagnostic standard) assessing effluent/water transparency, guest safety logs, and hospitality wage/tip governance."
+      },
+      "protectionAndSuccession": {
+        "phaseTitle": "Stage 4: Protection, Dispute Prevention & Succession",
+        "protectionItems": [
+          "Long-term property lease renewals, management-operator KPI renegotiations, and OTA dispute/indemnity boundary reviews",
+          "Resort/retreat trademark portfolio protection (Class 43) and DPDP CCTV/guest-ID breach response protocols",
+          "Ring-fenced property SPV succession planning for NRI families and LSGD/CRZ/Fire notice escalation triage"
+        ],
+        "referralBoundaryNote": "CraftEgon LLP provides corporate/lease documentation support; formal land-title verification, NGT/CRZ tribunal proceedings, and legal opinions are handled strictly on referral by independent enrolled Indian Advocates."
+      },
       "pricingTiers": [
         {
           "tierId": "KL-HOSP-T1",
@@ -839,12 +980,36 @@
           "V12-SVC-003",
           "V13-SVC-003"
         ],
-        "primaryVerticalIds": ["V01", "V02", "V03", "V05", "V07", "V12", "V13"],
-        "calculatorTabs": [
-          { "tabId": "calc-tab-1", "mode": "formation", "label": "SPV Formation & Kerala Stamp Duty Estimator" },
-          { "tabId": "calc-tab-1", "mode": "annual", "label": "RoC Annual Retainer & Late Fee Check" }
+        "primaryVerticalIds": [
+          "V01",
+          "V02",
+          "V03",
+          "V05",
+          "V07",
+          "V12",
+          "V13"
         ],
-        "dashboardMilestoneRules": ["AOC-4", "MGT-7 / MGT-7A", "GSTR-1", "GSTR-3B", "GSTR-9", "RBI FLA Return", "FC-GPR"],
+        "calculatorTabs": [
+          {
+            "tabId": "calc-tab-1",
+            "mode": "formation",
+            "label": "SPV Formation & Kerala Stamp Duty Estimator"
+          },
+          {
+            "tabId": "calc-tab-1",
+            "mode": "annual",
+            "label": "RoC Annual Retainer & Late Fee Check"
+          }
+        ],
+        "dashboardMilestoneRules": [
+          "AOC-4",
+          "MGT-7 / MGT-7A",
+          "GSTR-1",
+          "GSTR-3B",
+          "GSTR-9",
+          "RBI FLA Return",
+          "FC-GPR"
+        ],
         "relatedDiagnosticRoutes": [
           "/locations/malappuram-nri-business-desk.html",
           "/locations/kozhikode-corporate-services.html",
@@ -972,6 +1137,24 @@
           "Campus LSGD Trade License, Fire NOC, DPDP Annual Audit, and POSH Annual Report (Sec 21) filing calendar."
         ]
       },
+      "scaleAndCapitalReadiness": {
+        "phaseTitle": "Stage 3 (Year 2+): Multi-Campus Franchising & Venture Capital Readiness",
+        "expansionItems": [
+          "Multi-city coaching franchise/campus LSGD setup, ESOP pool creation (Form MGT-14) for lead faculty, and DPIIT/investor due diligence",
+          "NSDC/skill-exemption vs 18% GST stream audits and SaaS LMS enterprise B2B institution procurement onboarding",
+          "Expanded software copyright / curriculum IP registrations across digital courseware libraries"
+        ],
+        "governanceAuditReference": "Periodic Governance and Ethical Compliance Audits (non-statutory CraftEgon diagnostic standard) evaluating outcome-claim transparency, dark-pattern-free checkout flows, and fair student refund hygiene."
+      },
+      "protectionAndSuccession": {
+        "phaseTitle": "Stage 4: Protection, Dispute Prevention & Succession",
+        "protectionItems": [
+          "Faculty transition IP clean-room audits, recorded lecture copyright takedown dossiers, and SaaS Terms / CCPA refund updates",
+          "Multi-class brand trademark renewals (Class 41/42) and DPDP Section 9 minor-data incident response protocols",
+          "Co-founder SHA deadlock/exit planning and consumer-forum / IP dispute referral triage"
+        ],
+        "referralBoundaryNote": "CraftEgon LLP coordinates non-contentious IP filings, privacy kits, and secretarial compliance; formal CCPA/consumer defense, court injunctions, and legal opinions are referred strictly to enrolled Indian Advocates."
+      },
       "pricingTiers": [
         {
           "tierId": "KL-EDTECH-T1",
@@ -1046,12 +1229,35 @@
           "V12-SVC-002",
           "V12-SVC-003"
         ],
-        "primaryVerticalIds": ["V01", "V02", "V05", "V06", "V07", "V12"],
-        "calculatorTabs": [
-          { "tabId": "calc-tab-1", "mode": "formation", "label": "Startup Entity & Stamp Duty Estimator" },
-          { "tabId": "calc-tab-4", "mode": "startup", "label": "Cap Table, ESOP & EMI Planner" }
+        "primaryVerticalIds": [
+          "V01",
+          "V02",
+          "V05",
+          "V06",
+          "V07",
+          "V12"
         ],
-        "dashboardMilestoneRules": ["AOC-4", "MGT-7 / MGT-7A", "ADT-1", "MGT-14", "GSTR-1", "GSTR-3B", "GSTR-9"],
+        "calculatorTabs": [
+          {
+            "tabId": "calc-tab-1",
+            "mode": "formation",
+            "label": "Startup Entity & Stamp Duty Estimator"
+          },
+          {
+            "tabId": "calc-tab-4",
+            "mode": "startup",
+            "label": "Cap Table, ESOP & EMI Planner"
+          }
+        ],
+        "dashboardMilestoneRules": [
+          "AOC-4",
+          "MGT-7 / MGT-7A",
+          "ADT-1",
+          "MGT-14",
+          "GSTR-1",
+          "GSTR-3B",
+          "GSTR-9"
+        ],
         "relatedDiagnosticRoutes": [
           "/conversion/calculator.html#calc-tab-4",
           "/conversion/dpdp-audit-request.html",

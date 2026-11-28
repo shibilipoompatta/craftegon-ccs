@@ -68,7 +68,9 @@ const SECTOR_PROFILES = {
     phaseSummaries: {
       p1: 'Scope Pvt Ltd, LLP, or Section 8 registration alongside Kerala premises, K-SWIFT, Clinical Establishments, and pollution board filing prep.',
       p2: 'Draft doctor consultant agreements, diagnostic equipment service-level pacts, premises lease protections, and patient health-data notices.',
-      p3: 'Align monthly books, Section 194J TDS, exempt vs taxable GST splits, annual RoC returns, and healthcare licence renewal reminders.'
+      p3: 'Align monthly books, Section 194J TDS, exempt vs taxable GST splits, annual RoC returns, and healthcare licence renewal reminders.',
+      s3: 'Expand multi-unit licences, team payroll & capital readiness dossiers alongside Periodic Governance & Ethical Compliance Audits.',
+      s4: 'Manage specialist exit/lease renewals, multi-class clinical IP, DPDP incident readiness, and refer regulatory or consumer disputes cleanly to enrolled Indian Advocates.'
     }
   },
   'KL-BND-EXIM': {
@@ -92,7 +94,9 @@ const SECTOR_PROFILES = {
     phaseSummaries: {
       p1: 'Establish corporate or LLP trade vehicles alongside DGFT IEC, port AD Code prep, GST Export LUT, RCMC scoping, and warehouse clearances.',
       p2: 'Put CHA agreements, cold-chain transport SLAs, Incoterms supply contracts, and warehouse lease clauses in place before cargo moves.',
-      p3: 'Coordinate EDPMS/e-BRC tracking, zero-rated GST filings, annual RBI FLA & Form 3CEB reviews, and IEC/RCMC renewals.'
+      p3: 'Coordinate EDPMS/e-BRC tracking, zero-rated GST filings, annual RBI FLA & Form 3CEB reviews, and IEC/RCMC renewals.',
+      s3: 'Expand multi-unit licences, team payroll & capital readiness dossiers alongside Periodic Governance & Ethical Compliance Audits.',
+      s4: 'Renegotiate cold-chain/CHA SLAs, reconcile EDPMS/FEMA closures, protect export trademarks, and route customs/admiralty disputes to enrolled Indian Advocates.'
     }
   },
   'KL-BND-FOOD': {
@@ -116,7 +120,9 @@ const SECTOR_PROFILES = {
     phaseSummaries: {
       p1: 'Scope Pvt Ltd, LLP, or Partnership formation plus Udyam registration, K-SWIFT factory intake, KSPCB consents, and FSSAI licensing.',
       p2: 'Protect formulations and retail channels with OEM co-packing contracts, distributor SLAs, brand trademarks, and factory HR/POSH policies.',
-      p3: 'Maintain multi-HSN GST returns, Sec 43B(h) small-supplier tracking, annual FSSAI Form D-1 filing coordination, and plant licence renewals.'
+      p3: 'Maintain multi-HSN GST returns, Sec 43B(h) small-supplier tracking, annual FSSAI Form D-1 filing coordination, and plant licence renewals.',
+      s3: 'Expand multi-unit licences, team payroll & capital readiness dossiers alongside Periodic Governance & Ethical Compliance Audits.',
+      s4: 'Update co-packing/distributor contracts, defend packaging trade dress, manage family-plant succession, and route FSSAI/Legal Metrology disputes to enrolled Advocates.'
     }
   },
   'KL-BND-HOSPITALITY': {
@@ -140,7 +146,9 @@ const SECTOR_PROFILES = {
     phaseSummaries: {
       p1: 'Structure clean resident or NRI hospitality SPVs and coordinate LSGD occupancy, K-SWIFT, KSPCB STP/DG, Fire, FSSAI, and FRRO C-Form readiness.',
       p2: 'Establish enforceable land leases, resort management contracts, OTA terms, fit-out SLAs, and guest data-privacy documentation.',
-      p3: 'Reconcile OTA and POS settlements, coordinate tariff-slab GST & payroll filings, track FEMA FLA returns, and monitor annual resort renewals.'
+      p3: 'Reconcile OTA and POS settlements, coordinate tariff-slab GST & payroll filings, track FEMA FLA returns, and monitor annual resort renewals.',
+      s3: 'Expand multi-unit licences, team payroll & capital readiness dossiers alongside Periodic Governance & Ethical Compliance Audits.',
+      s4: 'Handle lease renewals and operator KPI resets, DPDP guest incident playbooks, NRI SPV succession, and CRZ/property legal referrals to enrolled Advocates.'
     }
   },
   'KL-BND-EDTECH': {
@@ -164,7 +172,9 @@ const SECTOR_PROFILES = {
     phaseSummaries: {
       p1: 'Select the right entity vehicle, check DPIIT/KSUM and campus safety readiness, secure brand trademarks/copyright, and map GST applicability.',
       p2: 'Lock down recorded course ownership with faculty IP assignments, transparent refund policies, DPDP minor-consent flows, and safe-campus POSH setup.',
-      p3: 'Coordinate payment-gateway ledger reconciliation, faculty TDS/EPF, annual RoC secretarial filings, ESOP records, and IP renewal monitoring.'
+      p3: 'Coordinate payment-gateway ledger reconciliation, faculty TDS/EPF, annual RoC secretarial filings, ESOP records, and IP renewal monitoring.',
+      s3: 'Expand multi-unit licences, team payroll & capital readiness dossiers alongside Periodic Governance & Ethical Compliance Audits.',
+      s4: 'Audit faculty exit IP hygiene, update CCPA refund & DPDP minor charters, run anti-piracy takedowns, and route formal disputes to enrolled Indian Advocates.'
     }
   }
 };
@@ -187,7 +197,7 @@ function billingLabel(model) {
 function buildBundleFaqs(bundle) {
   return [
     {
-      q: `Why does ${bundle.title} benefit from a structured three-phase engagement?`,
+      q: `Why does ${bundle.title} benefit from a structured four-stage multi-year lifecycle?`,
       a: `${bundle.supplyGapThesis} Organizing Phase 1 entity and pre-launch dossiers alongside Phase 2 CraftEgon LLP commercial agreements and Phase 3 recurring compliance helps prevent operational delays caused by disconnected vendors.`
     },
     {
@@ -313,6 +323,14 @@ function renderBundlePage(bundle) {
 
   const premisesNotesHtml = sector.premisesNotes
     .map(n => `<li>${esc(n)}</li>`)
+    .join('\n                ');
+
+  const stage3ItemsHtml = (bundle.scaleAndCapitalReadiness?.expansionItems || [])
+    .map(item => `<li>${esc(item)}</li>`)
+    .join('\n                ');
+
+  const stage4ItemsHtml = (bundle.protectionAndSuccession?.protectionItems || [])
+    .map(item => `<li>${esc(item)}</li>`)
     .join('\n                ');
 
   const deliverablesHtml = sector.deliverables.map((d, idx) => `
@@ -473,7 +491,7 @@ ${ssgNavbar}
               </li>
               <li>
                 <strong>Delivery Structure</strong>
-                Start Right &rarr; Put the Essentials in Place &rarr; Stay on Track (Scoped per business model)
+                4-Stage Lifecycle: Launch &rarr; Steady-State Compliance &rarr; Scale &amp; Capital &rarr; Protection &amp; Succession
               </li>
               <li>
                 <strong>Tracked Compliance Milestones</strong>
@@ -519,39 +537,47 @@ ${ssgNavbar}
       </div>
     </section>
 
-    <!-- 4. Three-Phase Delivery Overview (Start Right -> Put Essentials in Place -> Stay on Track) -->
+    <!-- 4. 4-Stage Multi-Year Lifecycle Delivery Overview -->
     <section class="kl-section kl-section-canvas" aria-labelledby="lifecycle-heading">
       <div class="kl-container">
         <div class="kl-section-head">
-          <span class="kl-eyebrow">Structured Three-Phase Delivery</span>
-          <h2 id="lifecycle-heading" class="kl-h2">From Business Setup to Day-to-Day Compliance</h2>
-          <p class="kl-lead">Exact deliverables are scoped during initial assessment based on your entity type, premises, staffing, and regulatory triggers.</p>
+          <span class="kl-eyebrow">4-Stage Multi-Year Lifecycle Ladder</span>
+          <h2 id="lifecycle-heading" class="kl-h2">From Day-One Launch to Multi-Year Governance &amp; Protection</h2>
+          <p class="kl-lead">Exact deliverables are scoped per stage based on entity structure, premises, headcount, and regulatory triggers.</p>
         </div>
 
         <div class="ccs-lifecycle-stepper">
           <article class="ccs-phase-step-card">
             <div class="ccs-phase-step-meta">
-              <span class="ccs-phase-step-badge">Phase 1</span>
-              <span class="ccs-phase-step-tag">One-Time Setup</span>
+              <span class="ccs-phase-step-badge">Stage 1</span>
+              <span class="ccs-phase-step-tag">Day 1 to Launch</span>
             </div>
-            <h3 class="ccs-phase-step-title">Start Right</h3>
-            <p class="ccs-phase-step-desc">${esc(sector.phaseSummaries.p1)}</p>
+            <h3 class="ccs-phase-step-title">Launch &amp; Risk Shield</h3>
+            <p class="ccs-phase-step-desc">${esc(sector.phaseSummaries.p1)} ${esc(sector.phaseSummaries.p2)}</p>
           </article>
           <article class="ccs-phase-step-card">
             <div class="ccs-phase-step-meta">
-              <span class="ccs-phase-step-badge">Phase 2</span>
-              <span class="ccs-phase-step-tag">Essentials &amp; Contracts</span>
+              <span class="ccs-phase-step-badge">Stage 2</span>
+              <span class="ccs-phase-step-tag">Year 1+ Operations</span>
             </div>
-            <h3 class="ccs-phase-step-title">Put the Essentials in Place</h3>
-            <p class="ccs-phase-step-desc">${esc(sector.phaseSummaries.p2)}</p>
-          </article>
-          <article class="ccs-phase-step-card">
-            <div class="ccs-phase-step-meta">
-              <span class="ccs-phase-step-badge">Phase 3</span>
-              <span class="ccs-phase-step-tag">Ongoing Governance</span>
-            </div>
-            <h3 class="ccs-phase-step-title">Stay on Track</h3>
+            <h3 class="ccs-phase-step-title">Steady-State Compliance &amp; Hygiene</h3>
             <p class="ccs-phase-step-desc">${esc(sector.phaseSummaries.p3)}</p>
+          </article>
+          <article class="ccs-phase-step-card">
+            <div class="ccs-phase-step-meta">
+              <span class="ccs-phase-step-badge">Stage 3</span>
+              <span class="ccs-phase-step-tag">Year 2+ Expansion</span>
+            </div>
+            <h3 class="ccs-phase-step-title">Scale, Expansion &amp; Capital Readiness</h3>
+            <p class="ccs-phase-step-desc">${esc(sector.phaseSummaries.s3)}</p>
+          </article>
+          <article class="ccs-phase-step-card">
+            <div class="ccs-phase-step-meta">
+              <span class="ccs-phase-step-badge">Stage 4</span>
+              <span class="ccs-phase-step-tag">Continuity &amp; Referrals</span>
+            </div>
+            <h3 class="ccs-phase-step-title">Protection, Dispute Prevention &amp; Succession</h3>
+            <p class="ccs-phase-step-desc">${esc(sector.phaseSummaries.s4)}</p>
           </article>
         </div>
       </div>
@@ -562,14 +588,14 @@ ${ssgNavbar}
       <div class="kl-container">
         <div class="kl-section-head">
           <span class="kl-eyebrow">Scoping Framework &amp; Requirements</span>
-          <h2 id="roadmap-heading" class="kl-h2">Detailed Scope Across All Three Phases</h2>
+          <h2 id="roadmap-heading" class="kl-h2">Detailed Scope Across All Four Lifecycle Stages</h2>
           <p class="kl-lead">Items below reflect typical requirements to evaluate for this sector; final applicability is determined after reviewing your business model and premises.</p>
         </div>
 
         <!-- Phase 1: Start Right -->
         <div class="kl-phase-block">
           <div class="kl-phase-header">
-            <span class="kl-phase-num">PHASE 1 &bull; START RIGHT</span>
+            <span class="kl-phase-num">STAGE 1A &bull; LAUNCH &amp; CLEARANCES</span>
             <h3 class="kl-phase-title">Entity Options &amp; Pre-Launch Licensing Readiness</h3>
           </div>
           <p style="font-size:0.9rem; color:var(--text-secondary); margin:0 0 1.1rem;"><strong>Entity Structure Scoping:</strong> Subject to shareholder count, liability needs, and investment plans.</p>
@@ -597,7 +623,7 @@ ${ssgNavbar}
         <!-- Phase 2: Put the Essentials in Place -->
         <div class="kl-phase-block">
           <div class="kl-phase-header">
-            <span class="kl-phase-num">PHASE 2 &bull; PUT THE ESSENTIALS IN PLACE</span>
+            <span class="kl-phase-num">STAGE 1B &bull; RISK SHIELD &amp; CONTRACTS</span>
             <h3 class="kl-phase-title">Commercial Agreements, IP &amp; Internal Policies</h3>
           </div>
           <div class="kl-checklist-grid" style="margin-bottom: 1.35rem;">
@@ -618,7 +644,7 @@ ${ssgNavbar}
         <!-- Phase 3: Stay on Track -->
         <div class="kl-phase-block">
           <div class="kl-phase-header">
-            <span class="kl-phase-num">PHASE 3 &bull; STAY ON TRACK</span>
+            <span class="kl-phase-num">STAGE 2 &bull; STEADY-STATE COMPLIANCE</span>
             <h3 class="kl-phase-title">Accounting Coordination, Tax Filings &amp; Ongoing Governance</h3>
           </div>
           <p style="font-size:0.94rem; color:var(--text-main); line-height:1.6; margin:0 0 1.25rem;">
@@ -637,6 +663,37 @@ ${ssgNavbar}
                 ${renewalTrackingHtml}
               </ul>
             </div>
+          </div>
+        </div>
+
+        <!-- Stage 3: Scale, Expansion & Capital Readiness -->
+        <div class="kl-phase-block">
+          <div class="kl-phase-header">
+            <span class="kl-phase-num">STAGE 3 &bull; SCALE &amp; CAPITAL READINESS</span>
+            <h3 class="kl-phase-title">${esc(bundle.scaleAndCapitalReadiness.phaseTitle)}</h3>
+          </div>
+          <div class="kl-check-item" style="background:#FFFFFF;">
+            <ul class="kl-tier-list" style="margin:0;">
+              ${stage3ItemsHtml}
+            </ul>
+          </div>
+          <div class="kl-nieg-callout" style="margin-top:1rem;">
+            <strong>Periodic Governance and Ethical Compliance Audits</strong>
+            <p>${esc(bundle.scaleAndCapitalReadiness.governanceAuditReference)}</p>
+          </div>
+        </div>
+
+        <!-- Stage 4: Protection, Dispute Prevention & Succession -->
+        <div class="kl-phase-block">
+          <div class="kl-phase-header">
+            <span class="kl-phase-num">STAGE 4 &bull; PROTECTION &amp; SUCCESSION</span>
+            <h3 class="kl-phase-title">${esc(bundle.protectionAndSuccession.phaseTitle)}</h3>
+          </div>
+          <div class="kl-check-item" style="background:#FFFFFF; border-left: 4px solid #1E5C45;">
+            <ul class="kl-tier-list" style="margin:0;">
+              ${stage4ItemsHtml}
+            </ul>
+            <p style="font-size:0.84rem; color:var(--text-secondary); margin:0.85rem 0 0; line-height:1.55;"><strong>Professional Referral Boundary:</strong> ${esc(bundle.protectionAndSuccession.referralBoundaryNote)}</p>
           </div>
         </div>
 
@@ -774,7 +831,7 @@ ${ssgNavbar}
                     <select id="bundle-lead-tier" name="requirement" required>
                       <option value="" disabled selected>Select Engagement Tier...</option>
                       ${bundle.pricingTiers.map(t => `<option value="${esc(t.tierId)}">${esc(t.tierName)}</option>`).join('')}
-                      <option value="full_bundle_retainer">Full Three-Phase Scope</option>
+                      <option value="full_bundle_retainer">Full Four-Stage Lifecycle Scope</option>
                     </select>
                   </div>
                 </div>

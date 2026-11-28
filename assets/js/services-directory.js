@@ -39,7 +39,18 @@
         if (clearBtn) clearBtn.style.display = 'inline-block';
       }
       if (urlParams.has('stage')) {
-        const paramStage = (urlParams.get('stage') || '').toLowerCase().trim();
+        const rawStage = (urlParams.get('stage') || '').toLowerCase().trim();
+        const STAGE_PARAM_ALIAS = {
+          formation: 'launch',
+          launch: 'launch',
+          compliance: 'compliance',
+          governance: 'scale',
+          scale: 'scale',
+          restructuring: 'protection',
+          dispute: 'protection',
+          protection: 'protection'
+        };
+        const paramStage = STAGE_PARAM_ALIAS[rawStage] || rawStage;
         if (paramStage && paramStage !== 'all') {
           stageChips.forEach(chip => {
             if (chip.getAttribute('data-stage').toLowerCase() === paramStage) {
@@ -212,14 +223,22 @@
         searchInput.focus();
       };
 
-      // Canonical Business Stage Classifier (partitions 57 services into 5 canonical stages)
+      // Canonical 4-Stage Multi-Year Lifecycle Classifier (partitions all 57 services cleanly across Stages 1-4)
       function getServiceStage(item) {
-        const vId = item.vertical_id;
-        const bStage = item.business_stage || '';
-        if (vId === 'V01' || bStage.includes('Formation')) return 'formation';
-        if (vId === 'V10' || bStage.includes('Dispute')) return 'dispute';
-        if (vId === 'V09' || bStage.includes('Restructuring') || bStage.includes('Exit') || bStage.includes('M&A')) return 'restructuring';
-        if (vId === 'V11' || bStage === 'Annual Governance' || bStage.includes('Governance')) return 'governance';
+        const id = item.id || '';
+        const vId = item.vertical_id || '';
+        if (
+          vId === 'V01' || vId === 'V04' || vId === 'V07' || vId === 'V05' ||
+          id === 'V12-SVC-002' || id === 'V12-SVC-003'
+        ) return 'launch';
+        if (
+          vId === 'V06' || vId === 'V10' || id === 'V12-SVC-001' ||
+          id === 'V02-SVC-011' || id === 'V02-SVC-013' || id === 'V02-SVC-015' ||
+          item.is_referral
+        ) return 'protection';
+        if (
+          vId === 'V11' || vId === 'V09' || id === 'V13-SVC-001' || id === 'V13-SVC-002'
+        ) return 'scale';
         return 'compliance';
       }
 

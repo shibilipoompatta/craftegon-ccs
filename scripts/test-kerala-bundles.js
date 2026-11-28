@@ -188,6 +188,7 @@ const calcEls = {
   'kl-scope-phase1': makeEl('ul'),
   'kl-scope-phase2': makeEl('ul'),
   'kl-scope-phase3': makeEl('ul'),
+  'kl-scope-stage4': makeEl('ul'),
   'kl-scope-nieg': makeEl('p'),
   'kl-scope-milestones': makeEl('p'),
   'kl-scope-intake-cta': makeEl('a'),
@@ -219,7 +220,7 @@ vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'assets', 'js', 'calculator.j
 check(typeof calcWindow.CraftegonCalculator?.renderKeralaReadinessScope === 'function', 'CraftegonCalculator.renderKeralaReadinessScope() exported cleanly');
 calcWindow.CraftegonCalculator.renderKeralaReadinessScope();
 check(calcEls['kl-scope-code'].textContent.includes('KL-BND-EXIM') && calcEls['kl-scope-code'].textContent.includes('Scoped Mandate'), 'Readiness scope badge reflects selected bundle & Scoped Mandate without internal tokens');
-check(calcEls['kl-scope-phase1'].children.length >= 2 && calcEls['kl-scope-phase2'].children.length >= 2 && calcEls['kl-scope-phase3'].children.length >= 2, 'Readiness estimator populates Phase 1, Phase 2, and Phase 3 scope lists');
+check(calcEls['kl-scope-phase1'].children.length >= 2 && calcEls['kl-scope-phase2'].children.length >= 2 && calcEls['kl-scope-phase3'].children.length >= 2 && calcEls['kl-scope-stage4'].children.length >= 2, 'Readiness estimator populates all 4 lifecycle stage scope lists (Stages 1-4)');
 check(calcEls['kl-scope-phase1'].children.some(c => c.textContent.includes('Kerala Premises Alert')), 'Readiness estimator flags LSGD occupancy warning when premises conversion is selected');
 check(calcEls['kl-scope-intake-cta'].href.startsWith('/contact.html?bundle=KL-BND-EXIM'), 'Readiness estimator generates pre-filled /contact.html?bundle= intake CTA');
 const renderedScopeText = [
