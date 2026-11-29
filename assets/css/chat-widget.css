@@ -98,7 +98,7 @@ body.mobile-nav-open #craftegon-chat-window {
 #craftegon-chat-badge .badge-dot {
   width: 7px;
   height: 7px;
-  background: var(--success, #059669);
+  background: var(--success, #165B44);
   border-radius: 50%;
   box-shadow: 0 0 8px rgba(5, 150, 105, 0.6);
 }
@@ -115,18 +115,21 @@ body.mobile-nav-open #craftegon-chat-window {
   border: 1px solid rgba(220, 232, 229, 0.95);
   border-radius: 20px;
   box-shadow: 0 20px 48px -10px rgba(23, 37, 31, 0.18), 0 4px 16px rgba(23, 37, 31, 0.04);
-  display: flex;
+  display: none;
   flex-direction: column;
   overflow: hidden;
   z-index: 150;
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
   transform: translateY(14px) scale(0.98);
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 #craftegon-chat-window.open {
+  display: flex;
   opacity: 1;
+  visibility: visible;
   pointer-events: auto;
   transform: translateY(0) scale(1);
 }
@@ -182,7 +185,7 @@ body.mobile-nav-open #craftegon-chat-window {
   right: -1px;
   width: 9px;
   height: 9px;
-  background: var(--success, #059669);
+  background: var(--success, #165B44);
   border: 2px solid #FFFFFF;
   border-radius: 50%;
   z-index: 2;
@@ -199,7 +202,8 @@ body.mobile-nav-open #craftegon-chat-window {
   overflow: hidden;
 }
 
-.cchat-brand-info h4 {
+.cchat-brand-info h4,
+.cchat-brand-info .cchat-brand-title {
   margin: 0;
   font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
   font-size: 0.95rem;
@@ -675,7 +679,8 @@ body.mobile-nav-open #craftegon-chat-window {
   justify-content: space-between;
 }
 
-.cchat-modal-header h5 {
+.cchat-modal-header h5,
+.cchat-modal-header .cchat-modal-title {
   margin: 0;
   font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
   font-size: 0.95rem;
