@@ -255,15 +255,7 @@ document.addEventListener("DOMContentLoaded", async function () {
                 <a href="/legal/confidentiality.html">Confidentiality Policy</a>
               </nav>
             </div>
-            <div class="if-footer-bottom">
-              <div class="if-footer-disclaimer">
-                <strong>Statutory Disclosure:</strong> CraftEgon Corporate Services (CCS), under <strong>CraftEgon LLP</strong> (LLPIN: ACO-0239), provides non-contentious corporate and compliance coordination; we are not a law firm or bank, and statutory approvals rest with authorities. <a href="/legal/disclaimer.html">Read full statutory disclosures &rarr;</a>
-              </div>
-              <p class="if-footer-copy">
-                &copy; 2026 CraftEgon LLP (LLPIN: ACO-0239 &bull; operating CraftEgon Corporate Services — CCS). Commercial Office: Room No.2, NS Building, Kaanjippuzha, Alappuzha, Kerala 690501 &bull; MCA Regd. Office: Chettipadi, Tirurangadi, Malappuram 676319.
-              </p>
             </div>
-          </div>
         </footer>
       `;
     }
