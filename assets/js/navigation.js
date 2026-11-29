@@ -46,6 +46,29 @@ function ensureSearchScriptsLoaded() {
   });
 }
 
+function scheduleSearchHydration(callback) {
+  if (typeof window.CRAFTEGON_SERVICE_CATALOG !== 'undefined' && typeof window.CraftEgonSearch !== 'undefined') {
+    callback();
+    return;
+  }
+  let fired = false;
+  const trigger = () => {
+    if (fired) return;
+    fired = true;
+    ensureSearchScriptsLoaded().then(callback);
+  };
+  const inputs = document.querySelectorAll('.header-search-input, .mobile-search-input, .unified-search-input, #universal-search-input, #home-front-search-input');
+  inputs.forEach((el) => {
+    el.addEventListener('focus', trigger, { once: true, passive: true });
+    el.addEventListener('pointerenter', trigger, { once: true, passive: true });
+  });
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(trigger, { timeout: 1800 });
+  } else {
+    setTimeout(trigger, 1200);
+  }
+}
+
 document.addEventListener("DOMContentLoaded", async function () {
   // 0. Ensure Central Configuration is loaded
   if (!window.CRAFTEGON_CONFIG && !document.getElementById("craftegon-config-script")) {
@@ -154,7 +177,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     highlightActiveRoute();
 
     // Initialize Universal Service Search
-    ensureSearchScriptsLoaded().then(() => {
+    scheduleSearchHydration(() => {
       if (window.CraftEgonSearch && typeof window.CraftEgonSearch.initHeaderSearch === 'function') {
         window.CraftEgonSearch.initHeaderSearch();
       }
@@ -745,7 +768,7 @@ function injectServiceDiscoveryReciprocal() {
   // 2. Add reciprocal related services widget at the bottom of <main>
   const main = document.querySelector("main");
   if (main && !document.getElementById("reciprocal-service-discovery")) {
-    ensureSearchScriptsLoaded().then(() => {
+    scheduleSearchHydration(() => {
       const catalog = window.CRAFTEGON_SERVICE_CATALOG;
       if (!catalog) return;
 

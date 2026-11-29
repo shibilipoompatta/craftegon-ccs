@@ -49,7 +49,7 @@
       -webkit-font-smoothing: antialiased;
     }
     .loc-hero {
-      padding: 6.5rem 1.5rem 3.5rem;
+      padding: 2.25rem 1.5rem 2.75rem;
       background: var(--mint-sky-hero, linear-gradient(135deg, #F5F8F5 0%, #E8F2EC 45%, #E8F2EC 100%));
       border-bottom: 1px solid var(--border-color, #D8E3DC);
     }
@@ -161,21 +161,25 @@
   {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
-    "name": "CraftEgon Corporate Services - Malappuram NRI Business Desk",
+    "name": "CraftEgon Corporate Services (CCS) — Malappuram NRI Business Desk",
     "url": "https://ccs.craftegon.com/locations/malappuram-nri-business-desk.html",
-    "description": "Specialized corporate setup, NRI investment advisory, and statutory licensing desk for Malappuram, Kottakkal, Manjeri, and returning NRI entrepreneurs.",
+    "description": "India-side corporate setup, FEMA/FDI compliance, and statutory licensing desk for Malappuram, Kottakkal, Manjeri, Tirur, and returning NRK entrepreneurs via CraftEgon LLP.",
     "telephone": "+918606918247",
     "email": "admin@craftegon.com",
+    "parentOrganization": {
+      "@type": "Organization",
+      "name": "CraftEgon LLP",
+      "identifier": "LLPIN: ACO-0239"
+    },
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "Malappuram - Kottakkal Commercial Corridor",
+      "streetAddress": "92/D, Thiruthummal Panakkad, Chettipadi, Tirurangadi",
       "addressLocality": "Malappuram",
       "addressRegion": "Kerala",
-      "postalCode": "676505",
+      "postalCode": "676319",
       "addressCountry": "IN"
     },
-    "areaServed": ["Malappuram", "Kottakkal", "Manjeri", "Perinthalmanna", "Tirur", "Overseas NRI Investors"],
-    "priceRange": "Transparent Dual-Component / Scope Based"
+    "areaServed": ["Malappuram", "Kottakkal", "Manjeri", "Perinthalmanna", "Tirur", "Tirurangadi", "Kerala"]
   }
   </script>
 </head>
@@ -738,6 +742,11 @@
     </section>
 
     <div class="loc-container">
+      <figure class="editorial-workspace-figure">
+        <img src="/assets/images/desks/kerala-nri-fema-corridor.jpg" alt="Architectural illustration of a Malabar coastal study representing Malappuram NRI Business Desk and India-side returnee compliance support" width="1024" height="576" loading="lazy">
+        <figcaption>Malappuram MCA Office (PIN 676319) — Regional NRK &amp; returnee coordination desk across Tirurangadi, Kottakkal, Manjeri, Perinthalmanna, and Tirur.</figcaption>
+      </figure>
+
       <h2 style="font-family:var(--font-heading,'Plus Jakarta Sans',sans-serif); font-size: var(--type-h2); font-weight: 700; color:var(--text-dark,#17251F); margin:0 0 1.5rem;">
         Specialized Practice Areas for Malappuram &amp; NRI Ventures
       </h2>
@@ -808,18 +817,18 @@
           <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:1rem; margin-bottom:1rem;">
             <div>
               <label class="ccs-label" for="ml-name">Your Name *</label>
-              <input class="ccs-input-compact" type="text" id="ml-name" name="name" required placeholder="e.g. Abdul Gafoor">
+              <input class="ccs-input-compact" type="text" id="ml-name" name="name" required placeholder="e.g. Abdul Gafoor" autocomplete="name">
             </div>
             <div>
               <label class="ccs-label" for="ml-phone">Mobile / WhatsApp (India / International) *</label>
-              <input class="ccs-input-compact" type="tel" id="ml-phone" name="phone" required placeholder="Contact phone number with country code">
+              <input class="ccs-input-compact" type="tel" id="ml-phone" name="phone" required placeholder="Contact phone number with country code" autocomplete="tel">
             </div>
           </div>
 
           <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:1rem; margin-bottom:1rem;">
             <div>
               <label class="ccs-label" for="ml-email">Business Email *</label>
-              <input class="ccs-input-compact" type="email" id="ml-email" name="email" required placeholder="gafoor@example.com">
+              <input class="ccs-input-compact" type="email" id="ml-email" name="email" required placeholder="gafoor@example.com" autocomplete="email">
             </div>
             <div>
               <label class="ccs-label" for="ml-service">Primary Need</label>

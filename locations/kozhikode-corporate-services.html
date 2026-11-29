@@ -49,7 +49,7 @@
       -webkit-font-smoothing: antialiased;
     }
     .loc-hero {
-      padding: 6.5rem 1.5rem 3.5rem;
+      padding: 2.25rem 1.5rem 2.75rem;
       background: var(--mint-sky-hero, linear-gradient(135deg, #F5F8F5 0%, #E8F2EC 45%, #E8F2EC 100%));
       border-bottom: 1px solid var(--border-color, #D8E3DC);
     }
@@ -161,11 +161,16 @@
   {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
-    "name": "CraftEgon Corporate Services (CCS) — Kozhikode &amp; Malabar Delivery Corridor",
+    "name": "CraftEgon Corporate Services (CCS) — Kozhikode & Malabar Delivery Corridor",
     "url": "https://ccs.craftegon.com/locations/kozhikode-corporate-services.html",
     "description": "Company registration, trademark filing, and secretarial compliance coordination for businesses in Kozhikode, Calicut Cyberpark, and Malabar via CraftEgon LLP.",
     "telephone": "+918606918247",
     "email": "admin@craftegon.com",
+    "parentOrganization": {
+      "@type": "Organization",
+      "name": "CraftEgon LLP",
+      "identifier": "LLPIN: ACO-0239"
+    },
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "92/D, Thiruthummal Panakkad, Chettipadi, Tirurangadi",
@@ -174,8 +179,7 @@
       "postalCode": "676319",
       "addressCountry": "IN"
     },
-    "areaServed": ["Kozhikode", "Calicut", "Malabar", "Cyberpark Kozhikode", "Hilite Business Park", "Kerala"],
-    "priceRange": "Transparent Dual-Component / Scope Based"
+    "areaServed": ["Kozhikode", "Calicut", "Malabar", "Cyberpark Kozhikode", "Hilite Business Park", "Kerala"]
   }
   </script>
 </head>
@@ -732,12 +736,17 @@
           <span class="loc-badge">Separated Govt Fee Billing</span>
         </div>
         <p style="margin: 1rem 0 0; font-size: 0.9rem; color: var(--text-secondary, var(--ink-muted));">
-          Looking for remote India-wide federal filings or NRK/FEMA returnee coordination? See our <a href="/conversion/pan-india-federal-desk.html" style="color: var(--accent-green-primary, #176B4A); font-weight: 700;">Pan-India Federal Desk &rarr;</a> or <a href="/conversion/cross-border-retainer.html" style="color: var(--accent-green-primary, #176B4A); font-weight: 700;">Kerala–NRI &amp; FEMA Desk &rarr;</a>
+          Looking for remote India-wide federal filings or NRK/FEMA returnee coordination? See our <a href="/conversion/pan-india-federal-desk.html" style="color: var(--accent-green-primary, #176B4A); font-weight: 700;">Pan-India Federal Desk&nbsp;&rarr;</a> or <a href="/conversion/cross-border-retainer.html" style="color: var(--accent-green-primary, #176B4A); font-weight: 700;">Kerala–NRI &amp; FEMA Desk&nbsp;&rarr;</a>
         </p>
       </div>
     </section>
 
     <div class="loc-container">
+      <figure class="editorial-workspace-figure">
+        <img src="/assets/images/desks/about-governance-charter.jpg" alt="Architectural illustration of a Malabar executive corporate governance room with statute binders and wooden conference table" width="1024" height="576" loading="lazy">
+        <figcaption>Kozhikode &amp; Malabar Delivery Corridor — Ground-level corporate structuring, Kerala single-window (K-SWIFT &rarr; SARAL Keralam Act, 2026) coordination, and Calicut IT/commercial desk support.</figcaption>
+      </figure>
+
       <h2 style="font-family:var(--font-heading,'Plus Jakarta Sans',sans-serif); font-size: var(--type-h2); font-weight: 700; color:var(--text-dark,#17251F); margin:0 0 1.5rem;">
         Core Practice Areas for Calicut Enterprises
       </h2>
@@ -808,18 +817,18 @@
           <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:1rem; margin-bottom:1rem;">
             <div>
               <label class="ccs-label" for="kz-name">Your Name *</label>
-              <input class="ccs-input-compact" type="text" id="kz-name" name="name" required placeholder="e.g. Sreejith Menon">
+              <input class="ccs-input-compact" type="text" id="kz-name" name="name" required placeholder="e.g. Sreejith Menon" autocomplete="name">
             </div>
             <div>
               <label class="ccs-label" for="kz-phone">Mobile / WhatsApp Number *</label>
-              <input class="ccs-input-compact" type="tel" id="kz-phone" name="phone" required placeholder="10-digit mobile number">
+              <input class="ccs-input-compact" type="tel" id="kz-phone" name="phone" required placeholder="10-digit mobile number" autocomplete="tel">
             </div>
           </div>
 
           <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:1rem; margin-bottom:1rem;">
             <div>
               <label class="ccs-label" for="kz-email">Business Email *</label>
-              <input class="ccs-input-compact" type="email" id="kz-email" name="email" required placeholder="sreejith@example.com">
+              <input class="ccs-input-compact" type="email" id="kz-email" name="email" required placeholder="sreejith@example.com" autocomplete="email">
             </div>
             <div>
               <label class="ccs-label" for="kz-service">Primary Need</label>

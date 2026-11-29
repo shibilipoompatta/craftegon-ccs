@@ -4062,6 +4062,7 @@ a, button, input, select, textarea,
   align-items: center;
   justify-content: center;
   gap: 0.35rem;
+  min-height: 44px;
   background: var(--accent-green-primary, #176B4A);
   color: #FFFFFF;
   font-family: var(--font-body, 'Inter', sans-serif);
@@ -4712,6 +4713,11 @@ a, button, input, select, textarea,
   border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 4px 16px rgba(15, 31, 36, 0.04);
+}
+
+.editorial-workspace-figure picture {
+  display: block;
+  width: 100%;
 }
 
 .editorial-workspace-figure img {

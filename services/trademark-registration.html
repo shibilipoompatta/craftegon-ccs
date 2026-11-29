@@ -951,11 +951,11 @@
 
         <!-- Tool Navigation Tabs -->
         <div style="display: flex; gap: 0.5rem; margin-top: 1.5rem; flex-wrap: wrap;" role="tablist">
-          <button type="button" class="tm-tab-btn active" data-tm-tab="nice-finder" id="tab-btn-nice" style="background: #FCD34D; color: #0F1F24; border: none; padding: 0.55rem 1rem; border-radius: 6px; font-size: 0.85rem; font-weight: 700; cursor: pointer; transition: all 0.2s ease;">1. 45-Class Nice Finder</button>
-          <button type="button" class="tm-tab-btn" data-tm-tab="fee-calc" id="tab-btn-fee" style="background: rgba(255,255,255,0.12); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.2); padding: 0.55rem 1rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all 0.2s ease;">2. Statutory Fee Calculator</button>
-          <button type="button" class="tm-tab-btn" data-tm-tab="risk-screener" id="tab-btn-risk" style="background: rgba(255,255,255,0.12); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.2); padding: 0.55rem 1rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all 0.2s ease;">3. Distinctiveness Screener</button>
-          <button type="button" class="tm-tab-btn" data-tm-tab="timeline-nav" id="tab-btn-timeline" style="background: rgba(255,255,255,0.12); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.2); padding: 0.55rem 1rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all 0.2s ease;">4. Lifecycle Navigator</button>
-          <button type="button" class="tm-tab-btn" data-tm-tab="pre-filing-checklist" id="tab-btn-check" style="background: rgba(255,255,255,0.12); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.2); padding: 0.55rem 1rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all 0.2s ease;">5. Pre-Filing Checklist</button>
+          <button type="button" class="tm-tab-btn active" data-tm-tab="nice-finder" id="tab-btn-nice" style="min-height: 44px; display: inline-flex; align-items: center; background: #FCD34D; color: #0F1F24; border: none; padding: 0.55rem 1rem; border-radius: 6px; font-size: 0.85rem; font-weight: 700; cursor: pointer; transition: all 0.2s ease;">1. 45-Class Nice Finder</button>
+          <button type="button" class="tm-tab-btn" data-tm-tab="fee-calc" id="tab-btn-fee" style="min-height: 44px; display: inline-flex; align-items: center; background: rgba(255,255,255,0.12); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.2); padding: 0.55rem 1rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all 0.2s ease;">2. Statutory Fee Calculator</button>
+          <button type="button" class="tm-tab-btn" data-tm-tab="risk-screener" id="tab-btn-risk" style="min-height: 44px; display: inline-flex; align-items: center; background: rgba(255,255,255,0.12); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.2); padding: 0.55rem 1rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all 0.2s ease;">3. Distinctiveness Screener</button>
+          <button type="button" class="tm-tab-btn" data-tm-tab="timeline-nav" id="tab-btn-timeline" style="min-height: 44px; display: inline-flex; align-items: center; background: rgba(255,255,255,0.12); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.2); padding: 0.55rem 1rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all 0.2s ease;">4. Lifecycle Navigator</button>
+          <button type="button" class="tm-tab-btn" data-tm-tab="pre-filing-checklist" id="tab-btn-check" style="min-height: 44px; display: inline-flex; align-items: center; background: rgba(255,255,255,0.12); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.2); padding: 0.55rem 1rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all 0.2s ease;">5. Pre-Filing Checklist</button>
         </div>
       </div>
 
@@ -1332,24 +1332,24 @@
 
         <div>
           <label class="ccs-label">Brand Name / Wordmark to Register</label>
-          <input class="ccs-input" aria-label="Company or Entity Name" type="text" name="company_name" required placeholder="e.g. CraftEgon / MyBrand">
+          <input class="ccs-input" aria-label="Company or Entity Name" type="text" name="company_name" required placeholder="e.g. CraftEgon / MyBrand" autocomplete="organization">
         </div>
 
         <div class="ccs-grid-cards-sm">
           <div>
             <label class="ccs-label">Applicant / Founder Name</label>
-            <input class="ccs-input" aria-label="Contact Person Full Name" type="text" name="name" required placeholder="Full Name">
+            <input class="ccs-input" aria-label="Contact Person Full Name" type="text" name="name" required placeholder="Full Name" autocomplete="name">
           </div>
           <div>
             <label class="ccs-label">Email Address</label>
-            <input class="ccs-input" aria-label="Email Address" type="email" name="email" required placeholder="founder@brand.com">
+            <input class="ccs-input" aria-label="Email Address" type="email" name="email" required placeholder="founder@brand.com" autocomplete="email">
           </div>
         </div>
 
         <div class="ccs-grid-cards-sm">
           <div>
             <label class="ccs-label">Mobile / WhatsApp Number</label>
-            <input class="ccs-input" aria-label="Phone Number" type="tel" name="phone" required placeholder="+91 98765 43210">
+            <input class="ccs-input" aria-label="Phone Number" type="tel" name="phone" required placeholder="+91 98765 43210" autocomplete="tel">
           </div>
           <div>
             <label class="ccs-label">Do you have an MSME Udyam Certificate?</label>

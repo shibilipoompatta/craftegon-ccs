@@ -676,7 +676,7 @@
         <div class="ccs-grid-2col">
           <div>
             <label>Platform / Company Name</label>
-            <input aria-label="Company or Entity Name" type="text" name="platform_name" required placeholder="e.g. SaaS Platform Inc." >
+            <input aria-label="Company or Entity Name" type="text" name="platform_name" autocomplete="organization" required placeholder="e.g. SaaS Platform Inc." >
           </div>
           <div>
             <label>Data Volume Handled (Monthly Active Users)</label>
@@ -711,17 +711,17 @@
         <div class="ccs-grid-2col">
           <div>
             <label>CTO / CISO / Contact Name</label>
-            <input aria-label="Contact Person Full Name" type="text" name="contact_name" required placeholder="Full Name & Title" >
+            <input aria-label="Contact Person Full Name" type="text" name="contact_name" required placeholder="Full Name & Title"  autocomplete="name">
           </div>
           <div>
             <label>Direct Phone Number</label>
-            <input aria-label="Phone Number" type="tel" name="phone" required placeholder="9876543210" >
+            <input aria-label="Phone Number" type="tel" name="phone" required placeholder="9876543210"  autocomplete="tel">
           </div>
         </div>
 
         <div>
           <label>Official Email Address</label>
-          <input aria-label="Email Address" type="email" name="email" required placeholder="security@platform.com" >
+          <input aria-label="Email Address" type="email" name="email" required placeholder="security@platform.com"  autocomplete="email">
         </div>
 
         <button type="submit" class="desk-btn-submit">

@@ -677,7 +677,7 @@
         <div class="ccs-grid-2col">
           <div>
             <label>Newly Incorporated Company Name</label>
-            <input aria-label="Company or Entity Name" type="text" name="company_name" required placeholder="e.g. CraftEgon Technologies Pvt Ltd" >
+            <input aria-label="Company or Entity Name" type="text" name="company_name" required placeholder="e.g. CraftEgon Technologies Pvt Ltd"  autocomplete="organization">
           </div>
           <div>
             <label>Corporate Identification Number (CIN)</label>
@@ -697,17 +697,17 @@
         <div class="ccs-grid-2col">
           <div>
             <label>Authorized Director Name</label>
-            <input aria-label="Director Full Name" type="text" name="director_name" required placeholder="Full Name" >
+            <input aria-label="Director Full Name" type="text" name="director_name" autocomplete="name" required placeholder="Full Name" >
           </div>
           <div>
             <label>Direct Mobile Number</label>
-            <input aria-label="Phone Number" type="tel" name="phone" required placeholder="9876543210" >
+            <input aria-label="Phone Number" type="tel" name="phone" required placeholder="9876543210"  autocomplete="tel">
           </div>
         </div>
 
         <div>
           <label>Official Corporate Email</label>
-          <input aria-label="Email Address" type="email" name="email" required placeholder="director@startup.com" >
+          <input aria-label="Email Address" type="email" name="email" required placeholder="director@startup.com"  autocomplete="email">
         </div>
 
         <button type="submit" class="desk-btn-submit">

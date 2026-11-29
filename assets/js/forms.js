@@ -267,7 +267,7 @@ function ensureLeadFormConsent(form) {
     consent=document.createElement("input");consent.type="checkbox";consent.id=(form.id||"lead-form")+"-privacy-consent";consent.name="dpdp_consent";consent.value="yes";consent.required=true;consent.style.cssText="margin-top:.25rem;flex:0 0 auto;";
     const label=document.createElement("label");label.htmlFor=consent.id;label.style.cssText="font-size:.82rem;line-height:1.5;color:var(--text-main,#334155);";
     label.append("I consent to CraftEgon Corporate Services (CCS) using the details I choose to submit to respond to this enquiry, as explained in the ");
-    const link=document.createElement("a");link.href="/legal/privacy.html";link.textContent="Privacy Policy";link.style.color="var(--accent-green-primary,#247A62)";label.appendChild(link);
+    const link=document.createElement("a");link.href="/legal/privacy.html";link.textContent="Privacy Policy";link.style.color="var(--accent-green-primary,#176B4A)";link.style.textDecoration="underline";link.style.textUnderlineOffset="2px";link.style.fontWeight="600";label.appendChild(link);
     label.append(". If I choose WhatsApp or email, the information is shared with that provider only when I send the message.");
     wrapper.append(consent,label);const submit=form.querySelector('button[type="submit"],input[type="submit"]');
     if(submit&&submit.parentNode)submit.parentNode.insertBefore(wrapper,submit);else form.appendChild(wrapper);

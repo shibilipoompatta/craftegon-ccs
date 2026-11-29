@@ -42,9 +42,9 @@
   }
   </script>
   <style>
-    .partner-hero { background: radial-gradient(circle at 50% 20%, rgba(197, 155, 39, 0.08) 0%, transparent 60%), radial-gradient(circle at 80% 80%, rgba(241, 245, 249, 0.7) 0%, transparent 50%), var(--royal-gradient); color: var(--text-dark); padding: 4.5rem 1.5rem 3.5rem; border-bottom: 1px solid var(--border-color); text-align: center; }
+    .partner-hero { background: radial-gradient(circle at 50% 20%, rgba(197, 155, 39, 0.08) 0%, transparent 60%), radial-gradient(circle at 80% 80%, rgba(241, 245, 249, 0.7) 0%, transparent 50%), var(--royal-gradient); color: var(--text-dark); padding: 2.25rem 1.5rem 2.75rem; border-bottom: 1px solid var(--border-color); text-align: center; }
     .partner-tabs { display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; margin-bottom: 2rem; }
-    .partner-tab-btn { background: #FFFFFF; border: 1.5px solid var(--border-color); color: var(--text-main); padding: 0.65rem 1rem; border-radius: var(--radius-md); font-size: 0.83rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 0.5rem; transition: all 0.2s ease; font-family: var(--font-body); }
+    .partner-tab-btn { background: #FFFFFF; border: 1.5px solid var(--border-color); color: var(--text-main); padding: 0.65rem 1rem; min-height: 44px; border-radius: var(--radius-md); font-size: 0.83rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 0.5rem; transition: all 0.2s ease; font-family: var(--font-body); }
     .partner-tab-btn:hover, .partner-tab-btn.active { background: var(--cta-gradient); color: #FFFFFF; border-color: var(--brand-gold); box-shadow: var(--shadow-gold); }
     .partner-tab-panel { display: none; }
     .partner-tab-panel.active { display: block; animation: fadeIn 0.3s ease; }
@@ -61,7 +61,7 @@
     .bank-features { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 1.25rem; }
     .bank-feature { background: var(--bg-ivory); border: 1px solid var(--border-color); border-radius: 4px; padding: 0.25rem 0.5rem; font-size: 0.75rem; font-weight: 600; color: var(--text-main); font-family: var(--font-mono); }
     .bank-feature.highlight { background: var(--surface-mint-white); border-color: var(--border-color); color: var(--brand-gold); }
-    .bank-btn { background: var(--cta-gradient); color: #FFFFFF; border: none; border-radius: 8px; padding: 0.75rem 1.5rem; font-size: 0.85rem; font-weight: 600; cursor: pointer; width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; transition: all 0.2s ease; text-decoration: none; }
+    .bank-btn { background: var(--cta-gradient); color: #FFFFFF; border: none; border-radius: 8px; padding: 0.75rem 1.5rem; min-height: 44px; font-size: 0.85rem; font-weight: 600; cursor: pointer; width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; transition: all 0.2s ease; text-decoration: none; }
     .bank-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(15, 23, 42, 0.2); }
     .bank-btn.outline { background: #FFFFFF; color: var(--charcoal); border: 1px solid var(--border-color); }
     .bank-btn.outline:hover { border-color: var(--brand-gold); color: var(--brand-gold); }
@@ -948,7 +948,7 @@
             </div>
             <div class="form-group">
               <label for="company-name">Company Legal Name</label>
-              <input type="text" id="company-name" placeholder="Kerala Sample Enterprise Pvt Ltd" required>
+              <input type="text" id="company-name" autocomplete="organization" placeholder="Kerala Sample Enterprise Pvt Ltd" required>
             </div>
             <div class="form-group">
               <label for="cin">CIN / LLPIN</label>
@@ -964,7 +964,7 @@
             </div>
             <div class="form-group">
               <label for="bank-name">Bank / Platform Name</label>
-              <input type="text" id="bank-name" placeholder="HDFC Bank / Amazon India" required>
+              <input type="text" id="bank-name" autocomplete="organization" placeholder="HDFC Bank / Amazon India" required>
             </div>
             <div class="form-group">
               <label for="account-purpose">Purpose / Account Type</label>
