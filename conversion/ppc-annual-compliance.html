@@ -107,7 +107,7 @@
   <style>
     .ppc-header-strip {
       background: #FFFFFF;
-      border-bottom: 1px solid #E2E8F0;
+      border-bottom: 1px solid var(--border-subtle);
       padding: 0.85rem 1.5rem;
       display: flex;
       justify-content: space-between;
@@ -130,7 +130,7 @@
       object-fit: cover;
     }
     .ppc-logo-text {
-      font-family: var(--font-heading, var(--font-heading, 'Manrope', sans-serif));
+      font-family: var(--font-heading, var(--font-heading, 'Plus Jakarta Sans', sans-serif));
       font-weight: 700;
       color: #17251F;
       font-size: 1.15rem;
@@ -150,7 +150,7 @@
     }
   </style>
 </head>
-<body style="background: #F8FAFC; color: var(--text-dark);">
+<body style="background: var(--bg-warm); color: var(--text-dark);">
 
   <div id="global-navbar">
 <header class="if-header">
@@ -377,7 +377,7 @@
               <li role="none"><a href="/verticals/10-litigation-dispute.html" class="menu-item-link" role="menuitem"><svg class="menu-arrow-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg> Dispute Avoidance (Non-Litigation)</a></li>
               <li role="none"><a href="/verticals/15-it-digital.html" class="menu-item-link" role="menuitem"><svg class="menu-arrow-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg> IT &amp; Digital Infrastructure</a></li>
             </ul>
-            <div class="dropdown-heading" style="margin-top:0.85rem;">
+            <div class="dropdown-heading ccs-mt-2">
               <span>Registry Lookups</span>
               <span class="heading-tag">Verify</span>
             </div>
@@ -399,7 +399,7 @@
               <li role="none"><a href="/services.html?stage=scale" class="menu-item-link" role="menuitem"><span class="stage-dot stage-dot-governance"></span> Stage 3: Scale &amp; Capital Readiness</a></li>
               <li role="none"><a href="/services.html?stage=protection" class="menu-item-link" role="menuitem"><span class="stage-dot stage-dot-dispute"></span> Stage 4: Protection &amp; Succession</a></li>
             </ul>
-            <div class="megamenu-directory-callout" style="display: flex; flex-direction: column; gap: 0.5rem;">
+            <div class="megamenu-directory-callout ccs-stack-sm">
               <a href="/services.html" class="btn btn-primary megamenu-directory-btn" role="menuitem">
                 <span>Explore All Services (57)</span>
                 <span class="btn-arrow">&rarr;</span>
@@ -674,13 +674,14 @@
       </details>
 
       <div class="if-mobile-drawer-cta">
-        <a href="/conversion/calculator.html#readiness" class="btn btn-primary if-btn-primary" style="width: 100%; justify-content: center;">
+        <a href="/conversion/calculator.html#readiness" class="btn btn-primary if-btn-primary if-btn-block">
           Check Readiness
         </a>
       </div>
     </div>
   </div>
 </header>
+
 </div>
 
   <main id="main-content" class="container" style="width: 100%; max-width: 1100px; padding: 1.5rem 1rem 4rem; box-sizing: border-box;">
@@ -697,14 +698,14 @@
 
     <div class="ppc-hero-split">
       <div>
-        <div class="desk-eyebrow-badge" style="margin-bottom: 0.75rem;">
+        <div class="desk-eyebrow-badge ccs-mb-15">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
           <span>STATUTORY DEFENSE &amp; PENALTY AVOIDANCE</span>
         </div>
-        <h1 style="font-family: var(--font-heading, var(--font-heading, 'Manrope', sans-serif)); font-size: clamp(1.48rem, 2.2vw, 2.05rem); color: #17251F; line-height: 1.2; margin: 0 0 1rem 0; font-weight: 700;">
+        <h1 style="font-family: var(--font-heading, var(--font-heading, 'Plus Jakarta Sans', sans-serif)); font-size: var(--type-display); color: #17251F; line-height: 1.2; margin: 0 0 1rem 0; font-weight: 700;">
           Annual RoC Compliance &amp; Secretarial Retainer Desk
         </h1>
-        <p style="font-size: 1.05rem; color: #475569; line-height: 1.6; margin-bottom: 1.5rem;">
+        <p style="font-size: 1.05rem; color: var(--ink-muted); line-height: 1.6; margin-bottom: 1.5rem;">
           Prevent crippling ₹100/day penalties under Section 403 of Companies Act 2013 and avoid director disqualification. Complete corporate maintenance covering Form AOC-4 (Financials), Form MGT-7 (Annual Return), DIR-3 KYC, and mandatory Rule 9B Demat compliance under practicing CS supervision.
         </p>
 
@@ -719,22 +720,22 @@
         </div>
 
         <!-- Deliverables Grid -->
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 2rem;">
-          <div style="background: #FFFFFF; border: 1px solid #E2E8F0; padding: 1.1rem; border-radius: 8px;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 1rem; margin-bottom: 2rem;">
+          <div style="background: #FFFFFF; border: 1px solid var(--border-subtle); padding: 1.1rem; border-radius: 8px;">
             <div style="font-weight: 700; color: #17251F; font-size: 0.95rem; margin-bottom: 0.25rem;">Form AOC-4 (Financials)</div>
-            <div style="font-size: 0.8rem; color: var(--text-secondary);">Balance Sheet, P&amp;L, Auditor Report &amp; Director Report formatting.</div>
+            <div class="ccs-text-muted-sm">Balance Sheet, P&amp;L, Auditor Report &amp; Director Report formatting.</div>
           </div>
-          <div style="background: #FFFFFF; border: 1px solid #E2E8F0; padding: 1.1rem; border-radius: 8px;">
+          <div style="background: #FFFFFF; border: 1px solid var(--border-subtle); padding: 1.1rem; border-radius: 8px;">
             <div style="font-weight: 700; color: #17251F; font-size: 0.95rem; margin-bottom: 0.25rem;">Form MGT-7 (Annual Return)</div>
-            <div style="font-size: 0.8rem; color: var(--text-secondary);">Shareholding register, DIN verification, and board meeting minutes.</div>
+            <div class="ccs-text-muted-sm">Shareholding register, DIN verification, and board meeting minutes.</div>
           </div>
-          <div style="background: #FFFFFF; border: 1px solid #E2E8F0; padding: 1.1rem; border-radius: 8px;">
+          <div style="background: #FFFFFF; border: 1px solid var(--border-subtle); padding: 1.1rem; border-radius: 8px;">
             <div style="font-weight: 700; color: #17251F; font-size: 0.95rem; margin-bottom: 0.25rem;">DIR-3 KYC Directors</div>
-            <div style="font-size: 0.8rem; color: var(--text-secondary);">Annual mobile/email OTP authentication preventing DIN deactivation.</div>
+            <div class="ccs-text-muted-sm">Annual mobile/email OTP authentication preventing DIN deactivation.</div>
           </div>
-          <div style="background: #FFFFFF; border: 1px solid #E2E8F0; padding: 1.1rem; border-radius: 8px;">
+          <div style="background: #FFFFFF; border: 1px solid var(--border-subtle); padding: 1.1rem; border-radius: 8px;">
             <div style="font-weight: 700; color: #17251F; font-size: 0.95rem; margin-bottom: 0.25rem;">Rule 9B Demat Audit</div>
-            <div style="font-size: 0.8rem; color: var(--text-secondary);">Mandatory private company share dematerialisation compliance advisory.</div>
+            <div class="ccs-text-muted-sm">Mandatory private company share dematerialisation compliance advisory.</div>
           </div>
         </div>
       </div>
@@ -752,33 +753,33 @@
         <form class="if-lead-form" data-service-id="V02-SVC-017" data-vertical-id="V02" style="display: flex; flex-direction: column; gap: 1.1rem;">
           <div>
             <label>Corporate Entity / Business Name</label>
-            <input aria-label="Company or Entity Name" type="text" name="company_name" required placeholder="e.g. CraftEgon Technologies Pvt Ltd" style="width: 100%; padding: 0.75rem; border: 1px solid #CBD5E1; border-radius: 6px;">
+            <input class="ccs-input" aria-label="Company or Entity Name" type="text" name="company_name" required placeholder="e.g. CraftEgon Technologies Pvt Ltd">
           </div>
 
           <div>
             <label>Corporate Identification Number (CIN)</label>
-            <input aria-label="Corporate Identification Number (CIN)" type="text" name="cin" required placeholder="U72900KL2025PTC..." style="width: 100%; padding: 0.75rem; border: 1px solid #CBD5E1; border-radius: 6px;">
+            <input class="ccs-input" aria-label="Corporate Identification Number (CIN)" type="text" name="cin" required placeholder="U72900KL2025PTC...">
           </div>
 
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem;">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 0.85rem;">
             <div>
               <label>Contact Person / Director</label>
-              <input aria-label="Contact Person Full Name" type="text" name="contact_name" required placeholder="Full Name" style="width: 100%; padding: 0.75rem; border: 1px solid #CBD5E1; border-radius: 6px;">
+              <input class="ccs-input" aria-label="Contact Person Full Name" type="text" name="contact_name" required placeholder="Full Name">
             </div>
             <div>
               <label>Direct Mobile Number</label>
-              <input aria-label="Phone Number" type="tel" name="phone" required placeholder="9876543210" style="width: 100%; padding: 0.75rem; border: 1px solid #CBD5E1; border-radius: 6px;">
+              <input class="ccs-input" aria-label="Phone Number" type="tel" name="phone" required placeholder="9876543210">
             </div>
           </div>
 
           <div>
             <label>Official Corporate Email</label>
-            <input aria-label="Email Address" type="email" name="email" required placeholder="compliance@company.com" style="width: 100%; padding: 0.75rem; border: 1px solid #CBD5E1; border-radius: 6px;">
+            <input class="ccs-input" aria-label="Email Address" type="email" name="email" required placeholder="compliance@company.com">
           </div>
 
           <div>
             <label>Select Retainer Scope Tier</label>
-            <select name="service_tier" style="width: 100%; padding: 0.75rem; border: 1px solid #CBD5E1; border-radius: 6px; background: white;">
+            <select name="service_tier" style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-subtle); border-radius: 6px; background: white;">
               <option value="small-14999">Tier 1: Small Co Annual Retainer (AOC-4 + MGT-7A + KYC): ₹15,000/yr</option>
               <option value="active-24999">Tier 2: Active Enterprise Retainer (MGT-7 + DPT-3 + MSME-1): ₹25,000/yr</option>
               <option value="dual-39999">Tier 3: Dual Corporate &amp; Tax Governance (RoC + ITR-6): ₹40,000/yr</option>
@@ -791,14 +792,14 @@
           </button>
 
           <div style="text-align: center; margin-top: 0.25rem;">
-            <span style="font-size: 0.8rem; color: var(--text-secondary);"> -  OR LOCK IN VIA INSTANT CHECKOUT  - </span>
+            <span class="ccs-text-muted-sm"> -  OR LOCK IN VIA INSTANT CHECKOUT  - </span>
           </div>
 
           <button type="button" class="if-btn-secondary" data-checkout="true" data-checkout-tier="retainer-small" style="width: 100%; padding: 0.75rem; border-color: #176B4A; color: #176B4A; font-weight: 700; background: #FFFFFF; font-size: 0.9rem;">
             <span>Instant Retainer Deposit via UPI (₹15,000) &rarr;</span>
           </button>
         
-        <div class="form-return-action" style="text-align: center; margin-top: 0.85rem;">
+        <div class="form-return-action ccs-center-mt2">
           <a href="/verticals/02-roc-compliance.html" class="if-return-cancel-link">Cancel and return to Corporate Governance & RoC Filings</a>
         </div>
       </form>
@@ -811,15 +812,15 @@
     </div>
   
     <!-- Google & Meta Ads Policy Compliance Strip -->
-    <div class="ppc-policy-strip" style="background: #FFFFFF; border-top: 1px solid #E2E8F0; padding: 1.5rem 1rem; margin-top: 3rem; text-align: center; font-size: 0.78rem; color: var(--text-secondary);">
+    <div class="ppc-policy-strip" style="background: #FFFFFF; border-top: 1px solid var(--border-subtle); padding: 1.5rem 1rem; margin-top: 3rem; text-align: center; font-size: 0.78rem; color: var(--text-secondary);">
       <div style="width: 100%; max-width: 900px; margin: 0 auto; line-height: 1.5; box-sizing: border-box;">
         <div style="font-weight: 700; color: #17251F; margin-bottom: 0.35rem;">CraftEgon Corporate Services (CCS) • Institutional Secretarial &amp; Compliance Partner</div>
         <p style="margin: 0 0 0.5rem 0;">Regulated corporate advisory desk adhering to ICSI &amp; ICAI statutory standards. Official filings executed on Ministry of Corporate Affairs (MCA V3) &amp; IP India portals.</p>
         <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
-          <a href="/legal/privacy.html" style="color: #176B4A; text-decoration: underline;">Privacy Policy (DPDP 2023 Compliant)</a>
-          <a href="/legal/terms.html" style="color: #176B4A; text-decoration: underline;">Terms of Engagement</a>
-          <a href="/legal/refund.html" style="color: #176B4A; text-decoration: underline;">Statutory Fee &amp; Refund Policy</a>
-          <a href="/contact.html" style="color: #176B4A; text-decoration: underline;">Contact Service Desk</a>
+          <a class="ccs-link-underline" href="/legal/privacy.html">Privacy Policy (DPDP 2023 Compliant)</a>
+          <a class="ccs-link-underline" href="/legal/terms.html">Terms of Engagement</a>
+          <a class="ccs-link-underline" href="/legal/refund.html">Statutory Fee &amp; Refund Policy</a>
+          <a class="ccs-link-underline" href="/contact.html">Contact Service Desk</a>
         </div>
       </div>
     </div>
@@ -881,7 +882,7 @@
 
       <!-- Column 2: Industry Solutions -->
       <div class="if-footer-col">
-        <h4 class="if-footer-heading">Industry Solutions</h4>
+        <h2 class="if-footer-heading">Industry Solutions</h2>
         <ul class="if-footer-list">
           <li><a href="/bundles/clinics-diagnostics-kerala.html">Clinics, Diagnostics &amp; Care</a></li>
           <li><a href="/bundles/exim-cold-chain-kerala.html">EXIM, Freight &amp; Logistics</a></li>
@@ -895,7 +896,7 @@
 
       <!-- Column 3: Business Services & Practice Hubs -->
       <div class="if-footer-col">
-        <h4 class="if-footer-heading">Services</h4>
+        <h2 class="if-footer-heading">Services</h2>
         <ul class="if-footer-list">
           <li><a href="/services/roc-annual-compliance.html">Ongoing Compliance Support</a></li>
           <li><a href="/verticals/05-contracts-legal.html">Commercial Contracts &amp; Drafting</a></li>
@@ -909,19 +910,19 @@
 
       <!-- Column 4: Tools, Lookups & Contact -->
       <div class="if-footer-col">
-        <h4 class="if-footer-heading">Diagnostic Tools</h4>
+        <h2 class="if-footer-heading">Diagnostic Tools</h2>
         <ul class="if-footer-list">
           <li><a href="/conversion/calculator.html">RoC, GST &amp; Tax Calculators</a></li>
           <li><a href="/index.html#entity-selector">Entity Selector</a></li>
           <li><a href="/conversion/retainer-desk.html">Retainer Scope Assessment</a></li>
           <li><a href="/conversion/pan-india-federal-desk.html">Pan-India Federal Desk</a></li>
           <li><a href="/conversion/cross-border-retainer.html">Kerala–NRI &amp; FEMA Desk</a></li>
-          <li><a href="/locations/kozhikode-corporate-services.html">Kozhikode Desk</a> &bull; <a href="/locations/malappuram-nri-business-desk.html" style="display:inline;padding:0;">Malappuram NRI Desk</a></li>
+          <li><a href="/locations/kozhikode-corporate-services.html">Kozhikode Desk</a> &bull; <a href="/locations/malappuram-nri-business-desk.html" class="if-inline-link">Malappuram NRI Desk</a></li>
           <li><a href="/search/">Trademark &amp; GSTIN Search</a></li>
           <li><a href="/search/index.html">CIN, LLPIN &amp; Entity Lookup</a></li>
           <li><a href="/knowledge/index.html">Knowledge Resources</a></li>
           <li><a href="/conversion/partner-ecosystems.html">Ecosystem, Marketplace &amp; Resolution Kits</a></li>
-          <li><a href="/about.html">About CCS</a> &bull; <a href="/contact.html" style="display:inline;padding:0;">Contact</a></li>
+          <li><a href="/about.html">About CCS</a> &bull; <a href="/contact.html" class="if-inline-link">Contact</a></li>
         </ul>
       </div>
     </div>
@@ -967,6 +968,7 @@
     <span>Scoped Quote</span>
   </a>
 </nav>
+
 </div>
 
   <!-- Script Architecture -->

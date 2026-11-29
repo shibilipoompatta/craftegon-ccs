@@ -61,16 +61,16 @@
     .form-group select, .form-group input[type="number"], .form-group input[type="text"] { width: 100%; padding: 0.75rem 1rem; border: 1px solid var(--silver-border); border-radius: 8px; background: #FFFFFF; font-family: var(--font-body); font-size: 0.92rem; color: var(--charcoal); transition: border-color 0.2s ease; }
     .form-group select:focus, .form-group input:focus { outline: none; border-color: var(--brand-gold); }
     .range-wrap { display: flex; flex-direction: column; gap: 0.5rem; }
-    .range-slider { width: 100%; height: 6px; background: #E2E8F0; border-radius: 3px; outline: none; -webkit-appearance: none; }
+    .range-slider { width: 100%; height: 6px; background: var(--border-subtle); border-radius: 3px; outline: none; -webkit-appearance: none; }
     .range-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 20px; height: 20px; border-radius: 50%; background: var(--brand-gold); cursor: pointer; box-shadow: 0 2px 6px rgba(197, 155, 39, 0.4); }
-    .readout-pill { font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700; color: var(--charcoal); background: #F1F5F9; padding: 0.2rem 0.6rem; border-radius: 6px; }
+    .readout-pill { font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700; color: var(--charcoal); background: var(--bg-warm); padding: 0.2rem 0.6rem; border-radius: 6px; }
     .ai-optimization-note { background: var(--surface-mint-white); border-left: 3px solid var(--brand-gold); border-radius: 0 8px 8px 0; padding: 1.15rem 1.25rem; margin-top: 1.5rem; font-size: 0.85rem; line-height: 1.55; color: var(--text-main); }
     .ai-optimization-note strong { color: #1A1505; display: block; margin-bottom: 0.35rem; font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.05em; }
     .metric-row { display: flex; justify-content: space-between; align-items: center; padding: 0.65rem 0; border-bottom: 1px solid #ECE6D8; font-size: 0.9rem; }
     .metric-row:last-child { border-bottom: none; }
     .metric-value { font-family: var(--font-mono); font-weight: 700; color: var(--charcoal); }
     .total-banner { background: #FFFFFF; border: 1px solid var(--border-color); border-radius: 8px; padding: 1.25rem; margin: 1.25rem 0; text-align: center; }
-    .total-number { font-family: var(--font-mono); font-size: clamp(1.3rem, 2vw, 1.58rem); font-weight: 800; color: var(--brand-gold); }
+    .total-number { font-family: var(--font-mono); font-size: clamp(1.3rem, 2vw, 1.58rem); font-weight: 700; color: var(--brand-gold); }
     .tracker-row { display: flex; justify-content: space-between; align-items: center; padding: 0.75rem; background: #FFFFFF; border: 1px solid var(--silver-border); border-radius: 8px; margin-bottom: 0.75rem; }
     .tracker-row.overdue { border-color: #EF4444; background: #FEF2F2; }
     .tracker-row.due-soon { border-color: #F59E0B; background: #FFFBEB; }
@@ -78,12 +78,12 @@
     .tracker-info { display: flex; flex-direction: column; gap: 0.25rem; }
     .tracker-label { font-size: 0.75rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
     .tracker-value { font-family: var(--font-mono); font-size: 0.9rem; font-weight: 700; color: var(--charcoal); }
-    .tracker-status { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.25rem 0.65rem; border-radius: 999px; font-size: 0.7rem; font-weight: 700; font-family: var(--font-mono); }
+    .tracker-status { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.25rem 0.65rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700; font-family: var(--font-mono); }
     .status-overdue { background: #FEE2E2; color: #991B1B; }
     .status-due-soon { background: #FEF3C7; color: #92400E; }
     .status-compliant { background: #D1FAE5; color: #065F46; }
-    .status-not-applicable { background: #F1F5F9; color: #475569; }
-    .vendor-chip { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.15rem 0.4rem; background: var(--bg-ivory); border: 1px solid var(--border-color); border-radius: 4px; font-size: 0.7rem; font-family: var(--font-mono); }
+    .status-not-applicable { background: var(--bg-warm); color: var(--ink-muted); }
+    .vendor-chip { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.15rem 0.4rem; background: var(--bg-ivory); border: 1px solid var(--border-color); border-radius: 4px; font-size: 0.75rem; font-family: var(--font-mono); }
     .vendor-chip.msme { background: #FEF3C7; border-color: #F59E0B; color: #92400E; }
     .msme-vendor-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.75rem; margin: 1rem 0; padding: 1rem; background: #FFFFFF; border: 1px solid var(--border-color); border-radius: var(--radius-sm); }
     .msme-vendor-form .form-group { margin: 0; }
@@ -94,10 +94,10 @@
     #gst-2b-reconciliation input, #startup-finance-forecast input { width: 100%; padding: 0.65rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); font: inherit; }
     
     /* Mode Switcher Styles */
-    .calc-mode-switcher { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; background: #EEF2F6; padding: 0.35rem; border-radius: 10px; border: 1px solid #E2E8F0; }
+    .calc-mode-switcher { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; background: #EEF2F6; padding: 0.35rem; border-radius: 10px; border: 1px solid var(--border-subtle); }
     .mode-btn { flex: 1; padding: 0.75rem 1rem; border: 1px solid transparent; border-radius: 8px; font-family: var(--font-body); font-size: 0.92rem; font-weight: 600; cursor: pointer; background: transparent; color: var(--text-secondary); transition: all 0.2s ease; text-align: center; display: flex; align-items: center; justify-content: center; gap: 0.5rem; }
     .mode-btn:hover { color: var(--charcoal); }
-    .mode-btn.active { background: #FFFFFF; color: var(--charcoal); border-color: #CBD5E1; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06); font-weight: 700; }
+    .mode-btn.active { background: #FFFFFF; color: var(--charcoal); border-color: var(--border-subtle); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06); font-weight: 700; }
     
 
     /* Laptop Viewport Height Optimization (1366x768 / 1440x900) */
@@ -120,18 +120,18 @@
         position: absolute;
         top: 0; right: 0; bottom: 2px;
         width: 36px;
-        background: linear-gradient(90deg, transparent, var(--bg-ivory, #F8FAFC));
+        background: linear-gradient(90deg, transparent, var(--bg-ivory, var(--bg-warm)));
         pointer-events: none;
       }
     }
     
     /* Contrast Enhancements for Range Slider Labels */
     .range-wrap div span {
-      color: #334155 !important;
+      color: var(--ink-body) !important;
       font-weight: 500;
     }
     .ai-optimization-note {
-      color: #334155 !important;
+      color: var(--ink-body) !important;
     }
 
     /* Mobile Sticky Dock */
@@ -144,8 +144,8 @@
 
     /* CIN / LLPIN Micro-Decryptor Styles */
     .cin-decryptor-box {
-      background: linear-gradient(135deg, #F8FAFC 0%, #F1F5F9 100%);
-      border: 1.5px solid #CBD5E1;
+      background: linear-gradient(135deg, var(--bg-warm) 0%, var(--bg-warm) 100%);
+      border: 1.5px solid var(--border-subtle);
       border-radius: 10px;
       padding: 1.15rem;
       margin-bottom: 1.5rem;
@@ -198,11 +198,11 @@
       align-items: center;
       margin-bottom: 1.25rem;
       padding-bottom: 0.75rem;
-      border-bottom: 1px solid #E2E8F0;
+      border-bottom: 1px solid var(--border-subtle);
     }
     .memo-paper {
       background: #FFFFFF;
-      color: #0F172A;
+      color: var(--ink-primary);
     }
 
     @media print {
@@ -462,7 +462,7 @@
               <li role="none"><a href="/verticals/10-litigation-dispute.html" class="menu-item-link" role="menuitem"><svg class="menu-arrow-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg> Dispute Avoidance (Non-Litigation)</a></li>
               <li role="none"><a href="/verticals/15-it-digital.html" class="menu-item-link" role="menuitem"><svg class="menu-arrow-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg> IT &amp; Digital Infrastructure</a></li>
             </ul>
-            <div class="dropdown-heading" style="margin-top:0.85rem;">
+            <div class="dropdown-heading ccs-mt-2">
               <span>Registry Lookups</span>
               <span class="heading-tag">Verify</span>
             </div>
@@ -484,7 +484,7 @@
               <li role="none"><a href="/services.html?stage=scale" class="menu-item-link" role="menuitem"><span class="stage-dot stage-dot-governance"></span> Stage 3: Scale &amp; Capital Readiness</a></li>
               <li role="none"><a href="/services.html?stage=protection" class="menu-item-link" role="menuitem"><span class="stage-dot stage-dot-dispute"></span> Stage 4: Protection &amp; Succession</a></li>
             </ul>
-            <div class="megamenu-directory-callout" style="display: flex; flex-direction: column; gap: 0.5rem;">
+            <div class="megamenu-directory-callout ccs-stack-sm">
               <a href="/services.html" class="btn btn-primary megamenu-directory-btn" role="menuitem">
                 <span>Explore All Services (57)</span>
                 <span class="btn-arrow">&rarr;</span>
@@ -759,17 +759,18 @@
       </details>
 
       <div class="if-mobile-drawer-cta">
-        <a href="/conversion/calculator.html#readiness" class="btn btn-primary if-btn-primary" style="width: 100%; justify-content: center;">
+        <a href="/conversion/calculator.html#readiness" class="btn btn-primary if-btn-primary if-btn-block">
           Check Readiness
         </a>
       </div>
     </div>
   </div>
 </header>
+
 </div>
   <header class="calc-hero">
     <div style="width: 100%; max-width: 1200px; margin: 0 auto; box-sizing: border-box;">
-      <nav class="if-breadcrumb" aria-label="Breadcrumb" style="margin-bottom: 1rem;">
+      <nav class="if-breadcrumb ccs-mb-2" aria-label="Breadcrumb">
         <a href="/index.html">Home</a> / <a href="/conversion/index.html">Diagnostic Tools & AI</a> / <span>Statutory Calculator Suite</span>
       </nav>
     <div class="if-contextual-return-bar" id="if-contextual-return-bar">
@@ -781,7 +782,7 @@
     </div>
       <div class="calc-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg> Statutory Intelligence Engine v4.2 • Companies Act 2013, GST Act 2017, Income Tax Act 1961, MSMED Act 2006</div>
       <h1 style="font-family: var(--font-heading); font-size: var(--type-display); font-weight: 700; line-height: 1.2; margin: 0.5rem 0 0.85rem; color: var(--charcoal);">Executive Financial & Statutory Calculator Suite</h1>
-      <p style="width: 100%; font-size: 1.05rem; color: #475569; max-width: 820px; line-height: 1.6; margin: 0; box-sizing: border-box;">Interactive estimates for company formation outlays, RoC statutory fee exposure, manually compared GSTR-2B values, tax scenarios, MSME payment dates, startup EMI, cap-table dilution, and treasury forecasts.</p>
+      <p style="width: 100%; font-size: 1.05rem; color: var(--ink-muted); max-width: 820px; line-height: 1.6; margin: 0; box-sizing: border-box;">Interactive estimates for company formation outlays, RoC statutory fee exposure, manually compared GSTR-2B values, tax scenarios, MSME payment dates, startup EMI, cap-table dilution, and treasury forecasts.</p>
     </div>
   </header>
   <main id="main-content" class="calc-container">
@@ -802,10 +803,10 @@
       <!-- Mode Switcher -->
       <div class="calc-mode-switcher" role="radiogroup" aria-label="Calculator Mode">
         <button type="button" class="mode-btn active" id="btn-mode-formation" data-calc-mode="formation" role="radio" aria-checked="true">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align: -2px; margin-right: 4px;"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"/><line x1="9" y1="22" x2="9" y2="22.01"/><line x1="15" y1="22" x2="15" y2="22.01"/><line x1="9" y1="18" x2="9" y2="18.01"/><line x1="15" y1="18" x2="15" y2="18.01"/><line x1="9" y1="14" x2="9" y2="14.01"/><line x1="15" y1="14" x2="15" y2="14.01"/><line x1="9" y1="10" x2="9" y2="10.01"/><line x1="15" y1="10" x2="15" y2="10.01"/><line x1="9" y1="6" x2="9" y2="6.01"/><line x1="15" y1="6" x2="15" y2="6.01"/></svg>New Entity Formation Outlay
+          <svg class="ccs-icon-inline-md" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"/><line x1="9" y1="22" x2="9" y2="22.01"/><line x1="15" y1="22" x2="15" y2="22.01"/><line x1="9" y1="18" x2="9" y2="18.01"/><line x1="15" y1="18" x2="15" y2="18.01"/><line x1="9" y1="14" x2="9" y2="14.01"/><line x1="15" y1="14" x2="15" y2="14.01"/><line x1="9" y1="10" x2="9" y2="10.01"/><line x1="15" y1="10" x2="15" y2="10.01"/><line x1="9" y1="6" x2="9" y2="6.01"/><line x1="15" y1="6" x2="15" y2="6.01"/></svg>New Entity Formation Outlay
         </button>
         <button type="button" class="mode-btn" id="btn-mode-annual" data-calc-mode="annual" role="radio" aria-checked="false">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align: -2px; margin-right: 4px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>RoC Annual Compliance &amp; Late Fees
+          <svg class="ccs-icon-inline-md" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>RoC Annual Compliance &amp; Late Fees
         </button>
       </div>
 
@@ -813,7 +814,7 @@
         <div class="calc-card">
           <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1.5rem; border-bottom: 1px solid var(--silver-border); padding-bottom: 1rem;">
             <div>
-              <h2 id="tab1-card-title" style="font-family: var(--font-heading); font-size: 1.35rem; margin: 0 0 0.25rem;">New Entity Formation & Statutory Outlay Breakdown</h2>
+              <h2 id="tab1-card-title" style="font-family: var(--font-heading); font-size: var(--type-h2); margin: 0 0 0.25rem;">New Entity Formation & Statutory Outlay Breakdown</h2>
               <p id="tab1-card-subtitle" style="font-size: 0.85rem; color: var(--text-secondary); margin: 0;">Official MCA V3 SPICe+ & FiLLiP statutory schedules with transparent state stamp duties and zero hidden costs.</p>
             </div>
             <span id="tab1-card-badge" class="readout-pill" style="color: #065F46; background: #D1FAE5;">MCA V3 Rule 38: ₹0 Filing Fee</span>
@@ -827,12 +828,12 @@
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--brand-gold)" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
                   <span>Corporate CIN / LLPIN Micro-Decryptor</span>
                 </label>
-                <span class="readout-pill" style="font-size: 0.7rem; color: #047857; background: #ECFDF5; border: 1px solid #A7F3D0;">Instant RoC Auto-Sync</span>
+                <span class="readout-pill" style="font-size: 0.75rem; color: #047857; background: #ECFDF5; border: 1px solid #A7F3D0;">Instant RoC Auto-Sync</span>
               </div>
-              <p style="font-size: 0.78rem; color: #64748B; margin: 0 0 0.65rem; line-height: 1.45;">Enter an Indian 21-digit CIN (e.g. <code>U72900KL2026PTC012345</code>) or LLPIN to instantly decode industry code, jurisdiction RoC, year, and auto-select your statutory schedule.</p>
+              <p style="font-size: 0.78rem; color: var(--ink-muted); margin: 0 0 0.65rem; line-height: 1.45;">Enter an Indian 21-digit CIN (e.g. <code>U72900KL2026PTC012345</code>) or LLPIN to instantly decode industry code, jurisdiction RoC, year, and auto-select your statutory schedule.</p>
               <div style="position: relative;">
                 <input type="text" id="cin-quick-input" placeholder="e.g. U72900KL2026PTC012345 or AAA-1234" maxlength="21" autocomplete="off" spellcheck="false"
-                  style="width: 100%; box-sizing: border-box; padding: 0.75rem 1rem; border: 1.5px solid #94A3B8; border-radius: 8px; font-family: var(--font-mono); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; background: #FFFFFF; color: #0F172A;" data-cin-input>
+                  style="width: 100%; box-sizing: border-box; padding: 0.75rem 1rem; border: 1.5px solid #94A3B8; border-radius: 8px; font-family: var(--font-mono); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; background: #FFFFFF; color: var(--ink-primary);" data-cin-input>
               </div>
               <div id="cin-decrypt-status" style="display: none; margin-top: 0.65rem; padding: 0.65rem 0.85rem; border-radius: 6px; font-size: 0.82rem; line-height: 1.5;"></div>
             </div>
@@ -841,7 +842,7 @@
             <div class="form-group" id="group-entity-type">
               <label for="entity-type">
                 <span>Select Legal Entity Classification</span>
-                <span style="font-size: 0.75rem; color: var(--text-secondary);" id="entity-mca-label">MCA V3 Structure</span>
+                <span class="ccs-text-muted-sm" id="entity-mca-label">MCA V3 Structure</span>
               </label>
               <select id="entity-type" name="entity_type">
                 <option value="pvt-ltd" selected>Private Limited Company (SPICe+)</option>
@@ -856,7 +857,7 @@
             <div class="form-group" id="group-service-type" style="display: none;">
               <label for="service-type">
                 <span>Core Statutory Service / Annual Return Scope</span>
-                <span style="font-size: 0.75rem; color: var(--text-secondary);">Secretarial Retainer</span>
+                <span class="ccs-text-muted-sm">Secretarial Retainer</span>
               </label>
               <select id="service-type" name="service_type">
                 <option value="roc-retainer" selected>RoC Annual Compliance Retainer (Standard Full-Scope)</option>
@@ -871,7 +872,7 @@
             <div class="form-group" id="group-capital-tier">
               <label for="capital-tier">
                 <span id="capital-tier-label">Authorized Nominal Capital Tier</span>
-                <span style="font-size: 0.75rem; color: var(--text-secondary);">RoC Slab Schedule</span>
+                <span class="ccs-text-muted-sm">RoC Slab Schedule</span>
               </label>
               <select id="capital-tier" name="capital_tier">
                 <option value="tier-1" selected>Standard Tier: Up to ₹1 Lakh Capital (₹0 MCA Fee)</option>
@@ -885,7 +886,7 @@
             <div class="form-group" id="group-formation-state">
               <label for="formation-state">
                 <span>State of Registered Office</span>
-                <span style="font-size: 0.75rem; color: var(--text-secondary);">State Stamp Duty</span>
+                <span class="ccs-text-muted-sm">State Stamp Duty</span>
               </label>
               <select id="formation-state" name="formation_state">
                 <option value="delhi">National Capital Territory of Delhi (₹1,000 Stamp)</option>
@@ -899,41 +900,41 @@
             </div>
 
             <!-- Mandatory Statutory Inclusions Info Box (Formation Mode Only) -->
-            <div id="group-formation-inclusions" style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; padding: 1.15rem; margin-bottom: 1.5rem;">
-              <div style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; color: #334155; margin-bottom: 0.5rem; letter-spacing: 0.05em; display: flex; align-items: center; gap: 0.4rem;">
+            <div id="group-formation-inclusions" style="background: var(--bg-warm); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 1.15rem; margin-bottom: 1.5rem;">
+              <div style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; color: var(--ink-body); margin-bottom: 0.5rem; letter-spacing: 0.05em; display: flex; align-items: center; gap: 0.4rem;">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
                 Statutory Inclusions in Base Outlay
               </div>
-              <ul style="margin: 0; padding-left: 1.25rem; font-size: 0.82rem; color: #475569; line-height: 1.65;" id="formation-inclusions-list">
+              <ul style="margin: 0; padding-left: 1.25rem; font-size: 0.82rem; color: var(--ink-muted); line-height: 1.65;" id="formation-inclusions-list">
                 <li>2x Director Identification Numbers (DIN via SPICe+ Part B): Included</li>
                 <li>Name Reservation Clearance &amp; RUN Protocol Support</li>
                 <li>Drafting of Custom Memorandum & Articles of Association (MoA & AoA)</li>
                 <li>AGILE-PRO-S Allotments: PAN, TAN, Bank Account & EPFO/ESIC</li>
                 <li>Supervised & Certified by Practicing CS / CA</li>
               </ul>
-              <div style="margin-top: 0.75rem; padding-top: 0.65rem; border-top: 1px dashed #CBD5E1; display: flex; align-items: center; gap: 0.5rem; font-size: 0.78rem; color: #475569;">
-                <span style="background: #FEF3C7; color: #92400E; font-weight: 700; font-size: 0.68rem; padding: 2px 6px; border-radius: 4px; text-transform: uppercase;">Extra Add-on</span>
+              <div style="margin-top: 0.75rem; padding-top: 0.65rem; border-top: 1px dashed var(--border-subtle); display: flex; align-items: center; gap: 0.5rem; font-size: 0.78rem; color: var(--ink-muted);">
+                <span style="background: #FEF3C7; color: #92400E; font-weight: 700; font-size: 0.75rem; padding: 2px 6px; border-radius: 4px; text-transform: uppercase;">Extra Add-on</span>
                 <span><strong>Class-3 DSC Token:</strong> Not included in the package. If you already have a valid DSC, you can use it at no extra cost. If not, you must pay extra to obtain a new DSC.</span>
               </div>
             </div>
 
             <!-- Formation Addons (Formation Mode Only) -->
             <div class="form-group" id="group-formation-addons">
-              <label style="margin-bottom: 0.5rem;">
+              <label class="ccs-mb-1">
                 <span>Optional Startup Enablement Add-ons</span>
-                <span style="font-size: 0.75rem; color: var(--text-secondary);">All-in-One Launch</span>
+                <span class="ccs-text-muted-sm">All-in-One Launch</span>
               </label>
-              <div style="display: flex; flex-direction: column; gap: 0.5rem;">
-                <label style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.82rem; font-weight: 500; cursor: pointer;">
+              <div class="ccs-stack-sm">
+                <label class="ccs-check-inline">
                   <input aria-label="GST Registration Expedited Filing (+₹1,000)" type="checkbox" id="f-addon-gst" value="1000"> GST Registration Expedited Filing (+₹1,000)
                 </label>
-                <label style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.82rem; font-weight: 500; cursor: pointer;">
+                <label class="ccs-check-inline">
                   <input aria-label="Startup India DPIIT Recognition & Tax Exemption Kit (+₹2,500)" type="checkbox" id="f-addon-dpiit" value="2500"> Startup India DPIIT Recognition & Tax Exemption Kit (+₹2,500)
                 </label>
-                <label style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.82rem; font-weight: 500; cursor: pointer;">
+                <label class="ccs-check-inline">
                   <input aria-label="Trademark TM-A 1-Class Clearance & Filing (+₹5,000)" type="checkbox" id="f-addon-tm" value="5000"> Trademark TM-A 1-Class Clearance & Filing (+₹5,000)
                 </label>
-                <label style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.82rem; font-weight: 500; cursor: pointer;">
+                <label class="ccs-check-inline">
                   <input aria-label="Corporate Banking Board Resolution & Share Certificates Kit (+₹1,500)" type="checkbox" id="f-addon-governance" value="1500"> Corporate Banking Board Resolution & Share Certificates Kit (+₹1,500)
                 </label>
               </div>
@@ -947,34 +948,34 @@
               </label>
               <div class="range-wrap">
                 <input type="range" class="range-slider" id="roc-delay-days" min="0" max="365" value="45" step="5" data-delay-slider>
-                <div style="display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--text-light); font-family: var(--font-mono);">
+                <div style="display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--text-light); font-family: var(--font-mono);">
                   <span>0 Days (On-Time)</span><span>60 Days</span><span>180 Days</span><span>365 Days</span>
                 </div>
               </div>
                 <!-- Cost of Delay Escalation Matrix -->
                 <div id="cost-of-delay-cards" style="margin-top: 1.25rem;">
-                  <div style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #475569; margin-bottom: 0.65rem; display: flex; align-items: center; gap: 0.4rem;">
+                  <div style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-muted); margin-bottom: 0.65rem; display: flex; align-items: center; gap: 0.4rem;">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                     <span>Dynamic Cost of Delay Escalation Matrix</span>
                   </div>
                   <div id="delay-scenarios-grid">
-                    <div style="background: #F8FAFC; border: 1.5px solid #CBD5E1; border-radius: 8px; padding: 0.85rem; text-align: center;">
-                      <div style="font-size: 0.7rem; font-weight: 700; color: #475569; text-transform: uppercase;">Current Exposure</div>
-                      <div id="delay-card-current-days" style="font-size: 0.82rem; color: #64748B; margin: 0.2rem 0; font-weight: 600;">45 Days Overdue</div>
-                      <div id="delay-card-current-cost" style="font-family: var(--font-mono); font-size: 1.15rem; font-weight: 800; color: #0F172A;">₹4,500</div>
-                      <div id="delay-card-current-tag" style="margin-top: 0.35rem; font-size: 0.68rem; font-weight: 600; color: #D97706; background: #FEF3C7; padding: 0.15rem 0.4rem; border-radius: 4px; display: inline-block;">Sec 403 Default</div>
+                    <div style="background: var(--bg-warm); border: 1.5px solid var(--border-subtle); border-radius: 8px; padding: 0.85rem; text-align: center;">
+                      <div style="font-size: 0.75rem; font-weight: 700; color: var(--ink-muted); text-transform: uppercase;">Current Exposure</div>
+                      <div id="delay-card-current-days" style="font-size: 0.82rem; color: var(--ink-muted); margin: 0.2rem 0; font-weight: 600;">45 Days Overdue</div>
+                      <div id="delay-card-current-cost" style="font-family: var(--font-mono); font-size: 1.15rem; font-weight: 700; color: var(--ink-primary);">₹4,500</div>
+                      <div id="delay-card-current-tag" style="margin-top: 0.35rem; font-size: 0.75rem; font-weight: 600; color: #D97706; background: #FEF3C7; padding: 0.15rem 0.4rem; border-radius: 4px; display: inline-block;">Sec 403 Default</div>
                     </div>
                     <div style="background: #FFFBEB; border: 1.5px solid #FCD34D; border-radius: 8px; padding: 0.85rem; text-align: center;">
-                      <div style="font-size: 0.7rem; font-weight: 700; color: #92400E; text-transform: uppercase;">+30 Days Delay</div>
+                      <div style="font-size: 0.75rem; font-weight: 700; color: #92400E; text-transform: uppercase;">+30 Days Delay</div>
                       <div id="delay-card-30-days" style="font-size: 0.82rem; color: #B45309; margin: 0.2rem 0; font-weight: 600;">75 Days Overdue</div>
-                      <div id="delay-card-30-cost" style="font-family: var(--font-mono); font-size: 1.15rem; font-weight: 800; color: #B45309;">₹7,500</div>
-                      <div id="delay-card-30-tag" style="margin-top: 0.35rem; font-size: 0.68rem; font-weight: 600; color: #B45309; background: #FDE68A; padding: 0.15rem 0.4rem; border-radius: 4px; display: inline-block;">Notice Warning</div>
+                      <div id="delay-card-30-cost" style="font-family: var(--font-mono); font-size: 1.15rem; font-weight: 700; color: #B45309;">₹7,500</div>
+                      <div id="delay-card-30-tag" style="margin-top: 0.35rem; font-size: 0.75rem; font-weight: 600; color: #B45309; background: #FDE68A; padding: 0.15rem 0.4rem; border-radius: 4px; display: inline-block;">Notice Warning</div>
                     </div>
                     <div style="background: #FEF2F2; border: 1.5px solid #FCA5A5; border-radius: 8px; padding: 0.85rem; text-align: center;">
-                      <div style="font-size: 0.7rem; font-weight: 700; color: #991B1B; text-transform: uppercase;">+90 Days Delay</div>
+                      <div style="font-size: 0.75rem; font-weight: 700; color: #991B1B; text-transform: uppercase;">+90 Days Delay</div>
                       <div id="delay-card-90-days" style="font-size: 0.82rem; color: #DC2626; margin: 0.2rem 0; font-weight: 600;">135 Days Overdue</div>
-                      <div id="delay-card-90-cost" style="font-family: var(--font-mono); font-size: 1.15rem; font-weight: 800; color: #DC2626;">₹13,500</div>
-                      <div id="delay-card-90-tag" style="margin-top: 0.35rem; font-size: 0.68rem; font-weight: 600; color: #991B1B; background: #FEE2E2; padding: 0.15rem 0.4rem; border-radius: 4px; display: inline-block;">Sec 454 Adjudication</div>
+                      <div id="delay-card-90-cost" style="font-family: var(--font-mono); font-size: 1.15rem; font-weight: 700; color: #DC2626;">₹13,500</div>
+                      <div id="delay-card-90-tag" style="margin-top: 0.35rem; font-size: 0.75rem; font-weight: 600; color: #991B1B; background: #FEE2E2; padding: 0.15rem 0.4rem; border-radius: 4px; display: inline-block;">Sec 454 Adjudication</div>
                     </div>
                   </div>
                 </div>
@@ -982,15 +983,15 @@
 
             <!-- Defaulting Forms Checkboxes (Annual Compliance Mode Only) -->
             <div class="form-group" id="group-defaulting-forms" style="display: none;">
-              <label style="margin-bottom: 0.75rem;">
+              <label class="ccs-mb-15">
                 <span>Overdue company annual filings covered by this Section 403 estimate</span>
-                <span style="font-size: 0.75rem; color: var(--text-secondary);">Multiple Selection</span>
+                <span class="ccs-text-muted-sm">Multiple Selection</span>
               </label>
-              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem;">
-                <label style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.82rem; font-weight: 500; cursor: pointer;">
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 0.65rem;">
+                <label class="ccs-check-inline">
                   <input aria-label="Form AOC-4 Financial Statements Filing" type="checkbox" id="form-aoc4" checked> Form AOC-4 (Financials)
                 </label>
-                <label style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.82rem; font-weight: 500; cursor: pointer;">
+                <label class="ccs-check-inline">
                   <input aria-label="Form MGT-7 Annual Return Filing" type="checkbox" id="form-mgt7" checked> Form MGT-7 (Annual Return)
                 </label>
 
@@ -1000,8 +1001,8 @@
 
             <!-- CCFS Historical Relief (Annual Mode Only) -->
             <div class="form-group" id="group-ccfs" style="display: none; margin-bottom: 0;">
-              <label style="margin-bottom: 0.5rem;"><span>CCFS-2026 historical relief</span></label>
-              <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+              <label class="ccs-mb-1"><span>CCFS-2026 historical relief</span></label>
+              <div class="ccs-stack-sm">
                 <label style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.82rem; font-weight: 500;">
                   <input aria-label="Company Compliance Fast-Track Scheme Relief Mode" type="checkbox" id="ccfs-mode" disabled> Closed 15 September 2026; no relief applied
                 </label>
@@ -1010,21 +1011,21 @@
 
             <!-- Annual Retainer Add-ons (Annual Mode Only) -->
             <div class="form-group" id="group-annual-addons" style="display: none; margin-bottom: 0;">
-              <label style="margin-bottom: 0.5rem;"><span>Optional Governance Add-ons</span></label>
-              <div style="display: flex; flex-direction: column; gap: 0.5rem;">
-                <label style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.82rem; font-weight: 500; cursor: pointer;">
+              <label class="ccs-mb-1"><span>Optional Governance Add-ons</span></label>
+              <div class="ccs-stack-sm">
+                <label class="ccs-check-inline">
                   <input aria-label="MSME Udyam Registration (+₹1,000)" type="checkbox" id="addon-msme" value="1000"> MSME Form MSME-1 Bi-Annual Return (+₹1,000)
                 </label>
-                <label style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.82rem; font-weight: 500; cursor: pointer;">
+                <label class="ccs-check-inline">
                   <input aria-label="Founder Shareholder Agreement Drafting (+₹5,000)" type="checkbox" id="addon-sha" value="5000"> Board Minutes & Statutory Register Reconstruction (+₹5,000)
                 </label>
-                <label style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.82rem; font-weight: 500; cursor: pointer;">
+                <label class="ccs-check-inline">
                   <input aria-label="Corporate Bank Account Board Resolution Kit" type="checkbox" id="addon-current-ac" value="1500"> Corporate Bank Resolution Documentation Kit
                 </label>
               </div>
             </div>
           
-        <div class="form-return-action" style="text-align: center; margin-top: 0.85rem;">
+        <div class="form-return-action ccs-center-mt2">
           <a href="/services.html" class="if-return-cancel-link">Cancel and return to Services Directory</a>
         </div>
       </form>
@@ -1032,27 +1033,27 @@
 
         <!-- Diagnostic Summary Card -->
         <div class="calc-summary-card" id="calc-summary-anchor">
-          <span class="readout-pill" id="summary-badge" style="font-size: 0.72rem; color: #065F46; background: #D1FAE5;">Formation Ledger</span>
+          <span class="readout-pill" id="summary-badge" style="font-size: 0.75rem; color: #065F46; background: #D1FAE5;">Formation Ledger</span>
           <h3 id="summary-title" style="font-family: var(--font-heading); font-size: 1.15rem; margin: 0.5rem 0 1rem; color: var(--charcoal);">All-Inclusive Statutory Outlay</h3>
           
           <div class="metric-row">
-            <span style="color: var(--text-secondary);" id="prof-fee-label">Professional Retainer:</span>
+            <span class="ccs-text-muted" id="prof-fee-label">Professional Retainer:</span>
             <span class="metric-value" id="prof-fee">₹7,500</span>
           </div>
           <div class="metric-row">
-            <span style="color: var(--text-secondary);" id="govt-fee-label">MCA Filing Fee:</span>
+            <span class="ccs-text-muted" id="govt-fee-label">MCA Filing Fee:</span>
             <span class="metric-value" id="govt-fee">₹0 (MCA Exempt)</span>
           </div>
           <div class="metric-row" id="stamp-fee-row">
-            <span style="color: var(--text-secondary);">State Stamp Duty (MoA/AoA):</span>
+            <span class="ccs-text-muted">State Stamp Duty (MoA/AoA):</span>
             <span class="metric-value" id="stamp-fee">₹1,000</span>
           </div>
           <div class="metric-row" id="dsc-din-row">
-            <span style="color: var(--text-secondary);">Director Identification (DIN):</span>
+            <span class="ccs-text-muted">Director Identification (DIN):</span>
             <span class="metric-value" style="color: #059669;">Included (Up to 2)</span>
           </div>
           <div class="metric-row" id="dsc-separate-row">
-            <span style="color: var(--text-secondary);">Class-3 DSC Token:</span>
+            <span class="ccs-text-muted">Class-3 DSC Token:</span>
             <span class="metric-value" style="color: #B45309; font-weight: 600;">Extra at actuals (or bring existing)</span>
           </div>
           <div class="metric-row" id="late-fee-row" style="display: none; background: #FFF1F2; margin: 0 -0.5rem; padding: 0.65rem 0.5rem; border-radius: 6px;">
@@ -1060,18 +1061,18 @@
             <span class="metric-value" id="roc-late-fee" style="color: #DC2626;">₹0</span>
           </div>
           <div class="metric-row" id="ccfs-fee-row" style="display: none;">
-            <span style="color: var(--text-secondary);">CCFS-2026 Adjusted Fee:</span>
-            <span class="metric-value" id="ccfs-fee" style="color: var(--text-secondary);">Closed 15 Sep 2026</span>
+            <span class="ccs-text-muted">CCFS-2026 Adjusted Fee:</span>
+            <span class="metric-value ccs-text-muted" id="ccfs-fee">Closed 15 Sep 2026</span>
           </div>
           <div class="metric-row">
-            <span style="color: var(--text-secondary);" id="addon-fee-label">Selected Add-ons:</span>
+            <span class="ccs-text-muted" id="addon-fee-label">Selected Add-ons:</span>
             <span class="metric-value" id="addon-fee">₹0</span>
           </div>
 
           <div class="total-banner">
             <div style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-secondary); margin-bottom: 0.25rem;" id="total-banner-label">Total Estimated Statutory Outlay</div>
             <div class="total-number" id="total-fee">₹8,500</div>
-            <div style="font-size: 0.72rem; color: var(--text-secondary); margin-top: 0.25rem;" id="turnaround-label">Turnaround SLA: 3-5 Working Days</div>
+            <div style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 0.25rem;" id="turnaround-label">Turnaround SLA: 3-5 Working Days</div>
           </div>
 
           <a id="tab1-primary-cta" href="/conversion/ppc-company-registration.html" class="if-btn-primary" style="text-align: center; display: block; width: 100%; box-sizing: border-box; text-decoration: none; padding: 0.85rem; font-weight: 700;">Proceed to Incorporation Desk &rarr;</a>
@@ -1080,7 +1081,7 @@
             <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
             <span>WhatsApp Incorporation Specialist</span>
           </a>
-          <button type="button" id="btn-export-statutory-memo" style="width: 100%; box-sizing: border-box; margin-top: 0.75rem; padding: 0.75rem; border: 1.5px solid #CBD5E1; background: #FFFFFF; color: var(--navy-900); font-family: var(--font-body); font-weight: 600; font-size: 0.88rem; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.45rem; transition: all 0.2s ease;">
+          <button type="button" id="btn-export-statutory-memo" style="width: 100%; box-sizing: border-box; margin-top: 0.75rem; padding: 0.75rem; border: 1.5px solid var(--border-subtle); background: #FFFFFF; color: var(--navy-900); font-family: var(--font-body); font-weight: 600; font-size: 0.88rem; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.45rem; transition: all 0.2s ease;">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
             <span>Export Statutory Briefing Memo (PDF)</span>
           </button>
@@ -1099,7 +1100,7 @@
         <div class="calc-card">
           <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1.5rem; border-bottom: 1px solid var(--silver-border); padding-bottom: 1rem;">
             <div>
-              <h2 style="font-family: var(--font-heading); font-size: 1.35rem; margin: 0 0 0.25rem;">GST Rate & Input Tax Credit (ITC) Estimate</h2>
+              <h2 style="font-family: var(--font-heading); font-size: var(--type-h2); margin: 0 0 0.25rem;">GST Rate & Input Tax Credit (ITC) Estimate</h2>
               <p style="font-size: 0.85rem; color: var(--text-secondary); margin: 0;">Enter applicable rates and figures. This calculator models gross outward liabilities and eligible input tax set-offs under Section 16/17.</p>
             </div>
             <span class="readout-pill" style="color: #065F46; background: #D1FAE5;">Sec 16/17 Ready</span>
@@ -1111,7 +1112,7 @@
             </label>
             <div class="range-wrap">
               <input type="range" class="range-slider" id="gst-turnover" min="100000" max="20000000" value="2500000" step="100000">
-              <div style="display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--text-light); font-family: var(--font-mono);">
+              <div style="display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--text-light); font-family: var(--font-mono);">
                 <span>₹1 Lakh</span><span>₹50 Lakhs</span><span>₹1 Crore</span><span>₹2 Crores</span>
               </div>
             </div>
@@ -1119,7 +1120,7 @@
           <div class="form-group">
             <label for="gst-slab">
               <span>Primary HSN / SAC Goods & Services Tax Slab</span>
-              <span style="font-size: 0.75rem; color: var(--text-secondary);">HSN Schedule</span>
+              <span class="ccs-text-muted-sm">HSN Schedule</span>
             </label>
             <select id="gst-slab">
               <option value="0.18" selected>18% Standard (SAC 9983 Tech, Consulting, Legal, SaaS)</option>
@@ -1135,7 +1136,7 @@
             </label>
             <div class="range-wrap">
               <input type="range" class="range-slider" id="gst-procurement" min="50000" max="15000000" value="1500000" step="50000">
-              <div style="display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--text-light); font-family: var(--font-mono);">
+              <div style="display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--text-light); font-family: var(--font-mono);">
                 <span>₹50,000</span><span>₹25 Lakhs</span><span>₹75 Lakhs</span><span>₹1.5 Crores</span>
               </div>
             </div>
@@ -1152,10 +1153,10 @@
           </div>
         </div>
         <div class="calc-summary-card">
-          <span class="readout-pill" style="font-size: 0.72rem; color: #475569; background: #E2E8F0;">Illustrative Tax Estimate</span>
+          <span class="readout-pill" style="font-size: 0.75rem; color: var(--ink-muted); background: var(--border-subtle);">Illustrative Tax Estimate</span>
           <h3 style="font-family: var(--font-heading); font-size: 1.15rem; margin: 0.5rem 0 1rem; color: var(--charcoal);">Monthly Net GST Position</h3>
-          <div class="metric-row"><span style="color: var(--text-secondary);">Gross Output Tax Liability:</span><span class="metric-value" id="gst-output-tax">₹4,50,000</span></div>
-          <div class="metric-row"><span style="color: var(--text-secondary);">Total Inward ITC Generated:</span><span class="metric-value" id="gst-total-itc">₹2,70,000</span></div>
+          <div class="metric-row"><span class="ccs-text-muted">Gross Output Tax Liability:</span><span class="metric-value" id="gst-output-tax">₹4,50,000</span></div>
+          <div class="metric-row"><span class="ccs-text-muted">Total Inward ITC Generated:</span><span class="metric-value" id="gst-total-itc">₹2,70,000</span></div>
           <div class="metric-row"><span style="color: #991B1B;">Less Sec 17(5) Blocked ITC:</span><span class="metric-value" id="gst-blocked-tax" style="color: #DC2626;">-₹27,000</span></div>
           <div class="metric-row" style="background: #F0FDF4; margin: 0 -0.5rem; padding: 0.65rem 0.5rem; border-radius: 6px;"><span style="color: #166534; font-weight: 600;">Eligible ITC Set-off:</span><span class="metric-value" id="gst-eligible-itc" style="color: #15803D;">₹2,43,000</span></div>
           <div class="total-banner"><div style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-secondary); margin-bottom: 0.25rem;">Indicative Net Tax Payable</div><div class="total-number" id="gst-net-payable">₹2,07,000</div></div>
@@ -1173,7 +1174,7 @@
         <div class="calc-card">
           <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1.5rem; border-bottom: 1px solid var(--silver-border); padding-bottom: 1rem;">
             <div>
-              <h2 style="font-family: var(--font-heading); font-size: 1.35rem; margin: 0 0 0.25rem;">Income Tax Regime & MSME 43B(h) Payment Tracker</h2>
+              <h2 style="font-family: var(--font-heading); font-size: var(--type-h2); margin: 0 0 0.25rem;">Income Tax Regime & MSME 43B(h) Payment Tracker</h2>
               <p style="font-size: 0.85rem; color: var(--text-secondary); margin: 0;">Benchmarked across Section 115BAC (New Regime with Marginal Relief), Old Regime, and Section 43B(h) 45-day vendor payment rules.</p>
             </div>
             <span class="readout-pill" style="color: #1E40AF; background: #DBEAFE;">Sec 115BAC + 43B(h)</span>
@@ -1185,7 +1186,7 @@
             </label>
             <div class="range-wrap">
               <input type="range" class="range-slider" id="tax-gross-income" min="500000" max="10000000" value="3000000" step="100000">
-              <div style="display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--text-light); font-family: var(--font-mono);">
+              <div style="display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--text-light); font-family: var(--font-mono);">
                 <span>₹5 Lakhs</span><span>₹25 Lakhs</span><span>₹50 Lakhs</span><span>₹1 Crore</span>
               </div>
             </div>
@@ -1193,7 +1194,7 @@
           <div class="form-group">
             <label for="tax-business-type">
               <span>Business / Professional Category</span>
-              <span style="font-size: 0.75rem; color: var(--text-secondary);">Presumptive Eligibility</span>
+              <span class="ccs-text-muted-sm">Presumptive Eligibility</span>
             </label>
             <select id="tax-business-type">
               <option value="44ada">Professional Services (Sec 44ADA: 50% Deemed Profit - Tech, Legal, CA, Med)</option>
@@ -1219,12 +1220,12 @@
           <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.5rem;">Enter supplier details below. Data is stored securely in this local browser session.</p>
         </div>
         <div class="calc-summary-card">
-          <span class="readout-pill" style="font-size: 0.72rem; color: #475569; background: #E2E8F0;">Direct Tax Optimization</span>
+          <span class="readout-pill" style="font-size: 0.75rem; color: var(--ink-muted); background: var(--border-subtle);">Direct Tax Optimization</span>
           <h3 style="font-family: var(--font-heading); font-size: 1.15rem; margin: 0.5rem 0 1rem; color: var(--charcoal);">Comparative Tax Liability</h3>
-          <div class="metric-row"><span style="color: var(--text-secondary);">Taxable Deemed Base:</span><span class="metric-value" id="tax-deemed-base">₹15,00,000</span></div>
-          <div class="metric-row"><span style="color: var(--text-secondary);">Old Regime Tax (Net of Rebate):</span><span class="metric-value" id="tax-old-liability">₹1,95,000</span></div>
+          <div class="metric-row"><span class="ccs-text-muted">Taxable Deemed Base:</span><span class="metric-value" id="tax-deemed-base">₹15,00,000</span></div>
+          <div class="metric-row"><span class="ccs-text-muted">Old Regime Tax (Net of Rebate):</span><span class="metric-value" id="tax-old-liability">₹1,95,000</span></div>
           <div class="metric-row" style="background: #ECFDF5; margin: 0 -0.5rem; padding: 0.65rem 0.5rem; border-radius: 6px;"><span style="color: #065F46; font-weight: 600;">New Regime Sec 115BAC:</span><span class="metric-value" id="tax-new-liability" style="color: #059669;">₹1,40,400</span></div>
-          <div class="metric-row"><span style="color: var(--text-secondary);">Recommended Optimal Path:</span><span class="metric-value" id="tax-optimal-choice" style="color: var(--brand-gold);">New Regime (115BAC)</span></div>
+          <div class="metric-row"><span class="ccs-text-muted">Recommended Optimal Path:</span><span class="metric-value" id="tax-optimal-choice" style="color: var(--brand-gold);">New Regime (115BAC)</span></div>
           <div class="total-banner"><div style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-secondary); margin-bottom: 0.25rem;">Estimated Net Annual Tax Savings</div><div class="total-number" id="tax-net-savings" style="color: #059669;">₹54,600</div></div>
           <a href="/conversion/retainer-desk.html" class="if-btn-primary" style="text-align: center; display: block; width: 100%; box-sizing: border-box; text-decoration: none; padding: 0.85rem; font-weight: 700;">Structure Direct Tax Retainer &rarr;</a>
           <hr style="border: none; border-top: 1px solid var(--silver-border); margin: 1.5rem 0;">
@@ -1239,8 +1240,8 @@
               Overdue MSME Dues Disallowed: <strong id="msme-shock-overdue-amt">₹0</strong>
               <br>Extra Corporate Tax Drain (@ 25.17%):
             </div>
-            <div id="msme-shock-tax-amt" style="font-family: var(--font-mono); font-size: 1.35rem; font-weight: 800; color: #DC2626;">+₹0 Advance Tax</div>
-            <div style="font-size: 0.72rem; color: #991B1B; margin-top: 0.4rem; line-height: 1.4;">
+            <div id="msme-shock-tax-amt" style="font-family: var(--font-mono); font-size: 1.35rem; font-weight: 700; color: #DC2626;">+₹0 Advance Tax</div>
+            <div style="font-size: 0.75rem; color: #991B1B; margin-top: 0.4rem; line-height: 1.4;">
               *Disallowed under Section 43B(h) for FY 2025-26 unless paid before 31 March.
             </div>
           </div>
@@ -1258,7 +1259,7 @@
         <div class="calc-card">
           <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1.5rem; border-bottom: 1px solid var(--silver-border); padding-bottom: 1rem;">
             <div>
-              <h2 style="font-family: var(--font-heading); font-size: 1.35rem; margin: 0 0 0.25rem;">Startup Equity Cap Table & Treasury Yield Forecaster</h2>
+              <h2 style="font-family: var(--font-heading); font-size: var(--type-h2); margin: 0 0 0.25rem;">Startup Equity Cap Table & Treasury Yield Forecaster</h2>
               <p style="font-size: 0.85rem; color: var(--text-secondary); margin: 0;">Calculated under Section 42 / 62 Private Placement rules and institutional equity dilution models.</p>
             </div>
             <span class="readout-pill" style="color: #6B21A8; background: #F3E8FF;">Sec 62(1)(c) Ready</span>
@@ -1270,7 +1271,7 @@
             </label>
             <div class="range-wrap">
               <input type="range" class="range-slider" id="cap-pre-money" min="20000000" max="1000000000" value="150000000" step="10000000">
-              <div style="display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--text-light); font-family: var(--font-mono);">
+              <div style="display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--text-light); font-family: var(--font-mono);">
                 <span>₹2 Cr</span><span>₹25 Cr</span><span>₹50 Cr</span><span>₹100 Cr</span>
               </div>
             </div>
@@ -1282,7 +1283,7 @@
             </label>
             <div class="range-wrap">
               <input type="range" class="range-slider" id="cap-raise-amount" min="5000000" max="300000000" value="30000000" step="5000000">
-              <div style="display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--text-light); font-family: var(--font-mono);">
+              <div style="display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--text-light); font-family: var(--font-mono);">
                 <span>₹50 Lakhs</span><span>₹5 Cr</span><span>₹15 Cr</span><span>₹30 Cr</span>
               </div>
             </div>
@@ -1308,12 +1309,12 @@
           </div>
         </div>
         <div class="calc-summary-card">
-          <span class="readout-pill" style="font-size: 0.72rem; color: #475569; background: #E2E8F0;">Capitalization Architecture</span>
+          <span class="readout-pill" style="font-size: 0.75rem; color: var(--ink-muted); background: var(--border-subtle);">Capitalization Architecture</span>
           <h3 style="font-family: var(--font-heading); font-size: 1.15rem; margin: 0.5rem 0 1rem; color: var(--charcoal);">Post-Round Ownership Structure</h3>
-          <div class="metric-row"><span style="color: var(--text-secondary);">Post-Money Valuation:</span><span class="metric-value" id="cap-post-money">₹18.00 Cr</span></div>
-          <div class="metric-row"><span style="color: var(--text-secondary);">Investor Equity Stake:</span><span class="metric-value" id="cap-investor-pct">16.67%</span></div>
-          <div class="metric-row"><span style="color: var(--text-secondary);">ESOP Pool Reserved:</span><span class="metric-value" id="cap-esop-pct">10.00%</span></div>
-          <div class="metric-row" style="background: #F8FAFC; margin: 0 -0.5rem; padding: 0.65rem 0.5rem; border-radius: 6px;"><span style="color: #0F172A; font-weight: 600;">Founder Retained Equity:</span><span class="metric-value" id="cap-founder-pct" style="color: #0F172A;">73.33%</span></div>
+          <div class="metric-row"><span class="ccs-text-muted">Post-Money Valuation:</span><span class="metric-value" id="cap-post-money">₹18.00 Cr</span></div>
+          <div class="metric-row"><span class="ccs-text-muted">Investor Equity Stake:</span><span class="metric-value" id="cap-investor-pct">16.67%</span></div>
+          <div class="metric-row"><span class="ccs-text-muted">ESOP Pool Reserved:</span><span class="metric-value" id="cap-esop-pct">10.00%</span></div>
+          <div class="metric-row" style="background: var(--bg-warm); margin: 0 -0.5rem; padding: 0.65rem 0.5rem; border-radius: 6px;"><span style="color: var(--ink-primary); font-weight: 600;">Founder Retained Equity:</span><span class="metric-value" id="cap-founder-pct" style="color: var(--ink-primary);">73.33%</span></div>
           <div class="total-banner" style="background: #FDFBF7;"><div style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-secondary); margin-bottom: 0.25rem;">Annual Corporate Treasury Yield (@ 7.2%)</div><div class="total-number" id="treasury-annual-yield" style="color: #B45309;">₹10,80,000</div></div>
           <a href="/conversion/post-incorporation-checkout.html" class="if-btn-primary" style="text-align: center; display: block; width: 100%; box-sizing: border-box; text-decoration: none; padding: 0.85rem; font-weight: 700;">Draft SHA & PAS-3 Resolution Kit &rarr;</a>
           <div class="ai-optimization-note"><strong>VENTURE GOVERNANCE NOTE:</strong> Following the abolition of Angel Tax under Section 56(2)(viib), private placement compliance under Section 42 remains critical. Application money must be retained in a separate scheduled bank escrow account and allotted within 60 days via Form PAS-3.</div>
@@ -1331,7 +1332,7 @@
         <div class="calc-card">
           <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1.35rem; border-bottom: 1px solid var(--silver-border); padding-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;">
             <div>
-              <h2 style="font-family: var(--font-heading); font-size: 1.35rem; margin: 0 0 0.25rem; color: var(--brand-charcoal-green, #17251F);">Kerala Vertical Readiness &amp; Scope Estimator</h2>
+              <h2 style="font-family: var(--font-heading); font-size: var(--type-h2); margin: 0 0 0.25rem; color: var(--brand-charcoal-green, #17251F);">Kerala Vertical Readiness &amp; Scope Estimator</h2>
               <p style="font-size: 0.85rem; color: var(--text-secondary); margin: 0;">Select your industry, stage, premises status, and team bracket for an indicative scope summary across setup, documentation, and ongoing compliance.</p>
             </div>
             <span class="readout-pill" style="color: var(--brand-emerald, #176B4A); background: var(--brand-soft-mint, #E8F2EC); border: 1px solid var(--border-color, #D8E3DC);">Alappuzha Commercial Desk &bull; LLPIN: ACO-0239</span>
@@ -1341,7 +1342,7 @@
             <div class="form-group">
               <label for="kl-est-vertical">
                 <span>1. Kerala Industry Vertical</span>
-                <span style="font-size: 0.75rem; color: var(--text-secondary);">5 Core Suites</span>
+                <span class="ccs-text-muted-sm">5 Core Suites</span>
               </label>
               <select id="kl-est-vertical" name="vertical">
                 <option value="KL-BND-CLINIC" selected>Clinics, Diagnostics &amp; Care/Research Centers (Clinic Risk Shield)</option>
@@ -1355,7 +1356,7 @@
             <div class="form-group">
               <label for="kl-est-stage">
                 <span>2. Entity Stage &amp; Preferred Legal Vehicle</span>
-                <span style="font-size: 0.75rem; color: var(--text-secondary);">MCA / FEMA Path</span>
+                <span class="ccs-text-muted-sm">MCA / FEMA Path</span>
               </label>
               <select id="kl-est-stage" name="stage">
                 <option value="new-pvt" selected>New Launch — Private Limited Company (SPICe+)</option>
@@ -1367,7 +1368,7 @@
             <div class="form-group">
               <label for="kl-est-scale">
                 <span>3. Operational Footprint &amp; Team Size Bracket</span>
-                <span style="font-size: 0.75rem; color: var(--text-secondary);">Threshold Check</span>
+                <span class="ccs-text-muted-sm">Threshold Check</span>
               </label>
               <select id="kl-est-scale" name="scale">
                 <option value="starter" selected>Single Unit / Launch Stage (Focused Setup &amp; Permissions)</option>
@@ -1402,7 +1403,7 @@
             <div class="form-group" style="margin-bottom: 0;">
               <label style="margin-bottom: 0.6rem;">
                 <span>4. Select Priority Lifecycle Focus</span>
-                <span style="font-size: 0.75rem; color: var(--text-secondary);">Tailors Stages 1&ndash;4</span>
+                <span class="ccs-text-muted-sm">Tailors Stages 1&ndash;4</span>
               </label>
               <div class="kl-readiness-needs-grid">
                 <label class="kl-need-chip">
@@ -1427,7 +1428,7 @@
         </div>
 
         <div class="calc-summary-card" id="kl-scope-summary-card" style="background: var(--brand-off-white, #F5F8F5); border-color: var(--border-color, #D8E3DC);">
-          <span class="readout-pill" id="kl-scope-code" style="font-size: 0.7rem; color: var(--brand-emerald, #176B4A); background: var(--brand-soft-mint, #E8F2EC); border: 1px solid var(--border-color, #D8E3DC);">KL-BND-CLINIC &bull; KL-CLINIC-T2 &bull; Scoped Mandate</span>
+          <span class="readout-pill" id="kl-scope-code" style="font-size: 0.75rem; color: var(--brand-emerald, #176B4A); background: var(--brand-soft-mint, #E8F2EC); border: 1px solid var(--border-color, #D8E3DC);">KL-BND-CLINIC &bull; KL-CLINIC-T2 &bull; Scoped Mandate</span>
           <h3 id="kl-scope-tier-title" style="font-family: var(--font-heading); font-size: 1.2rem; margin: 0.65rem 0 0.25rem; color: var(--brand-charcoal-green, #17251F);">Full Setup + Clinical Risk Shield</h3>
           <div id="kl-scope-bundle-subtitle" style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 0.65rem;">Clinic Launch &amp; Year-1 Risk Shield</div>
           <div id="kl-scope-quote-mode" style="font-size: 0.8rem; font-weight: 700; color: var(--brand-charcoal-green, #17251F); background: #FFFFFF; border: 1px solid var(--border-color, #D8E3DC); border-radius: 6px; padding: 0.5rem 0.7rem; margin-bottom: 0.85rem;">Scoped Proposal — Fee Breakdown Separated</div>
@@ -1444,7 +1445,7 @@
 
           <div class="kl-scope-subhead">Stage 4: Protection, Dispute Prevention &amp; Succession</div>
           <ul class="kl-scope-phase-list" id="kl-scope-stage4"></ul>
-          <div id="kl-scope-milestones" style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-secondary); margin-bottom: 1rem;"></div>
+          <div id="kl-scope-milestones" style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 1rem;"></div>
 
           <a id="kl-scope-intake-cta" href="/contact.html" class="if-btn-primary" style="text-align: center; display: block; width: 100%; box-sizing: border-box; text-decoration: none; padding: 0.85rem; font-weight: 700; background: var(--brand-emerald, #176B4A) !important; border-color: var(--brand-emerald, #176B4A) !important;">Request a Scoped Quote &rarr;</a>
           <a id="kl-scope-bundle-link" href="/bundles/clinics-diagnostics-kerala.html" class="if-btn-secondary" style="text-align: center; display: block; width: 100%; box-sizing: border-box; text-decoration: none; padding: 0.72rem; font-weight: 700; margin-top: 0.55rem;">Explore Industry Solution Roadmap &rarr;</a>
@@ -1458,90 +1459,90 @@
     </section>
 
 <!-- Standardized SLA Timelines & Document Preparation Checklist (Phase C Trust Architecture) -->
-    <section class="desk-trust-framework" style="margin: 2.5rem 0; padding: 2rem; background: #F8FAFC; border: 1.5px solid #CBD5E1; border-radius: 12px;">
-      <div style="margin-bottom: 1.5rem; text-align: left;">
-        <span style="font-size: 0.75rem; font-weight: 700; color: var(--navy-800, #17251F); text-transform: uppercase; letter-spacing: 0.06em; background: #E2E8F0; padding: 3px 8px; border-radius: 4px;">Verified Service Standards</span>
-        <h2 style="font-size: 1.35rem; font-weight: 700; color: var(--navy-900, #17251F); margin: 0.5rem 0 0.25rem;">
+    <section class="desk-trust-framework ccs-panel-warm">
+      <div class="ccs-mb-3">
+        <span class="ccs-pill-slate">Verified Service Standards</span>
+        <h2 class="ccs-h2-card">
           Statutory Late Fee Calculation SLA & Filing Checklist
         </h2>
-        <p style="font-size: 0.88rem; color: var(--text-muted, #64748B); margin: 0;">
+        <p class="ccs-subtext">
           Transparent professional response guarantees, tiered milestone execution, and mandatory document readiness criteria.
         </p>
       </div>
 
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 275px), 1fr)); gap: 1.5rem;">
+      <div class="ccs-grid-cards">
         <!-- Left Box: Verified SLA Timelines -->
-        <div style="background: #FFFFFF; border: 1.5px solid #10B981; border-radius: 10px; padding: 1.5rem; display: flex; flex-direction: column;">
-          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem;">
-            <span style="font-size: 0.72rem; font-weight: 700; color: #065F46; text-transform: uppercase; letter-spacing: 0.05em; background: #D1FAE5; padding: 2px 7px; border-radius: 4px;">Service Process &amp; Turnaround Guide</span>
-            <span style="font-size: 0.78rem; color: #059669; font-weight: 700;">⏱️ Instant Calculation • 2-Hour Escalation Desk • Same-Day Filing Remediation</span>
+        <div class="ccs-panel-emerald">
+          <div class="ccs-row-between-md">
+            <span class="ccs-pill-emerald-tag">Service Process &amp; Turnaround Guide</span>
+            <span class="ccs-stat-emerald">⏱️ Instant Calculation • 2-Hour Escalation Desk • Same-Day Filing Remediation</span>
           </div>
-          <h3 style="font-size: 1.05rem; font-weight: 700; color: var(--navy-900, #17251F); margin: 0 0 1rem;">
+          <h3 class="ccs-h3-card ccs-mb-2">
             Turnaround &amp; Response SLA:
           </h3>
-          <div style="display: flex; flex-direction: column; gap: 0.85rem; font-size: 0.85rem; line-height: 1.5; color: var(--text-main, #334155);">
-            <div style="display: flex; gap: 0.75rem; align-items: flex-start;">
-              <span style="font-weight: 700; color: #10B981; background: #ECFDF5; border: 1px solid #A7F3D0; border-radius: 50%; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 0.75rem;">1</span>
+          <div class="ccs-stack-md ccs-prose-sm">
+            <div class="ccs-row-start">
+              <span class="ccs-step-badge-emerald">1</span>
               <div>
                 <strong>2-Hour Intake Triage:</strong> Immediate acknowledgment, conflicts check, and jurisdictional verification by Principal Corporate Secretarial Lead.
               </div>
             </div>
-            <div style="display: flex; gap: 0.75rem; align-items: flex-start;">
-              <span style="font-weight: 700; color: #10B981; background: #ECFDF5; border: 1px solid #A7F3D0; border-radius: 50%; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 0.75rem;">2</span>
+            <div class="ccs-row-start">
+              <span class="ccs-step-badge-emerald">2</span>
               <div>
                 <strong>24-Hour Dossier Review:</strong> Senior PCS or Corporate Counsel examines uploaded instruments, performs statutory risk audit, and issues fixed-fee quotation memo.
               </div>
             </div>
-            <div style="display: flex; gap: 0.75rem; align-items: flex-start;">
-              <span style="font-weight: 700; color: #10B981; background: #ECFDF5; border: 1px solid #A7F3D0; border-radius: 50%; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 0.75rem;">3</span>
+            <div class="ccs-row-start">
+              <span class="ccs-step-badge-emerald">3</span>
               <div>
                 <strong>Milestone Execution (2–5 Days):</strong> Drafting of statutory instruments, digital signature pre-scrutiny, and official government portal submission with instant SRN challan receipt.
               </div>
             </div>
           </div>
-          <div style="margin-top: 1.25rem; padding-top: 0.85rem; border-top: 1px dashed #CBD5E1; font-size: 0.75rem; color: #64748B;">
+          <div class="ccs-card-foot-dashed">
             🛡️ <em>All statutory disbursements held in client escrow under Rule 33 of CGST Rules 2017 with 100% receipt pass-through.</em>
           </div>
         </div>
 
         <!-- Right Box: Document Preparation Checklist -->
-        <div style="background: #FFFFFF; border: 1.5px solid #3B82F6; border-radius: 10px; padding: 1.5rem; display: flex; flex-direction: column;">
-          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem;">
-            <span style="font-size: 0.72rem; font-weight: 700; color: #1D4ED8; text-transform: uppercase; letter-spacing: 0.05em; background: #DBEAFE; padding: 2px 7px; border-radius: 4px;">Preparation Guide</span>
-            <span style="font-size: 0.78rem; color: #2563EB; font-weight: 700;">📋 Keep These Ready</span>
+        <div class="ccs-panel-info">
+          <div class="ccs-row-between-md">
+            <span class="ccs-pill-info-tag">Preparation Guide</span>
+            <span class="ccs-stat-info">📋 Keep These Ready</span>
           </div>
-          <h3 style="font-size: 1.05rem; font-weight: 700; color: var(--navy-900, #17251F); margin: 0 0 0.85rem;">
+          <h3 class="ccs-h3-card">
             Pre-Consultation Document Checklist:
           </h3>
-          <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.84rem; line-height: 1.5; color: var(--text-main, #334155); flex: 1;">
+          <ul class="ccs-list-unpadded">
             
-              <li style="margin-bottom: 0.6rem; display: flex; align-items: flex-start; gap: 0.5rem;">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5" style="flex-shrink: 0; margin-top: 3px;"><polyline points="20 6 9 17 4 12"/></svg>
+              <li class="ccs-check-row">
+                <svg class="ccs-check-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
                 <span>Company Identification Number (CIN) or LLP Identification Number (LLPIN)</span>
               </li>
   
-              <li style="margin-bottom: 0.6rem; display: flex; align-items: flex-start; gap: 0.5rem;">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5" style="flex-shrink: 0; margin-top: 3px;"><polyline points="20 6 9 17 4 12"/></svg>
+              <li class="ccs-check-row">
+                <svg class="ccs-check-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
                 <span>Authorized and Paid-up share capital figures as per current MCA Master Data</span>
               </li>
   
-              <li style="margin-bottom: 0.6rem; display: flex; align-items: flex-start; gap: 0.5rem;">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5" style="flex-shrink: 0; margin-top: 3px;"><polyline points="20 6 9 17 4 12"/></svg>
+              <li class="ccs-check-row">
+                <svg class="ccs-check-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
                 <span>Exact overdue form name (AOC-4, MGT-7, Form 11, Form 8, DIR-3 KYC, etc.)</span>
               </li>
   
-              <li style="margin-bottom: 0.6rem; display: flex; align-items: flex-start; gap: 0.5rem;">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5" style="flex-shrink: 0; margin-top: 3px;"><polyline points="20 6 9 17 4 12"/></svg>
+              <li class="ccs-check-row">
+                <svg class="ccs-check-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
                 <span>Original statutory due date and actual date of planned filing for day-count penalty tiering</span>
               </li>
   
-              <li style="margin-bottom: 0.6rem; display: flex; align-items: flex-start; gap: 0.5rem;">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5" style="flex-shrink: 0; margin-top: 3px;"><polyline points="20 6 9 17 4 12"/></svg>
+              <li class="ccs-check-row">
+                <svg class="ccs-check-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
                 <span>Prior condonation orders or Regional Director approvals (if filing past 300 days)</span>
               </li>
   
           </ul>
-          <div style="margin-top: 1.25rem; padding-top: 0.85rem; border-top: 1px dashed #CBD5E1; font-size: 0.75rem; color: #64748B;">
+          <div class="ccs-card-foot-dashed">
             🔒 <em>Encrypted upload pipeline. Confidential client records protected under ICSI &amp; ICAI statutory non-disclosure standards.</em>
           </div>
         </div>
@@ -1554,8 +1555,8 @@
   <div id="calc-mobile-dock" class="calc-mobile-dock">
     <div class="calc-mobile-dock-inner">
       <div>
-        <div style="font-size: 0.7rem; color: var(--text-secondary); text-transform: uppercase; font-weight: 600;">Estimated Outlay</div>
-        <div style="font-family: var(--font-mono); font-weight: 800; font-size: 1.25rem; color: var(--brand-gold);" id="mobile-dock-total">₹7,500</div>
+        <div style="font-size: 0.75rem; color: var(--text-secondary); text-transform: uppercase; font-weight: 600;">Estimated Outlay</div>
+        <div style="font-family: var(--font-mono); font-weight: 700; font-size: 1.25rem; color: var(--brand-gold);" id="mobile-dock-total">₹7,500</div>
       </div>
       <a href="#calc-summary-anchor" id="btn-scroll-calc-summary" class="if-btn-primary" style="padding: 0.5rem 1.15rem; font-size: 0.85rem; text-decoration: none;">View Breakdown</a>
     </div>
@@ -1568,78 +1569,78 @@
       <div class="memo-modal-header no-print">
         <div style="display: flex; align-items: center; gap: 0.5rem;">
           <span style="font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; color: #047857; background: #ECFDF5; padding: 0.25rem 0.6rem; border-radius: 4px; border: 1px solid #A7F3D0;">EXECUTIVE MEMORANDUM</span>
-          <span id="memo-ref-badge" style="font-family: var(--font-mono); font-size: 0.75rem; color: #64748B;">REF: CCS-MEMO-2026-X</span>
+          <span id="memo-ref-badge" style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--ink-muted);">REF: CCS-MEMO-2026-X</span>
         </div>
         <div style="display: flex; gap: 0.5rem; align-items: center;">
           <button type="button" class="if-btn-secondary" data-calc-print style="padding: 0.45rem 0.85rem; font-size: 0.82rem; font-weight: 600; display: inline-flex; align-items: center; gap: 0.35rem; cursor: pointer;">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
             Print / PDF
           </button>
-          <button type="button" data-close-statutory-memo style="background: none; border: none; font-size: 1.5rem; line-height: 1; cursor: pointer; color: #64748B; padding: 0 0.5rem;" aria-label="Close Memorandum">&times;</button>
+          <button type="button" data-close-statutory-memo style="background: none; border: none; font-size: var(--type-h2); line-height: 1; cursor: pointer; color: var(--ink-muted); padding: 0 0.5rem;" aria-label="Close Memorandum">&times;</button>
         </div>
       </div>
 
       <!-- Letterhead Content (Printed and On-Screen) -->
       <div class="memo-paper" id="memo-printable-content">
         <div class="memo-letterhead">
-          <div style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #0F172A; padding-bottom: 1rem; margin-bottom: 1.5rem;">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid var(--ink-primary); padding-bottom: 1rem; margin-bottom: 1.5rem;">
             <div>
-              <div style="font-family: var(--font-heading); font-size: 1.3rem; font-weight: 700; color: #0F172A; letter-spacing: -0.01em;">CRAFTEGON CORPORATE SERVICES (CCS)</div>
-              <div style="font-size: 0.78rem; color: #475569; margin-top: 0.2rem; font-weight: 500;">Corporate Governance, Statutory Secretarial &amp; Taxation Desk</div>
-              <div style="font-size: 0.72rem; color: #64748B; font-family: var(--font-mono);">Web: ccs.craftegon.com &bull; Email: legal@craftegon.com &bull; WhatsApp: +91 86069 18247</div>
+              <div style="font-family: var(--font-heading); font-size: 1.3rem; font-weight: 700; color: var(--ink-primary); letter-spacing: -0.01em;">CRAFTEGON CORPORATE SERVICES (CCS)</div>
+              <div style="font-size: 0.78rem; color: var(--ink-muted); margin-top: 0.2rem; font-weight: 500;">Corporate Governance, Statutory Secretarial &amp; Taxation Desk</div>
+              <div style="font-size: 0.75rem; color: var(--ink-muted); font-family: var(--font-mono);">Web: ccs.craftegon.com &bull; Email: legal@craftegon.com &bull; WhatsApp: +91 86069 18247</div>
             </div>
             <div style="text-align: right;">
-              <div style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: #047857; text-transform: uppercase;">CONFIDENTIAL &bull; BOARD BRIEFING</div>
-              <div id="memo-date" style="font-family: var(--font-mono); font-size: 0.75rem; color: #334155; margin-top: 0.2rem;"></div>
-              <div id="memo-ref" style="font-family: var(--font-mono); font-size: 0.72rem; color: #64748B;"></div>
+              <div style="font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; color: #047857; text-transform: uppercase;">CONFIDENTIAL &bull; BOARD BRIEFING</div>
+              <div id="memo-date" style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--ink-body); margin-top: 0.2rem;"></div>
+              <div id="memo-ref" style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--ink-muted);"></div>
             </div>
           </div>
 
-          <h2 id="memo-subject" style="font-family: var(--font-heading); font-size: 1.2rem; margin: 0 0 1rem; color: #0F172A; line-height: 1.35;">
+          <h2 id="memo-subject" style="font-family: var(--font-heading); font-size: 1.2rem; margin: 0 0 1rem; color: var(--ink-primary); line-height: 1.35;">
             STATUTORY ASSESSMENT &amp; REGULATORY OUTLAY MEMORANDUM
           </h2>
 
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.85rem; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 6px; padding: 1rem; margin-bottom: 1.5rem; font-size: 0.85rem;">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.85rem; background: var(--bg-warm); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 1rem; margin-bottom: 1.5rem; font-size: 0.85rem;">
             <div><strong>Target Entity Structure:</strong> <span id="memo-entity-type">-</span></div>
             <div><strong>Jurisdiction / RoC Office:</strong> <span id="memo-jurisdiction">-</span></div>
             <div><strong>Nominal Capital Tier:</strong> <span id="memo-capital-tier">-</span></div>
             <div><strong>Identified CIN / LLPIN:</strong> <span id="memo-cin" style="font-family: var(--font-mono);">-</span></div>
           </div>
 
-          <div style="margin-bottom: 1.5rem;">
-            <h3 style="font-size: 0.92rem; text-transform: uppercase; letter-spacing: 0.05em; color: #334155; margin: 0 0 0.65rem; border-bottom: 1px solid #E2E8F0; padding-bottom: 0.35rem;">1. Executive Statutory Cost Ledger</h3>
-            <div class="table-responsive" style="overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid #E2E8F0; border-radius: 6px;">
+          <div class="ccs-mb-3">
+            <h3 style="font-size: 0.92rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-body); margin: 0 0 0.65rem; border-bottom: 1px solid var(--border-subtle); padding-bottom: 0.35rem;">1. Executive Statutory Cost Ledger</h3>
+            <div class="table-responsive" style="overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border-subtle); border-radius: 6px;">
             <table style="width: 100%; min-width: 520px; border-collapse: collapse; font-size: 0.85rem; box-sizing: border-box;">
               <thead>
-                <tr style="background: #F1F5F9; text-align: left;">
-                  <th style="padding: 0.6rem 0.75rem; border: 1px solid #E2E8F0;">Statutory / Professional Milestone</th>
-                  <th style="padding: 0.6rem 0.75rem; border: 1px solid #E2E8F0;">Statutory Basis</th>
-                  <th style="padding: 0.6rem 0.75rem; border: 1px solid #E2E8F0; text-align: right;">Amount (INR)</th>
+                <tr style="background: var(--bg-warm); text-align: left;">
+                  <th style="padding: 0.6rem 0.75rem; border: 1px solid var(--border-subtle);">Statutory / Professional Milestone</th>
+                  <th style="padding: 0.6rem 0.75rem; border: 1px solid var(--border-subtle);">Statutory Basis</th>
+                  <th style="padding: 0.6rem 0.75rem; border: 1px solid var(--border-subtle); text-align: right;">Amount (INR)</th>
                 </tr>
               </thead>
               <tbody id="memo-ledger-rows"></tbody>
               <tfoot>
-                <tr style="background: #F8FAFC; font-weight: 700;">
-                  <td colspan="2" style="padding: 0.75rem; border: 1px solid #E2E8F0; font-size: 0.92rem;">Total Statutory Exposure / Outlay:</td>
-                  <td id="memo-total-outlay" style="padding: 0.75rem; border: 1px solid #E2E8F0; text-align: right; font-family: var(--font-mono); font-size: 1.05rem; color: #0F172A;">₹0</td>
+                <tr style="background: var(--bg-warm); font-weight: 700;">
+                  <td colspan="2" style="padding: 0.75rem; border: 1px solid var(--border-subtle); font-size: 0.92rem;">Total Statutory Exposure / Outlay:</td>
+                  <td id="memo-total-outlay" style="padding: 0.75rem; border: 1px solid var(--border-subtle); text-align: right; font-family: var(--font-mono); font-size: 1.05rem; color: var(--ink-primary);">₹0</td>
                 </tr>
               </tfoot>
             </table>
             </div>
           </div>
 
-          <div style="margin-bottom: 1.5rem;">
-            <h3 style="font-size: 0.92rem; text-transform: uppercase; letter-spacing: 0.05em; color: #334155; margin: 0 0 0.65rem; border-bottom: 1px solid #E2E8F0; padding-bottom: 0.35rem;">2. Statutory Risk &amp; Governance Recommendations</h3>
-            <div id="memo-governance-notes" style="font-size: 0.85rem; line-height: 1.6; color: #334155;"></div>
+          <div class="ccs-mb-3">
+            <h3 style="font-size: 0.92rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-body); margin: 0 0 0.65rem; border-bottom: 1px solid var(--border-subtle); padding-bottom: 0.35rem;">2. Statutory Risk &amp; Governance Recommendations</h3>
+            <div id="memo-governance-notes" style="font-size: 0.85rem; line-height: 1.6; color: var(--ink-body);"></div>
           </div>
 
-          <div style="border-top: 1px dashed #CBD5E1; padding-top: 1rem; margin-top: 2rem; display: flex; justify-content: space-between; align-items: flex-end; font-size: 0.75rem; color: #64748B;">
+          <div style="border-top: 1px dashed var(--border-subtle); padding-top: 1rem; margin-top: 2rem; display: flex; justify-content: space-between; align-items: flex-end; font-size: 0.75rem; color: var(--ink-muted);">
             <div>
               <div>Prepared for: Board of Directors / Designated Partners</div>
               <div>Certification: In accordance with Companies Act 2013 &amp; LLP Act 2008</div>
             </div>
             <div style="text-align: right;">
-              <div style="font-weight: 600; color: #0F172A;">CraftEgon Corporate Services</div>
+              <div style="font-weight: 600; color: var(--ink-primary);">CraftEgon Corporate Services</div>
               <div>Practicing Company Secretaries &amp; Corporate Legal Advisors</div>
             </div>
           </div>
@@ -1647,7 +1648,7 @@
       </div>
 
       <!-- Modal Actions (Screen Only) -->
-      <div class="memo-modal-footer no-print" style="margin-top: 1.5rem; display: flex; gap: 0.75rem; justify-content: flex-end; border-top: 1px solid #E2E8F0; padding-top: 1rem; flex-wrap: wrap;">
+      <div class="memo-modal-footer no-print" style="margin-top: 1.5rem; display: flex; gap: 0.75rem; justify-content: flex-end; border-top: 1px solid var(--border-subtle); padding-top: 1rem; flex-wrap: wrap;">
         <button type="button" class="if-btn-secondary" data-close-statutory-memo style="padding: 0.65rem 1.25rem; cursor: pointer;">Close</button>
         <button type="button" class="if-btn-primary" data-calc-print style="padding: 0.65rem 1.25rem; display: inline-flex; align-items: center; gap: 0.4rem; cursor: pointer;">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
@@ -1699,7 +1700,7 @@
 
       <!-- Column 2: Industry Solutions -->
       <div class="if-footer-col">
-        <h4 class="if-footer-heading">Industry Solutions</h4>
+        <h2 class="if-footer-heading">Industry Solutions</h2>
         <ul class="if-footer-list">
           <li><a href="/bundles/clinics-diagnostics-kerala.html">Clinics, Diagnostics &amp; Care</a></li>
           <li><a href="/bundles/exim-cold-chain-kerala.html">EXIM, Freight &amp; Logistics</a></li>
@@ -1713,7 +1714,7 @@
 
       <!-- Column 3: Business Services & Practice Hubs -->
       <div class="if-footer-col">
-        <h4 class="if-footer-heading">Services</h4>
+        <h2 class="if-footer-heading">Services</h2>
         <ul class="if-footer-list">
           <li><a href="/services/roc-annual-compliance.html">Ongoing Compliance Support</a></li>
           <li><a href="/verticals/05-contracts-legal.html">Commercial Contracts &amp; Drafting</a></li>
@@ -1727,19 +1728,19 @@
 
       <!-- Column 4: Tools, Lookups & Contact -->
       <div class="if-footer-col">
-        <h4 class="if-footer-heading">Diagnostic Tools</h4>
+        <h2 class="if-footer-heading">Diagnostic Tools</h2>
         <ul class="if-footer-list">
           <li><a href="/conversion/calculator.html">RoC, GST &amp; Tax Calculators</a></li>
           <li><a href="/index.html#entity-selector">Entity Selector</a></li>
           <li><a href="/conversion/retainer-desk.html">Retainer Scope Assessment</a></li>
           <li><a href="/conversion/pan-india-federal-desk.html">Pan-India Federal Desk</a></li>
           <li><a href="/conversion/cross-border-retainer.html">Kerala–NRI &amp; FEMA Desk</a></li>
-          <li><a href="/locations/kozhikode-corporate-services.html">Kozhikode Desk</a> &bull; <a href="/locations/malappuram-nri-business-desk.html" style="display:inline;padding:0;">Malappuram NRI Desk</a></li>
+          <li><a href="/locations/kozhikode-corporate-services.html">Kozhikode Desk</a> &bull; <a href="/locations/malappuram-nri-business-desk.html" class="if-inline-link">Malappuram NRI Desk</a></li>
           <li><a href="/search/">Trademark &amp; GSTIN Search</a></li>
           <li><a href="/search/index.html">CIN, LLPIN &amp; Entity Lookup</a></li>
           <li><a href="/knowledge/index.html">Knowledge Resources</a></li>
           <li><a href="/conversion/partner-ecosystems.html">Ecosystem, Marketplace &amp; Resolution Kits</a></li>
-          <li><a href="/about.html">About CCS</a> &bull; <a href="/contact.html" style="display:inline;padding:0;">Contact</a></li>
+          <li><a href="/about.html">About CCS</a> &bull; <a href="/contact.html" class="if-inline-link">Contact</a></li>
         </ul>
       </div>
     </div>
@@ -1785,6 +1786,7 @@
     <span>Scoped Quote</span>
   </a>
 </nav>
+
 </div>
   <script src="/assets/js/config.js"></script>
   <script src="/assets/js/attribution.js"></script>

@@ -101,7 +101,7 @@
 }
 
 .toc-title {
-  font-family: var(--font-heading, 'Manrope', sans-serif);
+  font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
   font-size: 0.88rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -114,7 +114,7 @@
 }
 
 .toc-badge {
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 700;
   color: var(--accent-green-primary, #176B4A);
   background: var(--surface-mint-soft, #E8F2EC);
@@ -216,9 +216,9 @@
 /* Fluid Typography and Symmetrical Balance for Article Headers */
 article h1,
 .article-main-col h1 {
-  font-family: var(--font-heading, 'Manrope', sans-serif) !important;
+  font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif) !important;
   font-size: var(--type-display) !important;
-  font-weight: 800 !important;
+  font-weight: 700 !important;
   color: var(--navy-900, #17251F) !important;
   line-height: 1.25 !important;
   letter-spacing: -0.02em !important;
@@ -245,7 +245,7 @@ article p,
 
 .article-main-col h2,
 .article-content h2 {
-  font-family: var(--font-heading, 'Manrope', sans-serif) !important;
+  font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif) !important;
   font-size: var(--type-h2) !important;
   font-weight: 700 !important;
   color: var(--navy-900, #17251F);
@@ -256,7 +256,7 @@ article p,
 
 .article-main-col h3,
 .article-content h3 {
-  font-family: var(--font-heading, 'Manrope', sans-serif) !important;
+  font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif) !important;
   font-size: var(--type-h3) !important;
   font-weight: 700 !important;
   color: var(--navy-800, #17251F);
@@ -322,4 +322,19 @@ article p,
   font-weight: 700;
   font-size: 0.85rem;
   margin-bottom: 0.5rem;
+}
+
+
+/* Module Keyboard Focus Indicator */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent-primary, #165B44);
+  outline-offset: 2px;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

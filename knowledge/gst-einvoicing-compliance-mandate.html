@@ -112,15 +112,15 @@
       font-size: 0.78rem;
       font-weight: 600;
       color: var(--text-dark);
-      background: #F1F5F9;
-      border: 1px solid #CBD5E1;
+      background: var(--bg-warm);
+      border: 1px solid var(--border-subtle);
       border-radius: 4px;
       padding: 0.15rem 0.5rem;
       margin: 0 0.2rem;
     }
     .checklist-card {
       background: #FFFFFF;
-      border: 1px solid var(--silver-border, #E2E8F0);
+      border: 1px solid var(--silver-border, var(--border-subtle));
       border-radius: 12px;
       padding: 1.75rem 2rem;
       margin: 2rem 0;
@@ -162,7 +162,7 @@
   </style>
   <link rel="stylesheet" href="/assets/css/article-navigation.css?v=4.0">
 </head>
-<body style="background: var(--bg-secondary, #F8FAFC); color: var(--text-main, #334155); margin: 0; font-family: var(--font-body, 'Manrope', sans-serif);">
+<body style="background: var(--bg-secondary, var(--bg-warm)); color: var(--text-main, var(--ink-body)); margin: 0; font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);">
   <div id="global-navbar">
 <header class="if-header">
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -388,7 +388,7 @@
               <li role="none"><a href="/verticals/10-litigation-dispute.html" class="menu-item-link" role="menuitem"><svg class="menu-arrow-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg> Dispute Avoidance (Non-Litigation)</a></li>
               <li role="none"><a href="/verticals/15-it-digital.html" class="menu-item-link" role="menuitem"><svg class="menu-arrow-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg> IT &amp; Digital Infrastructure</a></li>
             </ul>
-            <div class="dropdown-heading" style="margin-top:0.85rem;">
+            <div class="dropdown-heading ccs-mt-2">
               <span>Registry Lookups</span>
               <span class="heading-tag">Verify</span>
             </div>
@@ -410,7 +410,7 @@
               <li role="none"><a href="/services.html?stage=scale" class="menu-item-link" role="menuitem"><span class="stage-dot stage-dot-governance"></span> Stage 3: Scale &amp; Capital Readiness</a></li>
               <li role="none"><a href="/services.html?stage=protection" class="menu-item-link" role="menuitem"><span class="stage-dot stage-dot-dispute"></span> Stage 4: Protection &amp; Succession</a></li>
             </ul>
-            <div class="megamenu-directory-callout" style="display: flex; flex-direction: column; gap: 0.5rem;">
+            <div class="megamenu-directory-callout ccs-stack-sm">
               <a href="/services.html" class="btn btn-primary megamenu-directory-btn" role="menuitem">
                 <span>Explore All Services (57)</span>
                 <span class="btn-arrow">&rarr;</span>
@@ -685,38 +685,39 @@
       </details>
 
       <div class="if-mobile-drawer-cta">
-        <a href="/conversion/calculator.html#readiness" class="btn btn-primary if-btn-primary" style="width: 100%; justify-content: center;">
+        <a href="/conversion/calculator.html#readiness" class="btn btn-primary if-btn-primary if-btn-block">
           Check Readiness
         </a>
       </div>
     </div>
   </div>
 </header>
+
 </div>
 
   <main id="main-content" style="width: 100%; max-width: 1180px; margin: 0 auto; padding: 3rem 1.5rem 5rem; box-sizing: border-box;">
     <!-- Breadcrumb -->
-    <nav class="if-breadcrumb" aria-label="Breadcrumb" style="margin-bottom: 1.5rem;">
+    <nav class="if-breadcrumb ccs-mb-3" aria-label="Breadcrumb">
       <a href="/index.html">Home</a> / <a href="/knowledge/index.html">Regulatory Intelligence</a> / <span>GST E-Invoicing &amp; Scrutiny Protocol</span>
     </nav>
 
     <!-- Header Section -->
-    <header style="margin-bottom: 2.5rem;">
+    <header class="ccs-mb-45">
       <div class="case-badge">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
         Indirect Tax Compliance Blueprint • CGST Rules 2017 &amp; Income Tax Act
       </div>
-      <h1 style="font-family: var(--font-heading); font-size: clamp(1.48rem, 2.2vw, 2.05rem); font-weight: 700; line-height: 1.25; margin: 0.5rem 0 1rem; color: var(--charcoal, var(--text-dark));">
+      <h1 style="font-family: var(--font-heading); font-size: var(--type-display); font-weight: 700; line-height: 1.25; margin: 0.5rem 0 1rem; color: var(--charcoal, var(--text-dark));">
         GST E-Invoicing 30-Day Hard Limit &amp; Biometric Scrutiny Protocols
       </h1>
-      <p style="font-size: 1.1rem; color: #475569; line-height: 1.65; margin: 0;">
+      <p style="font-size: 1.1rem; color: var(--ink-muted); line-height: 1.65; margin: 0;">
         Navigating the strict 30-day time-bar under Rule 48(4), biometric Aadhaar verification rollouts, automated UPI high-value mismatch notices under Rule 88C/88D, and Section 143(3) scrutiny defense.
       </p>
     </header>
 
     <article style="line-height: 1.85; font-size: 1.02rem; color: var(--text-dark);">
       <!-- Layer 1: Statutory Foundations -->
-      <h2 style="font-family: var(--font-heading); font-size: 1.45rem; margin-top: 2rem; margin-bottom: 0.85rem; color: var(--charcoal, var(--text-dark));">
+      <h2 style="font-family: var(--font-heading); font-size: var(--type-h2); margin-top: 2rem; margin-bottom: 0.85rem; color: var(--charcoal, var(--text-dark));">
         1. The 30-Day Reporting Rule: Statutory Anatomy of Rule 48(4)
       </h2>
       <p>
@@ -733,7 +734,7 @@
       </ul>
 
       <!-- Biometric & UPI High-Value Scrutiny -->
-      <h2 style="font-family: var(--font-heading); font-size: 1.45rem; margin-top: 2.5rem; margin-bottom: 0.85rem; color: var(--charcoal, var(--text-dark));">
+      <h2 style="font-family: var(--font-heading); font-size: var(--type-h2); margin-top: 2.5rem; margin-bottom: 0.85rem; color: var(--charcoal, var(--text-dark));">
         2. Biometric Aadhaar Authentication &amp; Automated UPI Scrutiny
       </h2>
       <p>
@@ -753,13 +754,13 @@
         <h3 style="font-family: var(--font-heading); font-size: 1.15rem; margin: 0 0 0.5rem; color: var(--charcoal, var(--text-dark));">
           Statutory Consequence: Form DRC-01B &amp; DRC-01C Compliance Windows
         </h3>
-        <p style="margin: 0; font-size: 0.92rem; color: #334155;">
+        <p style="margin: 0; font-size: 0.92rem; color: var(--ink-body);">
           Taxpayers receiving an automated intimation in <strong>Part A of Form GST DRC-01B or DRC-01C</strong> have exactly <strong>7 calendar days</strong> to either remit the differential tax with interest under <span class="citation-badge">Section 50</span> or submit an itemized justification. Failure to respond automatically blocks subsequent GSTR-1 e-filings under <span class="citation-badge">Rule 59(6)</span>.
         </p>
       </div>
 
       <!-- Layer 2: Structured Operational Checklist -->
-      <h2 style="font-family: var(--font-heading); font-size: 1.45rem; margin-top: 2.5rem; margin-bottom: 0.85rem; color: var(--charcoal, var(--text-dark));">
+      <h2 style="font-family: var(--font-heading); font-size: var(--type-h2); margin-top: 2.5rem; margin-bottom: 0.85rem; color: var(--charcoal, var(--text-dark));">
         3. Operational Defense Checklist: Preventing E-Invoice &amp; Scrutiny Lockouts
       </h2>
       <p>
@@ -810,13 +811,13 @@
         <span class="citation-badge" style="background: var(--surface-mint-white); border-color: var(--border-color); color: var(--gold-primary, var(--brand-gold)); font-size: 0.82rem; margin-bottom: 0.75rem;">
           Indirect Tax Intelligence Desk
         </span>
-        <h3 style="font-family: var(--font-heading); font-size: 1.6rem; margin: 0.5rem 0 0.75rem; color: var(--charcoal, var(--text-dark));">
+        <h3 style="font-family: var(--font-heading); font-size: var(--type-h2); margin: 0.5rem 0 0.75rem; color: var(--charcoal, var(--text-dark));">
           Protect Your Input Tax Credit &amp; E-Invoicing Pipeline
         </h3>
-        <p style="width: 100%; font-size: 0.95rem; color: #475569; max-width: 620px; margin: 0 auto 1.5rem; line-height: 1.6; box-sizing: border-box;">
+        <p style="width: 100%; font-size: 0.95rem; color: var(--ink-muted); max-width: 620px; margin: 0 auto 1.5rem; line-height: 1.6; box-sizing: border-box;">
           Execute automated GSTR-2B reconciliations, identify non-compliant suppliers, and simulate net tax liabilities using the CraftEgon GST &amp; Tax Suite.
         </p>
-        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <div class="ccs-row-wrap-center">
           <a href="/conversion/calculator.html" class="if-btn-primary" style="padding: 0.85rem 1.75rem; font-weight: 700; text-decoration: none;">
             Open GST &amp; ITC Calculator
           </a>
@@ -867,7 +868,7 @@
 
       <!-- Column 2: Industry Solutions -->
       <div class="if-footer-col">
-        <h4 class="if-footer-heading">Industry Solutions</h4>
+        <h2 class="if-footer-heading">Industry Solutions</h2>
         <ul class="if-footer-list">
           <li><a href="/bundles/clinics-diagnostics-kerala.html">Clinics, Diagnostics &amp; Care</a></li>
           <li><a href="/bundles/exim-cold-chain-kerala.html">EXIM, Freight &amp; Logistics</a></li>
@@ -881,7 +882,7 @@
 
       <!-- Column 3: Business Services & Practice Hubs -->
       <div class="if-footer-col">
-        <h4 class="if-footer-heading">Services</h4>
+        <h2 class="if-footer-heading">Services</h2>
         <ul class="if-footer-list">
           <li><a href="/services/roc-annual-compliance.html">Ongoing Compliance Support</a></li>
           <li><a href="/verticals/05-contracts-legal.html">Commercial Contracts &amp; Drafting</a></li>
@@ -895,19 +896,19 @@
 
       <!-- Column 4: Tools, Lookups & Contact -->
       <div class="if-footer-col">
-        <h4 class="if-footer-heading">Diagnostic Tools</h4>
+        <h2 class="if-footer-heading">Diagnostic Tools</h2>
         <ul class="if-footer-list">
           <li><a href="/conversion/calculator.html">RoC, GST &amp; Tax Calculators</a></li>
           <li><a href="/index.html#entity-selector">Entity Selector</a></li>
           <li><a href="/conversion/retainer-desk.html">Retainer Scope Assessment</a></li>
           <li><a href="/conversion/pan-india-federal-desk.html">Pan-India Federal Desk</a></li>
           <li><a href="/conversion/cross-border-retainer.html">Kerala–NRI &amp; FEMA Desk</a></li>
-          <li><a href="/locations/kozhikode-corporate-services.html">Kozhikode Desk</a> &bull; <a href="/locations/malappuram-nri-business-desk.html" style="display:inline;padding:0;">Malappuram NRI Desk</a></li>
+          <li><a href="/locations/kozhikode-corporate-services.html">Kozhikode Desk</a> &bull; <a href="/locations/malappuram-nri-business-desk.html" class="if-inline-link">Malappuram NRI Desk</a></li>
           <li><a href="/search/">Trademark &amp; GSTIN Search</a></li>
           <li><a href="/search/index.html">CIN, LLPIN &amp; Entity Lookup</a></li>
           <li><a href="/knowledge/index.html">Knowledge Resources</a></li>
           <li><a href="/conversion/partner-ecosystems.html">Ecosystem, Marketplace &amp; Resolution Kits</a></li>
-          <li><a href="/about.html">About CCS</a> &bull; <a href="/contact.html" style="display:inline;padding:0;">Contact</a></li>
+          <li><a href="/about.html">About CCS</a> &bull; <a href="/contact.html" class="if-inline-link">Contact</a></li>
         </ul>
       </div>
     </div>
@@ -953,6 +954,7 @@
     <span>Scoped Quote</span>
   </a>
 </nav>
+
 </div>
   <script src="/assets/js/navigation.js"></script>
   <script src="/assets/js/article-navigation.js" defer></script>

@@ -75,7 +75,7 @@
 
 .v-badge-turnaround {
   font-family: var(--font-body, 'Inter', sans-serif);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 600;
   color: #1E3842;
   background: #F1F5F9;
@@ -88,7 +88,7 @@
 }
 
 .v-badge-price {
-  font-family: var(--font-heading, 'Manrope', sans-serif);
+  font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
   font-size: 0.76rem;
   font-weight: 700;
   color: var(--accent-green-primary, #176B4A);
@@ -101,7 +101,7 @@
 }
 
 .vertical-card-title {
-  font-family: var(--font-heading, 'Manrope', sans-serif);
+  font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
   font-size: clamp(0.95rem, 1.1vw, 1.02rem);
   font-weight: 700;
   color: var(--navy-900, #17251F);
@@ -157,9 +157,9 @@ header h1,
 .v04-main header h1,
 .if-service-hero h1,
 .vertical-hero h1 {
-  font-family: var(--font-heading, 'Manrope', sans-serif);
+  font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
   font-size: var(--type-display) !important;
-  font-weight: 800 !important;
+  font-weight: 700 !important;
   line-height: 1.25 !important;
   color: var(--navy-900, #17251F) !important;
   margin-bottom: 0.85rem !important;
@@ -279,7 +279,7 @@ header h1,
 }
 
 .category-bridge-content h3 {
-  font-family: var(--font-heading, 'Manrope', sans-serif);
+  font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
   font-size: 1.15rem;
   font-weight: 700;
   color: var(--navy-900, #17251F);
@@ -341,9 +341,9 @@ header h1,
 }
 
 .archetype-section-title {
-  font-family: var(--font-heading, 'Manrope', sans-serif);
+  font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
   font-size: 1.2rem;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--navy-900, #17251F);
   margin: 0;
 }
@@ -352,4 +352,19 @@ header h1,
   font-size: 0.88rem;
   color: var(--text-secondary, #64746B);
   margin: 0;
+}
+
+
+/* Module Keyboard Focus Indicator */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent-primary, #165B44);
+  outline-offset: 2px;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

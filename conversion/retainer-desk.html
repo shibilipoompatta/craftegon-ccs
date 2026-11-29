@@ -319,7 +319,7 @@
               <li role="none"><a href="/verticals/10-litigation-dispute.html" class="menu-item-link" role="menuitem"><svg class="menu-arrow-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg> Dispute Avoidance (Non-Litigation)</a></li>
               <li role="none"><a href="/verticals/15-it-digital.html" class="menu-item-link" role="menuitem"><svg class="menu-arrow-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg> IT &amp; Digital Infrastructure</a></li>
             </ul>
-            <div class="dropdown-heading" style="margin-top:0.85rem;">
+            <div class="dropdown-heading ccs-mt-2">
               <span>Registry Lookups</span>
               <span class="heading-tag">Verify</span>
             </div>
@@ -341,7 +341,7 @@
               <li role="none"><a href="/services.html?stage=scale" class="menu-item-link" role="menuitem"><span class="stage-dot stage-dot-governance"></span> Stage 3: Scale &amp; Capital Readiness</a></li>
               <li role="none"><a href="/services.html?stage=protection" class="menu-item-link" role="menuitem"><span class="stage-dot stage-dot-dispute"></span> Stage 4: Protection &amp; Succession</a></li>
             </ul>
-            <div class="megamenu-directory-callout" style="display: flex; flex-direction: column; gap: 0.5rem;">
+            <div class="megamenu-directory-callout ccs-stack-sm">
               <a href="/services.html" class="btn btn-primary megamenu-directory-btn" role="menuitem">
                 <span>Explore All Services (57)</span>
                 <span class="btn-arrow">&rarr;</span>
@@ -616,13 +616,14 @@
       </details>
 
       <div class="if-mobile-drawer-cta">
-        <a href="/conversion/calculator.html#readiness" class="btn btn-primary if-btn-primary" style="width: 100%; justify-content: center;">
+        <a href="/conversion/calculator.html#readiness" class="btn btn-primary if-btn-primary if-btn-block">
           Check Readiness
         </a>
       </div>
     </div>
   </div>
 </header>
+
 </div>
 
   <main id="main-content" class="container" style="width: 100%; padding: 3rem 1.5rem; max-width: 800px; box-sizing: border-box;">
@@ -643,11 +644,11 @@
     </div>
 
     <div class="retainer-form-wrapper" style="background: var(--bg-main); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 2.5rem; box-shadow: var(--shadow-sm);">
-      <form id="retainer-desk-form" class="if-lead-form" method="POST" action="/api/v1/enquiries" style="display: flex; flex-direction: column; gap: 1.25rem;">
+      <form id="retainer-desk-form" class="if-lead-form ccs-stack-lg" method="POST" action="/api/v1/enquiries">
         
         <div class="form-grid-2col">
           <div>
-            <label for="ret-jurisdiction" style="display: block; font-size: var(--text-sm); font-weight: 500; margin-bottom: 0.25rem;">Jurisdiction Corridor *</label>
+            <label class="ccs-label" for="ret-jurisdiction">Jurisdiction Corridor *</label>
             <select id="ret-jurisdiction" name="jurisdiction" required style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); background: white;">
               <option value="Kerala Ground Ops" selected>Kerala Ground Ops</option>
               <option value="Pan-India Federal">Pan-India Federal</option>
@@ -655,7 +656,7 @@
             </select>
           </div>
           <div>
-            <label for="ret-stage" style="display: block; font-size: var(--text-sm); font-weight: 500; margin-bottom: 0.25rem;">Lifecycle Stage *</label>
+            <label class="ccs-label" for="ret-stage">Lifecycle Stage *</label>
             <select id="ret-stage" name="lifecycle_stage" required style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); background: white;">
               <option value="Stage 1: Launch & Risk Shield">Stage 1: Launch &amp; Risk Shield</option>
               <option value="Stage 2: Steady-State Compliance" selected>Stage 2: Steady-State Compliance</option>
@@ -667,11 +668,11 @@
 
         <div class="form-grid-2col">
           <div>
-            <label style="display: block; font-size: var(--text-sm); font-weight: 500; margin-bottom: 0.25rem;">Corporate Entity / Business Name</label>
-            <input aria-label="Company or Entity Name" type="text" name="entity_name" required placeholder="e.g. Example Malabar Ventures Pvt Ltd" style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm);">
+            <label class="ccs-label">Corporate Entity / Business Name</label>
+            <input class="ccs-input" aria-label="Company or Entity Name" type="text" name="entity_name" required placeholder="e.g. Example Malabar Ventures Pvt Ltd">
           </div>
           <div>
-            <label style="display: block; font-size: var(--text-sm); font-weight: 500; margin-bottom: 0.25rem;">Select Retainer Package</label>
+            <label class="ccs-label">Select Retainer Package</label>
             <select name="retainer_package" style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); background: white;">
               <option value="standard-roc">Tier 1: Small Company Retainer (AOC-4, MGT-7A, DIR-3 KYC — Scoped Annual Fee)</option>
               <option value="enterprise-roc">Tier 2: Active Enterprise Retainer (Full MGT-7, DPT-3, MSME-1 — Scoped Annual Fee)</option>
@@ -683,7 +684,7 @@
 
         <div class="form-grid-2col">
           <div>
-            <label style="display: block; font-size: var(--text-sm); font-weight: 500; margin-bottom: 0.25rem;">Authorized Capital / Turnover Bracket</label>
+            <label class="ccs-label">Authorized Capital / Turnover Bracket</label>
             <select name="capital_tier" style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); background: white;">
               <option value="under-10l">Authorized Capital up to ₹10 Lakhs</option>
               <option value="10l-1cr">Authorized Capital ₹10L to ₹1 Crore</option>
@@ -691,7 +692,7 @@
             </select>
           </div>
           <div>
-            <label style="display: block; font-size: var(--text-sm); font-weight: 500; margin-bottom: 0.25rem;">Current Compliance Status</label>
+            <label class="ccs-label">Current Compliance Status</label>
             <select name="compliance_status" style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); background: white;">
               <option value="up-to-date">Up-to-date (No active defaults)</option>
               <option value="has-backlogs">Has pending / backlog filings</option>
@@ -702,24 +703,24 @@
 
         <div class="form-grid-2col">
           <div>
-            <label style="display: block; font-size: var(--text-sm); font-weight: 500; margin-bottom: 0.25rem;">Director / Contact Person Name</label>
-            <input aria-label="Contact Person Full Name" type="text" name="contact_name" required placeholder="Full Name" style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm);">
+            <label class="ccs-label">Director / Contact Person Name</label>
+            <input class="ccs-input" aria-label="Contact Person Full Name" type="text" name="contact_name" required placeholder="Full Name">
           </div>
           <div>
-            <label style="display: block; font-size: var(--text-sm); font-weight: 500; margin-bottom: 0.25rem;">Direct Mobile Number</label>
-            <input aria-label="Phone Number" type="tel" name="phone" required placeholder="9876543210" style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm);">
+            <label class="ccs-label">Direct Mobile Number</label>
+            <input class="ccs-input" aria-label="Phone Number" type="tel" name="phone" required placeholder="9876543210">
           </div>
         </div>
 
         <div>
-          <label style="display: block; font-size: var(--text-sm); font-weight: 500; margin-bottom: 0.25rem;">Official Corporate Email</label>
-          <input aria-label="Email Address" type="email" name="email" required placeholder="compliance@company.com" style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm);">
+          <label class="ccs-label">Official Corporate Email</label>
+          <input class="ccs-input" aria-label="Email Address" type="email" name="email" required placeholder="compliance@company.com">
         </div>
 
         <button type="submit" class="if-btn-primary" style="margin-top: 0.5rem; width: 100%; padding: 0.85rem; font-size: 1rem;">Submit Retainer Intake for Partner Review</button>
         
       
-        <div class="form-return-action" style="text-align: center; margin-top: 0.85rem;">
+        <div class="form-return-action ccs-center-mt2">
           <a href="/verticals/02-roc-compliance.html" class="if-return-cancel-link">Cancel and return to Corporate Governance & RoC Filings</a>
         </div>
       </form>
@@ -727,90 +728,90 @@
   
 
     <!-- Standardized SLA Timelines & Document Preparation Checklist (Phase C Trust Architecture) -->
-    <section class="desk-trust-framework" style="margin: 2.5rem 0; padding: 2rem; background: #F8FAFC; border: 1.5px solid #CBD5E1; border-radius: 12px;">
-      <div style="margin-bottom: 1.5rem; text-align: left;">
-        <span style="font-size: 0.75rem; font-weight: 700; color: var(--navy-800, #17251F); text-transform: uppercase; letter-spacing: 0.06em; background: #E2E8F0; padding: 3px 8px; border-radius: 4px;">Verified Service Standards</span>
-        <h2 style="font-size: 1.35rem; font-weight: 700; color: var(--navy-900, #17251F); margin: 0.5rem 0 0.25rem;">
+    <section class="desk-trust-framework ccs-panel-warm">
+      <div class="ccs-mb-3">
+        <span class="ccs-pill-slate">Verified Service Standards</span>
+        <h2 class="ccs-h2-card">
           Annual Corporate Compliance Retainer SLA & Checklist
         </h2>
-        <p style="font-size: 0.88rem; color: var(--text-muted, #64748B); margin: 0;">
+        <p class="ccs-subtext">
           Transparent professional response guarantees, tiered milestone execution, and mandatory document readiness criteria.
         </p>
       </div>
 
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 275px), 1fr)); gap: 1.5rem;">
+      <div class="ccs-grid-cards">
         <!-- Left Box: Verified SLA Timelines -->
-        <div style="background: #FFFFFF; border: 1.5px solid #10B981; border-radius: 10px; padding: 1.5rem; display: flex; flex-direction: column;">
-          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem;">
-            <span style="font-size: 0.72rem; font-weight: 700; color: #065F46; text-transform: uppercase; letter-spacing: 0.05em; background: #D1FAE5; padding: 2px 7px; border-radius: 4px;">Service Process &amp; Turnaround Guide</span>
-            <span style="font-size: 0.78rem; color: #059669; font-weight: 700;">⏱️ 2-Hour Triage • 24-Hour Compliance Gap Assessment • Annual Execution</span>
+        <div class="ccs-panel-emerald">
+          <div class="ccs-row-between-md">
+            <span class="ccs-pill-emerald-tag">Service Process &amp; Turnaround Guide</span>
+            <span class="ccs-stat-emerald">⏱️ 2-Hour Triage • 24-Hour Compliance Gap Assessment • Annual Execution</span>
           </div>
-          <h3 style="font-size: 1.05rem; font-weight: 700; color: var(--navy-900, #17251F); margin: 0 0 1rem;">
+          <h3 class="ccs-h3-card ccs-mb-2">
             Turnaround &amp; Response SLA:
           </h3>
-          <div style="display: flex; flex-direction: column; gap: 0.85rem; font-size: 0.85rem; line-height: 1.5; color: var(--text-main, #334155);">
-            <div style="display: flex; gap: 0.75rem; align-items: flex-start;">
-              <span style="font-weight: 700; color: #10B981; background: #ECFDF5; border: 1px solid #A7F3D0; border-radius: 50%; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 0.75rem;">1</span>
+          <div class="ccs-stack-md ccs-prose-sm">
+            <div class="ccs-row-start">
+              <span class="ccs-step-badge-emerald">1</span>
               <div>
                 <strong>2-Hour Intake Triage:</strong> Immediate acknowledgment, conflicts check, and jurisdictional verification by Principal Corporate Secretarial Lead.
               </div>
             </div>
-            <div style="display: flex; gap: 0.75rem; align-items: flex-start;">
-              <span style="font-weight: 700; color: #10B981; background: #ECFDF5; border: 1px solid #A7F3D0; border-radius: 50%; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 0.75rem;">2</span>
+            <div class="ccs-row-start">
+              <span class="ccs-step-badge-emerald">2</span>
               <div>
                 <strong>24-Hour Dossier Review:</strong> Senior PCS or Corporate Counsel examines uploaded instruments, performs statutory risk audit, and issues fixed-fee quotation memo.
               </div>
             </div>
-            <div style="display: flex; gap: 0.75rem; align-items: flex-start;">
-              <span style="font-weight: 700; color: #10B981; background: #ECFDF5; border: 1px solid #A7F3D0; border-radius: 50%; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 0.75rem;">3</span>
+            <div class="ccs-row-start">
+              <span class="ccs-step-badge-emerald">3</span>
               <div>
                 <strong>Milestone Execution (2–5 Days):</strong> Drafting of statutory instruments, digital signature pre-scrutiny, and official government portal submission with instant SRN challan receipt.
               </div>
             </div>
           </div>
-          <div style="margin-top: 1.25rem; padding-top: 0.85rem; border-top: 1px dashed #CBD5E1; font-size: 0.75rem; color: #64748B;">
+          <div class="ccs-card-foot-dashed">
             🛡️ <em>All statutory disbursements held in client escrow under Rule 33 of CGST Rules 2017 with 100% receipt pass-through.</em>
           </div>
         </div>
 
         <!-- Right Box: Document Preparation Checklist -->
-        <div style="background: #FFFFFF; border: 1.5px solid #3B82F6; border-radius: 10px; padding: 1.5rem; display: flex; flex-direction: column;">
-          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem;">
-            <span style="font-size: 0.72rem; font-weight: 700; color: #1D4ED8; text-transform: uppercase; letter-spacing: 0.05em; background: #DBEAFE; padding: 2px 7px; border-radius: 4px;">Preparation Guide</span>
-            <span style="font-size: 0.78rem; color: #2563EB; font-weight: 700;">📋 Keep These Ready</span>
+        <div class="ccs-panel-info">
+          <div class="ccs-row-between-md">
+            <span class="ccs-pill-info-tag">Preparation Guide</span>
+            <span class="ccs-stat-info">📋 Keep These Ready</span>
           </div>
-          <h3 style="font-size: 1.05rem; font-weight: 700; color: var(--navy-900, #17251F); margin: 0 0 0.85rem;">
+          <h3 class="ccs-h3-card">
             Pre-Consultation Document Checklist:
           </h3>
-          <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.84rem; line-height: 1.5; color: var(--text-main, #334155); flex: 1;">
+          <ul class="ccs-list-unpadded">
             
-              <li style="margin-bottom: 0.6rem; display: flex; align-items: flex-start; gap: 0.5rem;">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5" style="flex-shrink: 0; margin-top: 3px;"><polyline points="20 6 9 17 4 12"/></svg>
+              <li class="ccs-check-row">
+                <svg class="ccs-check-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
                 <span>Latest filed Form AOC-4 (Financial Statements) and Form MGT-7 (Annual Return) with SRN challans</span>
               </li>
   
-              <li style="margin-bottom: 0.6rem; display: flex; align-items: flex-start; gap: 0.5rem;">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5" style="flex-shrink: 0; margin-top: 3px;"><polyline points="20 6 9 17 4 12"/></svg>
+              <li class="ccs-check-row">
+                <svg class="ccs-check-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
                 <span>List of active directors with DIN, designation, appointment date, and DIR-3 KYC status</span>
               </li>
   
-              <li style="margin-bottom: 0.6rem; display: flex; align-items: flex-start; gap: 0.5rem;">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5" style="flex-shrink: 0; margin-top: 3px;"><polyline points="20 6 9 17 4 12"/></svg>
+              <li class="ccs-check-row">
+                <svg class="ccs-check-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
                 <span>Audited financial statements, Director’s Report, and Statutory Auditor’s Report for previous FY</span>
               </li>
   
-              <li style="margin-bottom: 0.6rem; display: flex; align-items: flex-start; gap: 0.5rem;">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5" style="flex-shrink: 0; margin-top: 3px;"><polyline points="20 6 9 17 4 12"/></svg>
+              <li class="ccs-check-row">
+                <svg class="ccs-check-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
                 <span>Notice, agenda, and minutes of the last Annual General Meeting (AGM) and Board Meetings</span>
               </li>
   
-              <li style="margin-bottom: 0.6rem; display: flex; align-items: flex-start; gap: 0.5rem;">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5" style="flex-shrink: 0; margin-top: 3px;"><polyline points="20 6 9 17 4 12"/></svg>
+              <li class="ccs-check-row">
+                <svg class="ccs-check-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
                 <span>Register of Members, Register of Charges, and Register of Significant Beneficial Owners (BEN-2)</span>
               </li>
   
           </ul>
-          <div style="margin-top: 1.25rem; padding-top: 0.85rem; border-top: 1px dashed #CBD5E1; font-size: 0.75rem; color: #64748B;">
+          <div class="ccs-card-foot-dashed">
             🔒 <em>Encrypted upload pipeline. Confidential client records protected under ICSI &amp; ICAI statutory non-disclosure standards.</em>
           </div>
         </div>
@@ -858,7 +859,7 @@
 
       <!-- Column 2: Industry Solutions -->
       <div class="if-footer-col">
-        <h4 class="if-footer-heading">Industry Solutions</h4>
+        <h2 class="if-footer-heading">Industry Solutions</h2>
         <ul class="if-footer-list">
           <li><a href="/bundles/clinics-diagnostics-kerala.html">Clinics, Diagnostics &amp; Care</a></li>
           <li><a href="/bundles/exim-cold-chain-kerala.html">EXIM, Freight &amp; Logistics</a></li>
@@ -872,7 +873,7 @@
 
       <!-- Column 3: Business Services & Practice Hubs -->
       <div class="if-footer-col">
-        <h4 class="if-footer-heading">Services</h4>
+        <h2 class="if-footer-heading">Services</h2>
         <ul class="if-footer-list">
           <li><a href="/services/roc-annual-compliance.html">Ongoing Compliance Support</a></li>
           <li><a href="/verticals/05-contracts-legal.html">Commercial Contracts &amp; Drafting</a></li>
@@ -886,19 +887,19 @@
 
       <!-- Column 4: Tools, Lookups & Contact -->
       <div class="if-footer-col">
-        <h4 class="if-footer-heading">Diagnostic Tools</h4>
+        <h2 class="if-footer-heading">Diagnostic Tools</h2>
         <ul class="if-footer-list">
           <li><a href="/conversion/calculator.html">RoC, GST &amp; Tax Calculators</a></li>
           <li><a href="/index.html#entity-selector">Entity Selector</a></li>
           <li><a href="/conversion/retainer-desk.html">Retainer Scope Assessment</a></li>
           <li><a href="/conversion/pan-india-federal-desk.html">Pan-India Federal Desk</a></li>
           <li><a href="/conversion/cross-border-retainer.html">Kerala–NRI &amp; FEMA Desk</a></li>
-          <li><a href="/locations/kozhikode-corporate-services.html">Kozhikode Desk</a> &bull; <a href="/locations/malappuram-nri-business-desk.html" style="display:inline;padding:0;">Malappuram NRI Desk</a></li>
+          <li><a href="/locations/kozhikode-corporate-services.html">Kozhikode Desk</a> &bull; <a href="/locations/malappuram-nri-business-desk.html" class="if-inline-link">Malappuram NRI Desk</a></li>
           <li><a href="/search/">Trademark &amp; GSTIN Search</a></li>
           <li><a href="/search/index.html">CIN, LLPIN &amp; Entity Lookup</a></li>
           <li><a href="/knowledge/index.html">Knowledge Resources</a></li>
           <li><a href="/conversion/partner-ecosystems.html">Ecosystem, Marketplace &amp; Resolution Kits</a></li>
-          <li><a href="/about.html">About CCS</a> &bull; <a href="/contact.html" style="display:inline;padding:0;">Contact</a></li>
+          <li><a href="/about.html">About CCS</a> &bull; <a href="/contact.html" class="if-inline-link">Contact</a></li>
         </ul>
       </div>
     </div>
@@ -944,6 +945,7 @@
     <span>Scoped Quote</span>
   </a>
 </nav>
+
 </div>
   <script src="/assets/js/navigation.js"></script>
   <script src="/assets/js/attribution.js"></script>

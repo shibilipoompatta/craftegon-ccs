@@ -112,15 +112,15 @@
       font-size: 0.78rem;
       font-weight: 600;
       color: var(--text-dark);
-      background: #F1F5F9;
-      border: 1px solid #CBD5E1;
+      background: var(--bg-warm);
+      border: 1px solid var(--border-subtle);
       border-radius: 4px;
       padding: 0.15rem 0.5rem;
       margin: 0 0.2rem;
     }
     .checklist-card {
       background: #FFFFFF;
-      border: 1px solid var(--silver-border, #E2E8F0);
+      border: 1px solid var(--silver-border, var(--border-subtle));
       border-radius: 12px;
       padding: 1.75rem 2rem;
       margin: 2rem 0;
@@ -162,7 +162,7 @@
   </style>
   <link rel="stylesheet" href="/assets/css/article-navigation.css?v=4.0">
 </head>
-<body style="background: var(--bg-secondary, #F8FAFC); color: var(--text-main, #334155); margin: 0; font-family: var(--font-body, 'Manrope', sans-serif);">
+<body style="background: var(--bg-secondary, var(--bg-warm)); color: var(--text-main, var(--ink-body)); margin: 0; font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);">
   <div id="global-navbar">
 <header class="if-header">
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -388,7 +388,7 @@
               <li role="none"><a href="/verticals/10-litigation-dispute.html" class="menu-item-link" role="menuitem"><svg class="menu-arrow-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg> Dispute Avoidance (Non-Litigation)</a></li>
               <li role="none"><a href="/verticals/15-it-digital.html" class="menu-item-link" role="menuitem"><svg class="menu-arrow-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg> IT &amp; Digital Infrastructure</a></li>
             </ul>
-            <div class="dropdown-heading" style="margin-top:0.85rem;">
+            <div class="dropdown-heading ccs-mt-2">
               <span>Registry Lookups</span>
               <span class="heading-tag">Verify</span>
             </div>
@@ -410,7 +410,7 @@
               <li role="none"><a href="/services.html?stage=scale" class="menu-item-link" role="menuitem"><span class="stage-dot stage-dot-governance"></span> Stage 3: Scale &amp; Capital Readiness</a></li>
               <li role="none"><a href="/services.html?stage=protection" class="menu-item-link" role="menuitem"><span class="stage-dot stage-dot-dispute"></span> Stage 4: Protection &amp; Succession</a></li>
             </ul>
-            <div class="megamenu-directory-callout" style="display: flex; flex-direction: column; gap: 0.5rem;">
+            <div class="megamenu-directory-callout ccs-stack-sm">
               <a href="/services.html" class="btn btn-primary megamenu-directory-btn" role="menuitem">
                 <span>Explore All Services (57)</span>
                 <span class="btn-arrow">&rarr;</span>
@@ -685,38 +685,39 @@
       </details>
 
       <div class="if-mobile-drawer-cta">
-        <a href="/conversion/calculator.html#readiness" class="btn btn-primary if-btn-primary" style="width: 100%; justify-content: center;">
+        <a href="/conversion/calculator.html#readiness" class="btn btn-primary if-btn-primary if-btn-block">
           Check Readiness
         </a>
       </div>
     </div>
   </div>
 </header>
+
 </div>
 
   <main id="main-content" style="width: 100%; max-width: 1180px; margin: 0 auto; padding: 3rem 1.5rem 5rem; box-sizing: border-box;">
     <!-- Breadcrumb -->
-    <nav class="if-breadcrumb" aria-label="Breadcrumb" style="margin-bottom: 1.5rem;">
+    <nav class="if-breadcrumb ccs-mb-3" aria-label="Breadcrumb">
       <a href="/index.html">Home</a> / <a href="/knowledge/index.html">Regulatory Intelligence</a> / <span>Adjudication Order Analysis</span>
     </nav>
 
     <!-- Header Section -->
-    <header style="margin-bottom: 2.5rem;">
+    <header class="ccs-mb-45">
       <div class="case-badge">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
         Statutory Adjudication Precedent • Section 454 Companies Act 2013
       </div>
-      <h1 style="font-family: var(--font-heading); font-size: clamp(1.48rem, 2.2vw, 2.05rem); font-weight: 700; line-height: 1.25; margin: 0.5rem 0 1rem; color: var(--charcoal, var(--text-dark));">
+      <h1 style="font-family: var(--font-heading); font-size: var(--type-display); font-weight: 700; line-height: 1.25; margin: 0.5rem 0 1rem; color: var(--charcoal, var(--text-dark));">
         MCA Imposes Penalties Up to ₹11 Lakhs: Deep Dive into Section 117 &amp; Form MGT-14 Defaults
       </h1>
-      <p style="font-size: 1.1rem; color: #475569; line-height: 1.65; margin: 0;">
+      <p style="font-size: 1.1rem; color: var(--ink-muted); line-height: 1.65; margin: 0;">
         How Registrars of Companies (RoC) across Mumbai, Delhi, and Bangalore are leveraging automated MCA V3 data cross-checks to penalize private companies and directors personally for failing to file Board Resolutions under Section 179(3).
       </p>
     </header>
 
     <article style="line-height: 1.85; font-size: 1.02rem; color: var(--text-dark);">
       <!-- Layer 1: Exact Statutory Citations & Background -->
-      <h2 style="font-family: var(--font-heading); font-size: 1.45rem; margin-top: 2rem; margin-bottom: 0.85rem; color: var(--charcoal, var(--text-dark));">
+      <h2 style="font-family: var(--font-heading); font-size: var(--type-h2); margin-top: 2rem; margin-bottom: 0.85rem; color: var(--charcoal, var(--text-dark));">
         1. The Statutory Framework: Section 117(1) read with Section 179(3)
       </h2>
       <p>
@@ -738,13 +739,13 @@
         <h3 style="font-family: var(--font-heading); font-size: 1.15rem; margin: 0 0 0.5rem; color: var(--charcoal, var(--text-dark));">
           Statutory Penalty Metric under Section 117(2)
         </h3>
-        <p style="margin: 0; font-size: 0.92rem; color: #334155;">
+        <p style="margin: 0; font-size: 0.92rem; color: var(--ink-body);">
           • <strong>Company:</strong> Fixed base penalty of <span class="citation-badge">₹10,000</span> plus a continuing penalty of <span class="citation-badge">₹100 per day</span> during which the default continues, subject to a maximum of <strong>₹2,00,000</strong>.<br>
           • <strong>Every Officer in Default (Directors):</strong> Fixed base penalty of <span class="citation-badge">₹10,000</span> plus a continuing penalty of <span class="citation-badge">₹100 per day</span>, subject to a maximum of <strong>₹50,000 per director</strong> per resolution. In companies with multiple defaulting resolutions spanning consecutive financial years, cumulative penalties have reached <strong>₹11,00,000</strong> across company and director holdings.
         </p>
       </div>
 
-      <h2 style="font-family: var(--font-heading); font-size: 1.45rem; margin-top: 2.5rem; margin-bottom: 0.85rem; color: var(--charcoal, var(--text-dark));">
+      <h2 style="font-family: var(--font-heading); font-size: var(--type-h2); margin-top: 2.5rem; margin-bottom: 0.85rem; color: var(--charcoal, var(--text-dark));">
         2. Real-World Adjudication Mechanics: How the RoC Catches Defaulting Companies
       </h2>
       <p>
@@ -760,7 +761,7 @@
       </p>
 
       <!-- Layer 2: Structured Operational Checklist -->
-      <h2 style="font-family: var(--font-heading); font-size: 1.45rem; margin-top: 2.5rem; margin-bottom: 0.85rem; color: var(--charcoal, var(--text-dark));">
+      <h2 style="font-family: var(--font-heading); font-size: var(--type-h2); margin-top: 2.5rem; margin-bottom: 0.85rem; color: var(--charcoal, var(--text-dark));">
         3. Operational Defense Checklist: Pre-empting Section 454 Adjudication
       </h2>
       <p>
@@ -811,13 +812,13 @@
         <span class="citation-badge" style="background: var(--surface-mint-white); border-color: var(--border-color); color: var(--gold-primary, var(--brand-gold)); font-size: 0.82rem; margin-bottom: 0.75rem;">
           MCA Compliance Risk Diagnostic
         </span>
-        <h3 style="font-family: var(--font-heading); font-size: 1.6rem; margin: 0.5rem 0 0.75rem; color: var(--charcoal, var(--text-dark));">
+        <h3 style="font-family: var(--font-heading); font-size: var(--type-h2); margin: 0.5rem 0 0.75rem; color: var(--charcoal, var(--text-dark));">
           Is Your Entity Exposed to RoC Adjudication Penalties?
         </h3>
-        <p style="width: 100%; font-size: 0.95rem; color: #475569; max-width: 620px; margin: 0 auto 1.5rem; line-height: 1.6; box-sizing: border-box;">
+        <p style="width: 100%; font-size: 0.95rem; color: var(--ink-muted); max-width: 620px; margin: 0 auto 1.5rem; line-height: 1.6; box-sizing: border-box;">
           Execute an instant, real-time diagnostic using the CraftEgon Entity Intelligence engine. We cross-reference your CIN against MCA filing records to detect overdue returns, late fee compounding, and director risk flags in seconds.
         </p>
-        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <div class="ccs-row-wrap-center">
           <a href="/search/index.html" class="if-btn-primary" style="padding: 0.85rem 1.75rem; font-weight: 700; text-decoration: none;">
             Run Free Entity Risk Diagnostic
           </a>
@@ -868,7 +869,7 @@
 
       <!-- Column 2: Industry Solutions -->
       <div class="if-footer-col">
-        <h4 class="if-footer-heading">Industry Solutions</h4>
+        <h2 class="if-footer-heading">Industry Solutions</h2>
         <ul class="if-footer-list">
           <li><a href="/bundles/clinics-diagnostics-kerala.html">Clinics, Diagnostics &amp; Care</a></li>
           <li><a href="/bundles/exim-cold-chain-kerala.html">EXIM, Freight &amp; Logistics</a></li>
@@ -882,7 +883,7 @@
 
       <!-- Column 3: Business Services & Practice Hubs -->
       <div class="if-footer-col">
-        <h4 class="if-footer-heading">Services</h4>
+        <h2 class="if-footer-heading">Services</h2>
         <ul class="if-footer-list">
           <li><a href="/services/roc-annual-compliance.html">Ongoing Compliance Support</a></li>
           <li><a href="/verticals/05-contracts-legal.html">Commercial Contracts &amp; Drafting</a></li>
@@ -896,19 +897,19 @@
 
       <!-- Column 4: Tools, Lookups & Contact -->
       <div class="if-footer-col">
-        <h4 class="if-footer-heading">Diagnostic Tools</h4>
+        <h2 class="if-footer-heading">Diagnostic Tools</h2>
         <ul class="if-footer-list">
           <li><a href="/conversion/calculator.html">RoC, GST &amp; Tax Calculators</a></li>
           <li><a href="/index.html#entity-selector">Entity Selector</a></li>
           <li><a href="/conversion/retainer-desk.html">Retainer Scope Assessment</a></li>
           <li><a href="/conversion/pan-india-federal-desk.html">Pan-India Federal Desk</a></li>
           <li><a href="/conversion/cross-border-retainer.html">Kerala–NRI &amp; FEMA Desk</a></li>
-          <li><a href="/locations/kozhikode-corporate-services.html">Kozhikode Desk</a> &bull; <a href="/locations/malappuram-nri-business-desk.html" style="display:inline;padding:0;">Malappuram NRI Desk</a></li>
+          <li><a href="/locations/kozhikode-corporate-services.html">Kozhikode Desk</a> &bull; <a href="/locations/malappuram-nri-business-desk.html" class="if-inline-link">Malappuram NRI Desk</a></li>
           <li><a href="/search/">Trademark &amp; GSTIN Search</a></li>
           <li><a href="/search/index.html">CIN, LLPIN &amp; Entity Lookup</a></li>
           <li><a href="/knowledge/index.html">Knowledge Resources</a></li>
           <li><a href="/conversion/partner-ecosystems.html">Ecosystem, Marketplace &amp; Resolution Kits</a></li>
-          <li><a href="/about.html">About CCS</a> &bull; <a href="/contact.html" style="display:inline;padding:0;">Contact</a></li>
+          <li><a href="/about.html">About CCS</a> &bull; <a href="/contact.html" class="if-inline-link">Contact</a></li>
         </ul>
       </div>
     </div>
@@ -954,6 +955,7 @@
     <span>Scoped Quote</span>
   </a>
 </nav>
+
 </div>
   <script src="/assets/js/navigation.js"></script>
   <script src="/assets/js/article-navigation.js" defer></script>

@@ -62,7 +62,7 @@
   align-items: center;
   gap: 0.4rem;
   font-family: var(--font-mono, monospace);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   color: var(--accent-green-primary, #176B4A);
   background: rgba(23, 107, 74, 0.08);
@@ -75,7 +75,7 @@
 }
 
 .ccs-checkout-title {
-  font-family: var(--font-heading, var(--font-heading, 'Manrope', sans-serif));
+  font-family: var(--font-heading, var(--font-heading, 'Plus Jakarta Sans', sans-serif));
   font-size: 1.35rem;
   font-weight: 700;
   color: var(--text-dark, #17251F);
@@ -147,7 +147,7 @@
   top: 0.5rem;
   right: 0.5rem;
   font-size: 0.75rem;
-  font-weight: 900;
+  font-weight: 700;
   color: #176B4A;
   background: rgba(23, 107, 74, 0.15);
   width: 18px;
@@ -166,14 +166,14 @@
 }
 
 .ccs-tier-price {
-  font-family: var(--font-heading, var(--font-heading, 'Manrope', sans-serif));
+  font-family: var(--font-heading, var(--font-heading, 'Plus Jakarta Sans', sans-serif));
   font-size: 1.15rem;
   font-weight: 700;
   color: #17251F;
 }
 
 .ccs-tier-sla {
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   color: #176B4A;
   margin-top: 0.25rem;
   font-weight: 500;
@@ -264,7 +264,7 @@
   border: 1px solid #CBD5E1;
   border-radius: 4px;
   padding: 0.2rem 0.5rem;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   cursor: pointer;
   font-weight: 600;
   color: #334155;
@@ -296,7 +296,7 @@
 }
 
 .ccs-bank-label {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
   color: var(--text-secondary);
   font-weight: 600;
@@ -378,7 +378,7 @@
 }
 
 .ccs-receipt-brand {
-  font-family: var(--font-heading, var(--font-heading, 'Manrope', sans-serif));
+  font-family: var(--font-heading, var(--font-heading, 'Plus Jakarta Sans', sans-serif));
   font-weight: 700;
   color: #17251F;
   font-size: 1.1rem;
@@ -416,5 +416,20 @@
     top: 0;
     width: 100%;
     border: none;
+  }
+}
+
+
+/* Module Keyboard Focus Indicator */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent-primary, #165B44);
+  outline-offset: 2px;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }

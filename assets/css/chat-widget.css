@@ -201,9 +201,9 @@ body.mobile-nav-open #craftegon-chat-window {
 
 .cchat-brand-info h4 {
   margin: 0;
-  font-family: var(--font-heading, 'Manrope', sans-serif);
+  font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
   font-size: 0.95rem;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--navy-900, #17251F);
   line-height: 1.2;
   white-space: nowrap;
@@ -212,7 +212,7 @@ body.mobile-nav-open #craftegon-chat-window {
 }
 
 .cchat-brand-info span {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 500;
   color: var(--text-secondary, #64746B);
   display: block;
@@ -243,10 +243,11 @@ body.mobile-nav-open #craftegon-chat-window {
 .cchat-mode-btn {
   background: transparent;
   border: none;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 600;
   color: var(--text-secondary, #64746B);
-  padding: 3px 8px;
+  min-height: 32px;
+  padding: 4px 10px;
   border-radius: 14px;
   cursor: pointer;
   display: inline-flex;
@@ -273,8 +274,8 @@ body.mobile-nav-open #craftegon-chat-window {
   background: transparent;
   border: none;
   color: var(--text-secondary, #64746B);
-  width: 28px;
-  height: 28px;
+  width: 36px;
+  height: 36px;
   border-radius: 8px;
   cursor: pointer;
   display: flex;
@@ -395,7 +396,7 @@ body.mobile-nav-open #craftegon-chat-window {
 }
 
 .cchat-timestamp {
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   font-weight: 500;
   color: var(--text-light, #708A93);
   margin-top: 0.25rem;
@@ -447,11 +448,11 @@ body.mobile-nav-open #craftegon-chat-window {
   margin-top: 0.6rem;
   padding-top: 0.5rem;
   border-top: 1px solid rgba(220, 232, 229, 0.8);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
 }
 
 .cchat-sources strong {
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--text-secondary, #64746B);
@@ -522,7 +523,7 @@ body.mobile-nav-open #craftegon-chat-window {
   color: var(--navy-800, #17251F);
   padding: 0.32rem 0.75rem;
   border-radius: 9999px;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 600;
   cursor: pointer;
   flex-shrink: 0;
@@ -606,7 +607,7 @@ body.mobile-nav-open #craftegon-chat-window {
 }
 
 .cchat-disclaimer {
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   color: var(--text-light, #708A93);
   text-align: center;
   margin-top: 0.45rem;
@@ -676,7 +677,7 @@ body.mobile-nav-open #craftegon-chat-window {
 
 .cchat-modal-header h5 {
   margin: 0;
-  font-family: var(--font-heading, 'Manrope', sans-serif);
+  font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
   font-size: 0.95rem;
   font-weight: 700;
   color: var(--navy-900, #17251F);
@@ -758,5 +759,20 @@ body.mobile-nav-open #craftegon-chat-window {
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+
+/* Mobile touch ergonomics for chat header actions */
+@media (max-width: 768px) {
+  .cchat-btn-icon { width: 44px; height: 44px; }
+  .cchat-mode-btn { min-height: 40px; padding: 6px 12px; }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }

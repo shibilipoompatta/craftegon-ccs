@@ -28,7 +28,7 @@
   padding: 0.35rem 0.9rem;
   border-radius: 9999px;
   font-family: var(--font-mono, monospace);
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -39,9 +39,9 @@
 }
 
 .kl-h1 {
-  font-family: var(--font-heading, 'Manrope', sans-serif);
+  font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
   font-size: var(--type-display);
-  font-weight: 800;
+  font-weight: 700;
   color: var(--brand-charcoal-green, #17251F);
   letter-spacing: -0.025em;
   line-height: 1.18;
@@ -49,9 +49,9 @@
 }
 
 .kl-h2 {
-  font-family: var(--font-heading, 'Manrope', sans-serif);
+  font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
   font-size: var(--type-h2);
-  font-weight: 800;
+  font-weight: 700;
   color: var(--brand-charcoal-green, #17251F);
   letter-spacing: -0.02em;
   line-height: 1.24;
@@ -109,7 +109,7 @@
 
 .ccs-phase-step-badge {
   font-family: var(--font-mono, monospace);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   color: #FFFFFF;
   background: var(--brand-emerald, #176B4A);
@@ -120,7 +120,7 @@
 }
 
 .ccs-phase-step-tag {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   color: var(--text-secondary, #64746B);
   text-transform: uppercase;
@@ -128,9 +128,9 @@
 }
 
 .ccs-phase-step-title {
-  font-family: var(--font-heading, 'Manrope', sans-serif);
+  font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
   font-size: clamp(0.96rem, 1.15vw, 1.06rem);
-  font-weight: 800;
+  font-weight: 700;
   color: var(--brand-charcoal-green, #17251F);
   margin: 0.15rem 0 0;
 }
@@ -193,7 +193,7 @@
 
 .kl-bundle-code {
   font-family: var(--font-mono, monospace);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   color: var(--brand-charcoal-green, #17251F);
   background: var(--brand-off-white, #F5F8F5);
@@ -203,7 +203,7 @@
 }
 
 .kl-bundle-pack-pill {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   color: var(--brand-emerald, #176B4A);
   background: var(--brand-soft-mint, #E8F2EC);
@@ -212,9 +212,9 @@
 }
 
 .kl-bundle-title {
-  font-family: var(--font-heading, 'Manrope', sans-serif);
+  font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
   font-size: 1.24rem;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--brand-charcoal-green, #17251F);
   line-height: 1.3;
   margin: 0 0 0.65rem;
@@ -248,7 +248,7 @@
 
 .kl-phase-dot {
   color: var(--brand-emerald, #176B4A);
-  font-weight: 800;
+  font-weight: 700;
   flex-shrink: 0;
 }
 
@@ -307,7 +307,7 @@
 }
 
 .kl-hero-summary-card h2 {
-  font-family: var(--font-heading, 'Manrope', sans-serif);
+  font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
   font-size: 1.05rem;
   color: #FFFFFF;
   margin: 0 0 1rem;
@@ -329,7 +329,7 @@
 .kl-hero-summary-list li strong {
   color: #A7DFC5;
   display: block;
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   margin-bottom: 0.15rem;
@@ -402,7 +402,7 @@
 
 .kl-bottleneck-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   gap: 1.5rem;
 }
 
@@ -423,7 +423,7 @@
 
 .kl-thesis-tag {
   font-family: var(--font-mono, monospace);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -435,7 +435,7 @@
 .kl-thesis-card-gap .kl-thesis-tag { color: #B45309; }
 
 .kl-thesis-card h3 {
-  font-family: var(--font-heading, 'Manrope', sans-serif);
+  font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
   font-size: 1.15rem;
   color: var(--brand-charcoal-green, #17251F);
   margin: 0 0 0.6rem;
@@ -478,9 +478,9 @@
 }
 
 .kl-phase-title {
-  font-family: var(--font-heading, 'Manrope', sans-serif);
+  font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
   font-size: 1.25rem;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--brand-charcoal-green, #17251F);
   margin: 0;
 }
@@ -509,13 +509,13 @@
 
 .kl-check-code {
   font-family: var(--font-mono, monospace);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 700;
   color: var(--brand-charcoal-green, #17251F);
 }
 
 .kl-cond-badge {
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 700;
   padding: 0.15rem 0.45rem;
   border-radius: 4px;
@@ -525,7 +525,7 @@
 }
 
 .kl-check-item h4 {
-  font-family: var(--font-heading, 'Manrope', sans-serif);
+  font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
   font-size: 0.96rem;
   font-weight: 700;
   color: var(--brand-charcoal-green, #17251F);
@@ -573,7 +573,7 @@
 /* --- 3-Tier Package Structure --- */
 .kl-tiers-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   gap: 1.5rem;
 }
 
@@ -594,7 +594,7 @@
 
 .kl-tier-model {
   font-family: var(--font-mono, monospace);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 700;
   color: var(--brand-emerald, #176B4A);
   text-transform: uppercase;
@@ -603,9 +603,9 @@
 }
 
 .kl-tier-card h3 {
-  font-family: var(--font-heading, 'Manrope', sans-serif);
+  font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
   font-size: 1.18rem;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--brand-charcoal-green, #17251F);
   margin: 0 0 0.6rem;
 }
@@ -622,7 +622,7 @@
 }
 
 .kl-tier-list-label {
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -728,7 +728,7 @@
 
 .kl-bundle-who strong {
   display: block;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--brand-emerald, #176B4A);
@@ -843,8 +843,8 @@
 }
 
 .kl-scope-subhead {
-  font-size: 0.73rem;
-  font-weight: 800;
+  font-size: 0.75rem;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--brand-emerald, #176B4A);
@@ -887,7 +887,7 @@
 
 .ccs-service-bundle-kicker {
   font-family: var(--font-mono, monospace);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -1272,3 +1272,48 @@
   margin: 0 0 2rem;
 }
 
+
+
+/* Bundle page layout helpers (keeps generated HTML clean of inline styles) */
+.kl-mb-sm { margin-bottom: 0.75rem; }
+.kl-mb-md { margin-bottom: 1.25rem; }
+.kl-mb-lg { margin-bottom: 1.5rem; }
+.kl-mt-md { margin-top: 1rem; }
+.kl-mt-lg { margin-top: 2rem; }
+.kl-zero-mb { margin-bottom: 0; }
+.kl-zero-m { margin: 0; }
+.kl-list-top-sm { margin-top: 0.5rem; }
+.kl-view-link { font-size: 0.8125rem; font-weight: 700; color: var(--accent-primary, #165B4A); }
+.kl-card-compare-link { display: inline-block; color: #E8F2EC; font-weight: 700; font-size: 0.875rem; text-decoration: underline; }
+.kl-sop-box { background: var(--bg-warm, #F7F8F5); border: 1px solid var(--border-subtle, #DCE3DD); border-radius: 8px; padding: 1.15rem 1.35rem; }
+.kl-sop-title { display: block; font-size: 0.875rem; color: var(--ink-primary, #0F1F24); margin-bottom: 0.5rem; }
+.kl-white-border-left { background: #FFFFFF; border-left: 4px solid var(--accent-primary, #165B44); }
+.kl-card-white { background: #FFFFFF; }
+.kl-subnote { font-size: 0.875rem; color: var(--ink-muted, #526468); line-height: 1.55; margin: 0.85rem 0 0; }
+.kl-tool-featured { border-color: var(--accent-primary, #165B44); background: var(--bg-warm, #F7F8F5); }
+.kl-subtools-h3 { font-family: var(--font-heading); font-size: 1rem; color: var(--ink-primary, #0F1F24); margin: 0 0 0.5rem; }
+.kl-btn-full { width: 100%; box-sizing: border-box; }
+.kl-chip-phase { color: var(--ink-muted, #526468); }
+.kl-milestone-badge { display: inline-block; padding: 0.22rem 0.55rem; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 4px; font-family: var(--font-mono, monospace); font-size: 0.75rem; color: #FFFFFF; margin: 0 0.35rem 0.35rem 0; }
+.kl-section-head-left { text-align: left; margin: 0 0 1.75rem; }
+.kl-lead-hero { margin: 0 0 1rem; }
+.kl-lead-note { font-size: 0.875rem; color: var(--ink-muted, #526468); margin: 0 0 1.25rem; }
+.kl-scope-p { font-size: 0.9rem; color: var(--ink-muted, #526468); margin: 0 0 1.1rem; }
+.kl-ledger-p { font-size: 0.94rem; color: var(--ink-body, #24353A); line-height: 1.6; margin: 0 0 1.25rem; }
+.kl-notice-lead { display: block; margin-bottom: 0.35rem; color: var(--ink-primary, #0F1F24); }
+.kl-notice-p { margin: 0 0 0.45rem; }
+
+
+/* Module Keyboard Focus Indicator */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent-primary, #165B44);
+  outline-offset: 2px;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

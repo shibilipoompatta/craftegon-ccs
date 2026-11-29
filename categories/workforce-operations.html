@@ -71,9 +71,9 @@
       text-decoration: none;
     }
     .cat-detail-title {
-      font-family: var(--font-heading, 'Manrope', sans-serif);
+      font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
       font-size: clamp(1.48rem, 2.2vw, 2.05rem);
-      font-weight: 800;
+      font-weight: 700;
       color: var(--text-dark, #17251F);
       letter-spacing: -0.025em;
       line-height: 1.2;
@@ -93,7 +93,7 @@
     }
     .service-selection-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
       gap: 1.5rem;
       margin-bottom: 4rem;
     }
@@ -113,7 +113,7 @@
       border-color: var(--accent-green-primary, #176B4A);
     }
     .svc-card-title {
-      font-family: var(--font-heading, 'Manrope', sans-serif);
+      font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
       font-size: 1.2rem;
       font-weight: 700;
       color: var(--text-dark, #17251F);
@@ -449,7 +449,7 @@
               <li role="none"><a href="/verticals/10-litigation-dispute.html" class="menu-item-link" role="menuitem"><svg class="menu-arrow-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg> Dispute Avoidance (Non-Litigation)</a></li>
               <li role="none"><a href="/verticals/15-it-digital.html" class="menu-item-link" role="menuitem"><svg class="menu-arrow-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg> IT &amp; Digital Infrastructure</a></li>
             </ul>
-            <div class="dropdown-heading" style="margin-top:0.85rem;">
+            <div class="dropdown-heading ccs-mt-2">
               <span>Registry Lookups</span>
               <span class="heading-tag">Verify</span>
             </div>
@@ -471,7 +471,7 @@
               <li role="none"><a href="/services.html?stage=scale" class="menu-item-link" role="menuitem"><span class="stage-dot stage-dot-governance"></span> Stage 3: Scale &amp; Capital Readiness</a></li>
               <li role="none"><a href="/services.html?stage=protection" class="menu-item-link" role="menuitem"><span class="stage-dot stage-dot-dispute"></span> Stage 4: Protection &amp; Succession</a></li>
             </ul>
-            <div class="megamenu-directory-callout" style="display: flex; flex-direction: column; gap: 0.5rem;">
+            <div class="megamenu-directory-callout ccs-stack-sm">
               <a href="/services.html" class="btn btn-primary megamenu-directory-btn" role="menuitem">
                 <span>Explore All Services (57)</span>
                 <span class="btn-arrow">&rarr;</span>
@@ -746,13 +746,14 @@
       </details>
 
       <div class="if-mobile-drawer-cta">
-        <a href="/conversion/calculator.html#readiness" class="btn btn-primary if-btn-primary" style="width: 100%; justify-content: center;">
+        <a href="/conversion/calculator.html#readiness" class="btn btn-primary if-btn-primary if-btn-block">
           Check Readiness
         </a>
       </div>
     </div>
   </div>
 </header>
+
 </div>
 
   <main id="main-content">
@@ -774,7 +775,7 @@
     </section>
 
     <section class="cat-detail-container">
-      <h2 style="font-family:var(--font-heading,'Manrope',sans-serif); font-size:1.6rem; color:var(--text-dark,#17251F); margin:0 0 1.5rem;">Governance, HR &amp; Growth Practices</h2>
+      <h2 style="font-family:var(--font-heading,'Plus Jakarta Sans',sans-serif); font-size: var(--type-h2); color:var(--text-dark,#17251F); margin:0 0 1.5rem;">Governance, HR &amp; Growth Practices</h2>
       
       <div class="service-selection-grid">
         <!-- Service 1: HR Compliance Audit -->
@@ -834,30 +835,30 @@
 
       <!-- Quick Consultation Form -->
       <div class="intake-section">
-        <h3 style="font-family:var(--font-heading,'Manrope',sans-serif); font-size:1.4rem; color:var(--text-dark,#17251F); margin:0 0 0.5rem; text-align:center;">Request Governance &amp; HR Consultation</h3>
+        <h3 style="font-family:var(--font-heading,'Plus Jakarta Sans',sans-serif); font-size: var(--type-h2); color:var(--text-dark,#17251F); margin:0 0 0.5rem; text-align:center;">Request Governance &amp; HR Consultation</h3>
         <p style="font-size:0.9rem; color:var(--text-secondary,#64746B); margin:0 auto 1.75rem; text-align:center; max-width:540px;">
           Connect with our governance and secretarial audit desk for enterprise risk diagnostics, POSH implementation, or restructuring support.
         </p>
 
         <form class="if-lead-form" method="POST" action="/api/v1/enquiries" data-service-id="V07-SVC-001" data-vertical-id="V07">
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1rem;">
+          <div class="ccs-grid-2col ccs-mb-2">
             <div>
-              <label for="wg-name" style="display:block; font-size:0.84rem; font-weight:600; margin-bottom:0.35rem;">Full Name *</label>
-              <input type="text" id="wg-name" name="contact_name" required placeholder="Executive / HR Leader" style="width:100%; padding:0.65rem 0.8rem; border:1px solid var(--border-color,#D8E3DC); border-radius:6px; font-size:0.9rem;">
+              <label class="ccs-label" for="wg-name">Full Name *</label>
+              <input class="ccs-input-compact" type="text" id="wg-name" name="contact_name" required placeholder="Executive / HR Leader">
             </div>
             <div>
-              <label for="wg-phone" style="display:block; font-size:0.84rem; font-weight:600; margin-bottom:0.35rem;">Mobile Number *</label>
-              <input type="tel" id="wg-phone" name="phone" required placeholder="10-digit number" style="width:100%; padding:0.65rem 0.8rem; border:1px solid var(--border-color,#D8E3DC); border-radius:6px; font-size:0.9rem;">
+              <label class="ccs-label" for="wg-phone">Mobile Number *</label>
+              <input class="ccs-input-compact" type="tel" id="wg-phone" name="phone" required placeholder="10-digit number">
             </div>
           </div>
 
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1rem;">
+          <div class="ccs-grid-2col ccs-mb-2">
             <div>
-              <label for="wg-email" style="display:block; font-size:0.84rem; font-weight:600; margin-bottom:0.35rem;">Corporate Email *</label>
-              <input type="email" id="wg-email" name="email" required placeholder="lead@company.com" style="width:100%; padding:0.65rem 0.8rem; border:1px solid var(--border-color,#D8E3DC); border-radius:6px; font-size:0.9rem;">
+              <label class="ccs-label" for="wg-email">Corporate Email *</label>
+              <input class="ccs-input-compact" type="email" id="wg-email" name="email" required placeholder="lead@company.com">
             </div>
             <div>
-              <label for="wg-service" style="display:block; font-size:0.84rem; font-weight:600; margin-bottom:0.35rem;">Primary Advisory Area</label>
+              <label class="ccs-label" for="wg-service">Primary Advisory Area</label>
               <select id="wg-service" name="service_name" style="width:100%; padding:0.65rem 0.8rem; border:1px solid var(--border-color,#D8E3DC); border-radius:6px; font-size:0.9rem; background:#FFF;">
                 <option value="HR & Labour Audit">Labour &amp; HR Compliance Audit</option>
                 <option value="POSH Policy & IC Setup">POSH Policy &amp; Internal Committee</option>
@@ -870,7 +871,7 @@
           </div>
 
           <div style="margin-bottom:1rem;">
-            <label for="wg-scope" style="display:block; font-size:0.84rem; font-weight:600; margin-bottom:0.35rem;">Workforce Size / Governance Context</label>
+            <label class="ccs-label" for="wg-scope">Workforce Size / Governance Context</label>
             <textarea id="wg-scope" name="scope_description" rows="3" placeholder="Specify employee headcount, locations, transaction timelines, or specific governance concerns..." style="width:100%; padding:0.65rem 0.8rem; border:1px solid var(--border-color,#D8E3DC); border-radius:6px; font-size:0.9rem; font-family:inherit;"></textarea>
           </div>
 
@@ -879,9 +880,9 @@
             <input type="text" name="_hp_website" tabindex="-1" autocomplete="off">
           </div>
 
-          <div class="if-consent-field" style="display:flex; align-items:flex-start; gap:0.65rem; margin:1rem 0; padding:0.85rem; border:1px solid var(--border-color,#D8E3DC); border-radius:6px; background:#F8FAFC;">
+          <div class="if-consent-field" style="display:flex; align-items:flex-start; gap:0.65rem; margin:1rem 0; padding:0.85rem; border:1px solid var(--border-color,#D8E3DC); border-radius:6px; background:var(--bg-warm);">
             <input type="checkbox" id="wg-privacy-consent" name="dpdp_consent" value="yes" required style="margin-top:0.25rem; flex:0 0 auto;">
-            <label for="wg-privacy-consent" style="font-size:0.82rem; line-height:1.5; color:var(--text-main,#334155);">
+            <label for="wg-privacy-consent" style="font-size:0.82rem; line-height:1.5; color:var(--text-main,var(--ink-body));">
               I consent to CraftEgon Corporate Services (CCS) processing my details to review governance and workforce compliance requirements, as governed by the <a href="/legal/privacy.html" style="color:var(--accent-green-primary,#176B4A);">Privacy Policy</a>.
             </label>
           </div>
@@ -932,7 +933,7 @@
 
       <!-- Column 2: Industry Solutions -->
       <div class="if-footer-col">
-        <h4 class="if-footer-heading">Industry Solutions</h4>
+        <h2 class="if-footer-heading">Industry Solutions</h2>
         <ul class="if-footer-list">
           <li><a href="/bundles/clinics-diagnostics-kerala.html">Clinics, Diagnostics &amp; Care</a></li>
           <li><a href="/bundles/exim-cold-chain-kerala.html">EXIM, Freight &amp; Logistics</a></li>
@@ -946,7 +947,7 @@
 
       <!-- Column 3: Business Services & Practice Hubs -->
       <div class="if-footer-col">
-        <h4 class="if-footer-heading">Services</h4>
+        <h2 class="if-footer-heading">Services</h2>
         <ul class="if-footer-list">
           <li><a href="/services/roc-annual-compliance.html">Ongoing Compliance Support</a></li>
           <li><a href="/verticals/05-contracts-legal.html">Commercial Contracts &amp; Drafting</a></li>
@@ -960,19 +961,19 @@
 
       <!-- Column 4: Tools, Lookups & Contact -->
       <div class="if-footer-col">
-        <h4 class="if-footer-heading">Diagnostic Tools</h4>
+        <h2 class="if-footer-heading">Diagnostic Tools</h2>
         <ul class="if-footer-list">
           <li><a href="/conversion/calculator.html">RoC, GST &amp; Tax Calculators</a></li>
           <li><a href="/index.html#entity-selector">Entity Selector</a></li>
           <li><a href="/conversion/retainer-desk.html">Retainer Scope Assessment</a></li>
           <li><a href="/conversion/pan-india-federal-desk.html">Pan-India Federal Desk</a></li>
           <li><a href="/conversion/cross-border-retainer.html">Kerala–NRI &amp; FEMA Desk</a></li>
-          <li><a href="/locations/kozhikode-corporate-services.html">Kozhikode Desk</a> &bull; <a href="/locations/malappuram-nri-business-desk.html" style="display:inline;padding:0;">Malappuram NRI Desk</a></li>
+          <li><a href="/locations/kozhikode-corporate-services.html">Kozhikode Desk</a> &bull; <a href="/locations/malappuram-nri-business-desk.html" class="if-inline-link">Malappuram NRI Desk</a></li>
           <li><a href="/search/">Trademark &amp; GSTIN Search</a></li>
           <li><a href="/search/index.html">CIN, LLPIN &amp; Entity Lookup</a></li>
           <li><a href="/knowledge/index.html">Knowledge Resources</a></li>
           <li><a href="/conversion/partner-ecosystems.html">Ecosystem, Marketplace &amp; Resolution Kits</a></li>
-          <li><a href="/about.html">About CCS</a> &bull; <a href="/contact.html" style="display:inline;padding:0;">Contact</a></li>
+          <li><a href="/about.html">About CCS</a> &bull; <a href="/contact.html" class="if-inline-link">Contact</a></li>
         </ul>
       </div>
     </div>
@@ -1018,6 +1019,7 @@
     <span>Scoped Quote</span>
   </a>
 </nav>
+
 </div>
 
   <script src="/assets/js/config.js"></script>

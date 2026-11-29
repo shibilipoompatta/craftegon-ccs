@@ -281,7 +281,7 @@ function renderBundlePage(bundle) {
             <div class="kl-check-item">
               <div class="kl-check-top">
                 <span class="kl-check-code">${esc(opt.serviceId)}</span>
-                <a href="${esc(svcUrl)}" style="font-size:0.75rem; font-weight:700; color:var(--brand-emerald, #176B4A);">View Service Details &rarr;</a>
+                <a href="${esc(svcUrl)}" class="kl-view-link">View Service Details &rarr;</a>
               </div>
               <h4>${esc(opt.entityType)}</h4>
               <p>${esc(opt.fitRationale)}</p>
@@ -367,8 +367,8 @@ function renderBundlePage(bundle) {
               </ul>
             </div>
 
-            <div style="margin-top:1.35rem;">
-              <a href="/contact.html?bundle=${encodeURIComponent(bundle.id)}&tier=${encodeURIComponent(tier.tierId)}" class="${idx === 1 ? 'kl-btn-primary' : 'kl-btn-secondary'}" style="width:100%; box-sizing:border-box;">
+            <div class="kl-mt-lg">
+              <a href="/contact.html?bundle=${encodeURIComponent(bundle.id)}&tier=${encodeURIComponent(tier.tierId)}" class="${idx === 1 ? 'kl-btn-primary' : 'kl-btn-secondary'} kl-btn-full">
                 Request a Scoped Quote &rarr;
               </a>
             </div>
@@ -377,7 +377,7 @@ function renderBundlePage(bundle) {
   const mappedBundleEntries = serviceBundleMap.mappings.filter(m => m.assignedBundles.includes(bundle.id) && m.recordStatus === 'ACTIVE_SERVICE');
   const linkedServicesHtml = mappedBundleEntries.map(m => {
     const shortPhase = m.deliveryPhase.replace(/^Phase \d:\s*/, '');
-    return `<a href="${esc(m.canonicalRoute)}" class="kl-service-chip"><span>${esc(m.serviceId)}</span> &middot; ${esc(m.serviceName)} <small style="color:var(--text-secondary);">(${esc(shortPhase)})</small></a>`;
+    return `<a href="${esc(m.canonicalRoute)}" class="kl-service-chip"><span>${esc(m.serviceId)}</span> &middot; ${esc(m.serviceName)} <small class="kl-chip-phase">(${esc(shortPhase)})</small></a>`;
   }).join('\n            ');
 
   const calcCardsHtml = bundle.catalogCrossReferences.calculatorTabs.map(c => `
@@ -393,7 +393,7 @@ function renderBundlePage(bundle) {
           </a>`).join('');
 
   const milestoneBadgesHtml = bundle.catalogCrossReferences.dashboardMilestoneRules
-    .map(m => `<span style="display:inline-block; padding:0.22rem 0.55rem; background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); border-radius:4px; font-family:var(--font-mono,monospace); font-size:0.74rem; color:#FFFFFF; margin:0 0.35rem 0.35rem 0;">${esc(m)}</span>`)
+    .map(m => `<span class="kl-milestone-badge">${esc(m)}</span>`)
     .join('');
 
   const faqsHtml = faqs.map(f => `
@@ -432,7 +432,7 @@ function renderBundlePage(bundle) {
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap">
 
   <link rel="stylesheet" href="/assets/css/tokens.css?v=4.0">
   <link rel="stylesheet" href="/assets/css/theme.css?v=4.0">
@@ -454,7 +454,7 @@ ${ssgNavbar}
     <!-- 1. Sector-Specific Hero -->
     <section class="kl-page-hero" aria-labelledby="bundle-hero-title">
       <div class="kl-container">
-        <nav class="if-breadcrumb" aria-label="Breadcrumb" style="margin-bottom:1.25rem;">
+        <nav class="if-breadcrumb kl-mb-md" aria-label="Breadcrumb">
           <a href="/index.html">Home</a> &gt;
           <a href="/index.html#kerala-bundles">Industry Solutions</a> &gt;
           <span aria-current="page">${esc(bundle.title)}</span>
@@ -464,8 +464,8 @@ ${ssgNavbar}
           <div>
             <span class="kl-eyebrow">${esc(sector.eyebrow)} &bull; ${esc(bundle.id)}</span>
             <h1 id="bundle-hero-title" class="kl-h1">${esc(sector.headline)}</h1>
-            <p class="kl-lead" style="margin:0 0 1rem;">${esc(sector.lead)}</p>
-            <p style="font-size:0.86rem; color:var(--text-secondary, #64746B); margin:0 0 1.25rem;">${esc(sector.heroChecklistNote)}</p>
+            <p class="kl-lead kl-lead-hero">${esc(sector.lead)}</p>
+            <p class="kl-lead-note">${esc(sector.heroChecklistNote)}</p>
 
             <div class="kl-hero-actions">
               <a href="/conversion/calculator.html?bundle=${encodeURIComponent(bundle.id)}#readiness" class="kl-btn-primary">
@@ -498,7 +498,7 @@ ${ssgNavbar}
                 ${milestoneBadgesHtml}
               </li>
             </ul>
-            <a href="#package-tiers" style="display:inline-block; color:#E8F2EC; font-weight:700; font-size:0.86rem; text-decoration:underline;">Compare 3 Engagement Tiers &darr;</a>
+            <a href="#package-tiers" class="kl-card-compare-link">Compare 3 Engagement Tiers &darr;</a>
           </aside>
         </div>
 
@@ -515,7 +515,7 @@ ${ssgNavbar}
     <!-- 2 & 3. Target Customers & Common Challenges -->
     <section class="kl-section kl-section-white" id="kerala-bottleneck" aria-labelledby="bottleneck-heading">
       <div class="kl-container">
-        <div class="kl-section-head" style="text-align:left; margin: 0 0 2rem;">
+        <div class="kl-section-head kl-section-head-left">
           <span class="kl-eyebrow">Target Businesses &amp; Operational Challenges</span>
           <h2 id="bottleneck-heading" class="kl-h2">Who This Suite Serves &amp; Where Post-Incorporation Delays Happen</h2>
         </div>
@@ -523,10 +523,10 @@ ${ssgNavbar}
           <div class="kl-thesis-card kl-thesis-card-demand">
             <span class="kl-thesis-tag">Who This Is Built For</span>
             <h3>Target Business Profiles in Kerala</h3>
-            <ul class="kl-tier-list" style="margin-bottom:0.85rem;">
+            <ul class="kl-tier-list kl-mb-sm">
               ${targetAudienceHtml}
             </ul>
-            <p style="font-size:0.86rem; color:var(--text-secondary);">${esc(bundle.keralaDemandThesis)}</p>
+            <p class="kl-subnote kl-zero-m">${esc(bundle.keralaDemandThesis)}</p>
           </div>
           <div class="kl-thesis-card kl-thesis-card-gap">
             <span class="kl-thesis-tag">Common Operational Bottlenecks</span>
@@ -598,23 +598,23 @@ ${ssgNavbar}
             <span class="kl-phase-num">STAGE 1A &bull; LAUNCH &amp; CLEARANCES</span>
             <h3 class="kl-phase-title">Entity Options &amp; Pre-Launch Licensing Readiness</h3>
           </div>
-          <p style="font-size:0.9rem; color:var(--text-secondary); margin:0 0 1.1rem;"><strong>Entity Structure Scoping:</strong> Subject to shareholder count, liability needs, and investment plans.</p>
-          <div class="kl-checklist-grid" style="margin-bottom: 1.5rem;">
+          <p class="kl-scope-p"><strong>Entity Structure Scoping:</strong> Subject to shareholder count, liability needs, and investment plans.</p>
+          <div class="kl-checklist-grid kl-mb-lg">
             ${entityCardsHtml}
           </div>
 
-          <div class="kl-check-item" style="margin-bottom: 1.5rem; background:#FFFFFF; border-left: 4px solid var(--brand-emerald, #176B4A);">
+          <div class="kl-check-item kl-mb-lg kl-white-border-left">
             <div class="kl-check-top">
               <span class="kl-check-code">PREMISES &amp; FACILITY CHECKS</span>
               <span class="kl-cond-badge">Site-Dependent Scope</span>
             </div>
             <h4>${esc(sector.premisesTitle)}</h4>
-            <ul class="kl-tier-list" style="margin-top:0.5rem;">
+            <ul class="kl-tier-list kl-list-top-sm">
               ${premisesNotesHtml}
             </ul>
           </div>
 
-          <p style="font-size:0.9rem; color:var(--text-secondary); margin:0 0 1.1rem;"><strong>Regulatory &amp; Registration Scoping:</strong> Coordination and dossier preparation; statutory approvals rest solely with the competent authorities.</p>
+          <p class="kl-scope-p"><strong>Regulatory &amp; Registration Scoping:</strong> Coordination and dossier preparation; statutory approvals rest solely with the competent authorities.</p>
           <div class="kl-checklist-grid">
             ${regCardsHtml}
           </div>
@@ -626,11 +626,11 @@ ${ssgNavbar}
             <span class="kl-phase-num">STAGE 1B &bull; RISK SHIELD &amp; CONTRACTS</span>
             <h3 class="kl-phase-title">Commercial Agreements, IP &amp; Internal Policies</h3>
           </div>
-          <div class="kl-checklist-grid" style="margin-bottom: 1.35rem;">
+          <div class="kl-checklist-grid kl-mb-lg">
             ${contractsHtml}
           </div>
-          <div style="background:var(--brand-off-white, #F5F8F5); border:1px solid var(--border-color, #D8E3DC); border-radius:8px; padding:1.15rem 1.35rem;">
-            <strong style="display:block; font-size:0.86rem; color:var(--brand-charcoal-green, #17251F); margin-bottom:0.5rem;">Workforce, Privacy &amp; Brand Policies</strong>
+          <div class="kl-sop-box">
+            <strong class="kl-sop-title">Workforce, Privacy &amp; Brand Policies</strong>
             <ul class="kl-tier-list">
               ${sopsHtml}
             </ul>
@@ -647,19 +647,19 @@ ${ssgNavbar}
             <span class="kl-phase-num">STAGE 2 &bull; STEADY-STATE COMPLIANCE</span>
             <h3 class="kl-phase-title">Accounting Coordination, Tax Filings &amp; Ongoing Governance</h3>
           </div>
-          <p style="font-size:0.94rem; color:var(--text-main); line-height:1.6; margin:0 0 1.25rem;">
+          <p class="kl-ledger-p">
             <strong>Accounting &amp; Ledger Alignment:</strong> ${esc(bundle.recurringAnnualRetainer.connectedBankingScope)}
           </p>
           <div class="kl-bottleneck-grid">
             <div class="kl-check-item">
               <h4>Recurring Tax, Payroll &amp; Corporate Filings</h4>
-              <ul class="kl-tier-list" style="margin-top:0.5rem;">
+              <ul class="kl-tier-list kl-list-top-sm">
                 ${retainerCadenceHtml}
               </ul>
             </div>
             <div class="kl-check-item">
               <h4>Licence &amp; Contract Renewal Tracking</h4>
-              <ul class="kl-tier-list" style="margin-top:0.5rem;">
+              <ul class="kl-tier-list kl-list-top-sm">
                 ${renewalTrackingHtml}
               </ul>
             </div>
@@ -672,12 +672,12 @@ ${ssgNavbar}
             <span class="kl-phase-num">STAGE 3 &bull; SCALE &amp; CAPITAL READINESS</span>
             <h3 class="kl-phase-title">${esc(bundle.scaleAndCapitalReadiness.phaseTitle)}</h3>
           </div>
-          <div class="kl-check-item" style="background:#FFFFFF;">
-            <ul class="kl-tier-list" style="margin:0;">
+          <div class="kl-check-item kl-card-white">
+            <ul class="kl-tier-list kl-zero-m">
               ${stage3ItemsHtml}
             </ul>
           </div>
-          <div class="kl-nieg-callout" style="margin-top:1rem;">
+          <div class="kl-nieg-callout kl-mt-md">
             <strong>Periodic Governance and Ethical Compliance Audits</strong>
             <p>${esc(bundle.scaleAndCapitalReadiness.governanceAuditReference)}</p>
           </div>
@@ -689,16 +689,16 @@ ${ssgNavbar}
             <span class="kl-phase-num">STAGE 4 &bull; PROTECTION &amp; SUCCESSION</span>
             <h3 class="kl-phase-title">${esc(bundle.protectionAndSuccession.phaseTitle)}</h3>
           </div>
-          <div class="kl-check-item" style="background:#FFFFFF; border-left: 4px solid #1E5C45;">
-            <ul class="kl-tier-list" style="margin:0;">
+          <div class="kl-check-item kl-white-border-left">
+            <ul class="kl-tier-list kl-zero-m">
               ${stage4ItemsHtml}
             </ul>
-            <p style="font-size:0.84rem; color:var(--text-secondary); margin:0.85rem 0 0; line-height:1.55;"><strong>Professional Referral Boundary:</strong> ${esc(bundle.protectionAndSuccession.referralBoundaryNote)}</p>
+            <p class="kl-subnote"><strong>Professional Referral Boundary:</strong> ${esc(bundle.protectionAndSuccession.referralBoundaryNote)}</p>
           </div>
         </div>
 
         <!-- Sample Deliverable Examples -->
-        <div class="kl-phase-block" style="margin-bottom:0;">
+        <div class="kl-phase-block kl-zero-mb">
           <div class="kl-phase-header">
             <span class="kl-phase-num">DELIVERABLES</span>
             <h3 class="kl-phase-title">Illustrative Deliverable Examples</h3>
@@ -724,10 +724,10 @@ ${ssgNavbar}
         </div>
 
         <div class="kl-fee-separation-banner">
-          <strong style="display:block; margin-bottom:0.35rem; color:var(--brand-charcoal-green, #17251F);">Statutory Scope, Professional Sign-Off &amp; Fee Transparency Notice</strong>
-          <p style="margin:0 0 0.45rem;">&bull; <strong>Indicative Scope Only:</strong> ${esc(bundle.regulatoryHygiene.noGuaranteedTimelineClause)}</p>
-          <p style="margin:0 0 0.45rem;">&bull; <strong>Regulated Professionals &amp; Advocates Act:</strong> Certifications, UDIN attestations, audits, architectural inspections, and lab tests are conducted by independent qualified professionals where mandated. ${esc(bundle.regulatoryHygiene.advocatesActBoundary)}</p>
-          <p style="margin:0;">&bull; <strong>Fee Separation:</strong> ${esc(bundle.regulatoryHygiene.governmentFeeSeparationClause)}</p>
+          <strong class="kl-notice-lead">Statutory Scope, Professional Sign-Off &amp; Fee Transparency Notice</strong>
+          <p class="kl-notice-p">&bull; <strong>Indicative Scope Only:</strong> ${esc(bundle.regulatoryHygiene.noGuaranteedTimelineClause)}</p>
+          <p class="kl-notice-p">&bull; <strong>Regulated Professionals &amp; Advocates Act:</strong> Certifications, UDIN attestations, audits, architectural inspections, and lab tests are conducted by independent qualified professionals where mandated. ${esc(bundle.regulatoryHygiene.advocatesActBoundary)}</p>
+          <p class="kl-zero-m">&bull; <strong>Fee Separation:</strong> ${esc(bundle.regulatoryHygiene.governmentFeeSeparationClause)}</p>
         </div>
       </div>
     </section>
@@ -735,13 +735,13 @@ ${ssgNavbar}
     <!-- 11 & 12. Tools, Calculators & Underlying Mapped Catalog Services -->
     <section class="kl-section kl-section-white" id="self-qualification" aria-labelledby="tools-heading">
       <div class="kl-container">
-        <div class="kl-section-head" style="text-align:left; margin: 0 0 1.75rem;">
+        <div class="kl-section-head kl-section-head-left">
           <span class="kl-eyebrow">Self-Qualification &amp; Supporting Services</span>
           <h2 id="tools-heading" class="kl-h2">Calculators, Readiness Estimator &amp; Individual Services</h2>
         </div>
 
         <div class="kl-tools-grid">
-          <a href="/conversion/calculator.html?bundle=${encodeURIComponent(bundle.id)}#readiness" class="kl-tool-link-card" style="border-color:var(--brand-emerald); background:var(--brand-off-white);">
+          <a href="/conversion/calculator.html?bundle=${encodeURIComponent(bundle.id)}#readiness" class="kl-tool-link-card kl-tool-featured">
             <strong>Kerala Readiness Estimator &rarr;</strong>
             <span>Check indicative licensing, contract &amp; compliance requirements for ${esc(bundle.title)}</span>
           </a>
@@ -753,13 +753,13 @@ ${ssgNavbar}
           </a>
         </div>
 
-        <div style="margin-top:2rem;">
-          <h3 style="font-family:var(--font-heading); font-size:1rem; color:var(--brand-charcoal-green); margin:0 0 0.5rem;">All Underlying Services Mapped to ${esc(bundle.bundleName)} (${mappedBundleEntries.length})</h3>
+        <div class="kl-mt-lg">
+          <h3 class="kl-subtools-h3">All Underlying Services Mapped to ${esc(bundle.bundleName)} (${mappedBundleEntries.length})</h3>
           <div class="kl-service-chips">
             ${linkedServicesHtml}
           </div>
-          <div style="margin-top:1.1rem;">
-            <a href="/services.html" style="font-size:0.86rem; font-weight:700; color:var(--brand-emerald, #176B4A);">Explore All 57 Individual Services &rarr;</a>
+          <div class="kl-mt-md">
+            <a href="/services.html" class="kl-view-link">Explore All 57 Individual Services &rarr;</a>
           </div>
         </div>
       </div>

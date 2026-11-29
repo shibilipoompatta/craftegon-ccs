@@ -153,15 +153,15 @@
       font-size: 0.78rem;
       font-weight: 600;
       color: var(--text-dark);
-      background: #F1F5F9;
-      border: 1px solid #CBD5E1;
+      background: var(--bg-warm);
+      border: 1px solid var(--border-subtle);
       border-radius: 4px;
       padding: 0.15rem 0.5rem;
       margin: 0 0.2rem;
     }
     .statute-card {
       background: #FFFFFF;
-      border: 1px solid var(--border-color, #E2E8F0);
+      border: 1px solid var(--border-color, var(--border-subtle));
       border-left: 4px solid var(--accent-green-primary, #176B4A);
       border-radius: 8px;
       padding: 1.5rem;
@@ -171,7 +171,7 @@
     .data-table-wrapper {
       overflow-x: auto;
       margin: 1.5rem 0 2rem;
-      border: 1px solid var(--border-color, #E2E8F0);
+      border: 1px solid var(--border-color, var(--border-subtle));
       border-radius: 8px;
       box-shadow: 0 1px 3px rgba(0,0,0,0.02);
     }
@@ -183,22 +183,22 @@
       background: #FFFFFF;
     }
     .data-table th {
-      background: #F8FAFC;
+      background: var(--bg-warm);
       color: var(--navy-800, #17251F);
       font-weight: 700;
       text-align: left;
       padding: 0.85rem 1rem;
-      border-bottom: 2px solid var(--border-color, #E2E8F0);
+      border-bottom: 2px solid var(--border-color, var(--border-subtle));
       white-space: nowrap;
     }
     .data-table td {
       padding: 0.85rem 1rem;
-      border-bottom: 1px solid var(--border-color, #E2E8F0);
-      color: var(--text-main, #334155);
+      border-bottom: 1px solid var(--border-color, var(--border-subtle));
+      color: var(--text-main, var(--ink-body));
       vertical-align: top;
     }
     .data-table tr:hover td {
-      background: #F8FAFC;
+      background: var(--bg-warm);
     }
     .alert-box {
       padding: 1.25rem 1.5rem;
@@ -230,7 +230,7 @@
       gap: 0.5rem;
     }
     .guide-article-body {
-      color: var(--text-main, #334155);
+      color: var(--text-main, var(--ink-body));
       font-size: 1.02rem;
       line-height: 1.75;
     }
@@ -240,7 +240,7 @@
       color: var(--navy-800, #17251F);
       margin: 2.5rem 0 1rem;
       padding-bottom: 0.5rem;
-      border-bottom: 1px solid var(--border-color, #E2E8F0);
+      border-bottom: 1px solid var(--border-color, var(--border-subtle));
     }
     .guide-article-body h3 {
       font-size: 1.25rem;
@@ -259,8 +259,8 @@
       margin-bottom: 0.5rem;
     }
     .reciprocal-hub-card {
-      background: #F8FAFC;
-      border: 1px solid var(--border-color, #E2E8F0);
+      background: var(--bg-warm);
+      border: 1px solid var(--border-color, var(--border-subtle));
       border-radius: 10px;
       padding: 1.5rem;
       margin: 3rem 0 1.5rem;
@@ -493,7 +493,7 @@
               <li role="none"><a href="/verticals/10-litigation-dispute.html" class="menu-item-link" role="menuitem"><svg class="menu-arrow-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg> Dispute Avoidance (Non-Litigation)</a></li>
               <li role="none"><a href="/verticals/15-it-digital.html" class="menu-item-link" role="menuitem"><svg class="menu-arrow-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg> IT &amp; Digital Infrastructure</a></li>
             </ul>
-            <div class="dropdown-heading" style="margin-top:0.85rem;">
+            <div class="dropdown-heading ccs-mt-2">
               <span>Registry Lookups</span>
               <span class="heading-tag">Verify</span>
             </div>
@@ -515,7 +515,7 @@
               <li role="none"><a href="/services.html?stage=scale" class="menu-item-link" role="menuitem"><span class="stage-dot stage-dot-governance"></span> Stage 3: Scale &amp; Capital Readiness</a></li>
               <li role="none"><a href="/services.html?stage=protection" class="menu-item-link" role="menuitem"><span class="stage-dot stage-dot-dispute"></span> Stage 4: Protection &amp; Succession</a></li>
             </ul>
-            <div class="megamenu-directory-callout" style="display: flex; flex-direction: column; gap: 0.5rem;">
+            <div class="megamenu-directory-callout ccs-stack-sm">
               <a href="/services.html" class="btn btn-primary megamenu-directory-btn" role="menuitem">
                 <span>Explore All Services (57)</span>
                 <span class="btn-arrow">&rarr;</span>
@@ -790,32 +790,33 @@
       </details>
 
       <div class="if-mobile-drawer-cta">
-        <a href="/conversion/calculator.html#readiness" class="btn btn-primary if-btn-primary" style="width: 100%; justify-content: center;">
+        <a href="/conversion/calculator.html#readiness" class="btn btn-primary if-btn-primary if-btn-block">
           Check Readiness
         </a>
       </div>
     </div>
   </div>
 </header>
+
 </div>
 
   <main id="main-content" class="container" style="width: 100%; padding: 2.5rem 1.5rem 5rem; max-width: 960px; margin: 0 auto; box-sizing: border-box;">
     <!-- Breadcrumb -->
-    <nav class="if-breadcrumb" aria-label="Breadcrumb" style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem;">
-      <a href="/index.html" style="color: var(--text-muted); text-decoration: none;">Home</a> /
-      <a href="/knowledge/index.html" style="color: var(--text-muted); text-decoration: none;">Knowledge Centre</a> /
-      <span style="color: var(--text-dark); font-weight: 600;">GST ITC Reconciliation Guide</span>
+    <nav class="if-breadcrumb ccs-subtext-sm ccs-mb-3" aria-label="Breadcrumb">
+      <a class="ccs-link-muted" href="/index.html">Home</a> /
+      <a class="ccs-link-muted" href="/knowledge/index.html">Knowledge Centre</a> /
+      <span class="ccs-text-strong">GST ITC Reconciliation Guide</span>
     </nav>
 
     <!-- Header Hero -->
-    <header style="margin-bottom: 2.5rem; border-bottom: 1px solid var(--border-color, #E2E8F0); padding-bottom: 2rem;">
+    <header style="margin-bottom: 2.5rem; border-bottom: 1px solid var(--border-color, var(--border-subtle)); padding-bottom: 2rem;">
       <div class="case-badge">
         <span>Section 16 & 17 CGST Act • Rule 37 & 37A CGST Rules</span>
       </div>
-      <h1 style="font-size: clamp(1.48rem, 2.2vw, 2.05rem); font-weight: 800; color: var(--navy-800, #17251F); line-height: 1.25; margin: 0 0 1rem 0;">
+      <h1 style="font-size: var(--type-display); font-weight: 700; color: var(--navy-800, #17251F); line-height: 1.25; margin: 0 0 1rem 0;">
         GST Input Tax Credit Reconciliation: GSTR-2B vs GSTR-3B & Section 16 Audit
       </h1>
-      <p style="font-size: 1.12rem; color: var(--text-muted, #475569); line-height: 1.65; margin: 0 0 1.25rem 0;">
+      <p style="font-size: 1.12rem; color: var(--text-muted, var(--ink-muted)); line-height: 1.65; margin: 0 0 1.25rem 0;">
         Forensic tax guide to Input Tax Credit (ITC) reconciliation under Sections 16, 17, and Rules 37, 37A, 42, 43. Features detailed methodology for 4-way matching across purchase registers, GSTR-2B, GSTR-3B, and financial ledgers.
       </p>
       <div style="display: flex; gap: 1.25rem; font-size: 0.82rem; color: var(--text-muted); flex-wrap: wrap; align-items: center;">
@@ -844,7 +845,7 @@
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
             The Four Invariable Pre-Conditions of Section 16(2)
           </div>
-          <ol style="margin: 0.5rem 0 0; padding-left: 1.25rem; font-size: 0.92rem; color: #1E293B;">
+          <ol style="margin: 0.5rem 0 0; padding-left: 1.25rem; font-size: 0.92rem; color: var(--ink-primary);">
             <li><strong>Possession of Tax Invoice [Sec 16(2)(a)]:</strong> The registered recipient must possess a valid tax invoice or debit note issued by a registered supplier under Section 31.</li>
             <li><strong>Supplier Disclosure &amp; GSTR-2B Matching [Sec 16(2)(aa)]:</strong> The details of the invoice or debit note must have been furnished by the supplier in Form GSTR-1 / IFF and communicated to the recipient in Form GSTR-2B.</li>
             <li><strong>Actual Receipt of Goods or Services [Sec 16(2)(b)]:</strong> The registered person must have physically received the goods or accepted delivery of services (including deemed delivery under bill-to-ship-to models).</li>
@@ -898,7 +899,7 @@
           on specified goods and services, regardless of their commercial nexus:
         </p>
 
-        <div class="data-table-wrapper">
+        <div class="data-table-wrapper table-responsive">
           <table class="data-table">
             <thead>
               <tr>
@@ -991,26 +992,26 @@
 
       <!-- Reciprocal Regulatory & Service Hub -->
       <section class="reciprocal-hub-card">
-        <span style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent-green-primary, #176B4A); font-weight: 700;">Direct Regulatory Execution</span>
+        <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent-green-primary, #176B4A); font-weight: 700;">Direct Regulatory Execution</span>
         <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--navy-800, #17251F); margin: 0.35rem 0 0.85rem;">Need Certified GSTR-9 Filing &amp; GSTR-9C Reconciliation Support?</h3>
         <p style="font-size: 0.92rem; color: var(--text-main); margin-bottom: 1.25rem; line-height: 1.6;">
           CraftEgon Corporate Services (CCS) provides multi-point statutory reconciliation, GSTR-2B Table 8 matching, audited financials alignment, and DSC e-filing supervised by qualified Chartered Accountants and GST Practitioners.
         </p>
         <div style="display: flex; gap: 0.85rem; flex-wrap: wrap;">
-          <a href="/services/gst-annual.html" class="btn btn-primary" style="padding: 0.65rem 1.25rem; text-decoration: none; font-size: 0.88rem; font-weight: 600;">
+          <a href="/services/gst-annual.html" class="btn btn-primary ccs-btn-inline-md">
             View GSTR-9 / 9C Service Scope &rarr;
           </a>
-          <a href="/conversion/calculator.html#tax" class="btn btn-secondary" style="padding: 0.65rem 1.25rem; text-decoration: none; font-size: 0.88rem; font-weight: 600;">
+          <a href="/conversion/calculator.html#tax" class="btn btn-secondary ccs-btn-inline-md">
             Launch Late Fee &amp; Tax Reconciler &rarr;
           </a>
-          <a href="https://wa.me/918606918247?text=Hello%20CraftEgon%20Desk%2C%20I%20would%20like%20guidance%20on%20GST%20Annual%20Return%20and%20Reconciliation" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding: 0.65rem 1.25rem; text-decoration: none; font-size: 0.88rem; font-weight: 600;">
+          <a href="https://wa.me/918606918247?text=Hello%20CraftEgon%20Desk%2C%20I%20would%20like%20guidance%20on%20GST%20Annual%20Return%20and%20Reconciliation" target="_blank" rel="noopener noreferrer" class="btn btn-secondary ccs-btn-inline-md">
             WhatsApp Tax Desk &rarr;
           </a>
         </div>
       </section>
 
       <!-- Statutory Professional Disclaimer -->
-      <footer style="margin-top: 3rem; padding: 1.5rem; background: #F1F5F9; border: 1px solid #CBD5E1; border-radius: 8px; font-size: 0.82rem; color: #475569; line-height: 1.6;">
+      <footer style="margin-top: 3rem; padding: 1.5rem; background: var(--bg-warm); border: 1px solid var(--border-subtle); border-radius: 8px; font-size: 0.82rem; color: var(--ink-muted); line-height: 1.6;">
         <strong>Statutory Notice &amp; Professional Standards Disclaimer:</strong>
         This publication is authored for educational analysis and corporate compliance guidance under the Central Goods and Services Tax Act, 2017, State GST Acts, and associated rules. CraftEgon Corporate Services (CCS) operates corporate compliance advisory desks in coordination with independent practicing Chartered Accountants (CAs), Cost Accountants (CMAs), and GST Practitioners. This guide does not constitute formal legal or tax counsel on disputed matters pending before judicial forums. Registered taxpayers remain personally responsible under Section 44 for the accuracy of their statutory portal declarations and self-certified reconciliation statements.
       </footer>
@@ -1056,7 +1057,7 @@
 
       <!-- Column 2: Industry Solutions -->
       <div class="if-footer-col">
-        <h4 class="if-footer-heading">Industry Solutions</h4>
+        <h2 class="if-footer-heading">Industry Solutions</h2>
         <ul class="if-footer-list">
           <li><a href="/bundles/clinics-diagnostics-kerala.html">Clinics, Diagnostics &amp; Care</a></li>
           <li><a href="/bundles/exim-cold-chain-kerala.html">EXIM, Freight &amp; Logistics</a></li>
@@ -1070,7 +1071,7 @@
 
       <!-- Column 3: Business Services & Practice Hubs -->
       <div class="if-footer-col">
-        <h4 class="if-footer-heading">Services</h4>
+        <h2 class="if-footer-heading">Services</h2>
         <ul class="if-footer-list">
           <li><a href="/services/roc-annual-compliance.html">Ongoing Compliance Support</a></li>
           <li><a href="/verticals/05-contracts-legal.html">Commercial Contracts &amp; Drafting</a></li>
@@ -1084,19 +1085,19 @@
 
       <!-- Column 4: Tools, Lookups & Contact -->
       <div class="if-footer-col">
-        <h4 class="if-footer-heading">Diagnostic Tools</h4>
+        <h2 class="if-footer-heading">Diagnostic Tools</h2>
         <ul class="if-footer-list">
           <li><a href="/conversion/calculator.html">RoC, GST &amp; Tax Calculators</a></li>
           <li><a href="/index.html#entity-selector">Entity Selector</a></li>
           <li><a href="/conversion/retainer-desk.html">Retainer Scope Assessment</a></li>
           <li><a href="/conversion/pan-india-federal-desk.html">Pan-India Federal Desk</a></li>
           <li><a href="/conversion/cross-border-retainer.html">Kerala–NRI &amp; FEMA Desk</a></li>
-          <li><a href="/locations/kozhikode-corporate-services.html">Kozhikode Desk</a> &bull; <a href="/locations/malappuram-nri-business-desk.html" style="display:inline;padding:0;">Malappuram NRI Desk</a></li>
+          <li><a href="/locations/kozhikode-corporate-services.html">Kozhikode Desk</a> &bull; <a href="/locations/malappuram-nri-business-desk.html" class="if-inline-link">Malappuram NRI Desk</a></li>
           <li><a href="/search/">Trademark &amp; GSTIN Search</a></li>
           <li><a href="/search/index.html">CIN, LLPIN &amp; Entity Lookup</a></li>
           <li><a href="/knowledge/index.html">Knowledge Resources</a></li>
           <li><a href="/conversion/partner-ecosystems.html">Ecosystem, Marketplace &amp; Resolution Kits</a></li>
-          <li><a href="/about.html">About CCS</a> &bull; <a href="/contact.html" style="display:inline;padding:0;">Contact</a></li>
+          <li><a href="/about.html">About CCS</a> &bull; <a href="/contact.html" class="if-inline-link">Contact</a></li>
         </ul>
       </div>
     </div>
@@ -1142,6 +1143,7 @@
     <span>Scoped Quote</span>
   </a>
 </nav>
+
 </div>
 
   <script src="/assets/js/config.js"></script>

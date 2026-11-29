@@ -53,13 +53,13 @@
     .bank-card { background: #FFFFFF; border: 1px solid var(--border-color); border-radius: 12px; padding: 1.75rem; box-shadow: var(--shadow-standard); transition: all 0.3s ease; position: relative; }
     .bank-card:hover { transform: translateY(-3px); border-color: var(--brand-gold); box-shadow: var(--shadow-gold); }
     .bank-card.featured { border: 1.5px solid var(--brand-gold); background: #FFFAF0; }
-    .bank-logo { width: 56px; height: 56px; border-radius: 10px; object-fit: contain; background: #F8FAFC; padding: 0.5rem; border: 1px solid var(--border-color); margin-bottom: 1rem; }
-    .bank-logo-badge { width: 56px; height: 56px; border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #0B111E; border: 1px solid rgba(197, 155, 39, 0.4); margin-bottom: 1rem; color: var(--brand-gold); font-family: var(--font-heading, var(--font-heading, 'Manrope', sans-serif)); font-weight: 700; font-size: 0.72rem; letter-spacing: 0.05em; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); }
+    .bank-logo { width: 56px; height: 56px; border-radius: 10px; object-fit: contain; background: var(--bg-warm); padding: 0.5rem; border: 1px solid var(--border-color); margin-bottom: 1rem; }
+    .bank-logo-badge { width: 56px; height: 56px; border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #0B111E; border: 1px solid rgba(197, 155, 39, 0.4); margin-bottom: 1rem; color: var(--brand-gold); font-family: var(--font-heading, var(--font-heading, 'Plus Jakarta Sans', sans-serif)); font-weight: 700; font-size: 0.75rem; letter-spacing: 0.05em; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); }
     .bank-logo-badge svg { width: 22px; height: 22px; stroke: var(--brand-gold); stroke-width: 1.75; margin-bottom: 2px; }
     .bank-name { font-family: var(--font-heading); font-size: 1.02rem; font-weight: 700; color: var(--charcoal); margin: 0 0 0.5rem; }
     .bank-tagline { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem; line-height: 1.5; }
     .bank-features { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 1.25rem; }
-    .bank-feature { background: var(--bg-ivory); border: 1px solid var(--border-color); border-radius: 4px; padding: 0.25rem 0.5rem; font-size: 0.7rem; font-weight: 600; color: var(--text-main); font-family: var(--font-mono); }
+    .bank-feature { background: var(--bg-ivory); border: 1px solid var(--border-color); border-radius: 4px; padding: 0.25rem 0.5rem; font-size: 0.75rem; font-weight: 600; color: var(--text-main); font-family: var(--font-mono); }
     .bank-feature.highlight { background: var(--surface-mint-white); border-color: var(--border-color); color: var(--brand-gold); }
     .bank-btn { background: var(--cta-gradient); color: #FFFFFF; border: none; border-radius: 8px; padding: 0.75rem 1.5rem; font-size: 0.85rem; font-weight: 600; cursor: pointer; width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; transition: all 0.2s ease; text-decoration: none; }
     .bank-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(15, 23, 42, 0.2); }
@@ -68,15 +68,15 @@
     .marketplace-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; }
     .marketplace-card { background: #FFFFFF; border: 1px solid var(--border-color); border-radius: 12px; padding: 1.75rem; box-shadow: var(--shadow-standard); transition: all 0.3s ease; }
     .marketplace-card:hover { transform: translateY(-3px); border-color: var(--brand-gold); box-shadow: var(--shadow-gold); }
-    .marketplace-logo { width: 48px; height: 48px; border-radius: 10px; object-fit: contain; background: #F8FAFC; padding: 0.5rem; border: 1px solid var(--border-color); margin-bottom: 0.75rem; }
+    .marketplace-logo { width: 48px; height: 48px; border-radius: 10px; object-fit: contain; background: var(--bg-warm); padding: 0.5rem; border: 1px solid var(--border-color); margin-bottom: 0.75rem; }
     .marketplace-name { font-family: var(--font-heading); font-size: 1rem; font-weight: 700; color: var(--charcoal); margin: 0 0 0.5rem; }
     .marketplace-desc { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem; line-height: 1.5; }
     .compliance-pack { background: var(--bg-ivory); border: 1px solid var(--border-color); border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
-    .compliance-pack h4 { font-size: 0.85rem; font-weight: 700; color: var(--charcoal); margin: 0 0 0.5rem; display: flex; align-items: center; gap: 0.35rem; }
+    .compliance-pack h3, .compliance-pack h4 { font-size: 0.85rem; font-weight: 700; color: var(--charcoal); margin: 0 0 0.5rem; display: flex; align-items: center; gap: 0.35rem; }
     .compliance-pack ul { margin: 0; padding-left: 1.25rem; font-size: 0.78rem; color: var(--text-main); line-height: 1.8; }
     .resolution-generator { background: #0B111E; border: 1px solid rgba(197, 155, 39, 0.35); border-radius: 12px; padding: 2rem; margin-top: 2rem; color: #FFFFFF; }
     .resolution-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.1); }
-    .resolution-header h3 { font-family: var(--font-heading); font-size: 1.15rem; margin: 0; display: flex; align-items: center; gap: 0.5rem; }
+    .resolution-header h2, .resolution-header h3 { font-family: var(--font-heading); font-size: 1.15rem; margin: 0; display: flex; align-items: center; gap: 0.5rem; }
     .resolution-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
     .resolution-form .form-group { margin-bottom: 0; }
     .resolution-form label { display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-light); margin-bottom: 0.35rem; font-weight: 600; }
@@ -315,7 +315,7 @@
               <li role="none"><a href="/verticals/10-litigation-dispute.html" class="menu-item-link" role="menuitem"><svg class="menu-arrow-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg> Dispute Avoidance (Non-Litigation)</a></li>
               <li role="none"><a href="/verticals/15-it-digital.html" class="menu-item-link" role="menuitem"><svg class="menu-arrow-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg> IT &amp; Digital Infrastructure</a></li>
             </ul>
-            <div class="dropdown-heading" style="margin-top:0.85rem;">
+            <div class="dropdown-heading ccs-mt-2">
               <span>Registry Lookups</span>
               <span class="heading-tag">Verify</span>
             </div>
@@ -337,7 +337,7 @@
               <li role="none"><a href="/services.html?stage=scale" class="menu-item-link" role="menuitem"><span class="stage-dot stage-dot-governance"></span> Stage 3: Scale &amp; Capital Readiness</a></li>
               <li role="none"><a href="/services.html?stage=protection" class="menu-item-link" role="menuitem"><span class="stage-dot stage-dot-dispute"></span> Stage 4: Protection &amp; Succession</a></li>
             </ul>
-            <div class="megamenu-directory-callout" style="display: flex; flex-direction: column; gap: 0.5rem;">
+            <div class="megamenu-directory-callout ccs-stack-sm">
               <a href="/services.html" class="btn btn-primary megamenu-directory-btn" role="menuitem">
                 <span>Explore All Services (57)</span>
                 <span class="btn-arrow">&rarr;</span>
@@ -612,25 +612,26 @@
       </details>
 
       <div class="if-mobile-drawer-cta">
-        <a href="/conversion/calculator.html#readiness" class="btn btn-primary if-btn-primary" style="width: 100%; justify-content: center;">
+        <a href="/conversion/calculator.html#readiness" class="btn btn-primary if-btn-primary if-btn-block">
           Check Readiness
         </a>
       </div>
     </div>
   </div>
 </header>
+
 </div>
 
   <header class="partner-hero">
     <div style="width: 100%; max-width: 1000px; margin: 0 auto; box-sizing: border-box;">
       <span class="noble-badge">Provider Options &amp; Checklists</span>
-      <h1 style="font-size: var(--type-display); font-weight: 800; line-height: 1.2; margin-bottom: 1rem;">Marketplace Onboarding &amp; Bank-Ready Resolution Desk</h1>
+      <h1 style="font-size: var(--type-display); font-weight: 700; line-height: 1.2; margin-bottom: 1rem;">Marketplace Onboarding &amp; Bank-Ready Resolution Desk</h1>
       <p style="width: 100%; font-size: var(--type-lead); color: var(--text-muted); max-width: 720px; margin: 0 auto; line-height: 1.6; box-sizing: border-box;">Prepare marketplace seller compliance dossiers and local board-resolution templates for whichever independent bank your board selects. CraftEgon LLP has zero banking collaborations or commissions.</p>
     </div>
   </header>
 
   <main id="main-content" class="container" style="width: 100%; max-width: 1200px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; box-sizing: border-box;">
-    <nav class="if-breadcrumb" aria-label="Breadcrumb" style="margin-bottom: 2rem;">
+    <nav class="if-breadcrumb ccs-mb-4" aria-label="Breadcrumb">
       <a href="/index.html">Home</a> / <a href="/conversion/index.html">Diagnostic Tools</a> / <span>Marketplace &amp; Resolution Desk</span>
     </nav>
     <div class="if-contextual-return-bar" id="if-contextual-return-bar">
@@ -647,22 +648,22 @@
       <button type="button" class="partner-tab-btn active" id="tab-banking" data-partner-tab="banking" role="tab" aria-selected="true" aria-controls="panel-banking">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8"></path><path d="M12 17v4"></path></svg>
         <span>Bank Resolution Templates</span>
-        <span style="font-size: 0.65rem; background: rgba(197,155,39,0.15); color: var(--brand-gold); padding: 2px 6px; border-radius: 999px;">No Bank Ties</span>
+        <span style="font-size: 0.75rem; background: rgba(197,155,39,0.15); color: var(--brand-gold); padding: 2px 6px; border-radius: 999px;">No Bank Ties</span>
       </button>
       <button type="button" class="partner-tab-btn" id="tab-marketplace" data-partner-tab="marketplace" role="tab" aria-selected="false" aria-controls="panel-marketplace">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
         <span>Marketplace Authorizations</span>
-        <span style="font-size: 0.65rem; background: rgba(197,155,39,0.15); color: var(--brand-gold); padding: 2px 6px; border-radius: 999px;">6 Templates</span>
+        <span style="font-size: 0.75rem; background: rgba(197,155,39,0.15); color: var(--brand-gold); padding: 2px 6px; border-radius: 999px;">6 Templates</span>
       </button>
       <button type="button" class="partner-tab-btn" id="tab-resolutions" data-partner-tab="resolutions" role="tab" aria-selected="false" aria-controls="panel-resolutions">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
         <span>Board Resolution Generator</span>
-        <span style="font-size: 0.65rem; background: rgba(197,155,39,0.15); color: var(--brand-gold); padding: 2px 6px; border-radius: 999px;">Draft Utility</span>
+        <span style="font-size: 0.75rem; background: rgba(197,155,39,0.15); color: var(--brand-gold); padding: 2px 6px; border-radius: 999px;">Draft Utility</span>
       </button>
       <button type="button" class="partner-tab-btn" id="tab-ecosystem" data-partner-tab="ecosystem" role="tab" aria-selected="false" aria-controls="panel-ecosystem">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
         <span>Kerala Ecosystem &amp; Referrals</span>
-        <span style="font-size: 0.65rem; background: rgba(197,155,39,0.15); color: var(--brand-gold); padding: 2px 6px; border-radius: 999px;">B2B &amp; Boundaries</span>
+        <span style="font-size: 0.75rem; background: rgba(197,155,39,0.15); color: var(--brand-gold); padding: 2px 6px; border-radius: 999px;">B2B &amp; Boundaries</span>
       </button>
     </div>
 
@@ -674,7 +675,7 @@
             <svg viewBox="0 0 24 24" fill="none"><path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11M8 14v4M12 14v4M16 14v4"/></svg>
             <span>HDFC</span>
           </div>
-          <h3 class="bank-name">HDFC Bank (Resolution Template)</h3>
+          <h2 class="bank-name">HDFC Bank (Resolution Template)</h2>
           <p class="bank-tagline">Pre-fills the local draft generator with corporate signatory authorization clauses if your board selects HDFC Bank independently.</p>
           <div class="bank-features">
             <span class="bank-feature highlight">Resolution Draft</span>
@@ -690,7 +691,7 @@
             <svg viewBox="0 0 24 24" fill="none"><path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11M8 14v4M12 14v4M16 14v4"/></svg>
             <span>ICICI</span>
           </div>
-          <h3 class="bank-name">ICICI Bank (Resolution Template)</h3>
+          <h2 class="bank-name">ICICI Bank (Resolution Template)</h2>
           <p class="bank-tagline">Generates draft board resolution language and mode-of-operation clauses for independent current account applications with ICICI Bank.</p>
           <div class="bank-features">
             <span class="bank-feature highlight">Resolution Draft</span>
@@ -706,7 +707,7 @@
             <svg viewBox="0 0 24 24" fill="none"><path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11M8 14v4M12 14v4M16 14v4"/></svg>
             <span>AXIS</span>
           </div>
-          <h3 class="bank-name">Axis Bank (Resolution Template)</h3>
+          <h2 class="bank-name">Axis Bank (Resolution Template)</h2>
           <p class="bank-tagline">Prepares authorized signatory clauses and constitutional document checklists for companies applying independently with Axis Bank.</p>
           <div class="bank-features">
             <span class="bank-feature highlight">Resolution Draft</span>
@@ -722,7 +723,7 @@
             <svg viewBox="0 0 24 24" fill="none"><path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11M8 14v4M12 14v4M16 14v4"/></svg>
             <span>KOTAK</span>
           </div>
-          <h3 class="bank-name">Kotak Mahindra Bank (Resolution Template)</h3>
+          <h2 class="bank-name">Kotak Mahindra Bank (Resolution Template)</h2>
           <p class="bank-tagline">Drafts standard operating instructions and board authority text for corporate accounts chosen independently with Kotak Mahindra Bank.</p>
           <div class="bank-features">
             <span class="bank-feature highlight">Resolution Draft</span>
@@ -738,7 +739,7 @@
             <svg viewBox="0 0 24 24" fill="none"><path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11M8 14v4M12 14v4M16 14v4"/></svg>
             <span>YES</span>
           </div>
-          <h3 class="bank-name">Yes Bank (Resolution Template)</h3>
+          <h2 class="bank-name">Yes Bank (Resolution Template)</h2>
           <p class="bank-tagline">Assembles resolution drafts and constitutional document summaries for independent corporate applications with Yes Bank.</p>
           <div class="bank-features">
             <span class="bank-feature highlight">Resolution Draft</span>
@@ -754,7 +755,7 @@
             <svg viewBox="0 0 24 24" fill="none"><path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11M8 14v4M12 14v4M16 14v4"/></svg>
             <span>INDUS</span>
           </div>
-          <h3 class="bank-name">IndusInd Bank (Resolution Template)</h3>
+          <h2 class="bank-name">IndusInd Bank (Resolution Template)</h2>
           <p class="bank-tagline">Prepares corporate authority resolutions and specimen signature sheets when applying independently with IndusInd Bank.</p>
           <div class="bank-features">
             <span class="bank-feature highlight">Resolution Draft</span>
@@ -770,7 +771,7 @@
             <svg viewBox="0 0 24 24" fill="none"><path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11M8 14v4M12 14v4M16 14v4"/></svg>
             <span>AU</span>
           </div>
-          <h3 class="bank-name">AU Small Finance Bank (Resolution Template)</h3>
+          <h2 class="bank-name">AU Small Finance Bank (Resolution Template)</h2>
           <p class="bank-tagline">Generates draft current-account opening resolutions and KYC document summaries for AU Small Finance Bank submissions.</p>
           <div class="bank-features">
             <span class="bank-feature highlight">Resolution Draft</span>
@@ -786,7 +787,7 @@
             <svg viewBox="0 0 24 24" fill="none"><path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11M8 14v4M12 14v4M16 14v4"/></svg>
             <span>SIB</span>
           </div>
-          <h3 class="bank-name">South Indian Bank (Resolution Template)</h3>
+          <h2 class="bank-name">South Indian Bank (Resolution Template)</h2>
           <p class="bank-tagline">Prepares corporate resolution drafts and Kerala-registered address verification sets for accounts selected with South Indian Bank.</p>
           <div class="bank-features">
             <span class="bank-feature highlight">Resolution Draft</span>
@@ -802,7 +803,7 @@
             <svg viewBox="0 0 24 24" fill="none"><path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11M8 14v4M12 14v4M16 14v4"/></svg>
             <span>DBS</span>
           </div>
-          <h3 class="bank-name">DBS Bank (Resolution Template)</h3>
+          <h2 class="bank-name">DBS Bank (Resolution Template)</h2>
           <p class="bank-tagline">Structures corporate resolution clauses and beneficial ownership declaration packs when applying independently with DBS Bank.</p>
           <div class="bank-features">
             <span class="bank-feature highlight">Resolution Draft</span>
@@ -922,7 +923,7 @@
         <div class="resolution-generator">
           <div class="resolution-header">
             <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E8C868" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg> Board Resolution Draft Generator</h3>
-            <span style="font-size: 0.7rem; background: rgba(197,155,39,0.2); color: #E8C868; padding: 2px 8px; border-radius: 999px; font-family: var(--font-mono);">Template Desk</span>
+            <span style="font-size: 0.75rem; background: rgba(197,155,39,0.2); color: #E8C868; padding: 2px 8px; border-radius: 999px; font-family: var(--font-mono);">Template Desk</span>
           </div>
           <p style="font-size: 0.9rem; color: var(--text-light); margin-bottom: 1.5rem;">Create a local text draft for review and adaptation to your Articles of Association, applicable law, and provider requirements. This tool does not certify, approve, or submit resolutions.</p>
 
@@ -975,7 +976,7 @@
               Generate Draft Template
             </button>
 
-        <div class="form-return-action" style="text-align: center; margin-top: 0.85rem;">
+        <div class="form-return-action ccs-center-mt2">
           <a href="/services.html" class="if-return-cancel-link">Cancel and return to Services Directory</a>
         </div>
       </form>
@@ -995,7 +996,7 @@
     <!-- Kerala Ecosystem & Professional Referral Coordination Panel -->
     <div id="panel-ecosystem" class="partner-tab-panel" role="tabpanel" aria-labelledby="tab-ecosystem">
       <div style="margin-bottom: 1.75rem;">
-        <h2 style="font-family: var(--font-heading); font-size: 1.35rem; color: var(--charcoal); margin: 0 0 0.5rem;">Kerala Ecosystem &amp; Professional Referral Coordination</h2>
+        <h2 style="font-family: var(--font-heading); font-size: var(--type-h2); color: var(--charcoal); margin: 0 0 0.5rem;">Kerala Ecosystem &amp; Professional Referral Coordination</h2>
         <p style="font-size: 0.92rem; color: var(--text-muted); margin: 0; line-height: 1.55;">
           How CraftEgon Corporate Services (CCS) coordinates B2B launch channels across Kerala while keeping strict statutory sign-off and Advocate referral boundaries.
         </p>
@@ -1073,10 +1074,10 @@
         </article>
       </div>
 
-      <section style="margin-top: 2rem; background: #F8FAFC; border: 1.5px solid #CBD5E1; border-radius: 12px; padding: 1.75rem;">
+      <section style="margin-top: 2rem; background: var(--bg-warm); border: 1.5px solid var(--border-subtle); border-radius: 12px; padding: 1.75rem;">
         <div style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #176B4A; margin-bottom: 0.4rem;">Three-Tier Governance &amp; Escalation Matrix</div>
         <h3 style="font-family: var(--font-heading); font-size: 1.2rem; color: var(--charcoal); margin: 0 0 1rem;">Professional Sign-Off &amp; Escalation Boundaries</h3>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem;">
+        <div class="ccs-grid-cards-sm">
           <div style="background:#FFFFFF; border:1px solid #D8E3DC; border-radius:8px; padding:1.15rem;">
             <strong style="display:block; color:var(--charcoal); margin-bottom:0.35rem;">1. CraftEgon LLP (LLPIN: ACO-0239)</strong>
             <p style="margin:0; font-size:0.84rem; color:var(--text-muted); line-height:1.5;">Executes corporate structuring, operational checklists, non-contentious commercial drafting, portal dossier prep, and Year-1 governance coordination under itemized fee separation.</p>
@@ -1135,7 +1136,7 @@
 
       <!-- Column 2: Industry Solutions -->
       <div class="if-footer-col">
-        <h4 class="if-footer-heading">Industry Solutions</h4>
+        <h2 class="if-footer-heading">Industry Solutions</h2>
         <ul class="if-footer-list">
           <li><a href="/bundles/clinics-diagnostics-kerala.html">Clinics, Diagnostics &amp; Care</a></li>
           <li><a href="/bundles/exim-cold-chain-kerala.html">EXIM, Freight &amp; Logistics</a></li>
@@ -1149,7 +1150,7 @@
 
       <!-- Column 3: Business Services & Practice Hubs -->
       <div class="if-footer-col">
-        <h4 class="if-footer-heading">Services</h4>
+        <h2 class="if-footer-heading">Services</h2>
         <ul class="if-footer-list">
           <li><a href="/services/roc-annual-compliance.html">Ongoing Compliance Support</a></li>
           <li><a href="/verticals/05-contracts-legal.html">Commercial Contracts &amp; Drafting</a></li>
@@ -1163,19 +1164,19 @@
 
       <!-- Column 4: Tools, Lookups & Contact -->
       <div class="if-footer-col">
-        <h4 class="if-footer-heading">Diagnostic Tools</h4>
+        <h2 class="if-footer-heading">Diagnostic Tools</h2>
         <ul class="if-footer-list">
           <li><a href="/conversion/calculator.html">RoC, GST &amp; Tax Calculators</a></li>
           <li><a href="/index.html#entity-selector">Entity Selector</a></li>
           <li><a href="/conversion/retainer-desk.html">Retainer Scope Assessment</a></li>
           <li><a href="/conversion/pan-india-federal-desk.html">Pan-India Federal Desk</a></li>
           <li><a href="/conversion/cross-border-retainer.html">Kerala–NRI &amp; FEMA Desk</a></li>
-          <li><a href="/locations/kozhikode-corporate-services.html">Kozhikode Desk</a> &bull; <a href="/locations/malappuram-nri-business-desk.html" style="display:inline;padding:0;">Malappuram NRI Desk</a></li>
+          <li><a href="/locations/kozhikode-corporate-services.html">Kozhikode Desk</a> &bull; <a href="/locations/malappuram-nri-business-desk.html" class="if-inline-link">Malappuram NRI Desk</a></li>
           <li><a href="/search/">Trademark &amp; GSTIN Search</a></li>
           <li><a href="/search/index.html">CIN, LLPIN &amp; Entity Lookup</a></li>
           <li><a href="/knowledge/index.html">Knowledge Resources</a></li>
           <li><a href="/conversion/partner-ecosystems.html">Ecosystem, Marketplace &amp; Resolution Kits</a></li>
-          <li><a href="/about.html">About CCS</a> &bull; <a href="/contact.html" style="display:inline;padding:0;">Contact</a></li>
+          <li><a href="/about.html">About CCS</a> &bull; <a href="/contact.html" class="if-inline-link">Contact</a></li>
         </ul>
       </div>
     </div>
@@ -1221,6 +1222,7 @@
     <span>Scoped Quote</span>
   </a>
 </nav>
+
 </div>
   <script src="/assets/js/navigation.js"></script>
   <script src="/assets/js/forms.js"></script>

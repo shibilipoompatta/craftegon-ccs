@@ -280,7 +280,7 @@
               <li role="none"><a href="/verticals/10-litigation-dispute.html" class="menu-item-link" role="menuitem"><svg class="menu-arrow-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg> Dispute Avoidance (Non-Litigation)</a></li>
               <li role="none"><a href="/verticals/15-it-digital.html" class="menu-item-link" role="menuitem"><svg class="menu-arrow-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg> IT &amp; Digital Infrastructure</a></li>
             </ul>
-            <div class="dropdown-heading" style="margin-top:0.85rem;">
+            <div class="dropdown-heading ccs-mt-2">
               <span>Registry Lookups</span>
               <span class="heading-tag">Verify</span>
             </div>
@@ -302,7 +302,7 @@
               <li role="none"><a href="/services.html?stage=scale" class="menu-item-link" role="menuitem"><span class="stage-dot stage-dot-governance"></span> Stage 3: Scale &amp; Capital Readiness</a></li>
               <li role="none"><a href="/services.html?stage=protection" class="menu-item-link" role="menuitem"><span class="stage-dot stage-dot-dispute"></span> Stage 4: Protection &amp; Succession</a></li>
             </ul>
-            <div class="megamenu-directory-callout" style="display: flex; flex-direction: column; gap: 0.5rem;">
+            <div class="megamenu-directory-callout ccs-stack-sm">
               <a href="/services.html" class="btn btn-primary megamenu-directory-btn" role="menuitem">
                 <span>Explore All Services (57)</span>
                 <span class="btn-arrow">&rarr;</span>
@@ -577,13 +577,14 @@
       </details>
 
       <div class="if-mobile-drawer-cta">
-        <a href="/conversion/calculator.html#readiness" class="btn btn-primary if-btn-primary" style="width: 100%; justify-content: center;">
+        <a href="/conversion/calculator.html#readiness" class="btn btn-primary if-btn-primary if-btn-block">
           Check Readiness
         </a>
       </div>
     </div>
   </div>
 </header>
+
 </div>
   <main id="main-content" class="container" style="width: 100%; padding: 3rem 1.5rem; max-width: 850px; box-sizing: border-box;">
     <nav class="if-breadcrumb" aria-label="Breadcrumb">
@@ -616,9 +617,9 @@
       <div id="trademark-intelligence-results" class="intelligence-results" hidden></div>
     </section>
     <div style="background: var(--bg-main); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 2.5rem; box-shadow: var(--shadow-sm); margin-bottom: 2rem;">
-      <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+      <div class="ccs-stack-lg">
         <div>
-          <label style="display: block; font-size: var(--text-sm); font-weight: 500; margin-bottom: 0.25rem;">Enter Brand Name / Wordmark</label>
+          <label class="ccs-label">Enter Brand Name / Wordmark</label>
           <div class="trademark-search-row" style="display: flex; gap: 0.75rem;">
             <input aria-label="Brand name or wordmark search query" type="text" id="brand-query" placeholder="e.g. Craftegon" style="flex: 1; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm);">
             <select id="trademark-class" style="width: 140px; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); background: white;">
@@ -631,26 +632,26 @@
           </div>
         </div>
       </div>
-      <div id="search-results" style="margin-top: 1.5rem; padding: 1.25rem; border-radius: var(--radius-sm); background: #f8fafc; border: 1px solid var(--border-color); display: none;">
-        <h4 style="font-size: 0.95rem; font-weight: 600; margin-bottom: 0.5rem; color: var(--primary);">Format & Preliminary Classification Analysis</h4>
+      <div id="search-results" style="margin-top: 1.5rem; padding: 1.25rem; border-radius: var(--radius-sm); background: var(--bg-warm); border: 1px solid var(--border-color); display: none;">
+        <h3 style="font-size: 0.95rem; font-weight: 600; margin-bottom: 0.5rem; color: var(--primary);">Format & Preliminary Classification Analysis</h3>
         <div id="result-text" style="font-size: 0.85rem; color: var(--text-muted); margin: 0;"></div>
       </div>
     </div>
     <div style="background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 2.5rem;">
       <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">Ready to file your trademark application?</h3>
-      <form class="if-lead-form" style="display: flex; flex-direction: column; gap: 1.25rem;">
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
-          <div><label style="display: block; font-size: var(--text-sm); font-weight: 500; margin-bottom: 0.25rem;">Applicant / Entity Name</label><input aria-label="Applicant Full Name" type="text" name="applicant_name" required placeholder="Full Name or Company Name" style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm);"></div>
-          <div><label style="display: block; font-size: var(--text-sm); font-weight: 500; margin-bottom: 0.25rem;">Trademark Type</label><select name="mark_type" style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); background: white;"><option value="wordmark">Wordmark (Text Only)</option><option value="logo">Logo / Device Mark</option><option value="tagline">Tagline / Slogan</option></select></div>
+      <form class="if-lead-form ccs-stack-lg">
+        <div class="ccs-grid-2col">
+          <div><label class="ccs-label">Applicant / Entity Name</label><input class="ccs-input" aria-label="Applicant Full Name" type="text" name="applicant_name" required placeholder="Full Name or Company Name"></div>
+          <div><label class="ccs-label">Trademark Type</label><select name="mark_type" style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); background: white;"><option value="wordmark">Wordmark (Text Only)</option><option value="logo">Logo / Device Mark</option><option value="tagline">Tagline / Slogan</option></select></div>
         </div>
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
-          <div><label style="display: block; font-size: var(--text-sm); font-weight: 500; margin-bottom: 0.25rem;">Contact Person Name</label><input aria-label="Contact Person Full Name" type="text" name="contact_name" required placeholder="Full Name" style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm);"></div>
-          <div><label style="display: block; font-size: var(--text-sm); font-weight: 500; margin-bottom: 0.25rem;">Mobile Number</label><input aria-label="Phone Number" type="tel" name="phone" required placeholder="9876543210" style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm);"></div>
+        <div class="ccs-grid-2col">
+          <div><label class="ccs-label">Contact Person Name</label><input class="ccs-input" aria-label="Contact Person Full Name" type="text" name="contact_name" required placeholder="Full Name"></div>
+          <div><label class="ccs-label">Mobile Number</label><input class="ccs-input" aria-label="Phone Number" type="tel" name="phone" required placeholder="9876543210"></div>
         </div>
-        <div><label style="display: block; font-size: var(--text-sm); font-weight: 500; margin-bottom: 0.25rem;">Email Address</label><input aria-label="Email Address" type="email" name="email" required placeholder="brand@company.com" style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm);"></div>
+        <div><label class="ccs-label">Email Address</label><input class="ccs-input" aria-label="Email Address" type="email" name="email" required placeholder="brand@company.com"></div>
         <button type="submit" class="if-btn-primary" style="margin-top: 1rem; width: 100%; padding: 0.85rem; font-size: 1rem;">Submit Application Intake for Clearance & Filing</button>
       
-        <div class="form-return-action" style="text-align: center; margin-top: 0.85rem;">
+        <div class="form-return-action ccs-center-mt2">
           <a href="/verticals/06-ipr-protection.html" class="if-return-cancel-link">Cancel and return to Intellectual Property & Trademarks</a>
         </div>
       </form>
@@ -695,7 +696,7 @@
 
       <!-- Column 2: Industry Solutions -->
       <div class="if-footer-col">
-        <h4 class="if-footer-heading">Industry Solutions</h4>
+        <h2 class="if-footer-heading">Industry Solutions</h2>
         <ul class="if-footer-list">
           <li><a href="/bundles/clinics-diagnostics-kerala.html">Clinics, Diagnostics &amp; Care</a></li>
           <li><a href="/bundles/exim-cold-chain-kerala.html">EXIM, Freight &amp; Logistics</a></li>
@@ -709,7 +710,7 @@
 
       <!-- Column 3: Business Services & Practice Hubs -->
       <div class="if-footer-col">
-        <h4 class="if-footer-heading">Services</h4>
+        <h2 class="if-footer-heading">Services</h2>
         <ul class="if-footer-list">
           <li><a href="/services/roc-annual-compliance.html">Ongoing Compliance Support</a></li>
           <li><a href="/verticals/05-contracts-legal.html">Commercial Contracts &amp; Drafting</a></li>
@@ -723,19 +724,19 @@
 
       <!-- Column 4: Tools, Lookups & Contact -->
       <div class="if-footer-col">
-        <h4 class="if-footer-heading">Diagnostic Tools</h4>
+        <h2 class="if-footer-heading">Diagnostic Tools</h2>
         <ul class="if-footer-list">
           <li><a href="/conversion/calculator.html">RoC, GST &amp; Tax Calculators</a></li>
           <li><a href="/index.html#entity-selector">Entity Selector</a></li>
           <li><a href="/conversion/retainer-desk.html">Retainer Scope Assessment</a></li>
           <li><a href="/conversion/pan-india-federal-desk.html">Pan-India Federal Desk</a></li>
           <li><a href="/conversion/cross-border-retainer.html">Kerala–NRI &amp; FEMA Desk</a></li>
-          <li><a href="/locations/kozhikode-corporate-services.html">Kozhikode Desk</a> &bull; <a href="/locations/malappuram-nri-business-desk.html" style="display:inline;padding:0;">Malappuram NRI Desk</a></li>
+          <li><a href="/locations/kozhikode-corporate-services.html">Kozhikode Desk</a> &bull; <a href="/locations/malappuram-nri-business-desk.html" class="if-inline-link">Malappuram NRI Desk</a></li>
           <li><a href="/search/">Trademark &amp; GSTIN Search</a></li>
           <li><a href="/search/index.html">CIN, LLPIN &amp; Entity Lookup</a></li>
           <li><a href="/knowledge/index.html">Knowledge Resources</a></li>
           <li><a href="/conversion/partner-ecosystems.html">Ecosystem, Marketplace &amp; Resolution Kits</a></li>
-          <li><a href="/about.html">About CCS</a> &bull; <a href="/contact.html" style="display:inline;padding:0;">Contact</a></li>
+          <li><a href="/about.html">About CCS</a> &bull; <a href="/contact.html" class="if-inline-link">Contact</a></li>
         </ul>
       </div>
     </div>
@@ -781,6 +782,7 @@
     <span>Scoped Quote</span>
   </a>
 </nav>
+
 </div>
   <script src="/assets/js/navigation.js"></script>
   <script src="/assets/js/search-engine.js"></script>
