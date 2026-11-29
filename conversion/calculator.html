@@ -44,7 +44,7 @@
   </script>
   <style>
     .calc-hero { background: linear-gradient(180deg, var(--bg-ivory) 0%, #FFFFFF 100%); border-bottom: 1px solid var(--silver-border); padding: 3.5rem 1.5rem 2.5rem; }
-    .calc-container { max-width: 1200px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+    .calc-container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 2rem 1.5rem 4rem; box-sizing: border-box; overflow-x: clip; }
     .calc-badge { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0.85rem; background: var(--surface-mint-white); border: 1px solid var(--border-color); border-radius: 999px; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; color: var(--brand-gold); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem; }
     .calc-tabs { display: flex; gap: 0.5rem; border-bottom: 2px solid var(--silver-border); margin-bottom: 2rem; overflow-x: auto; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
     .calc-tab-btn { background: transparent; border: none; padding: 0.72rem 1rem; font-family: var(--font-body); font-size: 0.84rem; font-weight: 600; color: var(--text-secondary); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -2px; white-space: nowrap; transition: all 0.2s ease; }
@@ -134,12 +134,20 @@
       color: var(--ink-body) !important;
     }
 
-    /* Mobile Sticky Dock */
+    /* Mobile Sticky Dock & Responsive Layout Hardening */
+    .calc-grid > * { min-width: 0; }
+    .calc-card { min-width: 0; box-sizing: border-box; }
+    .calc-mode-switcher { flex-wrap: wrap; }
+    .calc-mode-switcher .mode-btn { white-space: normal; text-align: center; justify-content: center; min-height: 44px; min-width: 0; }
     .calc-mobile-dock { display: none; }
     @media (max-width: 900px) {
-      .calc-container { padding-bottom: 6rem; }
+      .calc-container { padding: 1.25rem 1rem 6rem; }
+      .calc-grid > div[style*="sticky"] { position: static !important; }
       .calc-mobile-dock { display: block; position: fixed; bottom: 0; left: 0; right: 0; background: #FFFFFF; border-top: 1px solid var(--silver-border); box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.08); padding: 0.75rem 1.25rem; z-index: 1000; }
-      .calc-mobile-dock-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+      .calc-mobile-dock-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; }
+    }
+    @media (max-width: 600px) {
+      .calc-mode-switcher { flex-direction: column; }
     }
 
     /* CIN / LLPIN Micro-Decryptor Styles */
@@ -963,7 +971,7 @@
                       <div style="font-size: 0.75rem; font-weight: 700; color: var(--ink-muted); text-transform: uppercase;">Current Exposure</div>
                       <div id="delay-card-current-days" style="font-size: 0.82rem; color: var(--ink-muted); margin: 0.2rem 0; font-weight: 600;">45 Days Overdue</div>
                       <div id="delay-card-current-cost" style="font-family: var(--font-mono); font-size: 1.15rem; font-weight: 700; color: var(--ink-primary);">₹4,500</div>
-                      <div id="delay-card-current-tag" style="margin-top: 0.35rem; font-size: 0.75rem; font-weight: 600; color: #D97706; background: #FEF3C7; padding: 0.15rem 0.4rem; border-radius: 4px; display: inline-block;">Sec 403 Default</div>
+                      <div id="delay-card-current-tag" style="margin-top: 0.35rem; font-size: 0.75rem; font-weight: 600; color: #92400E; background: #FEF3C7; padding: 0.15rem 0.4rem; border-radius: 4px; display: inline-block;">Sec 403 Default</div>
                     </div>
                     <div style="background: #FFFBEB; border: 1.5px solid #FCD34D; border-radius: 8px; padding: 0.85rem; text-align: center;">
                       <div style="font-size: 0.75rem; font-weight: 700; color: #92400E; text-transform: uppercase;">+30 Days Delay</div>
@@ -1050,7 +1058,7 @@
           </div>
           <div class="metric-row" id="dsc-din-row">
             <span class="ccs-text-muted">Director Identification (DIN):</span>
-            <span class="metric-value" style="color: #059669;">Included (Up to 2)</span>
+            <span class="metric-value" style="color: var(--accent-primary, #165B44);">Included (Up to 2)</span>
           </div>
           <div class="metric-row" id="dsc-separate-row">
             <span class="ccs-text-muted">Class-3 DSC Token:</span>
@@ -1224,9 +1232,9 @@
           <h3 style="font-family: var(--font-heading); font-size: 1.15rem; margin: 0.5rem 0 1rem; color: var(--charcoal);">Comparative Tax Liability</h3>
           <div class="metric-row"><span class="ccs-text-muted">Taxable Deemed Base:</span><span class="metric-value" id="tax-deemed-base">₹15,00,000</span></div>
           <div class="metric-row"><span class="ccs-text-muted">Old Regime Tax (Net of Rebate):</span><span class="metric-value" id="tax-old-liability">₹1,95,000</span></div>
-          <div class="metric-row" style="background: #ECFDF5; margin: 0 -0.5rem; padding: 0.65rem 0.5rem; border-radius: 6px;"><span style="color: #065F46; font-weight: 600;">New Regime Sec 115BAC:</span><span class="metric-value" id="tax-new-liability" style="color: #059669;">₹1,40,400</span></div>
+          <div class="metric-row" style="background: #ECFDF5; margin: 0 -0.5rem; padding: 0.65rem 0.5rem; border-radius: 6px;"><span style="color: #065F46; font-weight: 600;">New Regime Sec 115BAC:</span><span class="metric-value" id="tax-new-liability" style="color: var(--accent-primary, #165B44);">₹1,40,400</span></div>
           <div class="metric-row"><span class="ccs-text-muted">Recommended Optimal Path:</span><span class="metric-value" id="tax-optimal-choice" style="color: var(--brand-gold);">New Regime (115BAC)</span></div>
-          <div class="total-banner"><div style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-secondary); margin-bottom: 0.25rem;">Estimated Net Annual Tax Savings</div><div class="total-number" id="tax-net-savings" style="color: #059669;">₹54,600</div></div>
+          <div class="total-banner"><div style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-secondary); margin-bottom: 0.25rem;">Estimated Net Annual Tax Savings</div><div class="total-number" id="tax-net-savings" style="color: var(--accent-primary, #165B44);">₹54,600</div></div>
           <a href="/conversion/retainer-desk.html" class="if-btn-primary" style="text-align: center; display: block; width: 100%; box-sizing: border-box; text-decoration: none; padding: 0.85rem; font-weight: 700;">Structure Direct Tax Retainer &rarr;</a>
           <hr style="border: none; border-top: 1px solid var(--silver-border); margin: 1.5rem 0;">
           <h3 style="font-family: var(--font-heading); font-size: 1.15rem; margin: 0 0 0.5rem; color: var(--charcoal);">MSME 43B(h) Compliance Summary</h3>

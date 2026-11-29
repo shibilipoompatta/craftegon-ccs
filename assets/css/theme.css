@@ -471,7 +471,7 @@ a:hover {
 
 .badge-success {
   background: var(--success-light, #ECFDF5);
-  color: var(--success, #059669);
+  color: var(--success, #165B44);
   border-color: rgba(5, 150, 105, 0.2);
 }
 

@@ -905,13 +905,41 @@ function matchQuery(q){
 }
 
 // --- 6. UI RENDERING & WIDGET LIFECYCLE ---
-function ensureStyles(){
-  if(!document.getElementById('craftegon-chat-css')){
-    const l=document.createElement('link');
-    l.id='craftegon-chat-css';
-    l.rel='stylesheet';
-    l.href='/assets/css/chat-widget.css';
+function ensureStyles(onReady){
+  const existing=document.getElementById('craftegon-chat-css') || (typeof document.querySelector==='function' ? document.querySelector('link[href*="chat-widget.css"]') : null);
+  if(existing){
+    if(existing.sheet || typeof existing.addEventListener!=='function'){
+      if(typeof onReady==='function') onReady();
+      return;
+    }
+    if(typeof onReady==='function'){
+      let done=false;
+      const fire=()=>{if(!done){done=true;onReady();}};
+      existing.addEventListener('load',fire,{once:true});
+      existing.addEventListener('error',fire,{once:true});
+      setTimeout(fire,400);
+    }
+    return;
+  }
+  const l=document.createElement('link');
+  l.id='craftegon-chat-css';
+  l.rel='stylesheet';
+  l.href='/assets/css/chat-widget.css?v=4.0';
+  if(typeof onReady==='function'){
+    if(typeof l.addEventListener==='function'){
+      let done=false;
+      const fire=()=>{if(!done){done=true;onReady();}};
+      l.addEventListener('load',fire,{once:true});
+      l.addEventListener('error',fire,{once:true});
+      setTimeout(fire,800);
+    } else {
+      onReady();
+    }
+  }
+  if(document.head && typeof document.head.appendChild==='function'){
     document.head.appendChild(l);
+  } else if(typeof onReady==='function'){
+    onReady();
   }
 }
 
@@ -951,7 +979,7 @@ function openSettingsModal() {
   modal.innerHTML = ` /* sanitized */
     <div class="cchat-modal-card">
       <div class="cchat-modal-header">
-        <h5>CraftEgon Institutional AI Settings</h5>
+        <span class="cchat-modal-title">CraftEgon Institutional AI Settings</span>
         <button type="button" class="cchat-modal-close" id="cchat-modal-close">&times;</button>
       </div>
       <div class="cchat-modal-body">
@@ -972,7 +1000,7 @@ function openSettingsModal() {
           Google Gemini API Key:
         </label>
         <input type="password" id="cchat-gemini-key-input" class="cchat-modal-input" placeholder="AIzaSy..." value="${escapeHtml(currentKey)}" style="width: 100%;">
-        <div style="font-size: 0.72rem; color: var(--text-muted, #708A93); margin-top: 0.4rem; margin-bottom: 0.85rem;">
+        <div style="font-size: 0.72rem; color: var(--ink-muted, #526468); margin-top: 0.4rem; margin-bottom: 0.85rem;">
           Saved securely on this browser. Clients chat freely with Jinu without needing to provide their own keys.
         </div>
         <div style="display:flex; gap:0.5rem; justify-content: space-between; align-items: center; margin-bottom: 0.85rem;">
@@ -1104,7 +1132,7 @@ function openBrakesModal() {
   modal.innerHTML = ` /* sanitized */
     <div class="cchat-modal-card">
       <div class="cchat-modal-header">
-        <h5>Statutory Brakes &amp; Advisory Limits</h5>
+        <span class="cchat-modal-title">Statutory Brakes &amp; Advisory Limits</span>
         <button type="button" class="cchat-modal-close" id="cchat-brakes-close">&times;</button>
       </div>
       <div class="cchat-modal-body" style="font-size: 0.8rem; line-height: 1.6; color: var(--navy-900, #10262E);">
@@ -1129,7 +1157,7 @@ function openBrakesModal() {
           All statutory e-forms (SPICe+, AOC-4, MGT-7, PAS-6, Form 3CD, TM-A) are reviewed and digitally signed directly by Empanelled Practicing Company Secretaries (PCS) and Chartered Accountants (CAs in practice) holding valid Certificates of Practice (CoP).
         </p>
         <div style="display:flex; justify-content: space-between; align-items: center; border-top: 1px solid #E2E8F0; padding-top: 0.85rem;">
-          <a href="/legal/disclaimer.html" target="_blank" rel="noopener noreferrer" style="font-size: 0.78rem; color: var(--accent-green-primary, #247A62); font-weight: 700; text-decoration: underline;">Read Full Professional Disclaimer &rarr;</a>
+          <a href="/legal/disclaimer.html" target="_blank" rel="noopener noreferrer" style="font-size: 0.78rem; color: var(--accent-primary, #165B44); font-weight: 700; text-decoration: underline;">Read Full Professional Disclaimer &rarr;</a>
           <button type="button" class="btn btn-primary" id="cchat-brakes-ack-btn" style="padding:0.4rem 0.85rem; font-size:0.8rem; background: var(--navy-800, #0B2545); color:#fff; border:none; border-radius:6px; cursor:pointer;">I Acknowledge</button>
         </div>
       </div>
@@ -1164,6 +1192,7 @@ function createWidget(){
   w.id='craftegon-chat-window';
   w.setAttribute('role','dialog');
   w.setAttribute('aria-label','Jinu - CraftEgon Corporate Compliance Assistant');
+  if(w.style)w.style.display='none';
   w.innerHTML=`<div class="cchat-header"> /* sanitized */
   <div class="cchat-brand-wrap">
     <div class="cchat-avatar-wrap">
@@ -1171,7 +1200,7 @@ function createWidget(){
       <span class="cchat-status-dot ai-active" id="cchat-status-dot"></span>
     </div>
     <div class="cchat-brand-info">
-      <h4>Jinu</h4>
+      <span class="cchat-brand-title">Jinu</span>
       <span id="cchat-status-text">Compliance Reference Desk</span>
     </div>
   </div>
@@ -1389,6 +1418,8 @@ function bind(){
     const isOpen=win.classList.contains('open');
     const targetState=open!==null?open:!isOpen;
     if(targetState){
+      win.style.display='flex';
+      win.offsetHeight;
       win.classList.add('open');
       trigger.classList.add('active');
       trigger.style.display = 'none';
@@ -1397,6 +1428,7 @@ function bind(){
       setTimeout(()=>input&&input.focus(),150);
     }else{
       win.classList.remove('open');
+      setTimeout(()=>{if(!win.classList.contains('open'))win.style.display='none';},260);
       trigger.classList.remove('active');
       trigger.style.display = 'flex';
       if(badge)badge.style.opacity='1';
@@ -1468,9 +1500,10 @@ function bind(){
 }
 
 function start(){
-  ensureStyles();
-  createWidget();
-  bind();
+  ensureStyles(()=>{
+    createWidget();
+    bind();
+  });
 }
 
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',start);}else{start();}

@@ -17,6 +17,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 
 const ROOT = path.resolve(__dirname, '..');
 const DIST = path.join(ROOT, 'dist-public');
@@ -84,6 +85,7 @@ const EXCLUDED_FILE_PATTERNS = [
   /\.db$/i,
   /\.pem$/i,
   /\.key$/i,
+  /\.bak$/i,
   /\.schema\.json$/i,
   /portal\.css$/i
 ];
@@ -316,6 +318,16 @@ function copyAndSanitize(srcDir, destDir, currentRel = '') {
             sanitizedLinksCount++;
             return 'href="/404.html"';
           });
+          // Replace render-blocking external Google Fonts tags with non-blocking same-origin WOFF2 preloads (served via tokens.css)
+          text = text
+            .replace(/^\s*<!-- Google Fonts Preconnect[^>]*-->\r?\n/gim, '')
+            .replace(/^\s*<link[^>]*href=["']https:\/\/fonts\.g(?:oogleapis|static)\.com[^"']*["'][^>]*>\r?\n?/gim, (match) => {
+              if (/fonts\.googleapis\.com\/css2/i.test(match)) {
+                return '  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin.woff2" crossorigin>\n  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/plus-jakarta-sans-latin.woff2" crossorigin>\n';
+              }
+              return '';
+            });
+
           // Mask hard-coded, unapproved service prices in the public artifact.
           // Statutory amounts in explanatory content are intentionally preserved.
           const commercialPricing = sanitizePublicCommercialPricing(text, relPosix);
@@ -373,6 +385,71 @@ function copyAndSanitize(srcDir, destDir, currentRel = '') {
 // Execute File Assembly
 copyAndSanitize(ROOT, DIST);
 console.log('Masked ' + sanitizedCommercialPriceElementsCount + ' unapproved commercial price elements and removed ' + sanitizedCommercialStructuredDataCount + ' structured-data price/offer fields from the public artifact.');
+
+// 3b. Bundle synchronous /assets/css/* stylesheet chains per HTML template & minify inline <style>
+(function bundlePublicPageStylesheets() {
+  const createdPacks = new Set();
+  const cssLinkRe = /<link\b[^>]*rel=["']stylesheet["'][^>]*href=["']\/assets\/css\/([^"'?]+\.css)(?:\?[^"']*)?["'][^>]*>/gi;
+  for (const item of includedFiles) {
+    if (item.ext !== '.html') continue;
+    const htmlPath = path.join(DIST, item.path);
+    let html = fs.readFileSync(htmlPath, 'utf8');
+    let changed = false;
+
+    // Minify inline <style> blocks cleanly
+    html = html.replace(/(<style\b[^>]*>)([\s\S]*?)(<\/style>)/gi, (m, open, body, close) => {
+      const minified = minifyCSS(body);
+      if (minified !== body) changed = true;
+      return open + minified + close;
+    });
+
+    const headEnd = html.search(/<\/head>/i);
+    if (headEnd !== -1) {
+      const head = html.slice(0, headEnd);
+      const matches = [...head.matchAll(cssLinkRe)].filter(m => !/\bmedia\s*=/i.test(m[0]) && m[1] !== 'chat-widget.css');
+      if (matches.length >= 2) {
+        const cssNames = matches.map(m => m[1]);
+        const parts = [];
+        let allExist = true;
+        for (const name of cssNames) {
+          const fp = path.join(DIST, 'assets', 'css', name);
+          if (!fs.existsSync(fp)) { allExist = false; break; }
+          parts.push(fs.readFileSync(fp, 'utf8'));
+        }
+        if (allExist) {
+          const bundledCss = parts.join('\n');
+          const hash = crypto.createHash('sha256').update(bundledCss).digest('hex').slice(0, 10);
+          const packName = `pack-${hash}.css`;
+          const packRel = `assets/css/${packName}`;
+          const packDest = path.join(DIST, packRel);
+          if (!createdPacks.has(packName)) {
+            fs.writeFileSync(packDest, bundledCss, 'utf8');
+            createdPacks.add(packName);
+            includedFiles.push({ path: packRel, size: Buffer.byteLength(bundledCss, 'utf8'), ext: '.css' });
+          }
+          let newHead = head;
+          let inserted = false;
+          for (const m of matches) {
+            if (!inserted) {
+              newHead = newHead.replace(m[0], `<link rel="stylesheet" href="/${packRel}">`);
+              inserted = true;
+            } else {
+              newHead = newHead.replace(new RegExp('[ \\t]*' + m[0].replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\r?\\n?'), '');
+            }
+          }
+          html = newHead + html.slice(headEnd);
+          changed = true;
+        }
+      }
+    }
+
+    if (changed) {
+      fs.writeFileSync(htmlPath, html, 'utf8');
+      item.size = Buffer.byteLength(html, 'utf8');
+    }
+  }
+  console.log(`✅ Bundled Stylesheet Packs: ${createdPacks.size} shared CSS bundles generated`);
+})();
 
 // 4. Generate Hardened Edge Routing Configuration (_redirects)
 const publicRedirects = `# ==============================================================================
