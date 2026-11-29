@@ -410,10 +410,10 @@ function initStatutoryDeadlines() {
       june30 = new Date(now.getFullYear() + 1, 5, 30);
     }
     const diffDays = Math.ceil((june30 - now) / (1000 * 60 * 60 * 24));
-    dir3Elem.textContent = `${diffDays} Days (30 June Rule 12A)`;
+    dir3Elem.textContent = `${diffDays} Days (30 June • Triennial Rule 12A)`;
   }
 
-  // RBI FLA Return: July 15th
+  // RBI FLA Return: July 15th (Revised by 30 Sept if provisional)
   const rbiElem = document.getElementById('radar-rbi-date');
   if (rbiElem) {
     let july15 = new Date(now.getFullYear(), 6, 15);
@@ -421,6 +421,6 @@ function initStatutoryDeadlines() {
       july15 = new Date(now.getFullYear() + 1, 6, 15);
     }
     const diffDays = Math.ceil((july15 - now) / (1000 * 60 * 60 * 24));
-    rbiElem.textContent = `${diffDays} Days (15 July Statutory)`;
+    rbiElem.textContent = `${diffDays} Days (15 July • 30 Sept Rev. if Prov.)`;
   }
 }

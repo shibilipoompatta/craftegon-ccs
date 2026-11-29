@@ -15,8 +15,8 @@
   "commercialGovernancePolicy": {
     "defaultApprovalState": "PENDING_OWNER_REVIEW",
     "publicPricingRule": "All bundle pricing tiers remain gated behind scoped diagnostic quotes until explicit commercial sign-off is recorded by the managing partner; no unverified flat rupee amounts may be exposed in public builds.",
-    "feeSeparationRule": "CCS Advisory, Setup & Contract Drafting fees are itemised separately from Government Portal Fees, State Stamp Duty, K-SWIFT/KSPCB/LSGD statutory levies, and third-party inspection or testing charges.",
-    "statutoryDisclaimer": "Indicative filing sequences and coordination scopes reflect current statutory procedures as guidance and execution support. Final statutory approvals, inspection outcomes, and processing timelines rest solely with the respective competent government authorities."
+    "feeSeparationRule": "CCS Advisory, Setup & Contract Drafting fees are itemised separately from Government Portal Fees, State Stamp Duty, K-SWIFT / SARAL Keralam Act, 2026 single-window levies, KSPCB/LSGD statutory charges, and third-party inspection or testing charges.",
+    "statutoryDisclaimer": "Indicative filing sequences and coordination scopes reflect current statutory procedures—including Kerala's ongoing transition from K-SWIFT (under the 1999 Industrial Single Window Act and MSME Facilitation Act) toward the SARAL Keralam Act, 2026 single-window framework—as guidance and execution support. Final statutory approvals, inspection outcomes, and processing timelines rest solely with the respective competent government authorities."
   },
   "bundles": [
     {
@@ -24,7 +24,7 @@
       "slug": "clinics-diagnostics-kerala",
       "bundleName": "Clinic Launch & Year-1 Risk Shield",
       "title": "Clinics, Diagnostics & Care/Research Centers",
-      "shortTagline": "Entity setup, K-SWIFT & Kerala Clinical Establishments routing, KSPCB BMW coordination, specialist doctor contracts, and Year-1 healthcare governance.",
+      "shortTagline": "Entity setup, Kerala single-window (K-SWIFT / SARAL Keralam Act, 2026) & Clinical Establishments routing, KSPCB BMW coordination, specialist doctor contracts, and Year-1 healthcare governance.",
       "targetAudience": [
         "Multi-specialty Polyclinics, Dental & Dermatology Centers across Kozhikode, Malappuram, Kochi & Trivandrum",
         "NRI & Returning Healthcare Founders launching diagnostic imaging labs, rehabilitation, or care/research centers",
@@ -54,9 +54,9 @@
         "keralaAndCentralRegistrations": [
           {
             "code": "KSWIFT-KL",
-            "title": "K-SWIFT Single-Window Intake & Routing",
-            "authority": "Kerala State Industrial Development Corporation / K-SWIFT Portal",
-            "scopeNote": "Structured dossier preparation and unified departmental routing for non-red category healthcare establishments; statutory clearance remains subject to respective inspecting departments.",
+            "title": "Kerala Single-Window Intake & Routing (K-SWIFT / SARAL Keralam Act, 2026)",
+            "authority": "KSIDC / K-SWIFT transitioning to SARAL Keralam Act, 2026 Single-Window Framework",
+            "scopeNote": "Structured dossier preparation and unified departmental routing aligned with Kerala's transition from K-SWIFT (under the 1999 Single Window Act and MSME Facilitation Act) toward the SARAL Keralam Act, 2026 framework; statutory clearance remains subject to respective inspecting departments.",
             "isConditional": false
           },
           {
@@ -174,7 +174,7 @@
           "commercialApprovalState": "PENDING_OWNER_REVIEW",
           "ccsScopeIncluded": [
             "Entity formation (Pvt Ltd SPICe+ or LLP FiLLiP) with DIN/PAN/TAN",
-            "K-SWIFT intake dossier & LSGD commercial/trade license filing coordination",
+            "Kerala single-window (K-SWIFT / SARAL Keralam Act, 2026) intake & LSGD trade license coordination",
             "Kerala Clinical Establishments & KSPCB BMW application readiness checklist"
           ],
           "statutoryDisbursementsExcluded": [
@@ -278,7 +278,7 @@
         ]
       },
       "regulatoryHygiene": {
-        "noGuaranteedTimelineClause": "Processing times across K-SWIFT, LSGD, Kerala Clinical Establishments, and KSPCB depend on site inspection readiness and departmental review; CCS provides structured dossier management without guaranteeing statutory approval outcomes or fixed clearance dates.",
+        "noGuaranteedTimelineClause": "Processing times across Kerala single-window portals (transitioning from K-SWIFT under the 1999 Act / MSME Facilitation Act toward the SARAL Keralam Act, 2026 framework), LSGD, Kerala Clinical Establishments, and KSPCB depend on site inspection readiness and departmental review; CCS provides structured dossier management without guaranteeing statutory approval outcomes or fixed clearance dates.",
         "advocatesActBoundary": "Commercial contracts and governance policies are prepared as non-contentious corporate documentation; any formal consumer commission, medical tribunal, or court litigation requires separate representation by an independent practicing advocate.",
         "governmentFeeSeparationClause": "Government filing fees, Kerala Stamp Duty, KSPCB consent fees, and third-party inspection or CBMWTF subscription costs are payable at actuals and strictly separated from CCS advisory fees."
       }
@@ -339,16 +339,16 @@
           },
           {
             "code": "WAREHOUSE-KL",
-            "title": "K-SWIFT, LSGD Godown License & KSPCB Cold-Storage Consent",
-            "authority": "K-SWIFT / Kerala LSGD / KSPCB / Fire & Rescue",
-            "scopeNote": "Warehouse trade licensing, cold-room/chiller KSPCB noise & refrigerant thresholds, and fire safety NOC checklists for cold-chain facilities.",
+            "title": "Kerala Single-Window (K-SWIFT / SARAL Keralam Act, 2026), LSGD & KSPCB Cold-Storage Consent",
+            "authority": "K-SWIFT (transitioning to SARAL Keralam Act, 2026) / Kerala LSGD / KSPCB / Fire & Rescue",
+            "scopeNote": "Warehouse trade licensing aligned with Kerala's single-window transition from K-SWIFT (1999 Act / MSME Facilitation Act) toward SARAL Keralam Act, 2026, cold-room/chiller KSPCB noise & refrigerant thresholds, and fire safety NOC checklists.",
             "isConditional": true
           },
           {
             "code": "FEMA-INBOUND",
             "title": "FDI / Cross-Border Capital Structuring (FC-GPR & FLA Readiness)",
             "authority": "Reserve Bank of India (FIRMS / FLAIR Portal)",
-            "scopeNote": "Structuring NRI/foreign equity inflows under FEMA rules, share valuation coordination, and initial RBI reporting setup.",
+            "scopeNote": "Structuring NRI/foreign equity inflows under FEMA rules, share valuation coordination, and RBI FLA reporting readiness (due 15 July; revised by 30 September if provisional unaudited figures are filed).",
             "isConditional": true
           }
         ]
@@ -396,7 +396,7 @@
         "connectedBankingScope": "Structured export ledger reconciliation matching Shipping Bills, e-BRC/EDPMS realization deadlines (9-month RBI window), IDPMS import bills, and GST ITC refund ledgers.",
         "statutoryCadence": [
           "Monthly GSTR-1 / GSTR-3B zero-rated export filings, e-invoicing controls, and Annual GSTR-9 / 9C reconciliation (V03-SVC-003).",
-          "Annual RBI Foreign Liabilities & Assets (FLA) Return (V13-SVC-003) and related-party Form 3CEB Transfer Pricing Report (V03-SVC-002).",
+          "Annual RBI Foreign Liabilities & Assets (FLA) Return (V13-SVC-003 — due 15 July, or revised by 30 September if filed on provisional accounts) and Form 3CEB Transfer Pricing Report (V03-SVC-002).",
           "RoC / LLP Annual Filings, MSME-1 vendor payment checks, and Statutory Registers (V02-SVC-017, V02-SVC-010, V11-SVC-002).",
           "Monthly EPF/ESIC payroll compliance for warehouse and operations teams (V04-SVC-001)."
         ],
@@ -432,7 +432,7 @@
           "ccsScopeIncluded": [
             "Pvt Ltd / LLP Entity Formation & GSTIN + Annual Export LUT setup",
             "DGFT IEC, ICEGATE portal mapping & Bank AD Code documentation dossier",
-            "Warehouse/Cold-Storage K-SWIFT, LSGD & RCMC applicability roadmap"
+            "Warehouse/Cold-Storage Kerala single-window (K-SWIFT / SARAL Keralam Act, 2026), LSGD & RCMC applicability roadmap"
           ],
           "statutoryDisbursementsExcluded": [
             "MCA fees, Stamp Duty, DGFT/RCMC council fees & KSPCB/LSGD statutory charges at actuals"
@@ -469,7 +469,7 @@
           "ccsScopeIncluded": [
             "Monthly GST zero-rated filings, LUT annual renewal & ITC refund documentation support",
             "Export realization tracking (EDPMS/IDPMS readiness) & RoC/LLP annual compliance",
-            "RBI FLA Return, Form 3CEB Transfer Pricing coordination & IEC/RCMC renewal calendar"
+            "RBI FLA Return (15 July / 30 Sept provisional revision), Form 3CEB & IEC/RCMC renewal calendar"
           ],
           "statutoryDisbursementsExcluded": [
             "Statutory RoC/Tax/FEMA late fees, customs duties & CA Statutory Audit sign-off fees"
@@ -542,7 +542,7 @@
       "slug": "food-spice-processing-kerala",
       "bundleName": "Plant-to-Shelf Launch & Retainer",
       "title": "Food, Spice/Agri Processing & Wellness/Nutraceutical Units",
-      "shortTagline": "Entity + Udyam setup, K-SWIFT & KSPCB plant approvals, FSSAI manufacturing licensing, co-packing & distributor contracts, and Year-1 compliance.",
+      "shortTagline": "Entity + Udyam setup, Kerala single-window (K-SWIFT / SARAL Keralam Act, 2026) & KSPCB plant approvals, FSSAI manufacturing licensing, co-packing & distributor contracts, and Year-1 compliance.",
       "targetAudience": [
         "Spice, Coconut, Coffee, Dehydrated Foods & Value-Added Agri Processors across Malabar & Central Kerala",
         "D2C Packaged Food, Functional Beverage & Nutraceutical Manufacturing Units",
@@ -551,7 +551,7 @@
       "keralaDemandThesis": "Kerala's Malabar spice belt, KINFRA food parks, and NRI-funded D2C wellness brands are shifting from raw commodity trading to value-added branded processing, requiring simultaneous factory-level statutory clearance and shelf-ready retail compliance.",
       "supplyGapThesis": "Plant founders frequently invest in machinery before realizing LSGD industrial building rules, KSPCB Consent to Establish/Operate (effluent/boiler thresholds), Central vs State FSSAI manufacturing/nutraceutical categories, Legal Metrology packaging declarations, and missing OEM/distributor indemnity contracts can block retail launch.",
       "entityAndPreLaunchStack": {
-        "phaseTitle": "Phase 1: Manufacturing Entity, K-SWIFT, KSPCB & FSSAI Plant Stack",
+        "phaseTitle": "Phase 1: Manufacturing Entity, Kerala Single-Window, KSPCB & FSSAI Plant Stack",
         "entityOptions": [
           {
             "entityType": "Private Limited Company (SPICe+)",
@@ -572,9 +572,9 @@
         "keralaAndCentralRegistrations": [
           {
             "code": "KSWIFT-IND",
-            "title": "K-SWIFT Plant Clearance & Factory / KINFRA Allotment Routing",
-            "authority": "K-SWIFT / Department of Factories & Boilers / KINFRA",
-            "scopeNote": "Single-window industrial acknowledgment/application structuring and machinery horsepower alignment for MSME/manufacturing units.",
+            "title": "Kerala Single-Window Plant Clearance (K-SWIFT / SARAL Keralam Act, 2026) & KINFRA Routing",
+            "authority": "K-SWIFT (transitioning to SARAL Keralam Act, 2026) / Dept. of Factories & Boilers / KINFRA",
+            "scopeNote": "Single-window industrial intake and machinery horsepower alignment covering the transition from K-SWIFT (1999 Act / MSME Facilitation Act) toward SARAL Keralam Act, 2026 state clearance workflows.",
             "isConditional": false
           },
           {
@@ -678,7 +678,7 @@
           "commercialApprovalState": "PENDING_OWNER_REVIEW",
           "ccsScopeIncluded": [
             "Pvt Ltd / LLP / Partnership setup + bundled MSME Udyam registration",
-            "K-SWIFT industrial intake, LSGD machinery/trade license & KSPCB CTE application prep",
+            "Kerala single-window (K-SWIFT / SARAL Keralam Act, 2026) intake, LSGD trade license & KSPCB CTE prep",
             "FSSAI State/Central Manufacturing application dossier & Legal Metrology checklist"
           ],
           "statutoryDisbursementsExcluded": [
@@ -788,7 +788,7 @@
       "slug": "hospitality-resorts-kerala",
       "bundleName": "Property Launch & Hospitality Suite",
       "title": "Hospitality, Boutique Stays & Eco/Wellness Resorts",
-      "shortTagline": "Asset/operating SPV setup, K-SWIFT/LSGD/KSPCB/Fire resort clearances, land lease & operator contracts, guest privacy, and Year-1 compliance.",
+      "shortTagline": "Asset/operating SPV setup, Kerala single-window (K-SWIFT / SARAL Keralam Act, 2026), LSGD, KSPCB & Fire resort clearances, land lease & operator contracts, guest privacy, and Year-1 compliance.",
       "targetAudience": [
         "Boutique Resorts, Eco-Lodges & Wellness Retreats across Wayanad, Malabar, Alappuzha & Kochi",
         "NRI & Institutional Investors structuring Kerala hospitality properties via ring-fenced SPVs",
@@ -813,8 +813,8 @@
         "keralaAndCentralRegistrations": [
           {
             "code": "LSGD-KSPCB-STP",
-            "title": "LSGD Commercial Occupancy, K-SWIFT & KSPCB (STP/DG) Clearance",
-            "authority": "Kerala LSGD / K-SWIFT / KSPCB",
+            "title": "LSGD Commercial Occupancy, K-SWIFT / SARAL Keralam Act, 2026 & KSPCB (STP/DG) Clearance",
+            "authority": "Kerala LSGD / K-SWIFT transitioning to SARAL Keralam Act, 2026 / KSPCB",
             "scopeNote": "Dossier coordination for lodging/resort trade licensing, commercial building occupancy alignment, and KSPCB consent (based on room count, STP, and DG capacity).",
             "isConditional": false
           },
@@ -836,7 +836,7 @@
             "code": "FEMA-NRI-SPV",
             "title": "NRI / Foreign Capital Structuring & RBI Reporting Readiness",
             "authority": "Reserve Bank of India (FIRMS / FLAIR) & Authorized Dealer Bank",
-            "scopeNote": "Repatriable vs non-repatriable capital mapping, FC-GPR filing coordination where foreign/NRE equity applies, and annual FLA readiness (V13-SVC-003).",
+            "scopeNote": "Repatriable vs non-repatriable capital mapping, FC-GPR filing coordination where foreign/NRE equity applies, and annual FLA readiness (due 15 July; revised by 30 September if provisional unaudited figures are filed) (V13-SVC-003).",
             "isConditional": true
           }
         ]
@@ -884,7 +884,7 @@
         "statutoryCadence": [
           "Monthly GST rate-slab segregation (declared tariff vs F&B restaurant ITC rules) and Annual GSTR-9/9C (V03-SVC-003).",
           "Monthly EPF/ESIC payroll returns for full-time & hospitality staff (V04-SVC-001) and TDS compliance.",
-          "Annual RoC/LLP compliance (AOC-4, MGT-7, Statutory Registers) and RBI FLA Return for NRI-funded SPVs (V02-SVC-017, V13-SVC-003)."
+          "Annual RoC/LLP compliance (AOC-4, MGT-7, triennial DIR-3 KYC by 30 June) and RBI FLA Return for NRI-funded SPVs (15 July; revised by 30 September if provisional accounts are filed) (V02-SVC-017, V13-SVC-003)."
         ],
         "renewalTracking": [
           "Annual LSGD Trade License, Fire NOC, FSSAI Kitchen License & KSPCB consent renewal calendar.",
@@ -917,7 +917,7 @@
           "commercialApprovalState": "PENDING_OWNER_REVIEW",
           "ccsScopeIncluded": [
             "Hospitality SPV incorporation (Pvt Ltd / LLP) with NRI/Resident director alignment",
-            "K-SWIFT, LSGD Commercial Trade License & KSPCB (STP/DG) dossier preparation",
+            "K-SWIFT / SARAL Keralam Act, 2026 single-window, LSGD Trade License & KSPCB (STP/DG) dossier preparation",
             "FSSAI Kitchen License & Fire NOC pre-inspection documentation checklist"
           ],
           "statutoryDisbursementsExcluded": [

@@ -61,14 +61,14 @@ const SECTOR_PROFILES = {
       'Verify KSPCB Bio-Medical Waste (BMW) category applicability and authorized CBMWTF collection onboarding alongside AERB e-LORA or Drug Control triggers where imaging or pharmacy counters operate.'
     ],
     deliverables: [
-      { title: 'Clinical Licensing Scope Matrix', desc: 'Property occupancy check, Clinical Establishments checklist, K-SWIFT dossier folder, and BMW tie-up roadmap.' },
+      { title: 'Clinical Licensing Scope Matrix', desc: 'Property occupancy check, Clinical Establishments checklist, Kerala single-window (K-SWIFT / SARAL Keralam Act, 2026) dossier, and BMW tie-up roadmap.' },
       { title: 'Practitioner & Equipment Contract Pack', desc: 'Visiting specialist agreements (Sec 194J aligned), lab/imaging AMC SLAs, and patient DPDP consent notices.' },
       { title: 'Monthly Healthcare Compliance Ledger', desc: 'Segregated consultation vs diagnostic vs pharmacy GST treatment, doctor TDS deduction schedules, and renewal reminders.' }
     ],
     phaseSummaries: {
-      p1: 'Scope Pvt Ltd, LLP, or Section 8 registration alongside Kerala premises, K-SWIFT, Clinical Establishments, and pollution board filing prep.',
+      p1: 'Scope Pvt Ltd, LLP, or Section 8 registration alongside Kerala premises, single-window clearances (transitioning from K-SWIFT under the 1999 Act / MSME Facilitation Act toward SARAL Keralam Act, 2026), Clinical Establishments, and KSPCB prep.',
       p2: 'Draft doctor consultant agreements, diagnostic equipment service-level pacts, premises lease protections, and patient health-data notices.',
-      p3: 'Align monthly books, Section 194J TDS, exempt vs taxable GST splits, annual RoC returns, and healthcare licence renewal reminders.',
+      p3: 'Align monthly books, Section 194J TDS, exempt vs taxable GST splits, annual RoC returns (including triennial DIR-3 KYC by 30 June), and healthcare licence renewal reminders.',
       s3: 'Expand multi-unit licences, team payroll & capital readiness dossiers alongside Periodic Governance & Ethical Compliance Audits.',
       s4: 'Manage specialist exit/lease renewals, multi-class clinical IP, DPDP incident readiness, and refer regulatory or consumer disputes cleanly to enrolled Indian Advocates.'
     }
@@ -83,18 +83,18 @@ const SECTOR_PROFILES = {
     premisesTitle: 'Port, Bonded Godown & Cold-Storage Premises Readiness',
     premisesNotes: [
       'Ensure Bank Authorized Dealer (AD) Code registration is mapped on ICEGATE per port (Cochin/Vallarpadam, Beypore, or air cargo complexes) before shipping bills are generated.',
-      'Add every warehouse and cold-storage location cleanly as an Additional Place of Business under GSTIN alongside K-SWIFT/LSGD godown permissions.',
+      'Add every warehouse and cold-storage location cleanly as an Additional Place of Business under GSTIN alongside Kerala single-window (K-SWIFT / SARAL Keralam Act, 2026) and LSGD godown permissions.',
       'Review KSPCB refrigerant/noise thresholds and commodity RCMC rules (Spices Board, APEDA, MPEDA, or FIEO) based on cargo classification.'
     ],
     deliverables: [
       { title: 'Pre-Shipment Port Readiness Pack', desc: 'IEC registration, ICEGATE entity mapping, AD Code port letter, and annual bond-free GST Export LUT (RFD-11).' },
       { title: 'Freight, CHA & Cold-Chain SLAs', desc: 'Custom House Agent accountability terms, temperature-excursion bailment contracts, and Incoterms 2020 supply agreements.' },
-      { title: 'EDPMS & Cross-Border Governance File', desc: '9-month export realization ledger reconciliation, GSTR zero-rated ITC refund support, and RBI FLA / Form 3CEB coordination.' }
+      { title: 'EDPMS & Cross-Border Governance File', desc: '9-month export realization ledger reconciliation, GSTR zero-rated ITC refund support, and RBI FLA (15 July / 30 Sept provisional revision) / Form 3CEB coordination.' }
     ],
     phaseSummaries: {
-      p1: 'Establish corporate or LLP trade vehicles alongside DGFT IEC, port AD Code prep, GST Export LUT, RCMC scoping, and warehouse clearances.',
+      p1: 'Establish corporate or LLP trade vehicles alongside DGFT IEC, port AD Code prep, GST Export LUT, RCMC scoping, and single-window (K-SWIFT / SARAL Keralam Act, 2026) warehouse clearances.',
       p2: 'Put CHA agreements, cold-chain transport SLAs, Incoterms supply contracts, and warehouse lease clauses in place before cargo moves.',
-      p3: 'Coordinate EDPMS/e-BRC tracking, zero-rated GST filings, annual RBI FLA & Form 3CEB reviews, and IEC/RCMC renewals.',
+      p3: 'Coordinate EDPMS/e-BRC tracking, zero-rated GST filings, annual RBI FLA (15 July; revised by 30 Sept if provisional) & Form 3CEB reviews, triennial DIR-3 KYC (30 June), and IEC/RCMC renewals.',
       s3: 'Expand multi-unit licences, team payroll & capital readiness dossiers alongside Periodic Governance & Ethical Compliance Audits.',
       s4: 'Renegotiate cold-chain/CHA SLAs, reconcile EDPMS/FEMA closures, protect export trademarks, and route customs/admiralty disputes to enrolled Indian Advocates.'
     }
@@ -104,7 +104,7 @@ const SECTOR_PROFILES = {
     image: '/assets/images/bundles/food-spice-processing.jpg',
     imageAlt: 'Editorial architectural illustration of a Kerala food and spice processing facility with botanical motifs and storage silos',
     headline: 'Factory Licensing, Packaging Readiness & Supply-Chain Contracts From Plant to Shelf.',
-    lead: 'Coordinate manufacturing entity formation, MSME Udyam protection, K-SWIFT & KSPCB CTE/CTO dossiers, FSSAI licensing, co-packing and distributor agreements, and multi-HSN compliance.',
+    lead: 'Coordinate manufacturing entity formation, MSME Udyam protection, Kerala single-window (K-SWIFT / SARAL Keralam Act, 2026) & KSPCB CTE/CTO dossiers, FSSAI licensing, co-packing and distributor agreements, and multi-HSN compliance.',
     heroChecklistNote: 'Tailored for spice mills, coconut/agro units, D2C food brands, and contract packers.',
     premisesTitle: 'Processing Plant, Effluent & Labeling Readiness',
     premisesNotes: [
@@ -113,12 +113,12 @@ const SECTOR_PROFILES = {
       'Match FSSAI State vs Central manufacturing & nutraceutical product categories alongside Legal Metrology packer declarations and NABL testing triggers.'
     ],
     deliverables: [
-      { title: 'Plant-to-Shelf Regulatory Dossier', desc: 'Entity + MSME Udyam certificate (Sec 43B(h) shield), K-SWIFT filing prep, KSPCB CTE dossier, and FoSCoS FSSAI application.' },
+      { title: 'Plant-to-Shelf Regulatory Dossier', desc: 'Entity + MSME Udyam certificate (Sec 43B(h) shield), Kerala single-window (K-SWIFT / SARAL Keralam Act, 2026) prep, KSPCB CTE dossier, and FoSCoS FSSAI application.' },
       { title: 'Co-Packing & Distributor Contract Kit', desc: 'OEM formulation NDA agreements, super-stockist credit & return SLAs, raw-commodity spec contracts, and Class 29/30 trademark filing.' },
       { title: 'Batch HSN & Renewal Tracker', desc: 'Monthly multi-rate HSN GST coordination, Form MSME-1 vendor checks, FSSAI Form D-1 return prep, and Legal Metrology reminders.' }
     ],
     phaseSummaries: {
-      p1: 'Scope Pvt Ltd, LLP, or Partnership formation plus Udyam registration, K-SWIFT factory intake, KSPCB consents, and FSSAI licensing.',
+      p1: 'Scope Pvt Ltd, LLP, or Partnership formation plus Udyam registration, Kerala single-window (K-SWIFT / SARAL Keralam Act, 2026) factory intake, KSPCB consents, and FSSAI licensing.',
       p2: 'Protect formulations and retail channels with OEM co-packing contracts, distributor SLAs, brand trademarks, and factory HR/POSH policies.',
       p3: 'Maintain multi-HSN GST returns, Sec 43B(h) small-supplier tracking, annual FSSAI Form D-1 filing coordination, and plant licence renewals.',
       s3: 'Expand multi-unit licences, team payroll & capital readiness dossiers alongside Periodic Governance & Ethical Compliance Audits.',
@@ -144,9 +144,9 @@ const SECTOR_PROFILES = {
       { title: 'OTA/POS & Seasonal Governance Ledger', desc: 'Booking platform settlement reconciliation, GST room-tariff & F&B slab coordination, payroll filings, and annual resort permit tracking.' }
     ],
     phaseSummaries: {
-      p1: 'Structure clean resident or NRI hospitality SPVs and coordinate LSGD occupancy, K-SWIFT, KSPCB STP/DG, Fire, FSSAI, and FRRO C-Form readiness.',
+      p1: 'Structure clean resident or NRI hospitality SPVs and coordinate LSGD occupancy, Kerala single-window (K-SWIFT / SARAL Keralam Act, 2026), KSPCB STP/DG, Fire, FSSAI, and FRRO C-Form readiness.',
       p2: 'Establish enforceable land leases, resort management contracts, OTA terms, fit-out SLAs, and guest data-privacy documentation.',
-      p3: 'Reconcile OTA and POS settlements, coordinate tariff-slab GST & payroll filings, track FEMA FLA returns, and monitor annual resort renewals.',
+      p3: 'Reconcile OTA and POS settlements, coordinate tariff-slab GST & payroll filings, track annual RBI FLA (15 July / 30 Sept provisional revision) & triennial DIR-3 KYC (30 June), and monitor resort renewals.',
       s3: 'Expand multi-unit licences, team payroll & capital readiness dossiers alongside Periodic Governance & Ethical Compliance Audits.',
       s4: 'Handle lease renewals and operator KPI resets, DPDP guest incident playbooks, NRI SPV succession, and CRZ/property legal referrals to enrolled Advocates.'
     }
@@ -215,6 +215,10 @@ function buildBundleFaqs(bundle) {
     {
       q: `How do CraftEgon Corporate Services (CCS) and CraftEgon LLP operate under the Advocates Act?`,
       a: `CraftEgon Corporate Services (CCS) operates under CraftEgon LLP (LLPIN: ACO-0239) to coordinate non-contentious corporate filings, commercial documentation, and ongoing compliance administration (with zero banking partnerships). References to Periodic Governance and Ethical Compliance Audits represent a non-statutory CraftEgon diagnostic standard rather than an external regulatory certification. ${bundle.regulatoryHygiene.advocatesActBoundary}`
+    },
+    {
+      q: `How is Kerala's single-window clearance system changing, and what FEMA/MCA deadlines apply?`,
+      a: `Kerala is transitioning state-level business approvals from the legacy K-SWIFT workflow (under the 1999 Industrial Single Window Act and Kerala MSME Facilitation Act) toward the SARAL Keralam Act, 2026 single-window framework; CCS aligns dossiers to whichever portal workflow applies to your unit category. For ongoing entities with NRI/foreign equity, RBI FLA Returns on FLAIR are due annually by 15 July (with a mandatory revised filing by 30 September if unaudited provisional figures were submitted), while Director DIR-3 KYC follows amended Rule 12A (triennial filing by 30 June plus 30-day updates for mobile, email, or address changes).`
     }
   ];
 }

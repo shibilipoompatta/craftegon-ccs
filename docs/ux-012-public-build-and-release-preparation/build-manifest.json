@@ -1,7 +1,7 @@
 {
   "projectName": "CraftEgon Corporate Services (CCS)",
   "buildTarget": "Cloudflare Pages Static Production Distribution",
-  "buildTimestamp": "2026-11-29T01:02:20.721Z",
+  "buildTimestamp": "2026-11-29T01:29:51.967Z",
   "buildStatus": "SUCCESS",
   "environment": {
     "nodeVersion": "v24.20.0",
@@ -11,8 +11,8 @@
   },
   "metrics": {
     "totalFilesIncluded": 238,
-    "totalOutputSizeBytes": 18800757,
-    "totalOutputSizeFormatted": "17.93 MB",
+    "totalOutputSizeBytes": 18819381,
+    "totalOutputSizeFormatted": "17.95 MB",
     "sanitizedResidualLinksCount": 0,
     "preRenderedSSGPagesCount": 0,
     "filesByExtension": {
@@ -221,7 +221,7 @@
     },
     {
       "path": "assets/js/calculator.js",
-      "bytes": 78285
+      "bytes": 79142
     },
     {
       "path": "assets/js/campaign-pixels.js",
@@ -229,7 +229,7 @@
     },
     {
       "path": "assets/js/chat-widget.js",
-      "bytes": 84280
+      "bytes": 85751
     },
     {
       "path": "assets/js/checkout.js",
@@ -261,11 +261,11 @@
     },
     {
       "path": "assets/js/home-interactive.js",
-      "bytes": 21582
+      "bytes": 21612
     },
     {
       "path": "assets/js/kerala-bundles.js",
-      "bytes": 5075
+      "bytes": 5219
     },
     {
       "path": "assets/js/navigation.js",
@@ -273,7 +273,7 @@
     },
     {
       "path": "assets/js/search-engine.js",
-      "bytes": 71090
+      "bytes": 71235
     },
     {
       "path": "assets/js/search-index.js",
@@ -301,23 +301,23 @@
     },
     {
       "path": "bundles/clinics-diagnostics-kerala.html",
-      "bytes": 107888
+      "bytes": 110703
     },
     {
       "path": "bundles/edtech-academies-kerala.html",
-      "bytes": 105292
+      "bytes": 107322
     },
     {
       "path": "bundles/exim-cold-chain-kerala.html",
-      "bytes": 104634
+      "bytes": 107270
     },
     {
       "path": "bundles/food-spice-processing-kerala.html",
-      "bytes": 103515
+      "bytes": 105983
     },
     {
       "path": "bundles/hospitality-resorts-kerala.html",
-      "bytes": 104046
+      "bytes": 106451
     },
     {
       "path": "c7a4e8d21b9f4056a2e8c1d3f5b709a2.txt",
@@ -369,7 +369,7 @@
     },
     {
       "path": "conversion/calculator.html",
-      "bytes": 135692
+      "bytes": 136063
     },
     {
       "path": "conversion/contract-intake.html",
@@ -377,7 +377,7 @@
     },
     {
       "path": "conversion/cross-border-retainer.html",
-      "bytes": 63803
+      "bytes": 63921
     },
     {
       "path": "conversion/csr-audit-form.html",
@@ -393,7 +393,7 @@
     },
     {
       "path": "conversion/fema-consultation.html",
-      "bytes": 62105
+      "bytes": 62235
     },
     {
       "path": "conversion/hr-audit.html",
@@ -417,7 +417,7 @@
     },
     {
       "path": "conversion/partner-ecosystems.html",
-      "bytes": 106808
+      "bytes": 106876
     },
     {
       "path": "conversion/post-incorporation-checkout.html",
@@ -469,7 +469,7 @@
     },
     {
       "path": "data/kerala-bundles.json",
-      "bytes": 73510
+      "bytes": 75010
     },
     {
       "path": "data/learning-articles.json",
@@ -517,7 +517,7 @@
     },
     {
       "path": "index.html",
-      "bytes": 113370
+      "bytes": 114142
     },
     {
       "path": "knowledge/angel-tax-abolition-sec56viib-sec68-fema-guide.html",
@@ -661,7 +661,7 @@
     },
     {
       "path": "legal/disclaimer.html",
-      "bytes": 57816
+      "bytes": 57975
     },
     {
       "path": "legal/privacy.html",
@@ -681,11 +681,11 @@
     },
     {
       "path": "locations/kozhikode-corporate-services.html",
-      "bytes": 62759
+      "bytes": 62935
     },
     {
       "path": "locations/malappuram-nri-business-desk.html",
-      "bytes": 63281
+      "bytes": 63381
     },
     {
       "path": "schema/d1-compliance-schema.sql",
@@ -889,7 +889,7 @@
     },
     {
       "path": "services/rbi-fla-return.html",
-      "bytes": 63059
+      "bytes": 63288
     },
     {
       "path": "services/roc-annual-compliance.html",

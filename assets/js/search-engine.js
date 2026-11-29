@@ -988,8 +988,8 @@ function renderCompanyResult(entity) {
       <!-- Tab 2: Directors & Signatories -->
       <div id="comp-panel-directors" class="comp-tab-panel" style="display: none;">
         ${directorsTableHtml}
-        <div style="font-size: 0.8rem; color: #64748b; line-height: 1.5; margin-top: 0.5rem;">
-          Under Rule 12A of the Companies (Appointment and Qualification of Directors) Rules, every director must complete annual DIR-3 KYC by 30th September. Failure to comply results in DIN deactivation and a ₹5,000 statutory regularization fee.
+        <div style="font-size: 0.8rem; color: var(--ink-muted, #64748b); line-height: 1.5; margin-top: 0.5rem;">
+          Under amended Rule 12A of the Companies (Appointment and Qualification of Directors) Rules, DIR-3 KYC follows a triennial cycle due by 30 June following every third consecutive financial year, with changes to mobile, email, or residential address intimated within 30 days. Verify exact DIN cycle and MCA V3 reactivation status before filing.
         </div>
       </div>
 
@@ -1045,7 +1045,7 @@ function renderCompanyResult(entity) {
           </a>
           <a href="/services/dir3-kyc.html" style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 0.75rem 1rem; text-decoration: none; color: #1e293b; display: block; transition: all 0.2s ease;">
             <strong style="display: block; font-size: 0.82rem; color: #0B2545; margin-bottom: 0.2rem;">👥 Director DIN-KYC Desk</strong>
-            <span style="font-size: 0.75rem; color: #64748b;">Rule 12A annual verification &amp; reactive fees</span>
+            <span style="font-size: 0.75rem; color: var(--ink-muted, #64748b);">Triennial 30 June cycle &amp; 30-day updates (Rule 12A)</span>
           </a>
           <a href="/services/board-governance-risk-assessment.html" style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 0.75rem 1rem; text-decoration: none; color: #1e293b; display: block; transition: all 0.2s ease;">
             <strong style="display: block; font-size: 0.82rem; color: #0B2545; margin-bottom: 0.2rem;">🏦 Satisfy Open Bank Charge</strong>

@@ -1226,9 +1226,11 @@ function generateStatutoryMemo() {
     if (govNotesEl) {
       govNotesEl.innerHTML = '<ul style="margin: 0; padding-left: 1.25rem; line-height: 1.65;">' + /* sanitized */
         '<li><strong>Section 403 Daily Late Fee Exposure:</strong> Statutory late filing fees compound daily at ₹100/day for each overdue form (AOC-4 and MGT-7). Immediate e-filing halts further financial leakage.</li>' +
+        '<li><strong>DIR-3 KYC (Amended Rule 12A):</strong> Tracked separately from Section 403—triennial cycle due by <strong>30 June</strong> following every third consecutive financial year, with mobile/email/address changes reported within 30 days.</li>' +
+        '<li><strong>FEMA / RBI FLA (if Foreign Equity/ODI Exists):</strong> Annual FLA return due on FLAIR by <strong>15 July</strong> (revised by <strong>30 September</strong> if filed on unaudited provisional accounts).</li>' +
         '<li><strong>Section 164(2) Director Disqualification:</strong> Non-filing of annual financial statements or annual returns for three consecutive financial years may trigger director disqualification consequences under Section 164(2), subject to statutory conditions and exceptions.</li>' +
         '<li><strong>Section 454 Adjudication Risk:</strong> RoC issues Section 454 show-cause notices for defaults exceeding 90 days, exposing company and officers to direct monetary penalties up to ₹5,00,000.</li>' +
-        '<li><strong>Regularization Roadmap:</strong> Immediate audit closure, DIN activation, and e-filing under certified PCS supervision recommended.</li>' +
+        '<li><strong>Regularization Roadmap:</strong> Immediate audit closure, DIN activation check, and e-filing under certified PCS supervision recommended.</li>' +
         '</ul>';
     }
   }
@@ -1283,7 +1285,7 @@ const KERALA_ESTIMATOR_SPECS = {
     bundleName: 'Clinic Launch & Year-1 Risk Shield',
     title: 'Clinics, Diagnostics & Care/Research Centers',
     phase1: [
-      'K-SWIFT single-window departmental routing & facility readiness dossier',
+      'Kerala single-window routing (K-SWIFT under 1999 Act / MSME Facilitation Act → SARAL Keralam Act, 2026) & facility dossier',
       'Kerala Clinical Establishments registration standards & display checklist',
       'KSPCB Bio-Medical Waste (BMW) consent + CBMWTF (e.g., IMAGE) linkage',
       'LSGD commercial occupancy / trade license & conditional AERB / Pharmacy scope'
@@ -1295,7 +1297,7 @@ const KERALA_ESTIMATOR_SPECS = {
     ],
     phase3: [
       'Bookkeeping & tax ledger segregation of consultations, lab packages & pharmacy GST',
-      'Monthly TDS (194J/194I/194C), EPF/ESIC nursing payroll & RoC/LLP compliance',
+      'Monthly TDS (194J/194I/194C), EPF/ESIC nursing payroll & RoC filings (triennial DIR-3 KYC by 30 June)',
       'Renewal calendar for KSPCB BMW, Clinical Establishments, LSGD & Fire safety'
     ],
     stage4: [
@@ -1317,7 +1319,7 @@ const KERALA_ESTIMATOR_SPECS = {
     phase1: [
       'DGFT Import-Export Code (IEC), ICEGATE mapping & Bank port AD Code linkage',
       'GST registration with godown/warehouse additions + bond-free Export LUT (RFD-11)',
-      'Spices Board / APEDA / MPEDA / FIEO RCMC & K-SWIFT/KSPCB cold-storage dossiers',
+      'Spices Board / APEDA / MPEDA / FIEO RCMC & Kerala single-window (K-SWIFT / SARAL Keralam Act, 2026) cold-storage dossiers',
       'NRI / cross-border FEMA capital & FIRMS readiness where foreign equity applies'
     ],
     phase2: [
@@ -1328,7 +1330,7 @@ const KERALA_ESTIMATOR_SPECS = {
     phase3: [
       'Statement & ledger reconciliation for e-BRC / EDPMS & IDPMS realization deadlines',
       'Monthly GSTR-1/3B zero-rated export returns, ITC refunds & LUT annual renewal',
-      'Annual RBI FLA Return, Form 3CEB Transfer Pricing & RoC / RCMC compliance'
+      'Annual RBI FLA Return (15 July; revised by 30 Sept if provisional), Form 3CEB & RoC/RCMC compliance'
     ],
     stage4: [
       'Cold-chain/CHA SLA renegotiations, EDPMS realization closures & export trademark protection',
@@ -1347,7 +1349,7 @@ const KERALA_ESTIMATOR_SPECS = {
     bundleName: 'Plant-to-Shelf Launch & Retainer',
     title: 'Food, Spice/Agri Processing & Wellness/Nutraceutical Units',
     phase1: [
-      'K-SWIFT industrial clearance, KINFRA/factory routing & machinery alignment',
+      'Kerala single-window industrial clearance (K-SWIFT / SARAL Keralam Act, 2026), KINFRA & machinery alignment',
       'KSPCB Consent to Establish (CTE) & Consent to Operate (CTO) effluent prep',
       'FoSCoS FSSAI State/Central manufacturing & nutraceutical categorization',
       'LSGD trade license, Legal Metrology label pack checklist, Udyam & TM Class 29/30/5'
@@ -1380,7 +1382,7 @@ const KERALA_ESTIMATOR_SPECS = {
     title: 'Hospitality, Boutique Stays & Eco/Wellness Resorts',
     phase1: [
       'Asset/operating SPV setup tailored for NRI or multi-investor hospitality promoters',
-      'LSGD commercial building occupancy, K-SWIFT & KSPCB (STP/DG set) clearances',
+      'LSGD commercial building occupancy, Kerala single-window (K-SWIFT / SARAL Keralam Act, 2026) & KSPCB (STP/DG) clearances',
       'Fire & Rescue pre-audit checklist & FoSCoS FSSAI kitchen/restaurant licensing',
       'Kerala Tourism classification & foreign guest FRRO (C-Form) onboarding guide'
     ],
@@ -1391,7 +1393,7 @@ const KERALA_ESTIMATOR_SPECS = {
     ],
     phase3: [
       'OTA/POS revenue & bank-statement ledger reconciliation + GST tariff/F&B segregation',
-      'EPF/ESIC staff payroll, RoC/LLP annual filings & RBI FLA Return (for NRI SPVs)',
+      'EPF/ESIC staff payroll, RoC/LLP annual filings (triennial DIR-3 KYC 30 June) & RBI FLA Return (15 July / 30 Sept rev. if provisional)',
       'Annual LSGD trade license, Fire NOC, KSPCB consent & lease renewal calendar'
     ],
     stage4: [
@@ -1516,7 +1518,7 @@ function renderKeralaReadinessScope() {
     p1Items.push(spec.phase1[0]);
   }
   if (premises === 'residential-change') {
-    p1Items.push('Kerala Premises Alert: Verify LSGD commercial building classification / occupancy permit conversion before K-SWIFT submission or long-term lease execution');
+    p1Items.push('Kerala Premises Alert: Verify LSGD commercial building classification / occupancy permit conversion before Kerala single-window (K-SWIFT / SARAL Keralam Act, 2026) submission or long-term lease execution');
   } else if (premises === 'lease-pending') {
     p1Items.push('Lease Gate: Condition commercial lease lock-in on owner NOC, property tax receipt & valid Occupancy Certificate for LSGD/KSPCB licensing');
   }
@@ -1526,7 +1528,7 @@ function renderKeralaReadinessScope() {
     p1Items.push('Headcount Trigger (10–19): Screen ESIC applicability and labour-register setup');
   }
   if (activity === 'export-fdi') {
-    p1Items.push('Cross-Border / EXIM Trigger: Screen IEC, GST Export LUT & FEMA/RBI reporting obligations');
+    p1Items.push('Cross-Border / EXIM Trigger: Screen IEC, GST Export LUT, FC-GPR (30d) & annual RBI FLA (15 July; revised by 30 Sept if provisional)');
   }
   fillList(p1El, p1Items);
 

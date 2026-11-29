@@ -22,7 +22,7 @@ class RbiFemaSourceAdapter extends BaseSourceAdapter {
       {
         form_name: 'FLA Return (Foreign Liabilities and Assets)',
         purpose: 'Annual reporting of foreign liabilities, foreign assets, and FDI stock on FLAIR portal',
-        timeline: 'Annually on or before 15th July for prior financial year audited figures',
+        timeline: 'Annually on or before 15th July (if filed on provisional/unaudited accounts, revised FLA return due on or before 30th September post-audit)',
         applicability: 'All Indian companies and LLPs that have received FDI or made Overseas Direct Investment (ODI)',
         statutory_basis: 'A.P. (DIR Series) Circular No. 37 dated June 28, 2019',
         penalty_rule: 'Late Submission Fee (LSF) under Section 13(1) of FEMA 1999',

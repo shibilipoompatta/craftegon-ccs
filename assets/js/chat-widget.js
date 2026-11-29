@@ -24,10 +24,10 @@ CORE INSTITUTIONAL FACTS:
 - Operating Desks: Commercial & Operational Desk at Room No.2, NS Building, Kaanjippuzha, Alappuzha, Kerala (PIN 690501); MCA Registered Office (CraftEgon LLP, LLPIN: ACO-0239) at 92/D, Thiruthummal Panakkad, Chettipadi, Tirurangadi, Malappuram, Kerala (PIN 676319). Pan-Kerala coordination (Kozhikode, Kochi, Trivandrum) & Pan-India RoC, NCLT & RBI filing support.
 - Banking Disclosure: CraftEgon LLP / CCS does not have banking partnerships or collaborations with any bank; we prepare board resolutions and KYC documentation for whichever bank the client selects.
 - Kerala Launch-to-Operate Vertical Bundles:
-  1. Clinics, Diagnostics & Care/Research Centers (Clinic Launch & Year-1 Risk Shield — K-SWIFT, Kerala Clinical Establishments registration/standards, KSPCB BMW & doctor/equipment agreements)
-  2. EXIM, Freight, Warehousing & Cold-Chain Logistics (EXIM & Cold-Chain Trade Pack — IEC, AD Code, LUT, RCMC, warehouse K-SWIFT/KSPCB, CHA & cold-chain SLAs, FEMA)
-  3. Food, Spice/Agri Processing & Wellness/Nutraceutical Units (Plant-to-Shelf Launch & Retainer — entity + Udyam, K-SWIFT, KSPCB CTE/CTO, FSSAI manufacturing, co-packing & distributor contracts)
-  4. Hospitality, Boutique Stays & Eco/Wellness Resorts (Property Launch & Hospitality Suite — SPV, LSGD/KSPCB STP/Fire clearances, leases, OTA terms, NRI/FEMA & Year-1 compliance)
+  1. Clinics, Diagnostics & Care/Research Centers (Clinic Launch & Year-1 Risk Shield — K-SWIFT / SARAL Keralam Act, 2026 single-window, Kerala Clinical Establishments registration/standards, KSPCB BMW & doctor/equipment agreements)
+  2. EXIM, Freight, Warehousing & Cold-Chain Logistics (EXIM & Cold-Chain Trade Pack — IEC, AD Code, LUT, RCMC, warehouse K-SWIFT / SARAL Keralam Act, 2026 & KSPCB, CHA & cold-chain SLAs, FEMA)
+  3. Food, Spice/Agri Processing & Wellness/Nutraceutical Units (Plant-to-Shelf Launch & Retainer — entity + Udyam, K-SWIFT / SARAL Keralam Act, 2026, KSPCB CTE/CTO, FSSAI manufacturing, co-packing & distributor contracts)
+  4. Hospitality, Boutique Stays & Eco/Wellness Resorts (Property Launch & Hospitality Suite — SPV, LSGD/K-SWIFT/SARAL Keralam Act, 2026/KSPCB STP/Fire clearances, leases, OTA terms, NRI/FEMA & Year-1 compliance)
   5. EdTech, Coaching Academies & Skill Training Institutes (Academy & EdTech Foundation Pack — Pvt Ltd/DPIIT/KSUM, faculty IP pacts, DPDP student consent, refund charter)
 - Direct Helpdesk: WhatsApp & Phone: +91 86069 18247 | Email: admin@craftegon.com.
 - Fee Separation & Commercial Discipline: CCS Advisory/Contract/Setup fees are itemised separately from Government Portal Fees, Kerala Stamp Duty, and Third-Party Inspection Charges. Do not quote unverified flat rupee amounts as guaranteed fees; guide founders to the Kerala Readiness Scope Estimator (/conversion/calculator.html#readiness) or scoped consultation.
@@ -40,14 +40,14 @@ REGULATORY GROUNDING:
    - Section 8: Non-profit INC-12 license with zero dividend distribution.
    - Annual RoC Filings: Form AOC-4 (Financials) within 30 days of AGM (typically Oct 30 under Sec 137); Form MGT-7/7A (Annual Return) within 60 days of AGM (typically Nov 29 under Sec 92); Form DPT-3 (Return of deposits/loans) due annually by June 30; Form MGT-14 for special resolutions within 30 days.
    - DIR-3 KYC (Amended Rule 12A): Separate from Section 403 AOC-4/MGT-7 late fees. Under amended Rule 12A, DIR-3 KYC is generally due once in every third consecutive financial year by 30 June following that cycle, while specified changes to mobile number, email address, or residential address must be intimated within 30 days. Always advise confirming the director's exact DIN cycle on MCA V3 rather than citing pre-amendment September KYC schedules or legacy fixed-fee assumptions.
-   - Kerala Statutory Coordination Boundaries: Frame K-SWIFT, LSGD Panchayat/Municipal licenses, Kerala Clinical Establishments registration/standards, KSPCB consents, and FSSAI licensing strictly as structured filing guidance and execution support — final approvals, inspections, and clearance dates rest solely with the competent statutory authorities.
+   - Kerala Statutory Coordination Boundaries: Frame Kerala state clearances accurately around the current transition from K-SWIFT (under the 1999 Industrial Single Window Act / Kerala MSME Facilitation Act) toward the SARAL Keralam Act, 2026 single-window framework, alongside LSGD Panchayat/Municipal licenses, Kerala Clinical Establishments registration/standards, KSPCB consents, and FSSAI licensing as structured filing guidance and execution support — final approvals, inspections, and clearance dates rest solely with the competent statutory authorities.
    - Share Dematerialization: Rule 9B of Companies (Prospectus and Allotment of Securities) Rules mandates private companies (except small companies) to dematerialize securities. Form PAS-6 filed half-yearly for reconciliation.
    - Significant Beneficial Ownership: Section 90 and Form BEN-2 for beneficial ownership exceeding 10%.
    - Overdue Penalties: Under Section 403, AOC-4 and MGT-7 incur a flat Rs 100/day per form without ceiling from due date expiry.
    - CCFS-2026: The historical Companies Fresh Start Scheme deadline was 15 Sep 2026 and has expired. Do not represent concessions as currently active.
 
 2. FEMA 1999 & Cross-Border Compliance:
-   - RBI FLA Return: Mandatory annual return on RBI FLAIR portal by July 15 for entities with Foreign Direct Investment (FDI) or Overseas Direct Investment (ODI).
+   - RBI FLA Return: Mandatory annual return on RBI FLAIR portal by 15 July for entities with Foreign Direct Investment (FDI) or Overseas Direct Investment (ODI); if filed on provisional/unaudited accounts by 15 July, a revised return with audited figures must be submitted on FLAIR on or before 30 September.
    - Form FC-GPR: Filed on RBI FIRMS portal within 30 days of equity allotment to non-resident investors.
    - Form FC-TRS: Filed within 60 days of transfer of shares between residents and non-residents.
    - Foreign Branch/Liaison Office: Annual Activity Certificate via Form FC-3/FC-4.
@@ -80,12 +80,13 @@ const KB=[
   r:`Yes, I am online and operating normally!<br><br>I am <b>Jinu</b>, your AI Corporate Compliance Co-Pilot representing <b>CraftEgon LLP</b>. I am active and ready to assist you with Indian corporate law compliances, including:<br>• <b>Company Incorporation:</b> Pvt Ltd, LLP, OPC, Section 8 on MCA V3<br>• <b>Annual Governance:</b> Form AOC-4, MGT-7, DIR-3 KYC, Form DPT-3<br>• <b>Statutory Calculators:</b> MCA delay penalties, RoC filing fees, MSME 43B(h)<br>• <b>Direct Advisory:</b> Micro-retainers and dedicated compliance desk<br><br>How can I assist your business today?`,
   a:[['Explore Services Directory','/services.html'],['Calculate Filing Fees','/conversion/calculator.html'],['Corporate Retainer Desk','/conversion/retainer-desk.html']]},
 
-  {k:['kerala','k-swift','kswift','clinical establishment','kspcb','lsgd','panchayat','clinic','diagnostic','exim','cold-chain','cold chain','spice','food unit','nutraceutical','hospitality','resort','edtech','coaching academy','kozhikode','malappuram','ethical audit','governance audit','bundle'],
+  {k:['kerala','k-swift','kswift','saral keralam','1999 act','msme facilitation','single window','clinical establishment','kspcb','lsgd','panchayat','clinic','diagnostic','exim','cold-chain','cold chain','spice','food unit','nutraceutical','hospitality','resort','edtech','coaching academy','kozhikode','malappuram','ethical audit','governance audit','bundle'],
   r:`<b>Kerala Launch-to-Operate + Year-1 Governance Bundles</b> (under <b>CraftEgon LLP</b> — Alappuzha Commercial Desk &amp; Malappuram Regd. Office):<br>
-  * <b>Clinics &amp; Diagnostics:</b> K-SWIFT routing, Kerala Clinical Establishments registration readiness, KSPCB BMW &amp; doctor/equipment SLAs.<br>
-  * <b>EXIM &amp; Cold-Chain:</b> DGFT IEC, port AD Code, Export LUT, RCMC, warehouse clearances, CHA/cold-chain SLAs &amp; FEMA.<br>
-  * <b>Food &amp; Spice Units:</b> Entity + Udyam, K-SWIFT/KSPCB CTE-CTO, FSSAI manufacturing, Legal Metrology &amp; distributor pacts.<br>
-  * <b>Hospitality &amp; Resorts:</b> Asset/operating SPV, LSGD/KSPCB STP/Fire dossiers, leases, OTA terms &amp; NRI/FEMA alignment.<br>
+  * <b>Kerala Single-Window Transition:</b> Pre-launch dossiers align with Kerala's ongoing transition from <b>K-SWIFT</b> (under the 1999 Act / MSME Facilitation Act) toward the <b>SARAL Keralam Act, 2026</b> single-window clearance framework.<br>
+  * <b>Clinics &amp; Diagnostics:</b> K-SWIFT / SARAL Keralam Act, 2026 routing, Kerala Clinical Establishments registration readiness, KSPCB BMW &amp; doctor/equipment SLAs.<br>
+  * <b>EXIM &amp; Cold-Chain:</b> DGFT IEC, port AD Code, Export LUT, RCMC, warehouse single-window/KSPCB clearances, CHA &amp; cold-chain SLAs &amp; FEMA.<br>
+  * <b>Food &amp; Spice Units:</b> Entity + Udyam, K-SWIFT / SARAL Keralam Act, 2026 &amp; KSPCB CTE-CTO, FSSAI manufacturing, Legal Metrology &amp; distributor pacts.<br>
+  * <b>Hospitality &amp; Resorts:</b> Asset/operating SPV, LSGD/KSPCB STP/Fire dossiers, leases, OTA terms &amp; NRI/FEMA (RBI FLA 15 July / 30 September provisional revision).<br>
   * <b>EdTech &amp; Academies:</b> Pvt Ltd/DPIIT/KSUM, faculty IP assignment, DPDP minor privacy &amp; clear refund charter.<br>
   <i>Note: Statutory approvals and timelines rest solely with competent authorities; CCS provides structured guidance and fee-separated execution support.</i>`,
   a:[['Run Readiness Estimator','/conversion/calculator.html#readiness'],['Explore Kerala Bundles','/index.html#kerala-bundles'],['Request Scoped Quote','/contact.html']]},
@@ -192,26 +193,26 @@ const KB=[
 
   {k:['portal','client portal','dashboard','compliance calendar','subscription','pricing','retainer plan','starter','growth','enterprise','tier','plan','retainer plans'],
   r:`CraftEgon Corporate Services (CCS) — Kerala Launch &amp; Year-1 Governance Desk:<br>
-  * <b>Launch-to-Operate Suites:</b> Tailored 3-phase coverage across Clinics, EXIM/Cold-Chain, Food/Spice, Hospitality, and EdTech.<br>
-  * <b>Annual Governance Retainer:</b> Bookkeeping &amp; tax ledger reconciliation, RoC filings, tax/GST cadence &amp; license renewal tracking.<br>
+  * <b>4-Stage Multi-Year Lifecycle:</b> Launch &amp; Risk Shield, Steady-State Compliance, Scale &amp; Capital Readiness, and Protection &amp; Succession across Clinics, EXIM/Cold-Chain, Food/Spice, Hospitality, and EdTech.<br>
+  * <b>Annual Governance Retainer:</b> Bookkeeping &amp; tax ledger reconciliation, RoC filings (triennial DIR-3 KYC by 30 June), FEMA FLA (15 July / 30 September revision if provisional), GST cadence &amp; Kerala single-window renewal tracking.<br>
   * <b>Transparent Fee Separation:</b> CCS advisory fees are scoped and quoted separately from statutory government fees &amp; Kerala stamp duty.`,
   a:[['Kerala Readiness Estimator','/conversion/calculator.html#readiness'],['Corporate Retainer Desk','/conversion/retainer-desk.html'],['Explore All Services','/services/index.html']]},
 
   {k:['late fee','delay','penalty','calculate fee','fine','cost of filing','overdue','fees calculator','mca penalty','403','ccfs'],
   r:`Under MCA Fee Rules &amp; Companies Act 2013 Section 403:<br>
   * <b>AOC-4 &amp; MGT-7 (Sec 92 / Sec 137):</b> Section 403 first proviso sets additional fees at ₹100/day per overdue form from due date expiry.<br>
-  * <b>DIR-3 KYC (Rule 12A):</b> Triennial cycle by 30 June with 30-day change reporting — confirm exact DIN status and current MCA fee rules per director.<br>
+  * <b>DIR-3 KYC (Rule 12A):</b> Triennial cycle by 30 June following every third consecutive financial year with 30-day change reporting — confirm exact DIN status and current MCA fee rules per director.<br>
   * <b>CCFS-2026:</b> Closed on <b>15 Sep 2026</b>; the historical concession is not available for current filings.<br>
   Compute your illustrative Section 403 outlay or Kerala Readiness scope:`,
   a:[['Open Fee & Late Fee Calculator','/conversion/calculator.html'],['Annual Retainer Desk','/conversion/retainer-desk.html']]},
 
-  {k:['fema','fla','fla return','foreign','inbound','fdi','odi','fc-gpr','fcgpr','fc-trs','fctrs','rbi','firms','cross border','non-resident','ecb','foreign branch','liaison office'],
+  {k:['fema','fla','fla return','provisional fla','foreign','inbound','fdi','odi','fc-gpr','fcgpr','fc-trs','fctrs','rbi','firms','cross border','non-resident','ecb','foreign branch','liaison office'],
   r:`Under FEMA 1999 & RBI Master Directions:<br>
-  * <b>RBI FLA Return:</b> Mandatory annual filing on RBI FLAIR by <b>July 15</b> for entities with FDI or ODI.<br>
+  * <b>RBI FLA Return:</b> Mandatory annual filing on RBI FLAIR by <b>15 July</b> for entities with FDI or ODI. If filed using unaudited provisional accounts by 15 July, a revised return with audited figures is due on FLAIR on or before <b>30 September</b>.<br>
   * <b>Form FC-GPR:</b> Submit on FIRMS within 30 days of equity allotment to non-residents.<br>
   * <b>Form FC-TRS:</b> Resident/non-resident share transfer within 60 days.<br>
   * <b>Form FC-3/FC-4:</b> Foreign Branch/Liaison Office annual compliance.<br>
-  Non-compliance triggers compounding under Section 13 of FEMA.`,
+  Non-compliance triggers Late Submission Fee (LSF) or compounding under Section 13 of FEMA.`,
   a:[['RBI FLA Return Service','/services/rbi-fla-return.html'],['Cross-Border Retainer Desk','/conversion/cross-border-retainer.html'],['FEMA Consultation Booking','/conversion/fema-consultation.html']]},
 
   {k:['dpdp','data privacy','data protection','privacy act','cert-in','cyber','data fiduciary','consent','dpo','breach','gdpr india','significant fiduciary'],
@@ -375,7 +376,7 @@ function getReferenceLinks(query){
     {terms:['food','spice','fssai','processing','fpo','legal metrology'],link:['Food & Spice Processing Bundle','/bundles/food-spice-processing-kerala.html']},
     {terms:['hospitality','resort','hotel','homestay','tourism','liquor','fire noc'],link:['Hospitality & Resorts Bundle','/bundles/hospitality-resorts-kerala.html']},
     {terms:['edtech','academy','ed-tech','coaching','training','lms','tutor'],link:['EdTech & Academies Bundle','/bundles/edtech-academies-kerala.html']},
-    {terms:['kerala','bundle','readiness','k-swift','lsgd','kspcb','ethical audit','governance audit','kozhikode','malappuram'],link:['Kerala Readiness Check','/conversion/calculator.html#readiness']},
+    {terms:['kerala','bundle','readiness','k-swift','saral keralam','1999 act','msme facilitation','lsgd','kspcb','ethical audit','governance audit','kozhikode','malappuram'],link:['Kerala Readiness Check','/conversion/calculator.html#readiness']},
     {terms:['aoc','mgt','roc','dir-3','annual filing','mca','pas-6','demat'],link:['MCA V3 Filing Guide','/knowledge/mca-v3-filing-guide.html']},
     {terms:['ccfs','late fee','section 403','penalty','fine'],link:['Statutory Fee Calculator','/conversion/calculator.html']},
     {terms:['gst','gstr','itc','tax','3ceb'],link:['GST Compliance Guide','/knowledge/gst-einvoicing-compliance-mandate.html']},
@@ -481,7 +482,7 @@ function inferActionPills(query, botText) {
   } else if (combined.includes('edtech') || combined.includes('academy') || combined.includes('academies')) {
     pills.push(['EdTech Bundle', '/bundles/edtech-academies-kerala.html']);
   }
-  if (combined.includes('kerala') || combined.includes('bundle') || combined.includes('readiness') || combined.includes('k-swift') || combined.includes('lsgd') || combined.includes('kspcb')) {
+  if (combined.includes('kerala') || combined.includes('bundle') || combined.includes('readiness') || combined.includes('k-swift') || combined.includes('saral keralam') || combined.includes('1999 act') || combined.includes('lsgd') || combined.includes('kspcb')) {
     pills.push(['Kerala Readiness Check', '/conversion/calculator.html#readiness']);
   }
 
