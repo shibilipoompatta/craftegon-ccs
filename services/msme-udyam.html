@@ -718,17 +718,17 @@
         </p>
 
         <!-- Navigation Tabs -->
-        <div class="calc-tabs" style="display: flex; gap: 0.5rem; margin-top: 1.75rem; border-bottom: 1px solid rgba(255, 255, 255, 0.15); overflow-x: auto; padding-bottom: 2px;">
-          <button type="button" class="msme-tab-btn active" data-msme-tab="classification" style="background: transparent; border: none; border-bottom: 3px solid #FCD34D; color: #FCD34D; padding: 0.65rem 1rem; font-weight: 700; font-size: 0.9rem; cursor: pointer; white-space: nowrap;">
+        <div class="calc-tabs" style="display: flex; gap: 0.5rem; margin-top: 1.75rem; border-bottom: 1px solid rgba(255, 255, 255, 0.15); overflow-x: auto; padding-bottom: 4px; scrollbar-width: none;">
+          <button type="button" class="msme-tab-btn active" data-msme-tab="classification" style="flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 44px; background: transparent; border: none; border-bottom: 3px solid #FCD34D; color: #FCD34D; padding: 0.65rem 1rem; font-weight: 700; font-size: 0.9rem; cursor: pointer; white-space: nowrap;">
             1. Composite Classification
           </button>
-          <button type="button" class="msme-tab-btn" data-msme-tab="delayed-payment" style="background: transparent; border: none; border-bottom: 3px solid transparent; color: #CBD5E1; padding: 0.65rem 1rem; font-weight: 600; font-size: 0.9rem; cursor: pointer; white-space: nowrap;">
+          <button type="button" class="msme-tab-btn" data-msme-tab="delayed-payment" style="flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 44px; background: transparent; border: none; border-bottom: 3px solid transparent; color: #CBD5E1; padding: 0.65rem 1rem; font-weight: 600; font-size: 0.9rem; cursor: pointer; white-space: nowrap;">
             2. 20.25% Interest &amp; Sec 43B(h)
           </button>
-          <button type="button" class="msme-tab-btn" data-msme-tab="trader-matrix" style="background: transparent; border: none; border-bottom: 3px solid transparent; color: #CBD5E1; padding: 0.65rem 1rem; font-weight: 600; font-size: 0.9rem; cursor: pointer; white-space: nowrap;">
+          <button type="button" class="msme-tab-btn" data-msme-tab="trader-matrix" style="flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 44px; background: transparent; border: none; border-bottom: 3px solid transparent; color: #CBD5E1; padding: 0.65rem 1rem; font-weight: 600; font-size: 0.9rem; cursor: pointer; white-space: nowrap;">
             3. Trader Eligibility Matrix
           </button>
-          <button type="button" class="msme-tab-btn" data-msme-tab="doc-checklist" style="background: transparent; border: none; border-bottom: 3px solid transparent; color: #CBD5E1; padding: 0.65rem 1rem; font-weight: 600; font-size: 0.9rem; cursor: pointer; white-space: nowrap;">
+          <button type="button" class="msme-tab-btn" data-msme-tab="doc-checklist" style="flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 44px; background: transparent; border: none; border-bottom: 3px solid transparent; color: #CBD5E1; padding: 0.65rem 1rem; font-weight: 600; font-size: 0.9rem; cursor: pointer; white-space: nowrap;">
             4. Entity Document Checklist
           </button>
         </div>
@@ -1373,24 +1373,24 @@
 
         <div>
           <label class="ccs-label">Enterprise / Business Legal Name</label>
-          <input class="ccs-input" aria-label="Company or Entity Name" type="text" name="company_name" required placeholder="e.g. Acme Enterprises / Acme Technologies Pvt Ltd">
+          <input class="ccs-input" aria-label="Company or Entity Name" type="text" name="company_name" required placeholder="e.g. Acme Enterprises / Acme Technologies Pvt Ltd" autocomplete="organization">
         </div>
 
         <div class="ccs-grid-cards-sm">
           <div>
             <label class="ccs-label">Applicant / Signatory Name</label>
-            <input class="ccs-input" aria-label="Contact Person Full Name" type="text" name="name" required placeholder="Proprietor / Partner / Director Name">
+            <input class="ccs-input" aria-label="Contact Person Full Name" type="text" name="name" required placeholder="Proprietor / Partner / Director Name" autocomplete="name">
           </div>
           <div>
             <label class="ccs-label">Email Address</label>
-            <input class="ccs-input" aria-label="Email Address" type="email" name="email" required placeholder="contact@business.com">
+            <input class="ccs-input" aria-label="Email Address" type="email" name="email" required placeholder="contact@business.com" autocomplete="email">
           </div>
         </div>
 
         <div class="ccs-grid-cards-sm">
           <div>
             <label class="ccs-label">Mobile / WhatsApp (Aadhaar linked)</label>
-            <input class="ccs-input" aria-label="Phone Number" type="tel" name="phone" required placeholder="+91 98765 43210">
+            <input class="ccs-input" aria-label="Phone Number" type="tel" name="phone" required placeholder="+91 98765 43210" autocomplete="tel">
           </div>
           <div>
             <label class="ccs-label">Business Structure</label>

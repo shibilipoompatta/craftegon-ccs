@@ -86,6 +86,22 @@
           "name": "CraftEgon Corporate Services (CCS)",
           "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg"
         }
+      },
+      {
+        "@type": "Service",
+        "@id": "https://ccs.craftegon.com/conversion/pan-india-federal-desk.html#service",
+        "name": "Pan-India Federal MCA V3, DPIIT, GST & Trademark Filing Desk",
+        "serviceType": "Corporate Secretarial & Federal Portal Filings",
+        "description": "Remote location-agnostic execution across MCA V3 (SPICe+, FiLLiP, AOC-4, MGT-7, triennial DIR-3 KYC Rule 12A), DPIIT Startup India, MSME Udyam, GST/TDS, and Trademark filings across India.",
+        "areaServed": {
+          "@type": "Country",
+          "name": "India"
+        },
+        "provider": {
+          "@type": "Organization",
+          "@id": "https://ccs.craftegon.com/#organization",
+          "name": "CraftEgon Corporate Services (CCS)"
+        }
       }
     ]
   }
@@ -661,6 +677,11 @@
       </div>
     </div>
 
+    <figure class="editorial-workspace-figure">
+      <img src="/assets/images/desks/pan-india-federal-desk.jpg" alt="Architectural illustration of a calm statutory registry workspace with organized green ledgers and desk workstation representing remote Pan-India MCA V3 and DPIIT filings" width="1024" height="576" loading="lazy">
+      <figcaption>Pan-India Federal Desk — Centralized remote execution across MCA V3, DPIIT Startup India, MSME Udyam, GST/TDS, and Trademark Registry portals from our Kerala operations hub.</figcaption>
+    </figure>
+
     <!-- Geographic Scope & Non-Kerala Physical Clearance Boundary -->
     <section style="margin: 0 0 2rem; padding: 1.35rem 1.5rem; background: #FFFBEB; border: 1.5px solid #FCD34D; border-radius: 12px;">
       <div style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #92400E; margin-bottom: 0.4rem;">Explicit Jurisdiction &amp; Delivery Boundary</div>
@@ -739,7 +760,7 @@
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem;">
           <div>
             <label for="fed-entity">Entity / Proposed Venture Name *</label>
-            <input id="fed-entity" aria-label="Company or Entity Name" type="text" name="entity_name" required placeholder="e.g. Acme India Technologies Pvt Ltd">
+            <input id="fed-entity" aria-label="Company or Entity Name" type="text" name="entity_name" autocomplete="organization" required placeholder="e.g. Acme India Technologies Pvt Ltd">
           </div>
           <div>
             <label for="fed-service">Primary Federal Requirement *</label>
@@ -761,22 +782,22 @@
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem;">
           <div>
             <label for="fed-contact">Founder / Authorised Signatory Name *</label>
-            <input id="fed-contact" aria-label="Contact Person Full Name" type="text" name="contact_name" required placeholder="Full Name">
+            <input id="fed-contact" aria-label="Contact Person Full Name" type="text" name="contact_name" autocomplete="name" required placeholder="Full Name">
           </div>
           <div>
             <label for="fed-phone">Direct Phone / WhatsApp *</label>
-            <input id="fed-phone" aria-label="Phone Number" type="tel" name="phone" required data-validate="phone" placeholder="10-digit mobile number">
+            <input id="fed-phone" aria-label="Phone Number" type="tel" name="phone" autocomplete="tel" required data-validate="phone" placeholder="10-digit mobile number">
           </div>
         </div>
 
         <div>
           <label for="fed-email">Business Email *</label>
-          <input id="fed-email" aria-label="Email Address" type="email" name="email" required data-validate="email" placeholder="founder@company.in">
+          <input id="fed-email" aria-label="Email Address" type="email" name="email" autocomplete="email" required data-validate="email" placeholder="founder@company.in">
         </div>
 
         <button type="submit" class="desk-btn-submit">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
-          Request Pan-India Federal Scope Proposal
+          Request Pan-India Scope Proposal
         </button>
 
         <div class="form-return-action ccs-center-mt2">

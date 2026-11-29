@@ -199,11 +199,12 @@ function minifyCSS(css) {
   return css
     .replace(/\/\*[\s\S]*?\*\//g, '')
     .replace(/\s+/g, ' ')
-    .replace(/\s*([\{\};:,>~+])\s*/g, '$1')
+    .replace(/\s*([\{\};:,])\s*/g, '$1')
     .replace(/;\}/g, '}')
+    .replace(/@media\s+not\(/gi, '@media not (')
+    .replace(/@supports\s+not\(/gi, '@supports not (')
     .replace(/\band\(/g, 'and (')
     .replace(/\bor\(/g, 'or (')
-    .replace(/\bnot\(/g, 'not (')
     .trim();
 }
 
@@ -327,6 +328,37 @@ function copyAndSanitize(srcDir, destDir, currentRel = '') {
               }
               return '';
             });
+
+          // Upgrade editorial JPG illustrations to <picture> with sibling WebP source when available
+          if (!/<picture\b[^>]*>[\s\S]*?\/assets\/images\/(?:kerala-advisory-workspace|bundles\/|desks\/)/i.test(text)) {
+            text = text.replace(
+              /<img\b([^>]*)\bsrc=(["'])(\/assets\/images\/(?:kerala-advisory-workspace|bundles\/[^"']+|desks\/[^"']+)\.jpg)\2([^>]*)>/gi,
+              (fullImg, pre, quote, jpgSrc, post) => {
+                const webpSrc = jpgSrc.replace(/\.jpg$/i, '.webp');
+                const webpDiskPath = path.join(ROOT, webpSrc.replace(/^\/+/, ''));
+                if (!fs.existsSync(webpDiskPath)) return fullImg;
+                const normalizedImg = `<img${pre}src=${quote}${jpgSrc}${quote}${post}>`
+                  .replace(/\bwidth=["']1600["']\s+height=["']900["']/i, 'width="1024" height="576"');
+                return `<picture><source srcset="${webpSrc}" type="image/webp">${normalizedImg}</picture>`;
+              }
+            );
+          }
+
+          // Defer local /assets/js/* scripts safely on pages where no synchronous inline script depends on them before DOMContentLoaded
+          const firstJsIdx = text.search(/<script\b[^>]*\bsrc=["']\/assets\/js\//i);
+          if (firstJsIdx !== -1) {
+            const afterJs = text.slice(firstJsIdx);
+            const trailingInlines = [...afterJs.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*ld\+json)[^>]*>([\s\S]*?)<\/script>/gi)]
+              .map(m => m[1].trim())
+              .filter(Boolean);
+            const safeToDefer = trailingInlines.length === 0 || trailingInlines.every(body => /DOMContentLoaded/.test(body));
+            if (safeToDefer) {
+              text = text.replace(/<script\b([^>]*\bsrc=["']\/assets\/js\/[^"']+["'][^>]*)><\/script>/gi, (m, attrs) => {
+                if (/\b(?:defer|async)\b/i.test(attrs) || /\btype=["']module["']/i.test(attrs)) return m;
+                return `<script${attrs} defer></script>`;
+              });
+            }
+          }
 
           // Mask hard-coded, unapproved service prices in the public artifact.
           // Statutory amounts in explanatory content are intentionally preserved.

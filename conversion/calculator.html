@@ -43,11 +43,12 @@
   }
   </script>
   <style>
-    .calc-hero { background: linear-gradient(180deg, var(--bg-ivory) 0%, #FFFFFF 100%); border-bottom: 1px solid var(--silver-border); padding: 3.5rem 1.5rem 2.5rem; }
+    .calc-hero { background: linear-gradient(180deg, var(--bg-ivory) 0%, #FFFFFF 100%); border-bottom: 1px solid var(--silver-border); padding: 2rem 1.5rem 2.25rem; }
     .calc-container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 2rem 1.5rem 4rem; box-sizing: border-box; overflow-x: clip; }
     .calc-badge { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0.85rem; background: var(--surface-mint-white); border: 1px solid var(--border-color); border-radius: 999px; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; color: var(--brand-gold); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem; }
-    .calc-tabs { display: flex; gap: 0.5rem; border-bottom: 2px solid var(--silver-border); margin-bottom: 2rem; overflow-x: auto; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
-    .calc-tab-btn { background: transparent; border: none; padding: 0.72rem 1rem; font-family: var(--font-body); font-size: 0.84rem; font-weight: 600; color: var(--text-secondary); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -2px; white-space: nowrap; transition: all 0.2s ease; }
+    .calc-tabs { display: flex; gap: 0.5rem; border-bottom: 2px solid var(--silver-border); margin-bottom: 2rem; overflow-x: auto; padding-bottom: 2px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    .calc-tabs::-webkit-scrollbar { display: none; }
+    .calc-tab-btn { flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 44px; background: transparent; border: none; padding: 0.65rem 1rem; font-family: var(--font-body); font-size: 0.84rem; font-weight: 600; color: var(--text-secondary); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -2px; white-space: nowrap !important; transition: all 0.2s ease; }
     .calc-tab-btn:hover { color: var(--charcoal); }
     .calc-tab-btn.active { color: var(--charcoal); border-bottom-color: var(--brand-gold); font-weight: 700; }
     .calc-tab-content { display: none; }
@@ -145,9 +146,13 @@
       .calc-grid > div[style*="sticky"] { position: static !important; }
       .calc-mobile-dock { display: block; position: fixed; bottom: 0; left: 0; right: 0; background: #FFFFFF; border-top: 1px solid var(--silver-border); box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.08); padding: 0.75rem 1.25rem; z-index: 1000; }
       .calc-mobile-dock-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; }
+      html body #craftegon-chat-trigger { bottom: 96px !important; }
     }
     @media (max-width: 600px) {
       .calc-mode-switcher { flex-direction: column; }
+      .calc-badge { border-radius: 10px; line-height: 1.45; padding: 0.45rem 0.75rem; font-size: 0.72rem; align-items: flex-start; }
+      .calc-tabs { margin-bottom: 1.25rem; }
+      .calc-tab-btn { padding: 0.6rem 0.85rem; font-size: 0.82rem; }
     }
 
     /* CIN / LLPIN Micro-Decryptor Styles */
@@ -1796,12 +1801,12 @@
 </nav>
 
 </div>
-  <script src="/assets/js/config.js"></script>
-  <script src="/assets/js/attribution.js"></script>
-  <script src="/assets/js/navigation.js"></script>
-  <script src="/assets/js/kerala-bundles.js"></script>
-  <script src="/assets/js/calculator.js"></script>
-  <script src="/assets/js/chat-widget.js"></script>
+  <script src="/assets/js/config.js" defer></script>
+  <script src="/assets/js/attribution.js" defer></script>
+  <script src="/assets/js/navigation.js" defer></script>
+  <script src="/assets/js/kerala-bundles.js" defer></script>
+  <script src="/assets/js/calculator.js" defer></script>
+  <script src="/assets/js/chat-widget.js" defer></script>
   <script>
     function switchTab(tabIndex) {
       for (let i = 1; i <= 5; i++) {

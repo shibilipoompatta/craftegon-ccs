@@ -676,7 +676,7 @@
         <div class="ccs-grid-2col">
           <div>
             <label>Organization Name</label>
-            <input aria-label="Company or Entity Name" type="text" name="org_name" required placeholder="e.g. CraftEgon Technologies" >
+            <input aria-label="Company or Entity Name" type="text" name="org_name" autocomplete="organization" required placeholder="e.g. CraftEgon Technologies" >
           </div>
           <div>
             <label>Total Employee Headcount</label>
@@ -702,17 +702,17 @@
         <div class="ccs-grid-2col">
           <div>
             <label>Contact Person Name</label>
-            <input aria-label="Contact Person Full Name" type="text" name="contact_name" required placeholder="Full Name" >
+            <input aria-label="Contact Person Full Name" type="text" name="contact_name" required placeholder="Full Name"  autocomplete="name">
           </div>
           <div>
             <label>Mobile Number</label>
-            <input aria-label="Phone Number" type="tel" name="phone" required placeholder="9876543210" >
+            <input aria-label="Phone Number" type="tel" name="phone" required placeholder="9876543210"  autocomplete="tel">
           </div>
         </div>
 
         <div>
           <label>Email Address</label>
-          <input aria-label="Email Address" type="email" name="email" required placeholder="hr@company.com" >
+          <input aria-label="Email Address" type="email" name="email" required placeholder="hr@company.com"  autocomplete="email">
         </div>
 
         <button type="submit" class="desk-btn-submit">

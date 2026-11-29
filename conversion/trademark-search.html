@@ -51,7 +51,7 @@
     .intelligence-results .field-val { overflow-wrap: anywhere; }
     .intelligence-results .risk-diagnostic-box { margin-top: 1rem; padding: 1rem; color: var(--text-main); background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-sm); }
     .intelligence-results .risk-item { margin-top: 0.75rem; padding: 0.75rem; background: #FFFFFF; border: 1px solid var(--border-color); border-radius: var(--radius-sm); }
-    @media (max-width: 600px) { .intelligence-panel form { flex-direction: column; } }
+    @media (max-width: 600px) { .intelligence-panel form, .trademark-search-row { flex-direction: column; } .trademark-search-row select, .trademark-search-row button { width: 100% !important; min-height: 44px; } }
   </style>
 </head>
 <body>
@@ -610,7 +610,7 @@
           <option value="company">Company / LLP</option>
           <option value="trademark">Trademark</option>
         </select>
-        <input id="entity-intelligence-query" data-lookup-query type="search" placeholder="Company name, CIN, LLPIN, or TM application number" required>
+        <input id="entity-intelligence-query" data-lookup-query type="search" autocomplete="off" placeholder="Company name, CIN, LLPIN, or TM application number" required>
         <button type="submit" class="if-btn-primary">Search lookup</button>
       </form>
       <div id="trademark-intelligence-feedback" data-lookup-feedback role="status" aria-live="polite" style="margin-top: 0.75rem; color: var(--text-muted);">No live registry connector is configured.</div>
@@ -641,21 +641,41 @@
       <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">Ready to file your trademark application?</h3>
       <form class="if-lead-form ccs-stack-lg">
         <div class="ccs-grid-2col">
-          <div><label class="ccs-label">Applicant / Entity Name</label><input class="ccs-input" aria-label="Applicant Full Name" type="text" name="applicant_name" required placeholder="Full Name or Company Name"></div>
+          <div><label class="ccs-label">Applicant / Entity Name</label><input class="ccs-input" aria-label="Applicant Full Name" type="text" name="applicant_name" required placeholder="Full Name or Company Name" autocomplete="name"></div>
           <div><label class="ccs-label">Trademark Type</label><select name="mark_type" style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); background: white;"><option value="wordmark">Wordmark (Text Only)</option><option value="logo">Logo / Device Mark</option><option value="tagline">Tagline / Slogan</option></select></div>
         </div>
         <div class="ccs-grid-2col">
-          <div><label class="ccs-label">Contact Person Name</label><input class="ccs-input" aria-label="Contact Person Full Name" type="text" name="contact_name" required placeholder="Full Name"></div>
-          <div><label class="ccs-label">Mobile Number</label><input class="ccs-input" aria-label="Phone Number" type="tel" name="phone" required placeholder="9876543210"></div>
+          <div><label class="ccs-label">Contact Person Name</label><input class="ccs-input" aria-label="Contact Person Full Name" type="text" name="contact_name" required placeholder="Full Name" autocomplete="name"></div>
+          <div><label class="ccs-label">Mobile Number</label><input class="ccs-input" aria-label="Phone Number" type="tel" name="phone" required placeholder="9876543210" autocomplete="tel"></div>
         </div>
-        <div><label class="ccs-label">Email Address</label><input class="ccs-input" aria-label="Email Address" type="email" name="email" required placeholder="brand@company.com"></div>
-        <button type="submit" class="if-btn-primary" style="margin-top: 1rem; width: 100%; padding: 0.85rem; font-size: 1rem;">Submit Application Intake for Clearance & Filing</button>
+        <div><label class="ccs-label">Email Address</label><input class="ccs-input" aria-label="Email Address" type="email" name="email" required placeholder="brand@company.com" autocomplete="email"></div>
+        <button type="submit" class="if-btn-primary" style="margin-top: 1rem; width: 100%; padding: 0.75rem 1rem; font-size: 0.96rem;">Submit Clearance & Filing Request</button>
       
         <div class="form-return-action ccs-center-mt2">
           <a href="/verticals/06-ipr-protection.html" class="if-return-cancel-link">Cancel and return to Intellectual Property & Trademarks</a>
         </div>
       </form>
     </div>
+    <section aria-label="Trade Marks Act 1999 Screening Guidance" style="margin-top: 2rem; background: var(--bg-warm, #F7F8F5); border: 1px solid var(--border-subtle, #DCE3DD); border-radius: 12px; padding: 1.5rem;">
+      <h2 style="font-family: var(--font-heading); font-size: 1.15rem; font-weight: 700; color: var(--ink-primary, #0F1F24); margin: 0 0 0.75rem;">Pre-Filing Trademark Clearance &amp; Nice 12th Edition Checklist</h2>
+      <p style="font-size: 0.9rem; line-height: 1.65; color: var(--ink-body, #24353A); margin: 0 0 0.85rem;">
+        Before submitting <strong>Form TM-A</strong> before the Registrar of Trade Marks (CGPDTM), applicants should screen both exact wordmark conflicts and phonetic or visual similarities across relevant Nice goods (Classes 1–34) and services (Classes 35–45). Overlooking allied classes — such as filing SaaS products under Class 9 without covering cloud platforms in Class 42 or digital retail marketplaces in Class 35 — is a frequent cause of <strong>Section 11</strong> relative-ground examination objections.
+      </p>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.85rem; margin-bottom: 1rem;">
+        <div style="background: #FFFFFF; border: 1px solid var(--border-subtle, #DCE3DD); border-radius: 8px; padding: 1rem;">
+          <h3 style="font-size: 0.92rem; font-weight: 700; color: var(--ink-primary, #0F1F24); margin: 0 0 0.35rem;">Section 9 Distinctiveness</h3>
+          <p style="font-size: 0.82rem; color: var(--ink-muted, #526468); margin: 0; line-height: 1.5;">Descriptive, generic, or laudatory terms face absolute refusal unless prior continuous commercial use is documented through an attested User Affidavit.</p>
+        </div>
+        <div style="background: #FFFFFF; border: 1px solid var(--border-subtle, #DCE3DD); border-radius: 8px; padding: 1rem;">
+          <h3 style="font-size: 0.92rem; font-weight: 700; color: var(--ink-primary, #0F1F24); margin: 0 0 0.35rem;">50% MSME / Startup Fee Reduction</h3>
+          <p style="font-size: 0.82rem; color: var(--ink-muted, #526468); margin: 0; line-height: 1.5;">Individuals, proprietorships, MSME Udyam holders, and DPIIT-recognized startups qualify for reduced statutory IP India e-filing fees per class compared to corporate bodies.</p>
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.65rem;">
+        <a href="/services/trademark-registration.html" class="if-btn-primary" style="padding: 0.6rem 1rem; font-size: 0.85rem; text-decoration: none; border-radius: 6px;">Explore Form TM-A Suite &rarr;</a>
+        <a href="/knowledge/trademark-objection-reply-section-9-11-handbook.html" class="if-btn-secondary" style="padding: 0.6rem 1rem; font-size: 0.85rem; text-decoration: none; border-radius: 6px;">Sec 9 &amp; 11 Reply Handbook</a>
+      </div>
+    </section>
   </main>
   <div id="global-footer">
 <footer class="if-footer">
