@@ -324,7 +324,7 @@ function copyAndSanitize(srcDir, destDir, currentRel = '') {
             .replace(/^\s*<!-- Google Fonts Preconnect[^>]*-->\r?\n/gim, '')
             .replace(/^\s*<link[^>]*href=["']https:\/\/fonts\.g(?:oogleapis|static)\.com[^"']*["'][^>]*>\r?\n?/gim, (match) => {
               if (/fonts\.googleapis\.com\/css2/i.test(match)) {
-                return '  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin.woff2" crossorigin>\n  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/plus-jakarta-sans-latin.woff2" crossorigin>\n';
+                return '  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin.woff2" crossorigin>\n  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/plus-jakarta-sans-latin.woff2" crossorigin>\n  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/jetbrains-mono-latin.woff2" crossorigin>\n';
               }
               return '';
             });
@@ -419,6 +419,178 @@ copyAndSanitize(ROOT, DIST);
 console.log('Masked ' + sanitizedCommercialPriceElementsCount + ' unapproved commercial price elements and removed ' + sanitizedCommercialStructuredDataCount + ' structured-data price/offer fields from the public artifact.');
 
 // 3b. Bundle synchronous /assets/css/* stylesheet chains per HTML template & minify inline <style>
+function optimizeHomepageStylesheets(html, bundledCss) {
+  const ALLOWED_EXACT = new Set([
+    ':root', '*', '*,*::before,*::after', '*, *::before, *::after', 'html', 'body', 'main',
+    'h1', 'p', 'a', 'img', 'svg', 'button', 'input'
+  ]);
+  const ALLOWED_PREFIXES = [
+    '.skip-link', '.if-header', '.if-brand', '.brand-', '.if-nav',
+    '.if-header-actions', '.portal-nav-link', '.if-mobile-toggle',
+    '.universal-search', '.if-btn-', '.btn',
+    '.hero-editorial', '.hero-eyebrow', '.hero-headline', '.hero-lead',
+    '.hero-unified-search', '.unified-search', '.hero-search-', '.search-pill',
+    '.hero-actions-group', '.hero-trust-strip', '.trust-item',
+    '.hero-advisory-panel', '.hero-advisory-', '.hero-panel-',
+    '.hero-channels', '.channels-', '.if-mobile-bottom-bar', '.dock-btn'
+  ];
+  const DENY_CRIT = ['dropdown', 'mobile-drawer', 'hero-3d', 'if-footer', ':hover', ':focus-within', 'wizard'];
+
+  // Gather live homepage HTML + interactive homepage JS tokens so dead subpage CSS is excluded from homepage bundle
+  const liveTokens = new Set((html.match(/[A-Za-z_-][A-Za-z0-9_-]*/g) || []));
+  for (const jsRel of [
+    'assets/js/navigation.js',
+    'assets/js/entity-wizard.js',
+    'assets/js/home-3d.js',
+    'assets/js/forms.js',
+    'assets/js/service-search.js',
+    'assets/js/home-animations.js'
+  ]) {
+    const jsPath = path.join(ROOT, jsRel);
+    if (fs.existsSync(jsPath)) {
+      const jsSrc = fs.readFileSync(jsPath, 'utf8');
+      for (const tok of (jsSrc.match(/[A-Za-z_-][A-Za-z0-9_-]*/g) || [])) liveTokens.add(tok);
+    }
+  }
+  for (const dyn of [
+    'active', 'is-active', 'is-open', 'is-closed', 'open', 'visible', 'mobile-nav-open',
+    'mobile-nav-closing', 'nav-search-hidden', 'nav-search-visible', 'scrolled',
+    'is-revealed', 'reveal-on-scroll', 'has-error', 'is-invalid', 'is-valid',
+    'if-field-error', 'if-err-text', 'if-form-alert', 'if-qualifier-row',
+    'preliminary-audit', 'ai-audit-container', 'ccs-draft-notice',
+    'front-search-result-item', 'front-result-title', 'front-result-meta', 'is-excluded'
+  ]) liveTokens.add(dyn);
+
+  function splitTopBlocks(css) {
+    const blocks = [];
+    let i = 0;
+    const n = css.length;
+    while (i < n) {
+      while (i < n && /\s/.test(css[i])) i++;
+      if (i >= n) break;
+      const start = i;
+      let inStr = '';
+      while (i < n) {
+        const ch = css[i];
+        if (inStr) {
+          if (ch === '\\') { i += 2; continue; }
+          if (ch === inStr) inStr = '';
+          i++; continue;
+        }
+        if (ch === '"' || ch === "'") { inStr = ch; i++; continue; }
+        if (ch === '{') {
+          const hdr = css.slice(start, i).trim();
+          let depth = 1;
+          i++;
+          const bodyStart = i;
+          while (i < n && depth > 0) {
+            const c2 = css[i];
+            if (inStr) {
+              if (c2 === '\\') { i += 2; continue; }
+              if (c2 === inStr) inStr = '';
+              i++; continue;
+            }
+            if (c2 === '"' || c2 === "'") { inStr = c2; i++; continue; }
+            if (c2 === '{') depth++;
+            else if (c2 === '}') depth--;
+            i++;
+          }
+          blocks.push({ header: hdr, body: css.slice(bodyStart, i - 1), raw: css.slice(start, i) });
+          break;
+        }
+        if (ch === ';') {
+          i++;
+          break;
+        }
+        i++;
+      }
+    }
+    return blocks;
+  }
+
+  function splitCommaSels(h) {
+    const sels = [];
+    let cur = '', dp = 0, db = 0;
+    for (const ch of h) {
+      if (ch === '(') dp++;
+      else if (ch === ')') dp = Math.max(0, dp - 1);
+      else if (ch === '[') db++;
+      else if (ch === ']') db = Math.max(0, db - 1);
+      if (ch === ',' && dp === 0 && db === 0) {
+        if (cur.trim()) sels.push(cur.trim());
+        cur = '';
+      } else {
+        cur += ch;
+      }
+    }
+    if (cur.trim()) sels.push(cur.trim());
+    return sels;
+  }
+
+  function isLiveHomeSel(sel) {
+    const clean = sel.replace(/::?[A-Za-z0-9_-]+(?:\([^)]*\))?/g, '').replace(/\[[^\]]*\]/g, '').trim();
+    const classes = [...clean.matchAll(/\.([A-Za-z_-][A-Za-z0-9_-]*)/g)].map(m => m[1]);
+    const ids = [...clean.matchAll(/#([A-Za-z_-][A-Za-z0-9_-]*)/g)].map(m => m[1]);
+    for (const c of classes) {
+      if (!liveTokens.has(c) && !c.startsWith('search-') && !c.startsWith('front-search-') && !c.startsWith('front-result-')) return false;
+    }
+    for (const idn of ids) {
+      if (!liveTokens.has(idn)) return false;
+    }
+    return true;
+  }
+
+  function isCritSel(sel) {
+    const s = sel.trim();
+    if (!s || DENY_CRIT.some(d => s.includes(d))) return false;
+    if (ALLOWED_EXACT.has(s)) return true;
+    const clean = s.replace(/::?[A-Za-z0-9_-]+(?:\([^)]*\))?/g, '').replace(/\[[^\]]*\]/g, '').trim();
+    const classes = [...clean.matchAll(/\.([A-Za-z_-][A-Za-z0-9_-]*)/g)].map(m => '.' + m[1]);
+    const ids = [...clean.matchAll(/#([A-Za-z_-][A-Za-z0-9_-]*)/g)].map(m => m[1]);
+    if (ids.length && !classes.length) {
+      return ids.some(id => id === 'hero' || id === 'hero-title' || id === 'hero-unified-search-form' || id === 'mobile-sticky-dock');
+    }
+    if (!classes.length) return ALLOWED_EXACT.has(s);
+    return classes.every(c => ALLOWED_PREFIXES.some(p => c.startsWith(p)));
+  }
+
+  function splitCritAndRest(css) {
+    const critOut = [], restOut = [];
+    for (const blk of splitTopBlocks(css)) {
+      const h = blk.header;
+      if (h.startsWith('@media')) {
+        if (h.includes('print')) { restOut.push(blk.raw); continue; }
+        const sub = splitCritAndRest(blk.body);
+        if (sub.crit) critOut.push(`${h}{${sub.crit}}`);
+        if (sub.rest) restOut.push(`${h}{${sub.rest}}`);
+      } else if (h.startsWith('@supports') || h.startsWith('@layer')) {
+        const sub = splitCritAndRest(blk.body);
+        if (sub.crit) critOut.push(`${h}{${sub.crit}}`);
+        if (sub.rest) restOut.push(`${h}{${sub.rest}}`);
+      } else if (h.startsWith('@font-face')) {
+        critOut.push(blk.raw);
+      } else if (h.startsWith('@')) {
+        restOut.push(blk.raw);
+      } else {
+        const liveSels = splitCommaSels(h).filter(isLiveHomeSel);
+        if (!liveSels.length) continue;
+        const cSels = [], rSels = [];
+        for (const s of liveSels) {
+          if (isCritSel(s)) cSels.push(s);
+          else rSels.push(s);
+        }
+        if (cSels.length) critOut.push(`${cSels.join(',')}{${blk.body}}`);
+        if (rSels.length) restOut.push(`${rSels.join(',')}{${blk.body}}`);
+      }
+    }
+    return { crit: critOut.join(''), rest: restOut.join('') };
+  }
+
+  const res = splitCritAndRest(bundledCss);
+  const preHideCrit = '.if-dropdown-content,.if-mobile-drawer,.if-mobile-backdrop{display:none}#kerala-bundles,#four-stage-lifecycle,#fee-estimator,#entity-selector,#practice-areas,#consultation-cta{contain:layout style}#four-stage-lifecycle,#fee-estimator,#entity-selector,#practice-areas,#founder-faqs,.if-footer{content-visibility:auto;contain-intrinsic-size:auto 520px}';
+  return { critCss: minifyCSS(res.crit) + preHideCrit, restCss: minifyCSS(res.rest) };
+}
+
 (function bundlePublicPageStylesheets() {
   const createdPacks = new Set();
   const cssLinkRe = /<link\b[^>]*rel=["']stylesheet["'][^>]*href=["']\/assets\/css\/([^"'?]+\.css)(?:\?[^"']*)?["'][^>]*>/gi;
@@ -450,27 +622,52 @@ console.log('Masked ' + sanitizedCommercialPriceElementsCount + ' unapproved com
         }
         if (allExist) {
           const bundledCss = parts.join('\n');
-          const hash = crypto.createHash('sha256').update(bundledCss).digest('hex').slice(0, 10);
-          const packName = `pack-${hash}.css`;
-          const packRel = `assets/css/${packName}`;
-          const packDest = path.join(DIST, packRel);
-          if (!createdPacks.has(packName)) {
-            fs.writeFileSync(packDest, bundledCss, 'utf8');
-            createdPacks.add(packName);
-            includedFiles.push({ path: packRel, size: Buffer.byteLength(bundledCss, 'utf8'), ext: '.css' });
-          }
-          let newHead = head;
-          let inserted = false;
-          for (const m of matches) {
-            if (!inserted) {
-              newHead = newHead.replace(m[0], `<link rel="stylesheet" href="/${packRel}">`);
-              inserted = true;
-            } else {
-              newHead = newHead.replace(new RegExp('[ \\t]*' + m[0].replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\r?\\n?'), '');
+          if (item.path === 'index.html') {
+            const { critCss, restCss } = optimizeHomepageStylesheets(html, bundledCss);
+            const restHash = crypto.createHash('sha256').update(restCss).digest('hex').slice(0, 10);
+            const restName = `pack-home-${restHash}.css`;
+            const restRel = `assets/css/${restName}`;
+            const restDest = path.join(DIST, restRel);
+            fs.writeFileSync(restDest, restCss, 'utf8');
+            createdPacks.add(restName);
+            includedFiles.push({ path: restRel, size: Buffer.byteLength(restCss, 'utf8'), ext: '.css' });
+
+            let newHead = head;
+            let inserted = false;
+            for (const m of matches) {
+              if (!inserted) {
+                const nonBlockingTag = `<style id="ccs-critical-css">${critCss}</style><link rel="stylesheet" media="print" id="ccs-main-pack" href="/${restRel}"><script>(function(){var l=document.getElementById('ccs-main-pack');if(!l)return;var s=function(){l.media='all';};if(l.sheet)s();else l.addEventListener('load',s,{once:true});setTimeout(s,900);})();</script><noscript><link rel="stylesheet" href="/${restRel}"></noscript>`;
+                newHead = newHead.replace(m[0], nonBlockingTag);
+                inserted = true;
+              } else {
+                newHead = newHead.replace(new RegExp('[ \\t]*' + m[0].replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\r?\\n?'), '');
+              }
             }
+            html = newHead + html.slice(headEnd);
+            changed = true;
+          } else {
+            const hash = crypto.createHash('sha256').update(bundledCss).digest('hex').slice(0, 10);
+            const packName = `pack-${hash}.css`;
+            const packRel = `assets/css/${packName}`;
+            const packDest = path.join(DIST, packRel);
+            if (!createdPacks.has(packName)) {
+              fs.writeFileSync(packDest, bundledCss, 'utf8');
+              createdPacks.add(packName);
+              includedFiles.push({ path: packRel, size: Buffer.byteLength(bundledCss, 'utf8'), ext: '.css' });
+            }
+            let newHead = head;
+            let inserted = false;
+            for (const m of matches) {
+              if (!inserted) {
+                newHead = newHead.replace(m[0], `<link rel="stylesheet" href="/${packRel}">`);
+                inserted = true;
+              } else {
+                newHead = newHead.replace(new RegExp('[ \\t]*' + m[0].replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\r?\\n?'), '');
+              }
+            }
+            html = newHead + html.slice(headEnd);
+            changed = true;
           }
-          html = newHead + html.slice(headEnd);
-          changed = true;
         }
       }
     }

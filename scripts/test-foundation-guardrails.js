@@ -56,6 +56,15 @@ check(terms.includes('does not currently offer an online SaaS subscription') && 
 check(!about.includes('Outcome:</strong>') && about.includes('not client testimonials or independently verified case outcomes'), 'About page does not present unsupported case outcomes as track record');
 check(!/id=\"form-dir3kyc\"|id=\"form-pas6\"/.test(calculatorHtml), 'Section 403 calculator UI excludes DIR-3 KYC and PAS-6');
 
+const footerComponent = read('components/footer.html');
+const footerOpen = (footerComponent.match(/<div\b/g) || []).length;
+const footerClose = (footerComponent.match(/<\/div>/g) || []).length;
+check(footerOpen === footerClose && footerComponent.includes('if-footer-disclaimer') && !footerComponent.includes('Commercial Desk: Alappuzha (PIN 690501)'), 'Footer component has balanced DOM containers, preserves statutory disclaimer, and omits duplicate bottom PIN copy');
+const v01 = read('verticals/01-entity-formation.html');
+const v04 = read('verticals/04-statutory-licenses.html');
+check(!v01.includes('">s business formation') && !v04.includes('">s seven operational licensing'), 'Vertical hub pages contain no malformed meta-description text leaks');
+check(!/aria-label="Company or Entity Name"[^>]*placeholder="e\.g\. 09876543"/.test(dir3), 'DIR-3 KYC DIN input carries matching DIN aria-label');
+
 if (process.argv.includes('--built')) {
   const distPricing = path.join(root, 'dist-public', 'data', 'pricing.json');
   check(!fs.existsSync(distPricing), 'Public release artifact does not expose internal pricing source');

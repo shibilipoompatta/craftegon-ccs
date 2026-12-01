@@ -214,6 +214,11 @@
         const isTarget = p.id === targetId;
         p.classList.toggle("active", isTarget);
         p.setAttribute("aria-hidden", isTarget ? "false" : "true");
+        if (isTarget) {
+          p.querySelectorAll(".reveal-on-scroll").forEach(function (el) {
+            el.classList.add("is-revealed");
+          });
+        }
       });
 
       btn.focus();
