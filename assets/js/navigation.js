@@ -61,12 +61,14 @@ function scheduleSearchHydration(callback) {
   inputs.forEach((el) => {
     el.addEventListener('focus', trigger, { once: true, passive: true });
     el.addEventListener('pointerenter', trigger, { once: true, passive: true });
+    el.addEventListener('touchstart', trigger, { once: true, passive: true });
   });
-  if ('requestIdleCallback' in window) {
-    window.requestIdleCallback(trigger, { timeout: 4500 });
-  } else {
-    setTimeout(trigger, 4500);
-  }
+  const armIdleHydrate = () => setTimeout(() => {
+    if ('requestIdleCallback' in window) window.requestIdleCallback(trigger, { timeout: 2000 });
+    else trigger();
+  }, 4200);
+  if (document.readyState === 'complete') armIdleHydrate();
+  else window.addEventListener('load', armIdleHydrate, { once: true });
 }
 
 document.addEventListener("DOMContentLoaded", async function () {
@@ -78,29 +80,29 @@ document.addEventListener("DOMContentLoaded", async function () {
     document.head.appendChild(configScript);
   }
 
-  // Ensure Attribution & Campaign Tracker is loaded
-  if (!window.CraftegonAttribution && !document.getElementById("craftegon-attribution-script")) {
-    const attrScript = document.createElement("script");
-    attrScript.id = "craftegon-attribution-script";
-    attrScript.src = "/assets/js/attribution.js";
-    document.head.appendChild(attrScript);
-  }
-
-  // Ensure Instant Retainer & Checkout Engine is loaded
-  if (!window.CraftegonCheckout && !document.getElementById("craftegon-checkout-script")) {
-    const chkScript = document.createElement("script");
-    chkScript.id = "craftegon-checkout-script";
-    chkScript.src = "/assets/js/checkout.js";
-    document.head.appendChild(chkScript);
-  }
-
-  // Ensure Mass Campaign & Ad Pixel Tracker is loaded
-  if (!window.CraftegonPixels && !document.getElementById("craftegon-pixels-script")) {
-    const pixScript = document.createElement("script");
-    pixScript.id = "craftegon-pixels-script";
-    pixScript.src = "/assets/js/campaign-pixels.js";
-    document.head.appendChild(pixScript);
-  }
+  // Defer optional attribution, checkout & pixel trackers slightly past initial paint
+  const loadSecondaryModules = () => {
+    if (!window.CraftegonAttribution && !document.getElementById("craftegon-attribution-script")) {
+      const attrScript = document.createElement("script");
+      attrScript.id = "craftegon-attribution-script";
+      attrScript.src = "/assets/js/attribution.js";
+      document.head.appendChild(attrScript);
+    }
+    if (!window.CraftegonCheckout && !document.getElementById("craftegon-checkout-script")) {
+      const chkScript = document.createElement("script");
+      chkScript.id = "craftegon-checkout-script";
+      chkScript.src = "/assets/js/checkout.js";
+      document.head.appendChild(chkScript);
+    }
+    if (!window.CraftegonPixels && !document.getElementById("craftegon-pixels-script")) {
+      const pixScript = document.createElement("script");
+      pixScript.id = "craftegon-pixels-script";
+      pixScript.src = "/assets/js/campaign-pixels.js";
+      document.head.appendChild(pixScript);
+    }
+  };
+  if (document.readyState === 'complete') setTimeout(loadSecondaryModules, 4500);
+  else window.addEventListener('load', () => setTimeout(loadSecondaryModules, 4500), { once: true });
 
   // Ensure main landmark has id="main-content" for accessibility skip link
   const mainEl = document.querySelector("main");
@@ -108,7 +110,12 @@ document.addEventListener("DOMContentLoaded", async function () {
     mainEl.id = "main-content";
   }
 
-  preserveConversionContext();
+  // Defer full-document <a> rewrite out of critical DOMContentLoaded frame
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(preserveConversionContext, { timeout: 1500 });
+  } else {
+    setTimeout(preserveConversionContext, 0);
+  }
   injectServiceDiscoveryReciprocal();
   injectContextualReturnTrail();
 
@@ -324,13 +331,22 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
   }
 
-  // 3. Load CraftEgon AI Chat Widget
+  // 3. Load CraftEgon AI Chat Widget progressively on interaction or post-load idle
   if (!document.getElementById("craftegon-chat-script") && !window.__CRAFTEGON_CHAT_INITIALIZED__) {
-    const chatScript = document.createElement("script");
-    chatScript.id = "craftegon-chat-script";
-    chatScript.src = "/assets/js/chat-widget.js";
-    chatScript.defer = true;
-    document.body.appendChild(chatScript);
+    let chatLoaded = false;
+    const mountChat = () => {
+      if (chatLoaded || document.getElementById("craftegon-chat-script") || window.__CRAFTEGON_CHAT_INITIALIZED__) return;
+      chatLoaded = true;
+      ['pointerdown', 'scroll', 'touchstart', 'keydown'].forEach(ev => window.removeEventListener(ev, mountChat));
+      const chatScript = document.createElement("script");
+      chatScript.id = "craftegon-chat-script";
+      chatScript.src = "/assets/js/chat-widget.js";
+      chatScript.defer = true;
+      document.body.appendChild(chatScript);
+    };
+    ['pointerdown', 'scroll', 'touchstart', 'keydown'].forEach(ev => window.addEventListener(ev, mountChat, { once: true, passive: true }));
+    if (document.readyState === 'complete') setTimeout(mountChat, 4800);
+    else window.addEventListener('load', () => setTimeout(mountChat, 4800), { once: true });
   }
 
   // 4. Initialize Contextual WhatsApp Links

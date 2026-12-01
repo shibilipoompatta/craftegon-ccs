@@ -855,12 +855,34 @@ main .btn, main .if-btn-primary, main .if-btn-secondary, .desk-btn-submit, .sear
   line-height: 1.25;
   box-sizing: border-box;
 }
+.service-card-footer,
+.featured-card-pricing {
+  flex-wrap: wrap !important;
+  gap: 0.5rem 0.75rem !important;
+}
+.featured-card-pricing .btn,
 .service-card-btn, .cat-cta-btn, .svc-card-cta {
   min-height: 40px;
-  padding: 0.35rem 0.25rem;
+  padding: 0.4rem 0.75rem !important;
   display: inline-flex;
   align-items: center;
+  white-space: nowrap !important;
+  flex-shrink: 0;
   box-sizing: border-box;
+}
+main {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+input[type="checkbox"], input[type="radio"] {
+  width: auto !important;
+  max-width: 24px;
+  flex-shrink: 0;
+}
+.unified-search-input, .hero-search-input, #directory-search-input, #company-search-form input[type="text"], #company-search-form input[type="search"], .search-input-field {
+  min-height: 40px;
 }
 .btn-action-tool, .btn-action-desk, .btn-action-gw {
   min-height: 44px;
@@ -882,7 +904,7 @@ main .btn, main .if-btn-primary, main .if-btn-secondary, .desk-btn-submit, .sear
 input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="range"]), select, textarea {
     font-size: max(16px, 1rem);
   }
-.btn, .btn-primary, .btn-secondary, .btn-hero-primary, .btn-hero-secondary, .if-btn-primary, .if-btn-secondary, .if-btn-whatsapp, .kl-btn-primary, .kl-btn-secondary, .kl-bundle-cta, .intake-submit-btn, .btn-whatsapp-direct, .btn-call-direct, .roc-btn, .desk-btn-submit, form button[type="submit"] {
+.btn, .btn-primary, .btn-secondary, .btn-hero-primary, .btn-hero-secondary, .if-btn-primary, .if-btn-secondary, .if-btn-whatsapp, .kl-btn-primary, .kl-btn-secondary, .kl-bundle-cta, .intake-submit-btn, .btn-whatsapp-direct, .btn-call-direct, .roc-btn, .desk-btn-submit, .passport-btn-primary, .passport-btn-secondary, .btn-royal-outline, form button[type="submit"] {
     min-height: 44px;
     padding: 0.58rem 0.95rem !important;
     font-size: 0.875rem !important;
@@ -898,14 +920,21 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type=
   }
 }
 
-/* Skip offscreen layout & paint work for lower homepage sections */
+/* Isolate section layout & skip offscreen layout/paint for lower sections */
+#kerala-bundles,
+#four-stage-lifecycle,
+#fee-estimator,
+#entity-selector,
+#practice-areas,
+#consultation-cta {
+  contain: layout style;
+}
 #four-stage-lifecycle,
 #fee-estimator,
 #entity-selector,
 #practice-areas,
 #founder-faqs,
-#consultation-cta,
 .if-footer {
   content-visibility: auto;
-  contain-intrinsic-size: auto 560px;
+  contain-intrinsic-size: auto 520px;
 }

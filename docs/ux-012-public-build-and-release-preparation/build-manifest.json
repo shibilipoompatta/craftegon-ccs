@@ -1,7 +1,7 @@
 {
   "projectName": "CraftEgon Corporate Services (CCS)",
   "buildTarget": "Cloudflare Pages Static Production Distribution",
-  "buildTimestamp": "2026-12-01T13:45:35.956Z",
+  "buildTimestamp": "2026-12-01T16:39:54.025Z",
   "buildStatus": "SUCCESS",
   "environment": {
     "nodeVersion": "v24.20.0",
@@ -11,8 +11,8 @@
   },
   "metrics": {
     "totalFilesIncluded": 263,
-    "totalOutputSizeBytes": 16511942,
-    "totalOutputSizeFormatted": "15.75 MB",
+    "totalOutputSizeBytes": 16493818,
+    "totalOutputSizeFormatted": "15.73 MB",
     "sanitizedResidualLinksCount": 0,
     "preRenderedSSGPagesCount": 0,
     "filesByExtension": {
@@ -66,11 +66,11 @@
   "includedFiles": [
     {
       "path": "404.html",
-      "bytes": 53029
+      "bytes": 53140
     },
     {
       "path": "about.html",
-      "bytes": 69147
+      "bytes": 69258
     },
     {
       "path": "anti-slop/audit-001-2026-11-20.md",
@@ -106,7 +106,7 @@
     },
     {
       "path": "assets/css/home-unique.css",
-      "bytes": 36098
+      "bytes": 35983
     },
     {
       "path": "assets/css/navbar.css",
@@ -118,7 +118,7 @@
     },
     {
       "path": "assets/css/theme.css",
-      "bytes": 35060
+      "bytes": 35756
     },
     {
       "path": "assets/css/tokens.css",
@@ -302,11 +302,11 @@
     },
     {
       "path": "assets/js/entity-wizard.js",
-      "bytes": 10143
+      "bytes": 10464
     },
     {
       "path": "assets/js/forms.js",
-      "bytes": 42049
+      "bytes": 42161
     },
     {
       "path": "assets/js/home-3d.js",
@@ -314,7 +314,7 @@
     },
     {
       "path": "assets/js/home-animations.js",
-      "bytes": 2025
+      "bytes": 194
     },
     {
       "path": "assets/js/home-interactive.js",
@@ -326,7 +326,7 @@
     },
     {
       "path": "assets/js/navigation.js",
-      "bytes": 39746
+      "bytes": 40933
     },
     {
       "path": "assets/js/search-engine.js",
@@ -358,23 +358,23 @@
     },
     {
       "path": "bundles/clinics-diagnostics-kerala.html",
-      "bytes": 111414
+      "bytes": 111525
     },
     {
       "path": "bundles/edtech-academies-kerala.html",
-      "bytes": 108020
+      "bytes": 108131
     },
     {
       "path": "bundles/exim-cold-chain-kerala.html",
-      "bytes": 108019
+      "bytes": 108130
     },
     {
       "path": "bundles/food-spice-processing-kerala.html",
-      "bytes": 106596
+      "bytes": 106707
     },
     {
       "path": "bundles/hospitality-resorts-kerala.html",
-      "bytes": 107180
+      "bytes": 107291
     },
     {
       "path": "c7a4e8d21b9f4056a2e8c1d3f5b709a2.txt",
@@ -382,31 +382,31 @@
     },
     {
       "path": "categories/business-setup.html",
-      "bytes": 62190
+      "bytes": 62301
     },
     {
       "path": "categories/corporate-compliance.html",
-      "bytes": 61555
+      "bytes": 61666
     },
     {
       "path": "categories/index.html",
-      "bytes": 64980
+      "bytes": 65091
     },
     {
       "path": "categories/legal-contracts-ip.html",
-      "bytes": 62468
+      "bytes": 62579
     },
     {
       "path": "categories/licences-registrations.html",
-      "bytes": 62238
+      "bytes": 62349
     },
     {
       "path": "categories/tax-compliance.html",
-      "bytes": 61392
+      "bytes": 61503
     },
     {
       "path": "categories/workforce-operations.html",
-      "bytes": 62651
+      "bytes": 62762
     },
     {
       "path": "components/footer.html",
@@ -418,99 +418,99 @@
     },
     {
       "path": "contact.html",
-      "bytes": 67634
+      "bytes": 67745
     },
     {
       "path": "conversion/ai-document-generator.html",
-      "bytes": 82734
+      "bytes": 82845
     },
     {
       "path": "conversion/calculator.html",
-      "bytes": 134016
+      "bytes": 134127
     },
     {
       "path": "conversion/contract-intake.html",
-      "bytes": 61206
+      "bytes": 61317
     },
     {
       "path": "conversion/cross-border-retainer.html",
-      "bytes": 66131
+      "bytes": 66242
     },
     {
       "path": "conversion/csr-audit-form.html",
-      "bytes": 61309
+      "bytes": 61420
     },
     {
       "path": "conversion/dispute-consultation.html",
-      "bytes": 62350
+      "bytes": 62401
     },
     {
       "path": "conversion/dpdp-audit-request.html",
-      "bytes": 61908
+      "bytes": 62019
     },
     {
       "path": "conversion/fema-consultation.html",
-      "bytes": 62862
+      "bytes": 62973
     },
     {
       "path": "conversion/hr-audit.html",
-      "bytes": 61462
+      "bytes": 61573
     },
     {
       "path": "conversion/index.html",
-      "bytes": 117237
+      "bytes": 117348
     },
     {
       "path": "conversion/license-qualification.html",
-      "bytes": 61914
+      "bytes": 62025
     },
     {
       "path": "conversion/ma-advisory-enquiry.html",
-      "bytes": 61675
+      "bytes": 61786
     },
     {
       "path": "conversion/pan-india-federal-desk.html",
-      "bytes": 65347
+      "bytes": 65458
     },
     {
       "path": "conversion/partner-ecosystems.html",
-      "bytes": 107037
+      "bytes": 107148
     },
     {
       "path": "conversion/post-incorporation-checkout.html",
-      "bytes": 62156
+      "bytes": 62267
     },
     {
       "path": "conversion/ppc-annual-compliance.html",
-      "bytes": 61982
+      "bytes": 62093
     },
     {
       "path": "conversion/ppc-company-registration.html",
-      "bytes": 63818
+      "bytes": 64027
     },
     {
       "path": "conversion/ppc-trademark-registration.html",
-      "bytes": 63571
+      "bytes": 63682
     },
     {
       "path": "conversion/retainer-desk.html",
-      "bytes": 61975
+      "bytes": 62086
     },
     {
       "path": "conversion/secretarial-audit-scope.html",
-      "bytes": 61415
+      "bytes": 61526
     },
     {
       "path": "conversion/tax-intake.html",
-      "bytes": 61475
+      "bytes": 61586
     },
     {
       "path": "conversion/trademark-search.html",
-      "bytes": 68778
+      "bytes": 68889
     },
     {
       "path": "conversion/venture-deal-booking.html",
-      "bytes": 61478
+      "bytes": 61589
     },
     {
       "path": "data/ccfs-2026.json",
@@ -574,163 +574,163 @@
     },
     {
       "path": "index.html",
-      "bytes": 116669
+      "bytes": 149021
     },
     {
       "path": "knowledge/angel-tax-abolition-sec56viib-sec68-fema-guide.html",
-      "bytes": 59736
+      "bytes": 59847
     },
     {
       "path": "knowledge/charitable-trust-deed-sro-sec332-handbook.html",
-      "bytes": 72943
+      "bytes": 73054
     },
     {
       "path": "knowledge/director-disqualification-guide.html",
-      "bytes": 68526
+      "bytes": 68637
     },
     {
       "path": "knowledge/dpiit-startup-india-gsr108e-sec140-handbook.html",
-      "bytes": 71386
+      "bytes": 71497
     },
     {
       "path": "knowledge/gst-annual-return-turnover-reconciliation-handbook.html",
-      "bytes": 68842
+      "bytes": 68953
     },
     {
       "path": "knowledge/gst-einvoicing-compliance-mandate.html",
-      "bytes": 61806
+      "bytes": 61917
     },
     {
       "path": "knowledge/gst-itc-reconciliation-gstr2b-gstr3b-guide.html",
-      "bytes": 70512
+      "bytes": 70623
     },
     {
       "path": "knowledge/gstr9-annual-return-complete-guide.html",
-      "bytes": 76080
+      "bytes": 76191
     },
     {
       "path": "knowledge/gstr9c-reconciliation-statement-handbook.html",
-      "bytes": 71015
+      "bytes": 71126
     },
     {
       "path": "knowledge/index.html",
-      "bytes": 84845
+      "bytes": 84956
     },
     {
       "path": "knowledge/late-fee-calculator-guide.html",
-      "bytes": 69005
+      "bytes": 69116
     },
     {
       "path": "knowledge/llp-compliance-solvency-guide.html",
-      "bytes": 58223
+      "bytes": 58334
     },
     {
       "path": "knowledge/llp-incorporation-fillip-guide.html",
-      "bytes": 88778
+      "bytes": 88889
     },
     {
       "path": "knowledge/mca-adjudication-penalties.html",
-      "bytes": 61681
+      "bytes": 61792
     },
     {
       "path": "knowledge/mca-v3-filing-guide.html",
-      "bytes": 62061
+      "bytes": 62172
     },
     {
       "path": "knowledge/msme-delayed-payment-protection-samadhaan-handbook.html",
-      "bytes": 70071
+      "bytes": 70182
     },
     {
       "path": "knowledge/msme-section-43bh-section-37-2g-tax-guide.html",
-      "bytes": 73200
+      "bytes": 73311
     },
     {
       "path": "knowledge/msme-udyam-registration-complete-guide.html",
-      "bytes": 78835
+      "bytes": 78946
     },
     {
       "path": "knowledge/msme-udyam-retail-wholesale-traders-guide.html",
-      "bytes": 63359
+      "bytes": 63470
     },
     {
       "path": "knowledge/opc-incorporation-nominee-guide.html",
-      "bytes": 79887
+      "bytes": 79998
     },
     {
       "path": "knowledge/partnership-firm-deed-rof-handbook.html",
-      "bytes": 85990
+      "bytes": 86101
     },
     {
       "path": "knowledge/pas6-demat-audit-guide.html",
-      "bytes": 58997
+      "bytes": 59108
     },
     {
       "path": "knowledge/rbi-fla-return-blueprint.html",
-      "bytes": 67546
+      "bytes": 67657
     },
     {
       "path": "knowledge/roc-annual-compliance-india-guide.html",
-      "bytes": 65513
+      "bytes": 65624
     },
     {
       "path": "knowledge/sbo-ben2-guide.html",
-      "bytes": 58928
+      "bytes": 59039
     },
     {
       "path": "knowledge/section-8-licensing-governance-guide.html",
-      "bytes": 81243
+      "bytes": 81354
     },
     {
       "path": "knowledge/society-registration-kerala-act-2025-handbook.html",
-      "bytes": 78130
+      "bytes": 78241
     },
     {
       "path": "knowledge/sole-proprietorship-udyam-gst-banking-guide.html",
-      "bytes": 79539
+      "bytes": 79650
     },
     {
       "path": "knowledge/spice-plus-mca-v3-blueprint.html",
-      "bytes": 90692
+      "bytes": 90803
     },
     {
       "path": "knowledge/trademark-nice-classification-45-classes-handbook.html",
-      "bytes": 67391
+      "bytes": 67502
     },
     {
       "path": "knowledge/trademark-objection-reply-section-9-11-handbook.html",
-      "bytes": 64573
+      "bytes": 64684
     },
     {
       "path": "knowledge/trademark-opposition-procedure-tm-o-handbook.html",
-      "bytes": 61523
+      "bytes": 61634
     },
     {
       "path": "knowledge/trademark-registration-complete-guide.html",
-      "bytes": 72474
+      "bytes": 72585
     },
     {
       "path": "knowledge/transfer-pricing-guide.html",
-      "bytes": 74569
+      "bytes": 74680
     },
     {
       "path": "legal/confidentiality.html",
-      "bytes": 54533
+      "bytes": 54644
     },
     {
       "path": "legal/disclaimer.html",
-      "bytes": 58349
+      "bytes": 58460
     },
     {
       "path": "legal/privacy.html",
-      "bytes": 57727
+      "bytes": 57838
     },
     {
       "path": "legal/refund.html",
-      "bytes": 63451
+      "bytes": 63562
     },
     {
       "path": "legal/terms.html",
-      "bytes": 58425
+      "bytes": 58536
     },
     {
       "path": "llms.txt",
@@ -738,11 +738,11 @@
     },
     {
       "path": "locations/kozhikode-corporate-services.html",
-      "bytes": 63231
+      "bytes": 63342
     },
     {
       "path": "locations/malappuram-nri-business-desk.html",
-      "bytes": 63574
+      "bytes": 63685
     },
     {
       "path": "schema/d1-compliance-schema.sql",
@@ -750,243 +750,243 @@
     },
     {
       "path": "search/index.html",
-      "bytes": 74043
+      "bytes": 74154
     },
     {
       "path": "services/aoc4-xbrl.html",
-      "bytes": 62558
+      "bytes": 62669
     },
     {
       "path": "services/board-governance-risk-assessment.html",
-      "bytes": 62256
+      "bytes": 62367
     },
     {
       "path": "services/board-minutes.html",
-      "bytes": 62285
+      "bytes": 62396
     },
     {
       "path": "services/cross-border-tech-transfer.html",
-      "bytes": 62740
+      "bytes": 62851
     },
     {
       "path": "services/cyber-incident-reporting.html",
-      "bytes": 62462
+      "bytes": 62573
     },
     {
       "path": "services/dir3-kyc.html",
-      "bytes": 77155
+      "bytes": 77266
     },
     {
       "path": "services/director-removal-board-disputes.html",
-      "bytes": 63505
+      "bytes": 63616
     },
     {
       "path": "services/dpdp-compliance-audit.html",
-      "bytes": 63066
+      "bytes": 63177
     },
     {
       "path": "services/dpiit-startup-india.html",
-      "bytes": 86748
+      "bytes": 86859
     },
     {
       "path": "services/fast-track-mergers.html",
-      "bytes": 63436
+      "bytes": 63547
     },
     {
       "path": "services/form-10b.html",
-      "bytes": 62146
+      "bytes": 62257
     },
     {
       "path": "services/form-3ceb.html",
-      "bytes": 63029
+      "bytes": 63140
     },
     {
       "path": "services/form-adt1.html",
-      "bytes": 61547
+      "bytes": 61658
     },
     {
       "path": "services/form-aoc4.html",
-      "bytes": 61745
+      "bytes": 61856
     },
     {
       "path": "services/form-ben2.html",
-      "bytes": 61665
+      "bytes": 61776
     },
     {
       "path": "services/form-csr2.html",
-      "bytes": 62266
+      "bytes": 62377
     },
     {
       "path": "services/form-dpt3.html",
-      "bytes": 61323
+      "bytes": 61434
     },
     {
       "path": "services/form-fc3-fc4.html",
-      "bytes": 62758
+      "bytes": 62869
     },
     {
       "path": "services/form-mgt14.html",
-      "bytes": 62579
+      "bytes": 62690
     },
     {
       "path": "services/form-mgt7.html",
-      "bytes": 61493
+      "bytes": 61604
     },
     {
       "path": "services/form-mr1.html",
-      "bytes": 61447
+      "bytes": 61558
     },
     {
       "path": "services/form-mr3-secretarial-audit.html",
-      "bytes": 62642
+      "bytes": 62753
     },
     {
       "path": "services/form-msc1-dormant.html",
-      "bytes": 61711
+      "bytes": 61822
     },
     {
       "path": "services/form-msme1.html",
-      "bytes": 61443
+      "bytes": 61554
     },
     {
       "path": "services/form-pas6.html",
-      "bytes": 61357
+      "bytes": 61468
     },
     {
       "path": "services/form-stk2-strike-off.html",
-      "bytes": 62335
+      "bytes": 62446
     },
     {
       "path": "services/founder-shareholder-agreements.html",
-      "bytes": 63212
+      "bytes": 63323
     },
     {
       "path": "services/gst-annual.html",
-      "bytes": 71104
+      "bytes": 71215
     },
     {
       "path": "services/index.html",
-      "bytes": 88026
+      "bytes": 88137
     },
     {
       "path": "services/ip-enforcement-cease-desist.html",
-      "bytes": 62288
+      "bytes": 62399
     },
     {
       "path": "services/itr7.html",
-      "bytes": 62017
+      "bytes": 62128
     },
     {
       "path": "services/labour-code-handbooks.html",
-      "bytes": 62309
+      "bytes": 62420
     },
     {
       "path": "services/llp-compliance-forms.html",
-      "bytes": 61493
+      "bytes": 61604
     },
     {
       "path": "services/llp-form24-strike-off.html",
-      "bytes": 61825
+      "bytes": 61936
     },
     {
       "path": "services/llp-registration.html",
-      "bytes": 94600
+      "bytes": 94711
     },
     {
       "path": "services/master-service-agreements.html",
-      "bytes": 62264
+      "bytes": 62375
     },
     {
       "path": "services/mbp1-dir8.html",
-      "bytes": 61564
+      "bytes": 61675
     },
     {
       "path": "services/msme-udyam.html",
-      "bytes": 133339
+      "bytes": 133450
     },
     {
       "path": "services/nclt-insolvency-defense.html",
-      "bytes": 63647
+      "bytes": 63758
     },
     {
       "path": "services/nclt-merger-petitions.html",
-      "bytes": 82164
+      "bytes": 82275
     },
     {
       "path": "services/opc-registration.html",
-      "bytes": 94729
+      "bytes": 94840
     },
     {
       "path": "services/oppression-mismanagement-petitions.html",
-      "bytes": 63631
+      "bytes": 63742
     },
     {
       "path": "services/partnership-registration.html",
-      "bytes": 88199
+      "bytes": 88310
     },
     {
       "path": "services/pf-esic-compliance.html",
-      "bytes": 62457
+      "bytes": 62568
     },
     {
       "path": "services/posh-compliance.html",
-      "bytes": 62419
+      "bytes": 62530
     },
     {
       "path": "services/proprietorship-registration.html",
-      "bytes": 90432
+      "bytes": 90543
     },
     {
       "path": "services/proprietorship-tax.html",
-      "bytes": 62187
+      "bytes": 62298
     },
     {
       "path": "services/pvt-ltd-registration.html",
-      "bytes": 109923
+      "bytes": 110034
     },
     {
       "path": "services/rbi-fla-return.html",
-      "bytes": 62866
+      "bytes": 62977
     },
     {
       "path": "services/roc-annual-compliance.html",
-      "bytes": 88328
+      "bytes": 88637
     },
     {
       "path": "services/rof-maintenance.html",
-      "bytes": 61506
+      "bytes": 61617
     },
     {
       "path": "services/saas-terms-privacy-architecture.html",
-      "bytes": 62575
+      "bytes": 62686
     },
     {
       "path": "services/section-8-registration.html",
-      "bytes": 92146
+      "bytes": 92257
     },
     {
       "path": "services/slump-sale-asset-purchase.html",
-      "bytes": 63028
+      "bytes": 63139
     },
     {
       "path": "services/society-registration.html",
-      "bytes": 85765
+      "bytes": 85876
     },
     {
       "path": "services/software-copyright-patents.html",
-      "bytes": 62617
+      "bytes": 62728
     },
     {
       "path": "services/trademark-registration.html",
-      "bytes": 117846
+      "bytes": 117957
     },
     {
       "path": "services/trust-registration.html",
-      "bytes": 85956
+      "bytes": 86067
     },
     {
       "path": "services.html",
-      "bytes": 88048
+      "bytes": 88159
     },
     {
       "path": "site.webmanifest",
@@ -994,107 +994,107 @@
     },
     {
       "path": "verticals/01-entity-formation.html",
-      "bytes": 65513
+      "bytes": 65624
     },
     {
       "path": "verticals/02-roc-compliance.html",
-      "bytes": 80510
+      "bytes": 80621
     },
     {
       "path": "verticals/03-tax-compliance.html",
-      "bytes": 61616
+      "bytes": 61727
     },
     {
       "path": "verticals/04-statutory-licenses.html",
-      "bytes": 69373
+      "bytes": 69484
     },
     {
       "path": "verticals/05-contracts-legal.html",
-      "bytes": 60671
+      "bytes": 60782
     },
     {
       "path": "verticals/06-ipr-protection.html",
-      "bytes": 62383
+      "bytes": 62494
     },
     {
       "path": "verticals/07-labour-hr.html",
-      "bytes": 60039
+      "bytes": 60150
     },
     {
       "path": "verticals/08-fundraising-investment.html",
-      "bytes": 60762
+      "bytes": 60873
     },
     {
       "path": "verticals/09-ma-restructuring.html",
-      "bytes": 60413
+      "bytes": 60524
     },
     {
       "path": "verticals/10-litigation-dispute.html",
-      "bytes": 61979
+      "bytes": 62090
     },
     {
       "path": "verticals/11-governance-audit.html",
-      "bytes": 60506
+      "bytes": 60617
     },
     {
       "path": "verticals/12-data-privacy-tech-law.html",
-      "bytes": 59274
+      "bytes": 59385
     },
     {
       "path": "verticals/13-cross-border-fema.html",
-      "bytes": 60801
+      "bytes": 60912
     },
     {
       "path": "verticals/15-it-digital.html",
-      "bytes": 59501
+      "bytes": 59612
     },
     {
       "path": "verticals/index.html",
-      "bytes": 68354
+      "bytes": 68465
     },
     {
-      "path": "assets/css/pack-cbc8b52ba8.css",
-      "bytes": 81711
+      "path": "assets/css/pack-346c8b9838.css",
+      "bytes": 82407
     },
     {
-      "path": "assets/css/pack-ff57e376df.css",
-      "bytes": 117810
+      "path": "assets/css/pack-7b95658c3f.css",
+      "bytes": 118391
     },
     {
-      "path": "assets/css/pack-f9b88df6a8.css",
-      "bytes": 143867
+      "path": "assets/css/pack-238dc15205.css",
+      "bytes": 144448
     },
     {
-      "path": "assets/css/pack-f3372ea9dd.css",
-      "bytes": 134862
+      "path": "assets/css/pack-6b913e6660.css",
+      "bytes": 135443
     },
     {
-      "path": "assets/css/pack-616d1783dd.css",
-      "bytes": 98763
+      "path": "assets/css/pack-ea1f464c3c.css",
+      "bytes": 99459
     },
     {
-      "path": "assets/css/pack-70280cd28b.css",
-      "bytes": 124820
+      "path": "assets/css/pack-285686512b.css",
+      "bytes": 125516
     },
     {
-      "path": "assets/css/pack-c4c454fdda.css",
-      "bytes": 103959
+      "path": "assets/css/pack-901aca25d4.css",
+      "bytes": 104655
     },
     {
-      "path": "assets/css/pack-d211dd1762.css",
-      "bytes": 110549
+      "path": "assets/css/pack-e98f50d63f.css",
+      "bytes": 111245
     },
     {
-      "path": "assets/css/pack-5ca61fc23d.css",
-      "bytes": 144622
+      "path": "assets/css/pack-home-578772e7f3.css",
+      "bytes": 69831
     },
     {
-      "path": "assets/css/pack-ccd454fd71.css",
-      "bytes": 104635
+      "path": "assets/css/pack-cc0fa98aee.css",
+      "bytes": 105331
     },
     {
-      "path": "assets/css/pack-c686f0664a.css",
-      "bytes": 104677
+      "path": "assets/css/pack-629c12aaa3.css",
+      "bytes": 105373
     },
     {
       "path": "_redirects",

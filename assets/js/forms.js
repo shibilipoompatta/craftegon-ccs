@@ -24,9 +24,11 @@ const VALIDATORS = {
 document.addEventListener("DOMContentLoaded", function () {
   initLeadCaptureForms();
   initIntakePortals();
-  initRealtimeValidation();
   initBankingDeskIntegration();
-  initFormDraftPersistence();
+  setTimeout(function () {
+    initRealtimeValidation();
+    initFormDraftPersistence();
+  }, 0);
 });
 
 /**
@@ -891,7 +893,11 @@ function addFunnelContext(form) {
     hp.name = "_hp_website";
     hp.tabIndex = -1;
     hp.autocomplete = "off";
-    hp.setAttribute("aria-hidden", "true");
+    if (typeof hp.setAttribute === "function") {
+      hp.setAttribute("aria-hidden", "true");
+    } else {
+      hp.ariaHidden = "true";
+    }
     hp.style.cssText = "display: none !important; position: absolute; left: -9999px;";
     form.appendChild(hp);
   }

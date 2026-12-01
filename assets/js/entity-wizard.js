@@ -232,8 +232,18 @@
       });
     });
 
-    // Run initial calculation
-    updateEntityWizard();
+    // Default state (vc + multiple + institutional) is pre-rendered in static HTML;
+    // only compute if user changed selection before script executed.
+    var goalInput = document.querySelector('input[name="w-goal"]:checked');
+    var teamInput = document.querySelector('input[name="w-team"]:checked');
+    var auditInput = document.querySelector('input[name="w-audit"]:checked');
+    if (
+      (goalInput && goalInput.value !== 'vc') ||
+      (teamInput && teamInput.value !== 'multiple') ||
+      (auditInput && auditInput.value !== 'institutional')
+    ) {
+      updateEntityWizard();
+    }
   }
 
   // Delegated document level listeners (fail-safe for dynamic changes)
@@ -255,9 +265,6 @@
   } else {
     initEntityWizard();
   }
-
-  // Backup trigger after full window load
-  window.addEventListener('load', updateEntityWizard);
 
   // Expose globally for testing / verification
   window.updateEntityWizard = updateEntityWizard;
