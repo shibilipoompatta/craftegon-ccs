@@ -226,8 +226,31 @@ function buildBundleFaqs(bundle) {
 function renderBundlePage(bundle) {
   const sector = SECTOR_PROFILES[bundle.id];
   const canonicalUrl = `https://ccs.craftegon.com/bundles/${bundle.slug}.html`;
-  const pageTitle = `${bundle.bundleName} | ${bundle.title} | CraftEgon Corporate Services (CCS)`;
-  const metaDesc = `${sector.lead} Coordinated by CraftEgon LLP (LLPIN: ACO-0239) — Alappuzha Commercial Desk & Malappuram MCA Registered Office.`;
+  const SEO_META = {
+    'KL-BND-CLINIC': {
+      title: 'Clinic Launch & Risk Shield — Kerala | CraftEgon CCS',
+      desc: 'Launch Kerala clinics & diagnostic centres with Clinical Establishments Act dossiers, BMW authorization, doctor SLAs & ongoing compliance under CraftEgon LLP.'
+    },
+    'KL-BND-EXIM': {
+      title: 'EXIM & Cold-Chain Compliance — Kerala | CraftEgon CCS',
+      desc: 'Launch Kerala EXIM & cold-chain operations with IEC, ICEGATE AD Code mapping, export LUTs, warehouse consents, CHA SLAs & FEMA/EDPMS reconciliation.'
+    },
+    'KL-BND-FOOD': {
+      title: 'Food & Spice Plant Launch — Kerala | CraftEgon CCS',
+      desc: 'Set up Kerala food & spice units with MSME Udyam, SARAL Keralam / K-SWIFT & KSPCB CTE/CTO dossiers, FSSAI licensing, co-packing contracts & GST tracking.'
+    },
+    'KL-BND-HOSPITALITY': {
+      title: 'Hospitality & Resort Launch — Kerala | CraftEgon CCS',
+      desc: 'Launch Kerala resorts & boutique stays with hospitality SPVs, LSGD occupancy checks, KSPCB & Fire checklists, property leases, OTA terms & compliance.'
+    },
+    'KL-BND-EDTECH': {
+      title: 'Academy & EdTech Foundation — Kerala | CraftEgon CCS',
+      desc: 'Launch Kerala coaching academies & EdTech platforms with entity setup, DPIIT/KSUM readiness, faculty IP contracts, DPDP consent & payment reconciliation.'
+    }
+  }[bundle.id] || {};
+  const pageTitle = SEO_META.title || `${bundle.bundleName} | CraftEgon CCS`;
+  const metaDesc = SEO_META.desc || sector.lead;
+  const schemaDesc = `${sector.lead} Coordinated by CraftEgon LLP (LLPIN: ACO-0239) — Alappuzha Commercial Desk & Malappuram MCA Registered Office.`;
   const faqs = buildBundleFaqs(bundle);
 
   const jsonLd = {
@@ -247,7 +270,7 @@ function renderBundlePage(bundle) {
         "@id": `${canonicalUrl}#service`,
         "name": `${bundle.bundleName} (${bundle.title})`,
         "serviceType": "Sector Business Setup, Commercial Documentation & Compliance Coordination",
-        "description": metaDesc,
+        "description": schemaDesc,
         "provider": {
           "@type": "Organization",
           "name": "CraftEgon Corporate Services (CCS) — CraftEgon LLP",

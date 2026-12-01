@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="light">
-  <title>DIR-3 KYC and Director Particulars Update | CraftEgon Corporate Services (CCS)</title>
+  <title>DIR-3 KYC and Director Particulars Update | CraftEgon CCS</title>
   <meta name="description" content="DIR-3 KYC and director particulars update support under Rule 12A, including the current periodic KYC cycle and event-based particulars updates.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,14 +28,14 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="CraftEgon Corporate Services (CCS)">
   <meta property="og:url" content="https://ccs.craftegon.com/services/dir3-kyc.html">
-  <meta property="og:title" content="DIR-3 KYC and Director Particulars Update | CraftEgon Corporate Services (CCS)">
+  <meta property="og:title" content="DIR-3 KYC and Director Particulars Update | CraftEgon CCS">
   <meta property="og:description" content="Understand the current DIR-3 KYC cycle, event-based particulars update requirement and available filing support under Rule 12A. Confirm applicability against current MCA records.">
   <meta property="og:image" content="https://ccs.craftegon.com/assets/images/craftegon-logo.jpg">
 
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@craftegon">
-  <meta name="twitter:title" content="DIR-3 KYC and Director Particulars Update | CraftEgon Corporate Services (CCS)">
+  <meta name="twitter:title" content="DIR-3 KYC and Director Particulars Update | CraftEgon CCS">
   <meta name="twitter:description" content="DIR-3 KYC and Director Particulars Update support under Rule 12A, including the current periodic KYC cycle and event-based particulars updates.">
   <meta name="twitter:image" content="https://ccs.craftegon.com/assets/images/craftegon-logo.jpg">
 
@@ -947,8 +947,8 @@
 
         <div class="ccs-grid-cards-sm">
           <div>
-            <label class="ccs-label">8-Digit Director DIN Number</label>
-            <input class="ccs-input" aria-label="Company or Entity Name" type="text" name="company_name" required placeholder="e.g. 09876543" autocomplete="organization">
+            <label class="ccs-label" for="dir3-din-input">8-Digit Director DIN Number</label>
+            <input class="ccs-input" id="dir3-din-input" aria-label="8-Digit Director DIN Number" type="text" name="company_name" required placeholder="e.g. 09876543" inputmode="numeric" autocomplete="off">
           </div>
           <div>
             <label class="ccs-label">Director Full Name</label>
@@ -968,8 +968,8 @@
         </div>
 
         <div>
-          <label class="ccs-label">Filing Scenario</label>
-          <select name="entity_type" style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 6px; font-size: 0.9rem; background: #FFFFFF;">
+          <label for="dir3-kyc-entity-type" class="ccs-label">Filing Scenario</label>
+          <select id="dir3-kyc-entity-type" name="entity_type" style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 6px; font-size: 0.9rem; background: #FFFFFF;">
             <option value="Web-KYC">Web KYC (Mobile &amp; Email Unchanged: Instant OTP)</option>
             <option value="e-Form">e-Form KYC (Updating Mobile/Email or First Time: Requires DSC)</option>
             <option value="Deactivated-Reactivation">Reviewing a deactivated DIN (fees to be confirmed on MCA portal)</option>
@@ -977,8 +977,8 @@
         </div>
 
         <div>
-          <label class="ccs-label">Notes or Special Instructions</label>
-          <textarea name="notes" rows="2" placeholder="Any specific details regarding your DIN or filing requirements..." style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 6px; font-size: 0.9rem; font-family: inherit; resize: vertical;"></textarea>
+          <label for="dir3-kyc-notes" class="ccs-label">Notes or Special Instructions</label>
+          <textarea id="dir3-kyc-notes" name="notes" rows="2" placeholder="Any specific details regarding your DIN or filing requirements..." style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 6px; font-size: 0.9rem; font-family: inherit; resize: vertical;"></textarea>
         </div>
 
         <button type="submit" class="if-btn-primary" style="margin-top: 0.5rem; width: 100%; padding: 0.85rem; font-weight: 700; font-size: 0.95rem; cursor: pointer;">
@@ -1110,8 +1110,15 @@
         <span class="if-legal-sep">&bull;</span>
         <a href="/legal/confidentiality.html">Confidentiality Policy</a>
       </nav>
-    </div><p class="if-footer-copy">
-        &copy; 2026 CraftEgon LLP (LLPIN: ACO-0239 &bull; operating CraftEgon Corporate Services &mdash; CCS). Commercial Desk: Alappuzha (PIN 690501) &bull; MCA Registered Office: Chettipadi, Tirurangadi, Malappuram (PIN 676319), Kerala.
+    </div>
+
+    <!-- Statutory Disclosure Summary & Copyright -->
+    <div class="if-footer-bottom">
+      <div class="if-footer-disclaimer">
+        <strong>Statutory Disclosure:</strong> CraftEgon Corporate Services (CCS), under <strong>CraftEgon LLP</strong> (LLPIN: ACO-0239), provides non-contentious corporate and compliance coordination; we are not a law firm or bank, and statutory approvals rest with authorities. <a href="/legal/disclaimer.html">Read full statutory disclosures &rarr;</a>
+      </div>
+      <p class="if-footer-copy">
+        &copy; 2026 CraftEgon LLP (LLPIN: ACO-0239 &bull; operating CraftEgon Corporate Services &mdash; CCS).
       </p>
     </div>
   </div>

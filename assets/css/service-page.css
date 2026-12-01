@@ -4,7 +4,6 @@
  * Premium Corporate Ivory, Gold, Silver & Charcoal Specification
  * ==========================================================================
  */
-
 /* --- Service Hero Section --- */
 .if-service-hero {
   background: var(--mint-sky-hero, linear-gradient(135deg, #F5F8F5 0%, #E8F2EC 45%, #E8F2EC 100%));
@@ -13,7 +12,6 @@
   text-align: center;
   position: relative;
 }
-
 .if-service-hero h1 {
   font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
   font-size: var(--type-display);
@@ -28,7 +26,6 @@
   text-wrap: balance;
   word-break: break-word;
 }
-
 .if-service-hero p {
   font-family: var(--font-body);
   font-size: var(--text-base);
@@ -37,16 +34,14 @@
   margin: 0 auto var(--space-6);
   line-height: var(--lh-relaxed, 1.65);
 }
-
 @media (min-width: 768px) {
-  .if-service-hero {
+.if-service-hero {
     padding: var(--space-16) 0 var(--space-12);
   }
-  .if-service-hero h1 {
+.if-service-hero h1 {
     font-size: var(--type-display);
   }
 }
-
 /* --- Pricing Tables & Cards Grid --- */
 .if-pricing-grid {
   display: grid;
@@ -55,7 +50,6 @@
   margin-top: var(--space-8);
   margin-bottom: var(--space-16);
 }
-
 .if-pricing-card {
   background: var(--card-bg);
   border: 1px solid var(--border-color);
@@ -67,19 +61,16 @@
   box-shadow: var(--shadow-standard);
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
-
 .if-pricing-card:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
   border-color: #CBD5E1;
 }
-
 .if-pricing-card.featured {
   border: 1.5px solid var(--text-dark);
   background: #FFFFFF;
   box-shadow: var(--shadow-md);
 }
-
 .if-badge-featured {
   position: absolute;
   top: -12px;
@@ -96,7 +87,6 @@
   letter-spacing: 0.03em;
   box-shadow: var(--shadow-sm);
 }
-
 .if-pricing-title {
   font-family: var(--font-heading);
   font-size: var(--text-lg);
@@ -104,7 +94,6 @@
   color: var(--text-dark);
   margin-bottom: var(--space-2);
 }
-
 .if-pricing-desc {
   font-family: var(--font-body);
   font-size: var(--text-sm);
@@ -113,7 +102,6 @@
   min-height: 48px;
   line-height: var(--lh-normal, 1.5);
 }
-
 .if-pricing-price {
   font-family: var(--font-heading);
   font-size: var(--text-2xl);
@@ -124,14 +112,12 @@
   align-items: baseline;
   gap: 0.35rem;
 }
-
 .if-pricing-price span {
   font-family: var(--font-body);
   font-size: var(--text-sm);
   font-weight: 400;
   color: var(--text-muted);
 }
-
 /* --- Feature Lists --- */
 .if-feature-list {
   display: flex;
@@ -140,7 +126,6 @@
   margin-bottom: var(--space-8);
   flex-grow: 1;
 }
-
 .if-feature-item {
   display: flex;
   align-items: flex-start;
@@ -149,14 +134,12 @@
   color: var(--text-main);
   line-height: 1.45;
 }
-
 .if-feature-item::before {
   content: "✓";
   color: var(--brand-gold);
   font-weight: 700;
   flex-shrink: 0;
 }
-
 /* --- Comparison Grids --- */
 .if-comparison-table {
   width: 100%;
@@ -168,33 +151,27 @@
   box-shadow: var(--shadow-standard);
   overflow: hidden;
 }
-
-.if-comparison-table th,
-.if-comparison-table td {
+.if-comparison-table th, .if-comparison-table td {
   padding: var(--space-4) var(--space-6);
   text-align: left;
   border-bottom: 1px solid var(--border-color);
   font-size: var(--text-sm);
   color: var(--text-main);
 }
-
 .if-comparison-table th {
   background-color: var(--surface-light);
   font-family: var(--font-heading);
   font-weight: 600;
   color: var(--text-dark);
 }
-
 .if-comparison-table tr:last-child td {
   border-bottom: none;
 }
-
 /* --- FAQ Accordions --- */
 .if-faq-container {
   max-width: 900px;
   margin: var(--space-12) auto 0;
 }
-
 .if-faq-title {
   text-align: center;
   font-family: var(--font-heading);
@@ -203,7 +180,6 @@
   color: var(--text-dark);
   margin-bottom: var(--space-8);
 }
-
 .if-faq-item {
   border: 1px solid var(--border-color);
   border-radius: var(--radius-sm);
@@ -213,11 +189,9 @@
   overflow: hidden;
   transition: border-color 0.2s ease;
 }
-
 .if-faq-item:hover {
   border-color: #CBD5E1;
 }
-
 .if-faq-question {
   width: 100%;
   padding: var(--space-4) var(--space-6);
@@ -231,7 +205,6 @@
   text-align: left;
   cursor: pointer;
 }
-
 .if-faq-answer {
   padding: 0 var(--space-6) var(--space-4);
   font-family: var(--font-body);
@@ -239,12 +212,10 @@
   color: var(--text-main);
   line-height: var(--lh-relaxed, 1.65);
 }
-
 /* Let standard service plan cards use one column when the content area is narrower than 300px. */
 .if-pricing-grid {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 18.75rem), 1fr));
 }
-
 /* ==========================================================================
    MODERN 2-COLUMN SERVICE PASSPORT ARCHITECTURE (PROTOTYPE STANDARD)
    High-Converting Asymmetric Grid with Sticky Executive Action Rail
@@ -257,7 +228,6 @@
   box-sizing: border-box;
   overflow-x: clip;
 }
-
 .service-layout-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 360px;
@@ -267,19 +237,16 @@
   width: 100%;
   max-width: 100%;
 }
-
 .service-layout-grid > * {
   min-width: 0;
   max-width: 100%;
   box-sizing: border-box;
 }
-
 @media (max-width: 1024px) {
-  .service-layout-container {
+.service-layout-container {
     padding: 1.75rem 1.25rem 4rem;
   }
-
-  .service-layout-grid {
+.service-layout-grid {
     display: flex;
     flex-direction: column;
     gap: 2rem;
@@ -287,49 +254,40 @@
     width: 100%;
     max-width: 100%;
   }
-
-  .service-layout-grid > * {
+.service-layout-grid > * {
     width: 100%;
     min-width: 0;
     max-width: 100%;
   }
-
-  .service-sidebar-rail {
+.service-sidebar-rail {
     position: static !important;
     top: auto !important;
     width: 100% !important;
     max-width: 100% !important;
   }
-
-  .service-passport-card {
+.service-passport-card {
     border-radius: 14px;
     padding: 1.35rem 1.15rem;
   }
 }
-
 @media (max-width: 768px) {
-  .service-layout-container {
+.service-layout-container {
     padding: 1.25rem 1rem 3rem;
   }
-
-  .service-hero-card,
-  .service-panel-card {
+.service-hero-card, .service-panel-card {
     min-width: 0;
     max-width: 100%;
     box-sizing: border-box;
   }
-
-  .service-hero-card {
+.service-hero-card {
     padding: 1.5rem 1.15rem !important;
     border-radius: 14px !important;
   }
-
-  .service-panel-card {
+.service-panel-card {
     padding: 1.35rem 1.1rem !important;
     border-radius: 14px !important;
   }
-
-  .service-panel-card table {
+.service-panel-card table {
     display: block;
     width: 100%;
     max-width: 100%;
@@ -337,23 +295,19 @@
     -webkit-overflow-scrolling: touch;
   }
 }
-
 @media (max-width: 640px) {
-  .service-layout-container {
+.service-layout-container {
     padding: 1rem 0.75rem 2.5rem;
   }
-
-  .service-hero-card {
+.service-hero-card {
     padding: 1.25rem 0.85rem !important;
     border-radius: 12px !important;
   }
-
-  .service-panel-card {
+.service-panel-card {
     padding: 1.15rem 0.8rem !important;
     border-radius: 12px !important;
   }
 }
-
 /* Left Column: Rich Regulatory Content */
 .service-main-content {
   min-width: 0;
@@ -364,7 +318,6 @@
   flex-direction: column;
   gap: 2.25rem;
 }
-
 /* Standard Semantic Content Panels */
 .service-panel-card {
   background: #FFFFFF;
@@ -373,7 +326,6 @@
   padding: 1.85rem;
   box-shadow: 0 2px 12px rgba(23, 37, 31, 0.04);
 }
-
 .service-section-title {
   font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
   font-size: 1.35rem;
@@ -382,7 +334,6 @@
   margin: 0 0 1rem;
   letter-spacing: -0.02em;
 }
-
 /* Service Detail Hero Card */
 .service-hero-card {
   background: linear-gradient(135deg, #FFFFFF 0%, #F5F8F5 100%);
@@ -391,7 +342,6 @@
   padding: 2.25rem 2rem;
   box-shadow: 0 4px 20px rgba(23, 37, 31, 0.06);
 }
-
 .service-badge-strip {
   display: flex;
   align-items: center;
@@ -399,7 +349,6 @@
   flex-wrap: wrap;
   margin-bottom: 1.15rem;
 }
-
 .service-badge-pill {
   font-size: 0.75rem;
   font-weight: 700;
@@ -407,26 +356,22 @@
   border-radius: 6px;
   letter-spacing: 0.03em;
 }
-
 .service-badge-id {
   background: var(--surface-sky-soft, #E8F2EC);
   color: var(--accent-blue-secondary, #1E5C45);
   border: 1px solid var(--accent-sky-vibrant, #79C5E8);
 }
-
 .service-badge-direct {
   background: var(--surface-mint-soft, #E8F2EC);
   color: var(--accent-green-primary, #176B4A);
   border: 1px solid var(--accent-mint-vibrant, #2D8A65);
 }
-
 .service-badge-form {
   background: #F1F5F9;
   color: var(--navy-800, #17251F);
   font-family: var(--font-mono, monospace);
   border: 1px solid #CBD5E1;
 }
-
 .service-hero-title {
   font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
   font-size: clamp(1.35rem, 2vw, 1.7rem);
@@ -436,14 +381,12 @@
   letter-spacing: -0.03em;
   margin: 0 0 1rem;
 }
-
 .service-hero-lead {
   font-size: 1.05rem;
   color: var(--text-main, #22342C);
   line-height: 1.68;
   margin: 0 0 1.5rem;
 }
-
 .service-meta-strip {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -451,14 +394,12 @@
   padding-top: 1.35rem;
   border-top: 1px solid var(--border-color, #D8E3DC);
 }
-
 @media (max-width: 640px) {
-  .service-meta-strip {
+.service-meta-strip {
     grid-template-columns: 1fr;
     gap: 0.85rem;
   }
 }
-
 .meta-strip-label {
   font-size: 0.75rem;
   font-weight: 700;
@@ -468,41 +409,35 @@
   display: block;
   margin-bottom: 0.25rem;
 }
-
 .meta-strip-val {
   font-size: 0.92rem;
   font-weight: 700;
   color: var(--navy-900, #17251F);
   margin: 0;
 }
-
 /* Inclusions vs Exclusions Grid */
 .scope-grid-split {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1.5rem;
 }
-
 @media (max-width: 768px) {
-  .scope-grid-split {
+.scope-grid-split {
     grid-template-columns: 1fr;
   }
 }
-
 .scope-card-inclusions {
   background: #FFFFFF;
   border: 1.5px solid #10B981;
   border-radius: 14px;
   padding: 1.5rem;
 }
-
 .scope-card-exclusions {
   background: #FFFFFF;
   border: 1.5px solid #F59E0B;
   border-radius: 14px;
   padding: 1.5rem;
 }
-
 .scope-tag-in {
   display: inline-block;
   font-size: 0.75rem;
@@ -515,7 +450,6 @@
   border-radius: 4px;
   margin-bottom: 0.75rem;
 }
-
 .scope-tag-out {
   display: inline-block;
   font-size: 0.75rem;
@@ -528,20 +462,17 @@
   border-radius: 4px;
   margin-bottom: 0.75rem;
 }
-
 /* Step Timeline */
 .process-timeline-list {
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
 }
-
 .process-timeline-item {
   display: flex;
   gap: 1.15rem;
   align-items: flex-start;
 }
-
 .process-step-num-circle {
   width: 32px;
   height: 32px;
@@ -556,7 +487,6 @@
   flex-shrink: 0;
   box-shadow: 0 2px 8px rgba(23, 37, 31, 0.2);
 }
-
 /* ==========================================================================
    RIGHT COLUMN: STICKY SERVICE PASSPORT CARD
    ========================================================================== */
@@ -565,7 +495,6 @@
   top: 96px;
   z-index: 15;
 }
-
 .service-passport-card {
   background: #FFFFFF;
   border: 1.5px solid var(--border-color, #D8E3DC);
@@ -577,7 +506,6 @@
   flex-direction: column;
   gap: 1.25rem;
 }
-
 .passport-header-strip {
   display: flex;
   align-items: center;
@@ -585,7 +513,6 @@
   padding-bottom: 0.85rem;
   border-bottom: 1px solid var(--border-color, #D8E3DC);
 }
-
 .passport-badge {
   display: inline-flex;
   align-items: center;
@@ -600,14 +527,6 @@
   padding: 0.25rem 0.65rem;
   border-radius: 9999px;
 }
-
-.passport-id {
-  font-family: var(--font-mono, monospace);
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--text-secondary, #64746B);
-}
-
 .passport-title {
   font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
   font-size: 1.15rem;
@@ -616,7 +535,6 @@
   line-height: 1.3;
   margin: 0;
 }
-
 /* Pricing Block */
 .passport-pricing-box {
   background: linear-gradient(135deg, #F5F8F5 0%, #EDF8F3 100%);
@@ -624,7 +542,6 @@
   border-radius: 12px;
   padding: 1rem 1.15rem;
 }
-
 .passport-pricing-label {
   font-size: 0.75rem;
   font-weight: 600;
@@ -633,7 +550,6 @@
   letter-spacing: 0.04em;
   display: block;
 }
-
 .passport-pricing-main {
   font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
   font-size: 1.75rem;
@@ -642,13 +558,11 @@
   line-height: 1.2;
   margin: 0.25rem 0 0.15rem;
 }
-
 .passport-pricing-sub {
   font-size: 0.78rem;
   color: var(--text-main, #22342C);
   font-weight: 500;
 }
-
 /* Turnaround SLA Badge */
 .passport-sla-chip {
   display: flex;
@@ -662,7 +576,6 @@
   font-weight: 700;
   color: var(--navy-800, #17251F);
 }
-
 /* Inclusions List */
 .passport-features-list {
   list-style: none;
@@ -672,7 +585,6 @@
   flex-direction: column;
   gap: 0.55rem;
 }
-
 .passport-feature-item {
   display: flex;
   align-items: flex-start;
@@ -681,14 +593,12 @@
   color: var(--text-main, #22342C);
   line-height: 1.35;
 }
-
 .passport-feature-item::before {
   content: '✓';
   color: var(--accent-green-primary, #176B4A);
   font-weight: 700;
   flex-shrink: 0;
 }
-
 /* Action Buttons */
 .passport-btn-primary {
   display: inline-flex;
@@ -710,13 +620,11 @@
   width: 100%;
   text-align: center;
 }
-
 .passport-btn-primary:hover {
   background: #115238;
   transform: translateY(-2px);
   box-shadow: 0 6px 20px rgba(23, 107, 74, 0.36);
 }
-
 .passport-btn-secondary {
   display: inline-flex;
   align-items: center;
@@ -735,13 +643,11 @@
   width: 100%;
   text-align: center;
 }
-
 .passport-btn-secondary:hover {
   background: var(--surface-sky-white, #F5F8F5);
   border-color: var(--accent-blue-secondary, #1E5C45);
   color: var(--accent-blue-secondary, #1E5C45) !important;
 }
-
 /* Dedicated Desk Block */
 .passport-desk-box {
   background: #F8FAFC;
@@ -749,7 +655,6 @@
   border-radius: 12px;
   padding: 0.85rem 1rem;
 }
-
 .passport-desk-header {
   display: flex;
   align-items: center;
@@ -759,7 +664,6 @@
   color: var(--navy-900, #17251F);
   margin-bottom: 0.65rem;
 }
-
 .passport-desk-dot {
   width: 6px;
   height: 6px;
@@ -767,12 +671,10 @@
   border-radius: 50%;
   box-shadow: 0 0 6px rgba(5, 150, 105, 0.6);
 }
-
 .passport-desk-links {
   display: flex;
   gap: 0.5rem;
 }
-
 .passport-contact-link {
   flex: 1;
   display: inline-flex;
@@ -789,12 +691,10 @@
   text-decoration: none;
   transition: all 0.2s ease;
 }
-
 .passport-contact-link:hover {
   border-color: var(--accent-green-primary, #176B4A);
   color: var(--accent-green-primary, #176B4A);
 }
-
 /* Trust Badges Strip */
 .passport-guarantees-list {
   display: flex;
@@ -803,7 +703,6 @@
   padding-top: 0.75rem;
   border-top: 1px solid var(--border-color, #D8E3DC);
 }
-
 .passport-guarantee-item {
   font-size: 0.75rem;
   color: var(--text-secondary, #64746B);
@@ -812,29 +711,22 @@
   align-items: center;
   gap: 0.35rem;
 }
-
-
 .if-feature-item.is-excluded {
   color: var(--text-secondary);
 }
-
 .if-feature-item.is-excluded::before {
   content: "✕";
   color: #DC2626;
   font-weight: 700;
 }
-
 .passport-feature-item.is-excluded {
   color: var(--text-secondary);
 }
-
 .passport-feature-item.is-excluded::before {
   content: "✕";
   color: #DC2626;
   font-weight: 700;
 }
-
-
 /* Service Page Pricing Addon Callout - Eye-Appealing */
 .if-pricing-addon-callout {
   display: flex;
@@ -850,7 +742,6 @@
   line-height: 1.4;
   color: #475569;
 }
-
 .if-addon-badge {
   display: inline-flex;
   align-items: center;
@@ -867,36 +758,10 @@
   flex-shrink: 0;
   margin-top: 1px;
 }
-
 .if-pricing-addon-callout strong {
   color: #0F172A;
   font-weight: 700;
 }
-
-.passport-addon-note {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  background: #F8FAFC;
-  border: 1px solid #E2E8F0;
-  border-radius: 6px;
-  padding: 0.5rem 0.75rem;
-  margin-top: 0.75rem;
-  font-size: 0.78rem;
-  color: #475569;
-}
-
-.passport-addon-note .badge-pill {
-  background: #FEF3C7;
-  color: #92400E;
-  border: 1px solid #FDE68A;
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  padding: 1px 5px;
-  border-radius: 3px;
-}
-
 /* ==========================================================================
    INSTITUTIONAL LEGAL & REGULATORY DISCLOSURE PAGES
    ========================================================================== */
@@ -907,13 +772,11 @@
   padding: 3rem 1.5rem 5rem;
   box-sizing: border-box;
 }
-
 .legal-article {
   line-height: 1.72;
   font-size: var(--type-body);
   color: var(--ink-body, #24353A);
 }
-
 .legal-badge {
   display: inline-block;
   padding: 0.35rem 0.85rem;
@@ -927,7 +790,6 @@
   text-transform: uppercase;
   margin-bottom: 1rem;
 }
-
 .legal-title {
   font-family: var(--font-heading);
   font-size: var(--type-h2);
@@ -935,13 +797,11 @@
   margin: 0.25rem 0 0.5rem;
   color: var(--ink-primary, #0F1F24);
 }
-
 .legal-updated-meta {
   font-size: 0.95rem;
   color: var(--ink-muted, #526468);
   margin-bottom: 2rem;
 }
-
 .legal-boundary-box {
   background: var(--bg-warm, #F7F8F5);
   border-left: 4px solid var(--accent-brass, #8F6A28);
@@ -949,7 +809,6 @@
   padding: 1.25rem 1.5rem;
   margin-bottom: 2.5rem;
 }
-
 .legal-boundary-kicker {
   color: var(--ink-primary, #0F1F24);
   display: block;
@@ -959,14 +818,12 @@
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
-
 .legal-boundary-box p {
   margin: 0;
   font-size: 0.92rem;
   color: var(--ink-body, #24353A);
   line-height: 1.65;
 }
-
 .legal-section-heading {
   font-family: var(--font-heading);
   font-size: clamp(1.04rem, 1.3vw, 1.18rem);
@@ -974,7 +831,6 @@
   margin-bottom: 0.75rem;
   color: var(--ink-primary, #0F1F24);
 }
-
 /* Registry Benchmark Comparison Card */
 .search-benchmark-table-wrap {
   overflow-x: auto;
@@ -983,53 +839,42 @@
   border-radius: 12px;
   background: var(--bg-canvas, #FFFFFF);
 }
-
 .search-benchmark-table {
   width: 100%;
   border-collapse: collapse;
   font-size: 0.9rem;
   text-align: left;
 }
-
 .search-benchmark-table th {
   padding: 14px 18px;
   font-weight: 700;
   background: var(--ink-primary, #0F1F24);
   color: #FFFFFF;
 }
-
 .search-benchmark-table th.is-ccs-col {
   background: var(--accent-primary, #165B44);
 }
-
 .search-benchmark-table td {
   padding: 13px 18px;
   border-bottom: 1px solid var(--border-subtle, #DCE3DD);
   color: var(--ink-muted, #526468);
 }
-
 .search-benchmark-table td:first-child {
   font-weight: 600;
   color: var(--ink-primary, #0F1F24);
 }
-
 .search-benchmark-table td.is-ccs-cell {
   color: var(--accent-primary, #165B44);
   font-weight: 600;
   background: var(--bg-warm, #F7F8F5);
 }
-
-
-
 /* Module Keyboard Focus Indicator */
 :where(a, button, input, select, textarea, [tabindex]):focus-visible {
   outline: 2px solid var(--accent-primary, #165B44);
   outline-offset: 2px;
 }
-
-
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+*, *::before, *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }

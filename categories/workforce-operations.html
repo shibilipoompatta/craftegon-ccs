@@ -50,7 +50,7 @@
       -webkit-font-smoothing: antialiased;
     }
     .cat-detail-hero {
-      padding: 6.5rem 1.5rem 3.5rem;
+      padding: clamp(1.75rem, 4.5vw, 3.25rem) 1.25rem clamp(1.75rem, 3.5vw, 2.75rem);
       background: var(--mint-sky-hero, linear-gradient(135deg, #F5F8F5 0%, #E8F2EC 45%, #E8F2EC 100%));
       border-bottom: 1px solid var(--border-color, #D8E3DC);
     }
@@ -877,7 +877,7 @@
 
           <!-- Anti-bot honeypot -->
           <div style="display:none;" aria-hidden="true">
-            <input type="text" name="_hp_website" tabindex="-1" autocomplete="off">
+            <input aria-hidden="true" tabindex="-1" type="text" name="_hp_website" tabindex="-1" autocomplete="off">
           </div>
 
           <div class="if-consent-field" style="display:flex; align-items:flex-start; gap:0.65rem; margin:1rem 0; padding:0.85rem; border:1px solid var(--border-color,#D8E3DC); border-radius:6px; background:var(--bg-warm);">
@@ -991,8 +991,15 @@
         <span class="if-legal-sep">&bull;</span>
         <a href="/legal/confidentiality.html">Confidentiality Policy</a>
       </nav>
-    </div><p class="if-footer-copy">
-        &copy; 2026 CraftEgon LLP (LLPIN: ACO-0239 &bull; operating CraftEgon Corporate Services &mdash; CCS). Commercial Desk: Alappuzha (PIN 690501) &bull; MCA Registered Office: Chettipadi, Tirurangadi, Malappuram (PIN 676319), Kerala.
+    </div>
+
+    <!-- Statutory Disclosure Summary & Copyright -->
+    <div class="if-footer-bottom">
+      <div class="if-footer-disclaimer">
+        <strong>Statutory Disclosure:</strong> CraftEgon Corporate Services (CCS), under <strong>CraftEgon LLP</strong> (LLPIN: ACO-0239), provides non-contentious corporate and compliance coordination; we are not a law firm or bank, and statutory approvals rest with authorities. <a href="/legal/disclaimer.html">Read full statutory disclosures &rarr;</a>
+      </div>
+      <p class="if-footer-copy">
+        &copy; 2026 CraftEgon LLP (LLPIN: ACO-0239 &bull; operating CraftEgon Corporate Services &mdash; CCS).
       </p>
     </div>
   </div>

@@ -743,7 +743,7 @@
               <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--navy-800); margin: 0 0 1rem;">Enter Enterprise Financial Parameters</h3>
 
               <div class="ccs-mb-25">
-                <label class="ccs-label">Constitution / Business Structure</label>
+                <label for="calc-structure" class="ccs-label">Constitution / Business Structure</label>
                 <select id="calc-structure" style="width: 100%; padding: 0.65rem; border: 1px solid var(--border-color); border-radius: 6px; font-size: 0.9rem;">
                   <option value="proprietorship">Sole Proprietorship</option>
                   <option value="partnership">Partnership Firm</option>
@@ -863,7 +863,7 @@
               </div>
 
               <div class="ccs-mb-2">
-                <label class="ccs-label">Credit Terms Agreement</label>
+                <label for="calc-terms-type" class="ccs-label">Credit Terms Agreement</label>
                 <select id="calc-terms-type" style="width: 100%; padding: 0.65rem; border: 1px solid var(--border-color); border-radius: 6px; font-size: 0.9rem;">
                   <option value="written" selected>Written Agreement (Statutory Cap: 45 Days)</option>
                   <option value="none">No Written Agreement (Default: 15 Days)</option>
@@ -879,7 +879,7 @@
               </div>
 
               <div class="ccs-mb-2">
-                <label class="ccs-label">Buyer Income Tax Slab Rate</label>
+                <label for="calc-buyer-tax" class="ccs-label">Buyer Income Tax Slab Rate</label>
                 <select id="calc-buyer-tax" style="width: 100%; padding: 0.65rem; border: 1px solid var(--border-color); border-radius: 6px; font-size: 0.9rem;">
                   <option value="0.2517" selected>Corporate Concessional Rate (22% + 10% Surch + Cess = 25.17%)</option>
                   <option value="0.312">Standard Corporate / Firm Rate (30% + Cess = 31.2%)</option>
@@ -1399,8 +1399,8 @@
         </div>
 
         <div>
-          <label class="ccs-label">Nature of Business Activity</label>
-          <textarea name="notes" rows="2" placeholder="Describe the products manufactured or services provided for NIC code mapping..." style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 6px; font-size: 0.9rem; font-family: inherit; resize: vertical;"></textarea>
+          <label for="msme-udyam-notes" class="ccs-label">Nature of Business Activity</label>
+          <textarea id="msme-udyam-notes" name="notes" rows="2" placeholder="Describe the products manufactured or services provided for NIC code mapping..." style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 6px; font-size: 0.9rem; font-family: inherit; resize: vertical;"></textarea>
         </div>
 
         <button type="submit" class="if-btn-primary" style="margin-top: 0.5rem; width: 100%; padding: 0.85rem; font-weight: 700; font-size: 0.95rem; cursor: pointer;">
@@ -1532,8 +1532,15 @@
         <span class="if-legal-sep">&bull;</span>
         <a href="/legal/confidentiality.html">Confidentiality Policy</a>
       </nav>
-    </div><p class="if-footer-copy">
-        &copy; 2026 CraftEgon LLP (LLPIN: ACO-0239 &bull; operating CraftEgon Corporate Services &mdash; CCS). Commercial Desk: Alappuzha (PIN 690501) &bull; MCA Registered Office: Chettipadi, Tirurangadi, Malappuram (PIN 676319), Kerala.
+    </div>
+
+    <!-- Statutory Disclosure Summary & Copyright -->
+    <div class="if-footer-bottom">
+      <div class="if-footer-disclaimer">
+        <strong>Statutory Disclosure:</strong> CraftEgon Corporate Services (CCS), under <strong>CraftEgon LLP</strong> (LLPIN: ACO-0239), provides non-contentious corporate and compliance coordination; we are not a law firm or bank, and statutory approvals rest with authorities. <a href="/legal/disclaimer.html">Read full statutory disclosures &rarr;</a>
+      </div>
+      <p class="if-footer-copy">
+        &copy; 2026 CraftEgon LLP (LLPIN: ACO-0239 &bull; operating CraftEgon Corporate Services &mdash; CCS).
       </p>
     </div>
   </div>

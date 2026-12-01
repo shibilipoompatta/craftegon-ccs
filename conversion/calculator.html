@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="light">
-  <title>Executive Financial & Statutory Calculator Suite | CraftEgon Corporate Services (CCS)</title>
-  <meta name="description" content="Indicative entity formation and statutory cost tools, a Section 403 estimate for company annual returns and financial statements, GST reconciliation and tax planning calculators.">
+  <title>Executive Financial & Statutory Calculator Suite | CraftEgon CCS</title>
+  <meta name="description" content="Interactive Indian incorporation cost, MCA Section 403 RoC late-fee, GST turnover reconciliation, and startup tax &amp; EMI planning calculators.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap">
@@ -25,13 +25,13 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Craftegon Corporate Services (CCS)">
   <meta property="og:url" content="https://ccs.craftegon.com/conversion/calculator.html">
-  <meta property="og:title" content="Executive Financial & Statutory Calculator Suite | Craftegon Corporate Services (CCS)">
-  <meta property="og:description" content="Transparent entity formation outlay breakdown, RoC Section 403 late fees, GSTR-2B reconciler, Income Tax 115BAC simulator, and MSME 43B(h) payment tracker.">
+  <meta property="og:title" content="Executive Financial & Statutory Calculator Suite | CraftEgon CCS">
+  <meta property="og:description" content="Interactive Indian incorporation cost, MCA Section 403 RoC late-fee, GST turnover reconciliation, and startup tax &amp; EMI planning calculators.">
   <meta property="og:image" content="https://ccs.craftegon.com/assets/images/craftegon-logo.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@craftegon">
-  <meta name="twitter:title" content="Executive Financial & Statutory Calculator Suite | Craftegon Corporate Services (CCS)">
-  <meta name="twitter:description" content="Transparent entity formation outlay breakdown, RoC late fees, GSTR-2B reconciler, tax regime simulator, and MSME 43B(h) tracker.">
+  <meta name="twitter:title" content="Executive Financial & Statutory Calculator Suite | CraftEgon CCS">
+  <meta name="twitter:description" content="Interactive Indian incorporation cost, MCA Section 403 RoC late-fee, GST turnover reconciliation, and startup tax &amp; EMI planning calculators.">
   <meta name="twitter:image" content="https://ccs.craftegon.com/assets/images/craftegon-logo.jpg">
   <script type="application/ld+json">
   {
@@ -142,11 +142,13 @@
     .calc-mode-switcher .mode-btn { white-space: normal; text-align: center; justify-content: center; min-height: 44px; min-width: 0; }
     .calc-mobile-dock { display: none; }
     @media (max-width: 900px) {
-      .calc-container { padding: 1.25rem 1rem 6rem; }
+      .calc-hero { padding: 1.15rem 1rem 1.25rem; }
+      .calc-container { padding: 1.15rem 1rem 5.5rem; }
       .calc-grid > div[style*="sticky"] { position: static !important; }
-      .calc-mobile-dock { display: block; position: fixed; bottom: 0; left: 0; right: 0; background: #FFFFFF; border-top: 1px solid var(--silver-border); box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.08); padding: 0.75rem 1.25rem; z-index: 1000; }
-      .calc-mobile-dock-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; }
-      html body #craftegon-chat-trigger { bottom: 96px !important; }
+      #mobile-sticky-dock { display: none !important; }
+      .calc-mobile-dock { display: block; position: fixed; bottom: 0; left: 0; right: 0; background: #FFFFFF; border-top: 1px solid var(--silver-border); box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.08); padding: 0.55rem 1rem; z-index: 1000; }
+      .calc-mobile-dock-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 0.65rem; }
+      html body #craftegon-chat-trigger { bottom: 84px !important; }
     }
     @media (max-width: 600px) {
       .calc-mode-switcher { flex-direction: column; }
@@ -1567,11 +1569,11 @@
   <!-- Mobile Sticky Dock (< 900px) -->
   <div id="calc-mobile-dock" class="calc-mobile-dock">
     <div class="calc-mobile-dock-inner">
-      <div>
-        <div style="font-size: 0.75rem; color: var(--text-secondary); text-transform: uppercase; font-weight: 600;">Estimated Outlay</div>
-        <div style="font-family: var(--font-mono); font-weight: 700; font-size: 1.25rem; color: var(--brand-gold);" id="mobile-dock-total">₹7,500</div>
+      <div style="min-width: 0;">
+        <div style="font-size: 0.75rem; color: var(--text-secondary); text-transform: uppercase; font-weight: 600; white-space: nowrap;">Estimated Outlay</div>
+        <div style="font-family: var(--font-mono); font-weight: 700; font-size: 1.15rem; color: var(--brand-gold); white-space: nowrap;" id="mobile-dock-total">₹7,500</div>
       </div>
-      <a href="#calc-summary-anchor" id="btn-scroll-calc-summary" class="if-btn-primary" style="padding: 0.5rem 1.15rem; font-size: 0.85rem; text-decoration: none;">View Breakdown</a>
+      <a href="#calc-summary-anchor" id="btn-scroll-calc-summary" class="if-btn-primary" style="padding: 0.55rem 0.95rem; font-size: 0.84rem; text-decoration: none; white-space: nowrap; flex-shrink: 0;">View Breakdown</a>
     </div>
   </div>
 
@@ -1771,8 +1773,15 @@
         <span class="if-legal-sep">&bull;</span>
         <a href="/legal/confidentiality.html">Confidentiality Policy</a>
       </nav>
-    </div><p class="if-footer-copy">
-        &copy; 2026 CraftEgon LLP (LLPIN: ACO-0239 &bull; operating CraftEgon Corporate Services &mdash; CCS). Commercial Desk: Alappuzha (PIN 690501) &bull; MCA Registered Office: Chettipadi, Tirurangadi, Malappuram (PIN 676319), Kerala.
+    </div>
+
+    <!-- Statutory Disclosure Summary & Copyright -->
+    <div class="if-footer-bottom">
+      <div class="if-footer-disclaimer">
+        <strong>Statutory Disclosure:</strong> CraftEgon Corporate Services (CCS), under <strong>CraftEgon LLP</strong> (LLPIN: ACO-0239), provides non-contentious corporate and compliance coordination; we are not a law firm or bank, and statutory approvals rest with authorities. <a href="/legal/disclaimer.html">Read full statutory disclosures &rarr;</a>
+      </div>
+      <p class="if-footer-copy">
+        &copy; 2026 CraftEgon LLP (LLPIN: ACO-0239 &bull; operating CraftEgon Corporate Services &mdash; CCS).
       </p>
     </div>
   </div>

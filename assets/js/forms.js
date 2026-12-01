@@ -853,7 +853,7 @@ function ensureIntakeQualifiers(form) {
     select.id = uid;
     select.name = name;
     select.required = true;
-    select.style.cssText = "width:100%;padding:0.65rem 0.75rem;border:1px solid var(--border-color,#DCE8E5);border-radius:6px;background:#FFFFFF;font-size:0.88rem;color:var(--text-main,#22342C);";
+    select.style.cssText = "width:100%;min-height:44px;padding:0.65rem 0.75rem;border:1px solid var(--border-color,#DCE8E5);border-radius:6px;background:#FFFFFF;font-size:max(16px,0.94rem);color:var(--text-main,#22342C);box-sizing:border-box;";
     options.forEach(optText => {
       const opt = document.createElement("option");
       opt.value = optText;
@@ -891,6 +891,7 @@ function addFunnelContext(form) {
     hp.name = "_hp_website";
     hp.tabIndex = -1;
     hp.autocomplete = "off";
+    hp.setAttribute("aria-hidden", "true");
     hp.style.cssText = "display: none !important; position: absolute; left: -9999px;";
     form.appendChild(hp);
   }
