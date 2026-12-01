@@ -1259,6 +1259,73 @@ function closeStatutoryMemo() {
   document.body.style.overflow = '';
 }
 
+function updateMobileDockForTab(tabIndex) {
+  const dock = document.getElementById('calc-mobile-dock');
+  if (!dock) return;
+  const labelEl = document.getElementById('mobile-dock-label');
+  const totalEl = document.getElementById('mobile-dock-total');
+  const contextEl = document.getElementById('mobile-dock-context');
+  const ctaEl = document.getElementById('btn-scroll-calc-summary');
+
+  const configs = {
+    1: {
+      label: 'Estimated Outlay',
+      showOutlay: true,
+      context: '',
+      target: '#calc-summary-anchor',
+      btnText: 'View Breakdown'
+    },
+    2: {
+      label: 'GST & ITC Summary',
+      showOutlay: false,
+      context: 'Net GST Position & 17(5)',
+      target: '#calc-summary-gst',
+      btnText: 'Review Summary'
+    },
+    3: {
+      label: 'Tax & MSME 43B(h)',
+      showOutlay: false,
+      context: 'Regime & Vendor Limit',
+      target: '#calc-summary-tax',
+      btnText: 'Review Summary'
+    },
+    4: {
+      label: 'Startup & Cap Table',
+      showOutlay: false,
+      context: 'Dilution & Treasury Yield',
+      target: '#calc-summary-cap',
+      btnText: 'Review Summary'
+    },
+    5: {
+      label: 'Scoped Mandate',
+      showOutlay: false,
+      context: 'Kerala Readiness Scope',
+      target: '#kl-scope-summary-card',
+      btnText: 'Review Scope'
+    }
+  };
+  const cfg = configs[tabIndex] || configs[1];
+  dock.dataset.activeTab = String(tabIndex);
+  if (labelEl) labelEl.textContent = cfg.label;
+  if (totalEl) totalEl.style.display = cfg.showOutlay ? 'block' : 'none';
+  if (contextEl) {
+    contextEl.style.display = cfg.showOutlay ? 'none' : 'block';
+    contextEl.textContent = cfg.context;
+  }
+  if (ctaEl) {
+    ctaEl.setAttribute('href', cfg.target);
+    ctaEl.textContent = cfg.btnText;
+  }
+}
+
+function syncKlNeedChipStates() {
+  if (typeof document === 'undefined') return;
+  document.querySelectorAll('.kl-need-chip input[type="checkbox"]').forEach(cb => {
+    const chip = cb.closest('.kl-need-chip');
+    if (chip) chip.classList.toggle('is-checked', Boolean(cb.checked));
+  });
+}
+
 function switchTab(tabIndex) {
   for (let i = 1; i <= 5; i++) {
     const btn = document.getElementById('tab-btn-' + i);
@@ -1275,6 +1342,7 @@ function switchTab(tabIndex) {
       }
     }
   }
+  updateMobileDockForTab(tabIndex);
 }
 
 // Module 5: Phase 3 Kerala Vertical Readiness & Bundle Scope Estimator
@@ -1679,9 +1747,44 @@ function bindCalculatorInteractions() {
   ['kl-est-vertical', 'kl-est-stage', 'kl-est-lsgd', 'kl-est-premises', 'kl-est-scale', 'kl-need-licensing', 'kl-need-contracts', 'kl-need-privacy-ip', 'kl-need-retainer'].forEach(id => {
     const el = document.getElementById(id);
     if (el) {
-      el.addEventListener('change', renderKeralaReadinessScope);
+      el.addEventListener('change', () => {
+        syncKlNeedChipStates();
+        renderKeralaReadinessScope();
+      });
     }
   });
+  syncKlNeedChipStates();
+
+  const dockCta = document.getElementById('btn-scroll-calc-summary');
+  if (dockCta) {
+    dockCta.addEventListener('click', (e) => {
+      const targetSel = dockCta.getAttribute('href');
+      if (!targetSel || !targetSel.startsWith('#')) return;
+      const targetEl = document.querySelector(targetSel);
+      if (!targetEl) return;
+      e.preventDefault();
+      if (typeof window.scrollTo === 'function' && typeof targetEl.getBoundingClientRect === 'function') {
+        const y = targetEl.getBoundingClientRect().top + (window.scrollY || 0) - 82;
+        window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+      } else if (typeof targetEl.scrollIntoView === 'function') {
+        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  }
+}
+
+function alignCalculatorViewportOnHash() {
+  if (typeof window === 'undefined' || typeof window.scrollTo !== 'function') return;
+  const tabsWrap = document.querySelector('.calc-tabs-wrap');
+  if (!tabsWrap || typeof tabsWrap.getBoundingClientRect !== 'function') return;
+  const doScroll = () => {
+    const header = document.querySelector('.if-header');
+    const offset = (header ? header.offsetHeight : 64) + 16;
+    const top = tabsWrap.getBoundingClientRect().top + (window.scrollY || 0) - offset;
+    window.scrollTo({ top: Math.max(0, top), behavior: 'auto' });
+  };
+  window.requestAnimationFrame(doScroll);
+  setTimeout(doScroll, 60);
 }
 
 function handleHashRouting() {
@@ -1691,21 +1794,30 @@ function handleHashRouting() {
     const hasBundleParam = Boolean(params.get('bundle'));
     if (hasBundleParam || hash.includes('readiness') || hash.includes('kerala') || hash.includes('bundle') || hash === '#calc-tab-5' || hash === '#tab-5') {
       switchTab(5);
+      if (hash) alignCalculatorViewportOnHash();
       return;
     }
-    if (!hash) return;
+    if (!hash) {
+      updateMobileDockForTab(1);
+      return;
+    }
     if (hash.includes('tax') || hash.includes('msme') || hash === '#calc-tab-3' || hash === '#tab-3') {
       switchTab(3);
+      alignCalculatorViewportOnHash();
     } else if (hash.includes('gst') || hash === '#calc-tab-2' || hash === '#tab-2') {
       switchTab(2);
+      alignCalculatorViewportOnHash();
     } else if (hash.includes('startup') || hash.includes('cap-table') || hash.includes('emi') || hash === '#calc-tab-4' || hash === '#tab-4') {
       switchTab(4);
+      alignCalculatorViewportOnHash();
     } else if (hash.includes('annual') || hash.includes('roc') || hash.includes('penalty') || hash.includes('late-fee')) {
       switchTab(1);
       setTab1Mode('annual');
+      alignCalculatorViewportOnHash();
     } else if (hash.includes('formation') || hash.includes('outlay') || hash === '#calc-tab-1' || hash === '#tab-1') {
       switchTab(1);
       setTab1Mode('formation');
+      alignCalculatorViewportOnHash();
     } else if (hash.includes('cin')) {
       switchTab(1);
       const cinInput = document.getElementById('cin-quick-input');
@@ -1812,6 +1924,9 @@ document.addEventListener('DOMContentLoaded', () => {
   renderKeralaReadinessScope();
   decorateOutboundLinks();
   handleHashRouting();
+  window.addEventListener('load', () => {
+    if (window.location.hash) handleHashRouting();
+  }, { once: true });
   window.addEventListener('hashchange', handleHashRouting);
 });
 

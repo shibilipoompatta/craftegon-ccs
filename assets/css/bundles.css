@@ -740,11 +740,21 @@
   font-size: 0.83rem;
   line-height: 1.4;
   color: var(--brand-charcoal-green, #17251F);
-  transition: border-color 0.18s ease, background 0.18s ease;
+  transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
 }
-.kl-need-chip:has(input:checked) {
+.kl-need-chip input[type="checkbox"] {
+  accent-color: var(--brand-emerald, #176B4A);
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  cursor: pointer;
+}
+.kl-need-chip:has(input:checked),
+.kl-need-chip.is-checked {
   border-color: var(--brand-emerald, #176B4A);
-  background: var(--brand-off-white, #F5F8F5);
+  background: #ECF5F0;
+  box-shadow: 0 0 0 1px rgba(23, 107, 74, 0.16);
 }
 .kl-scope-phase-list {
   list-style: none;

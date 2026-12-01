@@ -1011,9 +1011,11 @@ body.mobile-nav-open .if-header {
 }
 /* --- Tactile Modern Accordion Cards (WCAG 2.2 AA) --- */
 .if-mobile-accordion {
+  flex: 0 0 auto !important;
+  flex-shrink: 0 !important;
   border: 1.5px solid var(--border-color, #E2E8F0) !important;
   border-radius: 10px !important;
-  overflow: hidden !important;
+  overflow: visible !important;
   background: #FFFFFF !important;
   box-shadow: 0 2px 6px rgba(23, 37, 31, 0.04) !important;
   transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
@@ -1087,6 +1089,7 @@ body.mobile-nav-open .if-header {
 .if-mobile-accordion[open] summary {
   background: #F8FAF9 !important;
   border-bottom: 1.5px solid var(--border-color, #E2E8F0) !important;
+  border-radius: 8px 8px 0 0 !important;
 }
 .if-mobile-accordion[open] .accordion-chevron-badge {
   transform: rotate(180deg) !important;
