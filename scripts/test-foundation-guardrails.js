@@ -65,6 +65,34 @@ const v04 = read('verticals/04-statutory-licenses.html');
 check(!v01.includes('">s business formation') && !v04.includes('">s seven operational licensing'), 'Vertical hub pages contain no malformed meta-description text leaks');
 check(!/aria-label="Company or Entity Name"[^>]*placeholder="e\.g\. 09876543"/.test(dir3), 'DIR-3 KYC DIN input carries matching DIN aria-label');
 
+// UI/UX & Interactive Integrity Regression Guardrails
+const navbarCss = read('assets/css/navbar.css');
+const homeJs = read('assets/js/home-interactive.js');
+const propHtml = read('services/proprietorship-registration.html');
+const opcHtml = read('services/opc-registration.html');
+const partnerHtml = read('services/partnership-registration.html');
+const sec8Html = read('services/section-8-registration.html');
+const msmeHtml = read('services/msme-udyam.html');
+const tmHtml = read('services/trademark-registration.html');
+const mgt14Html = read('services/form-mgt14.html');
+const rocHtml = read('services/roc-annual-compliance.html');
+
+check(/\.if-mobile-accordion\s*\{[^}]*flex:\s*0\s+0\s+auto/i.test(navbarCss), 'Mobile drawer accordions disable flex-shrink squishing');
+check(calculator.includes('updateMobileDockForTab') && calculatorHtml.includes('id="calc-summary-gst"') && calculatorHtml.includes('id="calc-summary-tax"') && calculatorHtml.includes('id="calc-summary-cap"'), 'Calculator mobile dock updates dynamically per active tab with valid summary anchors');
+check(propHtml.includes("['msme-inv', 'msme-turn']") && !propHtml.includes('prop-inv'), 'Proprietorship MSME calculator binds to valid msme-inv/msme-turn inputs');
+check(opcHtml.includes("['diag-citizenship', 'diag-existing-opc', 'diag-business-type']") && opcHtml.includes("getElementById('sim-event-type')"), 'OPC eligibility & nominee simulator bind to valid controls');
+check(partnerHtml.includes("getElementById('calc-state-select')") && partnerHtml.includes("getElementById('calc-capital-input')"), 'Partnership stamp calculator binds to valid calc-state-select/calc-capital-input');
+check(sec8Html.includes("['diag-object', 'diag-promoters']") && sec8Html.includes("getElementById('route-entity-status')") && sec8Html.includes('₹15,000 <span>+ Applicable GST') && sec8Html.includes('₹25,000 <span>+ Applicable GST'), 'Section 8 scripts bind correctly and tier pricing order is non-inverted');
+check(msmeHtml.includes('S.O. 1364(E)') && msmeHtml.includes('invCr <= 2.5 && netToCr <= 10.0') && msmeHtml.includes("'calc-buyer-tax'") && msmeHtml.includes("'calc-terms-type'"), 'MSME page reflects S.O. 1364(E) thresholds and valid 43B(h) listeners');
+check(!/checked\s+disabled/.test(tmHtml) && !mgt14Html.includes('function switchContext'), 'Trademark Tab 5 checkboxes are interactive and MGT-14 has no dead switchContext');
+check(!rocHtml.includes('absolute immunity'), 'RoC annual compliance page contains no absolute immunity overclaim');
+check(homeJs.includes("item.classList.toggle('open')"), 'Home FAQ accordion supports independent multi-item expansion');
+
+const startingRoutes = pricing.filter(p => p.pricing_basis === 'STARTING_FROM').map(p => p.canonical_route);
+const badStartingBadges = startingRoutes.filter(r => fs.existsSync(path.join(root, r.slice(1))) && read(r.slice(1)).includes('Standard Fixed Fee'));
+check(badStartingBadges.length === 0, 'All STARTING_FROM service pages use non-misleading fee badge labels');
+check(rocHtml.includes('class="ccs-page-index') && read('services/pvt-ltd-registration.html').includes('class="ccs-page-index'), 'Multi-section service pages include static on-page section index navigation');
+
 if (process.argv.includes('--built')) {
   const distPricing = path.join(root, 'dist-public', 'data', 'pricing.json');
   check(!fs.existsSync(distPricing), 'Public release artifact does not expose internal pricing source');

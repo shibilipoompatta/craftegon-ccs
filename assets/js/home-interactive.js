@@ -374,12 +374,10 @@ function initFaqAccordion() {
   items.forEach(item => {
     const header = item.querySelector('.gov-faq-header');
     if (header) {
+      header.setAttribute('aria-expanded', item.classList.contains('open') ? 'true' : 'false');
       header.addEventListener('click', () => {
-        const isOpen = item.classList.contains('open');
-        items.forEach(i => i.classList.remove('open'));
-        if (!isOpen) {
-          item.classList.add('open');
-        }
+        const nowOpen = item.classList.toggle('open');
+        header.setAttribute('aria-expanded', nowOpen ? 'true' : 'false');
       });
     }
   });

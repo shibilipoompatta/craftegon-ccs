@@ -938,3 +938,185 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type=
   content-visibility: auto;
   contain-intrinsic-size: auto 520px;
 }
+
+/* On-Page Section Index, Scroll Offsets & Floating Back-to-Top */
+main h2[id],
+main h3[id],
+main section[id] {
+  scroll-margin-top: 88px;
+}
+
+.ccs-page-index {
+  width: 100%;
+  max-width: 1180px;
+  margin: 1.15rem auto 1.65rem;
+  padding: 0.75rem 1rem;
+  background: #F5F8F5;
+  border: 1px solid #D8E3DC;
+  border-radius: 10px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.ccs-page-index--fullbleed {
+  max-width: none;
+  margin: 0;
+  border-radius: 0;
+  border-left: none;
+  border-right: none;
+  border-top: none;
+  padding: 0.75rem 1.25rem;
+  background: #FFFFFF;
+  border-bottom: 1px solid #D8E3DC;
+}
+
+.ccs-page-index-inner {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.ccs-page-index-label {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-primary, #176B4A);
+}
+
+.ccs-page-index-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.ccs-page-index-list li {
+  margin: 0;
+  padding: 0;
+  flex: 0 0 auto;
+}
+
+.ccs-page-index-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0.35rem 0.75rem;
+  border-radius: 9999px;
+  background: #FFFFFF;
+  border: 1px solid #C8D6CE;
+  color: var(--ink-primary, #17251F);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.ccs-page-index-link:hover,
+.ccs-page-index-link:focus-visible {
+  border-color: var(--accent-primary, #176B4A);
+  color: var(--accent-primary, #176B4A);
+  background: #ECF5F0;
+}
+
+.ccs-page-index-link.is-active,
+.ccs-page-index-link[aria-current="location"] {
+  background: var(--accent-primary, #176B4A);
+  border-color: var(--accent-primary, #176B4A);
+  color: #FFFFFF;
+}
+
+@media (max-width: 767.98px) {
+  .ccs-page-index {
+    padding: 0.65rem 0.75rem;
+    margin: 0.9rem auto 1.25rem;
+  }
+  .ccs-page-index--fullbleed {
+    padding: 0.65rem 1rem;
+    margin: 0;
+  }
+  .ccs-page-index-list {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 2px;
+  }
+  .ccs-page-index-list::-webkit-scrollbar {
+    display: none;
+  }
+  .ccs-page-index-link {
+    min-height: 44px;
+    padding: 0.4rem 0.85rem;
+    font-size: 0.8rem;
+  }
+}
+
+#ccs-read-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 3px;
+  background: var(--accent-primary, #176B4A);
+  z-index: 1200;
+  pointer-events: none;
+  transition: width 0.08s linear;
+}
+
+#ccs-back-to-top {
+  position: fixed;
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  right: calc(86px + env(safe-area-inset-right, 0px));
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 1.5px solid #2D8A65;
+  color: #176B4A;
+  box-shadow: 0 4px 16px rgba(23, 37, 31, 0.14);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease, background-color 0.2s ease;
+  z-index: 840;
+}
+
+#ccs-back-to-top.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+#ccs-back-to-top:hover,
+#ccs-back-to-top:focus-visible {
+  background: #176B4A;
+  color: #FFFFFF;
+  border-color: #176B4A;
+}
+
+@media (max-width: 767.98px) {
+  #ccs-back-to-top {
+    bottom: calc(126px + env(safe-area-inset-bottom, 0px));
+    right: calc(16px + env(safe-area-inset-right, 0px));
+  }
+  body:has(#calc-mobile-dock) #ccs-back-to-top {
+    bottom: calc(142px + env(safe-area-inset-bottom, 0px));
+  }
+}

@@ -351,6 +351,9 @@ document.addEventListener("DOMContentLoaded", async function () {
 
   // 4. Initialize Contextual WhatsApp Links
   initContextualWhatsApp();
+
+  // 5. On-Page Section Index Scroll-Spy, Reading Progress & Back-to-Top
+  initOnPageNavigation();
 });
 
 function initDropdowns() {
@@ -960,6 +963,116 @@ function initContextualWhatsApp() {
         link.setAttribute('href', `${currentHref}${separator}text=${encodedMsg}`);
       }
     });
+  } catch (e) {
+    // Non-fatal enhancement
+  }
+}
+
+function initOnPageNavigation() {
+  try {
+    const scrollToTargetWithOffset = (target) => {
+      if (!target) return;
+      const header = document.querySelector('.if-header');
+      const offset = (header ? header.offsetHeight : 64) + 18;
+      const y = target.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0) - offset;
+      if (typeof window.scrollTo === 'function') {
+        window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+      }
+    };
+
+    // Bind smooth sticky-offset scrolling + active state on .ccs-page-index links
+    const indexNavs = document.querySelectorAll('.ccs-page-index');
+    indexNavs.forEach((nav) => {
+      const links = Array.from(nav.querySelectorAll('a.ccs-page-index-link[href^="#"]'));
+      if (!links.length) return;
+
+      const pairs = links
+        .map((link) => {
+          const id = (link.getAttribute('href') || '').slice(1);
+          const target = id ? document.getElementById(id) : null;
+          return target ? { link, target } : null;
+        })
+        .filter(Boolean);
+
+      const setActiveLink = (activeLink) => {
+        links.forEach((l) => {
+          const isMatch = l === activeLink;
+          l.classList.toggle('is-active', isMatch);
+          if (isMatch) l.setAttribute('aria-current', 'location');
+          else l.removeAttribute('aria-current');
+        });
+      };
+
+      pairs.forEach(({ link, target }) => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          setActiveLink(link);
+          scrollToTargetWithOffset(target);
+          if (window.history && typeof window.history.replaceState === 'function') {
+            window.history.replaceState(null, '', '#' + target.id);
+          }
+        });
+      });
+
+      if ('IntersectionObserver' in window && pairs.length) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const hit = pairs.find((p) => p.target === entry.target);
+              if (hit) setActiveLink(hit.link);
+            }
+          });
+        }, { rootMargin: '-20% 0px -65% 0px', threshold: 0 });
+        pairs.forEach(({ target }) => observer.observe(target));
+      }
+    });
+
+    // Subtle reading progress bar on knowledge articles lacking article-navigation.js
+    const pathName = (window.location && window.location.pathname) || '';
+    if (
+      pathName.includes('/knowledge/') &&
+      !pathName.endsWith('/knowledge/') &&
+      !pathName.endsWith('/knowledge/index.html') &&
+      !document.getElementById('reading-progress-container') &&
+      !document.getElementById('ccs-read-progress')
+    ) {
+      const bar = document.createElement('div');
+      bar.id = 'ccs-read-progress';
+      bar.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(bar);
+      const updateBar = () => {
+        const docEl = document.documentElement;
+        const max = Math.max(1, (docEl.scrollHeight || 0) - (window.innerHeight || 0));
+        const pct = Math.min(100, Math.max(0, ((window.scrollY || 0) / max) * 100));
+        bar.style.width = pct.toFixed(1) + '%';
+      };
+      window.addEventListener('scroll', updateBar, { passive: true });
+      updateBar();
+    }
+
+    // Floating Back-to-Top button on long scrollable pages when article-navigation didn't mount one
+    if (!document.getElementById('back-to-top') && !document.getElementById('ccs-back-to-top')) {
+      const btt = document.createElement('button');
+      btt.id = 'ccs-back-to-top';
+      btt.type = 'button';
+      btt.setAttribute('aria-label', 'Back to top');
+      btt.setAttribute('title', 'Back to top');
+      btt.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>';
+      document.body.appendChild(btt);
+
+      const toggleVisibility = () => {
+        const scrollTop = window.scrollY || window.pageYOffset || 0;
+        const tallEnough = (document.documentElement.scrollHeight || 0) > (window.innerHeight || 800) * 1.45;
+        btt.classList.toggle('visible', tallEnough && scrollTop > 360);
+      };
+      window.addEventListener('scroll', toggleVisibility, { passive: true });
+      btt.addEventListener('click', () => {
+        if (typeof window.scrollTo === 'function') {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+      toggleVisibility();
+    }
   } catch (e) {
     // Non-fatal enhancement
   }
