@@ -1,7 +1,7 @@
 /**
  * CRAFTEGON CORPORATE SERVICES (CCS) - UNIVERSAL CANONICAL SERVICES DIRECTORY LOGIC
  * Externalized for full CSP compliance (avoids inline script blocking)
- * and seamless cross-page synchronization.
+ * and consistent cross-page synchronization.
  */
 
 (function (window, document) {

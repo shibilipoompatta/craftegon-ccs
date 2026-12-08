@@ -60,9 +60,10 @@
     .form-group { margin-bottom: 1.5rem; }
     .form-group label { display: flex; justify-content: space-between; align-items: center; font-size: 0.88rem; font-weight: 600; color: var(--charcoal); margin-bottom: 0.5rem; }
     .form-group select, .form-group input[type="number"], .form-group input[type="text"] { width: 100%; padding: 0.75rem 1rem; border: 1px solid var(--silver-border); border-radius: 8px; background: #FFFFFF; font-family: var(--font-body); font-size: 0.92rem; color: var(--charcoal); transition: border-color 0.2s ease; }
-    .form-group select:focus, .form-group input:focus { outline: none; border-color: var(--brand-gold); }
+    .form-group select:focus, .form-group input:focus { outline: 2px solid var(--accent-primary, #165B44); outline-offset: 1px; border-color: var(--brand-gold); }
     .range-wrap { display: flex; flex-direction: column; gap: 0.5rem; }
-    .range-slider { width: 100%; height: 6px; background: var(--border-subtle); border-radius: 3px; outline: none; -webkit-appearance: none; }
+    .range-slider { width: 100%; height: 6px; background: var(--border-subtle); border-radius: 3px; -webkit-appearance: none; }
+    .range-slider:focus-visible { outline: 2px solid var(--accent-primary, #165B44); outline-offset: 4px; }
     .range-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 20px; height: 20px; border-radius: 50%; background: var(--brand-gold); cursor: pointer; box-shadow: 0 2px 6px rgba(197, 155, 39, 0.4); }
     .readout-pill { font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700; color: var(--charcoal); background: var(--bg-warm); padding: 0.2rem 0.6rem; border-radius: 6px; }
     .ai-optimization-note { background: var(--surface-mint-white); border-left: 3px solid var(--brand-gold); border-radius: 0 8px 8px 0; padding: 1.15rem 1.25rem; margin-top: 1.5rem; font-size: 0.85rem; line-height: 1.55; color: var(--text-main); }
@@ -1375,8 +1376,8 @@
                 <span class="ccs-text-muted-sm">MCA / FEMA Path</span>
               </label>
               <select id="kl-est-stage" name="stage">
-                <option value="new-pvt" selected>New Launch — Private Limited Company (SPICe+)</option>
-                <option value="new-llp">New Launch — Limited Liability Partnership (FiLLiP + Form 3)</option>
+                <option value="new-pvt" selected>New Launch: Private Limited Company (SPICe+)</option>
+                <option value="new-llp">New Launch: Limited Liability Partnership (FiLLiP + Form 3)</option>
                 <option value="existing-upgrade">Existing Kerala Entity Upgrading Licenses &amp; Contracts</option>
               </select>
             </div>
@@ -1447,7 +1448,7 @@
           <span class="readout-pill" id="kl-scope-code" style="font-size: 0.75rem; color: var(--brand-emerald, #176B4A); background: var(--brand-soft-mint, #E8F2EC); border: 1px solid var(--border-color, #D8E3DC);">KL-BND-CLINIC &bull; KL-CLINIC-T2 &bull; Scoped Mandate</span>
           <h3 id="kl-scope-tier-title" style="font-family: var(--font-heading); font-size: 1.2rem; margin: 0.65rem 0 0.25rem; color: var(--brand-charcoal-green, #17251F);">Full Setup + Clinical Risk Shield</h3>
           <div id="kl-scope-bundle-subtitle" style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 0.65rem;">Clinic Launch &amp; Year-1 Risk Shield</div>
-          <div id="kl-scope-quote-mode" style="font-size: 0.8rem; font-weight: 700; color: var(--brand-charcoal-green, #17251F); background: #FFFFFF; border: 1px solid var(--border-color, #D8E3DC); border-radius: 6px; padding: 0.5rem 0.7rem; margin-bottom: 0.85rem;">Scoped Proposal — Fee Breakdown Separated</div>
+          <div id="kl-scope-quote-mode" style="font-size: 0.8rem; font-weight: 700; color: var(--brand-charcoal-green, #17251F); background: #FFFFFF; border: 1px solid var(--border-color, #D8E3DC); border-radius: 6px; padding: 0.5rem 0.7rem; margin-bottom: 0.85rem;">Scoped Proposal: Fee Breakdown Separated</div>
 
           <div class="kl-scope-subhead">Stage 1: Launch &amp; Risk Shield (Day 1 to Launch)</div>
           <ul class="kl-scope-phase-list" id="kl-scope-phase1"></ul>
@@ -1468,7 +1469,7 @@
           <a id="kl-scope-wa-cta" href="https://wa.me/918606918247" target="_blank" rel="noopener noreferrer" class="if-btn-secondary" style="text-align: center; display: block; width: 100%; box-sizing: border-box; text-decoration: none; padding: 0.68rem; font-weight: 600; margin-top: 0.55rem; border-color: var(--brand-emerald, #176B4A); color: var(--brand-emerald, #176B4A) !important;">Discuss Requirements on WhatsApp</a>
 
           <div class="kl-scope-fee-note">
-            <strong>Kerala Transition &amp; Statutory Notice:</strong> Kerala state clearances are transitioning from K-SWIFT (under the 1999 Industrial Single Window Act &amp; MSME Facilitation Act) toward the SARAL Keralam Act, 2026 single-window framework; recurring NRI/FEMA &amp; RoC items follow RBI FLA (15 July; revised by 30 September if provisional) and triennial DIR-3 KYC (30 June + 30-day updates). Results shown here are an indicative scoping guide only—CCS coordination fees are quoted in writing separately from government fees, Kerala Stamp Duty, and third-party charges.
+            <strong>Kerala Transition &amp; Statutory Notice:</strong> Kerala state clearances are transitioning from K-SWIFT (under the 1999 Industrial Single Window Act &amp; MSME Facilitation Act) toward the SARAL Keralam Act, 2026 single-window framework; recurring NRI/FEMA &amp; RoC items follow RBI FLA (15 July; revised by 30 September if provisional) and triennial DIR-3 KYC (30 June + 30-day updates). Results shown here are an indicative scoping guide only. CCS coordination fees are quoted in writing separately from government fees, Kerala Stamp Duty, and third-party charges.
           </div>
         </div>
       </div>
@@ -1517,7 +1518,7 @@
             </div>
           </div>
           <div class="ccs-card-foot-dashed">
-            🛡️ <em>All statutory disbursements held in client escrow under Rule 33 of CGST Rules 2017 with 100% receipt pass-through.</em>
+            <em>All statutory disbursements held in client escrow under Rule 33 of CGST Rules 2017 with 100% receipt pass-through.</em>
           </div>
         </div>
 
@@ -1525,7 +1526,7 @@
         <div class="ccs-panel-info">
           <div class="ccs-row-between-md">
             <span class="ccs-pill-info-tag">Preparation Guide</span>
-            <span class="ccs-stat-info">📋 Keep These Ready</span>
+            <span class="ccs-stat-info">Keep These Ready</span>
           </div>
           <h3 class="ccs-h3-card">
             Pre-Consultation Document Checklist:
@@ -1559,7 +1560,7 @@
   
           </ul>
           <div class="ccs-card-foot-dashed">
-            🔒 <em>Encrypted upload pipeline. Confidential client records protected under ICSI &amp; ICAI statutory non-disclosure standards.</em>
+            <em>Encrypted upload pipeline. Confidential client records protected under ICSI &amp; ICAI statutory non-disclosure standards.</em>
           </div>
         </div>
       </div>
@@ -1783,7 +1784,7 @@
         <strong>Statutory Disclosure:</strong> CraftEgon Corporate Services (CCS), under <strong>CraftEgon LLP</strong> (LLPIN: ACO-0239), provides non-contentious corporate and compliance coordination; we are not a law firm or bank, and statutory approvals rest with authorities. <a href="/legal/disclaimer.html">Read full statutory disclosures &rarr;</a>
       </div>
       <p class="if-footer-copy">
-        &copy; 2026 CraftEgon LLP (LLPIN: ACO-0239 &bull; operating CraftEgon Corporate Services &mdash; CCS).
+        &copy; 2026 CraftEgon LLP (LLPIN: ACO-0239 &bull; operating CraftEgon Corporate Services, CCS).
       </p>
     </div>
   </div>

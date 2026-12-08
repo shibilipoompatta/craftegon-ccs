@@ -702,7 +702,7 @@ function showNotFound(containerId, query, type) {
           MCA V3 Master Data Lookup &rarr;
         </a>` : ''}
         <a href="https://wa.me/918606918247?text=${encodeURIComponent('Hello CraftEgon Compliance Desk, I would like to verify entity/trademark records for: ' + query)}" target="_blank" rel="noopener noreferrer" class="if-btn-secondary" style="border: 1px solid rgba(37, 211, 102, 0.6); color: #15803d; background: #f0fdf4; padding: 0.55rem 1rem; font-size: 0.85rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 600; border-radius: 6px;">
-          💬 Request Desk Search (+91 86069 18247) &rarr;
+          Request Desk Search (+91 86069 18247) &rarr;
         </a>
         <a href="/search/" class="btn-royal-outline" style="padding: 0.55rem 1rem; font-size: 0.85rem; text-decoration: none; border-radius: 6px;">
           Explore Curated Directory
@@ -909,13 +909,13 @@ function renderCompanyResult(entity) {
         </div>
         <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center;">
           <button type="button" class="dossier-print-btn" onclick="window.printCompanyDossier()" style="background: #0B2545; color: #ffffff; border: none; padding: 0.55rem 0.95rem; border-radius: 6px; font-size: 0.82rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem;">
-            📥 Print Dossier (PDF)
+            Print Dossier (PDF)
           </button>
           <a href="https://www.mca.gov.in/content/mca/global/en/mca/fo-llp-services/company-llp-name-search.html" target="_blank" rel="noopener noreferrer" style="background: #f8fafc; color: #1e293b; border: 1.5px solid #cbd5e1; padding: 0.55rem 0.95rem; border-radius: 6px; font-size: 0.82rem; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 0.3rem;">
-            🏛️ Official MCA V3 &rarr;
+            Official MCA V3 &rarr;
           </a>
           <a href="https://wa.me/918606918247?text=${encodeURIComponent('Hello CraftEgon Compliance Desk, I would like to verify records for: ' + (entity.name || '') + ' (' + (entity.cin || '') + ')')}" target="_blank" rel="noopener noreferrer" style="background: #f0fdf4; color: #15803d; border: 1.5px solid #86efac; padding: 0.55rem 0.95rem; border-radius: 6px; font-size: 0.82rem; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 0.3rem;">
-            💬 CS Desk
+            CS Desk
           </a>
         </div>
       </div>
@@ -923,19 +923,19 @@ function renderCompanyResult(entity) {
       <!-- Multi-Tab Intelligence Bar -->
       <div class="company-tabs-nav" style="display: flex; gap: 0.4rem; border-bottom: 2px solid #e2e8f0; margin-bottom: 1.25rem; overflow-x: auto; padding-bottom: 2px;">
         <button type="button" class="comp-tab-btn active" onclick="switchCompanySubTab(this, 'comp-panel-master')" style="background: rgba(197, 155, 39, 0.1); border: none; border-bottom: 2px solid #C59B27; color: #0B2545; font-weight: 700; font-size: 0.85rem; padding: 0.6rem 1rem; cursor: pointer; border-radius: 6px 6px 0 0; white-space: nowrap;">
-          🏢 Master Profile &amp; Capital
+          Master Profile &amp; Capital
         </button>
         <button type="button" class="comp-tab-btn" onclick="switchCompanySubTab(this, 'comp-panel-directors')" style="background: transparent; border: none; border-bottom: 2px solid transparent; color: #64748b; font-weight: 500; font-size: 0.85rem; padding: 0.6rem 1rem; cursor: pointer; border-radius: 6px 6px 0 0; white-space: nowrap;">
-          👥 Directors &amp; Signatories
+          Directors &amp; Signatories
         </button>
         <button type="button" class="comp-tab-btn" onclick="switchCompanySubTab(this, 'comp-panel-charges')" style="background: transparent; border: none; border-bottom: 2px solid transparent; color: #64748b; font-weight: 500; font-size: 0.85rem; padding: 0.6rem 1rem; cursor: pointer; border-radius: 6px 6px 0 0; white-space: nowrap;">
-          🏦 Charges &amp; Borrowings
+          Charges &amp; Borrowings
         </button>
         <button type="button" class="comp-tab-btn" onclick="switchCompanySubTab(this, 'comp-panel-filings')" style="background: transparent; border: none; border-bottom: 2px solid transparent; color: #64748b; font-weight: 500; font-size: 0.85rem; padding: 0.6rem 1rem; cursor: pointer; border-radius: 6px 6px 0 0; white-space: nowrap;">
-          📋 RoC Filings Ledger
+          RoC Filings Ledger
         </button>
         <button type="button" class="comp-tab-btn" onclick="switchCompanySubTab(this, 'comp-panel-risks')" style="background: transparent; border: none; border-bottom: 2px solid transparent; color: #64748b; font-weight: 500; font-size: 0.85rem; padding: 0.6rem 1rem; cursor: pointer; border-radius: 6px 6px 0 0; white-space: nowrap;">
-          ⚖️ Statutory Risk &amp; Penalties
+          Statutory Risk &amp; Penalties
         </button>
       </div>
 
@@ -1040,19 +1040,19 @@ function renderCompanyResult(entity) {
         </div>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem;">
           <a href="/services/roc-annual-compliance.html" style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 0.75rem 1rem; text-decoration: none; color: #1e293b; display: block; transition: all 0.2s ease;">
-            <strong style="display: block; font-size: 0.82rem; color: #0B2545; margin-bottom: 0.2rem;">📄 File Overdue ROC Forms</strong>
+            <strong style="display: block; font-size: 0.82rem; color: #0B2545; margin-bottom: 0.2rem;">File Overdue ROC Forms</strong>
             <span style="font-size: 0.75rem; color: #64748b;">AOC-4, MGT-7 &amp; ADT-1 Regularization</span>
           </a>
           <a href="/services/dir3-kyc.html" style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 0.75rem 1rem; text-decoration: none; color: #1e293b; display: block; transition: all 0.2s ease;">
-            <strong style="display: block; font-size: 0.82rem; color: #0B2545; margin-bottom: 0.2rem;">👥 Director DIN-KYC Desk</strong>
+            <strong style="display: block; font-size: 0.82rem; color: #0B2545; margin-bottom: 0.2rem;">Director DIN-KYC Desk</strong>
             <span style="font-size: 0.75rem; color: var(--ink-muted, #64748b);">Triennial 30 June cycle &amp; 30-day updates (Rule 12A)</span>
           </a>
           <a href="/services/board-governance-risk-assessment.html" style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 0.75rem 1rem; text-decoration: none; color: #1e293b; display: block; transition: all 0.2s ease;">
-            <strong style="display: block; font-size: 0.82rem; color: #0B2545; margin-bottom: 0.2rem;">🏦 Satisfy Open Bank Charge</strong>
+            <strong style="display: block; font-size: 0.82rem; color: #0B2545; margin-bottom: 0.2rem;">Satisfy Open Bank Charge</strong>
             <span style="font-size: 0.75rem; color: #64748b;">Section 82 Form CHG-4 Satisfaction</span>
           </a>
           <a href="/services/form-stk2-strike-off.html" style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 0.75rem 1rem; text-decoration: none; color: #1e293b; display: block; transition: all 0.2s ease;">
-            <strong style="display: block; font-size: 0.82rem; color: #0B2545; margin-bottom: 0.2rem;">🚪 Voluntary Strike-Off (STK-2)</strong>
+            <strong style="display: block; font-size: 0.82rem; color: #0B2545; margin-bottom: 0.2rem;">Voluntary Strike-Off (STK-2)</strong>
             <span style="font-size: 0.75rem; color: #64748b;">Section 248 Form STK-2 Entity Exit</span>
           </a>
         </div>
@@ -1060,7 +1060,7 @@ function renderCompanyResult(entity) {
 
       <p style="font-size: 0.72rem; color: var(--text-muted, #64748b); text-align: center; margin-top: 1.5rem; font-style: italic;">
         Data Source: ${entity.source === 'live' ? 'MCA V3 Live API' : entity.source === 'benchmark' ? 'Curated Benchmark Dataset' : 'Synthetic Estimate (Demo Only)'} &bull; 
-        <a href="/legal/disclaimer.html" style="color: var(--brand-gold, #C59B27);">Certified extracts require official registry request</a>
+        <a href="/legal/disclaimer.html" style="color: var(--accent-brass-text, #6E501A); text-decoration: underline;">Certified extracts require official registry request</a>
       </p>
     </div>
   `;

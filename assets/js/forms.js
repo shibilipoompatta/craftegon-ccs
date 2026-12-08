@@ -761,10 +761,10 @@ function showFormFallbackNotice(form, data, options = {}) {
     </p>
     <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
       <a href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer" class="if-btn-secondary" style="border: 1px solid rgba(37, 211, 102, 0.6); color: #15803d; background: #f0fdf4; padding: 0.55rem 1rem; font-size: 0.85rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 600; border-radius: 6px;">
-        💬 Chat on WhatsApp (${phoneDisplay}) &rarr;
+        WhatsApp (${phoneDisplay}) &rarr;
       </a>
       <a href="${escapeHtml(mailUrl)}" class="if-btn-secondary" style="border: 1px solid var(--gold-border, rgba(197, 155, 39, 0.28)); color: var(--text-dark-gold, #785B0D); background: #fefce8; padding: 0.55rem 1rem; font-size: 0.85rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 600; border-radius: 6px;">
-        ✉️ Email Desk (${emailDisplay})
+        Email Desk (${emailDisplay})
       </a>
     </div>
   `;

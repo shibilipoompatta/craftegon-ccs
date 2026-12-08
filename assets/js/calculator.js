@@ -124,9 +124,9 @@ function decryptCin(rawInput) {
       entityType: 'llp',
       entityLabel: 'Limited Liability Partnership (LLP)',
       chips: [
-        { label: 'LLP Structure', icon: '🏛️' },
-        { label: 'LLPIN: ' + cleaned, icon: '📋' },
-        { label: 'RoC FiLLiP Schedule', icon: '⚖️' }
+        { label: 'LLP Structure', icon: '' },
+        { label: 'LLPIN: ' + cleaned, icon: '' },
+        { label: 'RoC FiLLiP Schedule', icon: '' }
       ]
     };
   }
@@ -165,11 +165,11 @@ function decryptCin(rawInput) {
     entityLabel: typeInfo.label,
     regNo,
     chips: [
-      { label: isListed ? 'Listed Public' : 'Unlisted Corporate', icon: isListed ? '📈' : '🏢' },
-      { label: stateInfo.isUnrecognized ? 'Non-Standard RoC (' + stateCode + ')' : stateInfo.name + ' (' + stateInfo.roc + ')', icon: stateInfo.isUnrecognized ? '⚠️' : '📍' },
-      { label: 'Inc. ' + year, icon: '📅' },
-      { label: typeInfo.label, icon: '⚖️' },
-      { label: 'Reg #' + regNo, icon: '🔢' }
+      { label: isListed ? 'Listed Public' : 'Unlisted Corporate', icon: '' },
+      { label: stateInfo.isUnrecognized ? 'Non-Standard RoC (' + stateCode + ')' : stateInfo.name + ' (' + stateInfo.roc + ')', icon: '' },
+      { label: 'Inc. ' + year, icon: '' },
+      { label: typeInfo.label, icon: '' },
+      { label: 'Reg #' + regNo, icon: '' }
     ]
   };
 }
@@ -215,7 +215,7 @@ function handleCinInput(val) {
     statusEl.style.background = '#ECFDF5';
     statusEl.style.border = '1px solid #A7F3D0';
     statusEl.style.color = '#065F46';
-    const chipsHtml = res.chips.map(c => '<span class="readout-pill" style="font-size: 0.72rem; background: #FFFFFF; border: 1px solid #A7F3D0; color: #065F46; margin: 0.15rem 0.25rem 0.15rem 0; display: inline-flex; align-items: center; gap: 0.25rem;">' + c.icon + ' ' + c.label + '</span>').join('');
+    const chipsHtml = res.chips.map(c => '<span class="readout-pill" style="font-size: 0.72rem; background: #FFFFFF; border: 1px solid #A7F3D0; color: #065F46; margin: 0.15rem 0.25rem 0.15rem 0; display: inline-flex; align-items: center; gap: 0.25rem;">' + (c.icon ? c.icon + ' ' : '') + c.label + '</span>').join('');
     statusEl.innerHTML = '<div style="font-weight: 700; margin-bottom: 0.35rem; display: flex; align-items: center; gap: 0.4rem;">' + /* sanitized */
       '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' +
       '<span>Statutory Registry Verified (' + res.kind + ' Decrypted)</span>' +
@@ -849,7 +849,7 @@ function buildMsmVendorForm() {
   const exportBtn = document.createElement('button');
   exportBtn.type = 'button';
   exportBtn.className = 'if-btn-secondary';
-  exportBtn.textContent = '📥 Export CSV';
+  exportBtn.textContent = 'Export CSV';
   exportBtn.onclick = exportMsmVendorsCsv;
   actions.appendChild(exportBtn);
 
@@ -1226,7 +1226,7 @@ function generateStatutoryMemo() {
     if (govNotesEl) {
       govNotesEl.innerHTML = '<ul style="margin: 0; padding-left: 1.25rem; line-height: 1.65;">' + /* sanitized */
         '<li><strong>Section 403 Daily Late Fee Exposure:</strong> Statutory late filing fees compound daily at ₹100/day for each overdue form (AOC-4 and MGT-7). Immediate e-filing halts further financial leakage.</li>' +
-        '<li><strong>DIR-3 KYC (Amended Rule 12A):</strong> Tracked separately from Section 403—triennial cycle due by <strong>30 June</strong> following every third consecutive financial year, with mobile/email/address changes reported within 30 days.</li>' +
+        '<li><strong>DIR-3 KYC (Amended Rule 12A):</strong> Tracked separately from Section 403; triennial cycle due by <strong>30 June</strong> following every third consecutive financial year, with mobile/email/address changes reported within 30 days.</li>' +
         '<li><strong>FEMA / RBI FLA (if Foreign Equity/ODI Exists):</strong> Annual FLA return due on FLAIR by <strong>15 July</strong> (revised by <strong>30 September</strong> if filed on unaudited provisional accounts).</li>' +
         '<li><strong>Section 164(2) Director Disqualification:</strong> Non-filing of annual financial statements or annual returns for three consecutive financial years may trigger director disqualification consequences under Section 164(2), subject to statutory conditions and exceptions.</li>' +
         '<li><strong>Section 454 Adjudication Risk:</strong> RoC issues Section 454 show-cause notices for defaults exceeding 90 days, exposing company and officers to direct monetary penalties up to ₹5,00,000.</li>' +
@@ -1563,7 +1563,7 @@ function renderKeralaReadinessScope() {
   if (codeEl) codeEl.textContent = `${spec.id} • ${tier.tierId} • Scoped Mandate`;
   if (titleEl) titleEl.textContent = tier.name;
   if (subEl) subEl.textContent = `${spec.bundleName} (${spec.title})`;
-  if (quoteEl) quoteEl.textContent = `${tier.quoteMode} — Scoped Proposal Required`;
+  if (quoteEl) quoteEl.textContent = `${tier.quoteMode}: Scoped Proposal Required`;
 
   const fillList = (el, items) => {
     if (!el) return;
@@ -1655,7 +1655,7 @@ function renderKeralaReadinessScope() {
       ? 'Stage 3: Scale & Capital Readiness'
       : 'Stage 2: Steady-State Compliance';
 
-  const scopeBrief = `Kerala Readiness Estimate — Solution: ${spec.bundleName} (${spec.id}) | Tier: ${tier.name} (${tier.tierId}) | Jurisdiction: ${corridorJurisdiction} | Lifecycle Stage: ${corridorStage} | Path: ${stageLabelMap[stage] || stage} | LSGD: ${lsgd} | Premises: ${premises} | Team: ${staff} | Activity: ${activity} | Scale: ${scale} | Focus: ${focusFlags || 'Baseline Setup'}. Requesting separated CCS coordination and statutory outlay quotation.`;
+  const scopeBrief = `Kerala Readiness Estimate | Solution: ${spec.bundleName} (${spec.id}) | Tier: ${tier.name} (${tier.tierId}) | Jurisdiction: ${corridorJurisdiction} | Lifecycle Stage: ${corridorStage} | Path: ${stageLabelMap[stage] || stage} | LSGD: ${lsgd} | Premises: ${premises} | Team: ${staff} | Activity: ${activity} | Scale: ${scale} | Focus: ${focusFlags || 'Baseline Setup'}. Requesting separated CCS coordination and statutory outlay quotation.`;
 
   if (intakeCta) {
     const intakeUrl = `/contact.html?bundle=${encodeURIComponent(spec.id)}&tier=${encodeURIComponent(tier.tierId)}&entity=${encodeURIComponent(entityParamMap[stage] || 'pvt_ltd')}&jurisdiction=${encodeURIComponent(corridorJurisdiction)}&lifecycle_stage=${encodeURIComponent(corridorStage)}&scope=${encodeURIComponent(scopeBrief)}`;

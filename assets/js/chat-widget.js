@@ -1,9 +1,7 @@
 /**
  * ==============================================================================
- * CRAFTEGON CORPORATE SERVICES (CCS) - COMPLIANCE ASSISTANT & STATUTORY CO-PILOT
- * Honest Dual-Mode Engine: Live Server AI Gateway (/api/chat) when connected,
- * Seamless Verified Statutory Reference Engine with Disambiguated Intent Routing
- * ==============================================================================
+ * CraftEgon Corporate Services (CCS) Compliance Assistant
+ * Dual-mode engine: backend AI gateway when connected, deterministic reference guide otherwise.
  */
 (function(){'use strict';
 if(typeof window !== 'undefined' && window.__CRAFTEGON_CHAT_INITIALIZED__)return;
@@ -30,7 +28,7 @@ REGULATORY GROUNDING:
 1. Companies Act 2013 & MCA V3:
    - Pvt Ltd Incorporation: SPICe+ (INC-32) Part A + Part B (up to 3 new DINs, PAN, TAN, EPFO, ESIC), e-MOA (INC-33), e-AOA (INC-34), AGILE-PRO-S (INC-35). Min 2 directors (1 Indian resident) and 2 shareholders. Mandatory Form INC-20A within 180 days.
    - LLP: FiLLiP form under LLP Act 2008. Min 2 Designated Partners (1 Indian resident). Mandatory Form 3 (LLP Agreement) within 30 days.
-   - OPC: Sec 2(62), Rule 3 (Indian citizen — resident or NRI), nominee written consent in Form INC-3, Form INC-20A within 180 days.
+   - OPC: Sec 2(62), Rule 3 (Indian citizen, resident or NRI), nominee written consent in Form INC-3, Form INC-20A within 180 days.
    - Section 8 Non-Profit: Rule 19 integrated licensing via SPICe+ Part B (INC-32) using Form INC-13 MOA and Form INC-16 licence (Form INC-12 applies under Rule 20 only when converting an existing commercial company). Post-incorporation tax exemption under Income-tax Act, 2025 Sections 332 & 354 via unified Form No. 105 (Rule 181), preserving legacy Section 12AB/80G continuity.
    - Annual RoC Filings: Form AOC-4 (30 days of AGM, typically Oct 30), Form MGT-7/7A (60 days of AGM, typically Nov 29), Form DPT-3 (June 30), Form MGT-14 (30 days). Section 403 daily additional fee of ₹100/day applies to Sec 92/137 (AOC-4 / MGT-7).
    - DIR-3 KYC (Amended Rule 12A): Triennial cycle due by 30 June following every third consecutive financial year via DIR-3 KYC Web, plus 30-day event-based updates for mobile, email, or address changes.
@@ -42,10 +40,10 @@ REGULATORY GROUNDING:
    - GST Registration (Sec 22/24), GSTR-9 (>₹2 Cr) & GSTR-9C (>₹5 Cr) due Dec 31. CGST Sec 47 late fee on GSTR-1/3B is ₹50/day (₹20/day Nil) subject to CBIC caps + 18% p.a. Sec 50 interest.
    - MSME Notification S.O. 1364(E) (effective 1 April 2025): Micro <= ₹2.5 Cr inv / ₹10 Cr turnover; Small <= ₹25 Cr / ₹100 Cr; Medium <= ₹125 Cr / ₹500 Cr. MSMED Act Sec 15 (15 days default / 45 days written cap) + Section 43B(h) (1961 Act) / Section 37(2)(g) (Income-tax Act, 2025).`;
 
-// --- 2. DISAMBIGUATED KNOWLEDGE ENGINE (WITH WEIGHTED SPECIFICITY & CLEAN HTML LISTS) ---
+// Core knowledge topics mapped cleanly to approved copy and statutory citations
 const KB_TOPICS = {
   greeting: {
-    r: `Hello! I am <b>Jinu</b>, your Corporate Compliance Assistant at <b>CraftEgon LLP</b> (LLPIN: ACO-0239 — Commercial Desk: Alappuzha &amp; Regd. Office: Malappuram, Kerala).<br><br>I can help you with:<ul><li><b>Business Setup &amp; Fees:</b> Pvt Ltd, LLP, OPC, Section 8, Partnership, Proprietorship</li><li><b>Kerala Pre-Launch Clearances:</b> Clinics, EXIM, Food/Spice, Hospitality &amp; EdTech bundles</li><li><b>MCA V3 &amp; RoC Compliance:</b> AOC-4, MGT-7, Rule 12A DIR-3 KYC, Section 403 fees</li><li><b>Tax, GST &amp; FEMA:</b> GST registration/penalties, MSME S.O. 1364(E), RBI FLA</li></ul>What compliance or registration question can I help with today?`,
+    r: `Hello! I am <b>Jinu</b>, your Corporate Compliance Assistant at <b>CraftEgon LLP</b> (LLPIN: ACO-0239; Commercial Desk: Alappuzha, Regd. Office: Malappuram, Kerala).<br><br>I can help you with:<ul><li><b>Business Setup &amp; Fees:</b> Pvt Ltd, LLP, OPC, Section 8, Partnership, Proprietorship</li><li><b>Kerala Pre-Launch Clearances:</b> Clinics, EXIM, Food/Spice, Hospitality &amp; EdTech bundles</li><li><b>MCA V3 &amp; RoC Compliance:</b> AOC-4, MGT-7, Rule 12A DIR-3 KYC, Section 403 fees</li><li><b>Tax, GST &amp; FEMA:</b> GST registration/penalties, MSME S.O. 1364(E), RBI FLA</li></ul>What compliance or registration question can I help with today?`,
     a: [
       ['Kerala Readiness Estimator', '/conversion/calculator.html#readiness'],
       ['Explore Services Directory', '/services.html'],
@@ -63,7 +61,7 @@ const KB_TOPICS = {
   },
 
   section_8: {
-    r: `Incorporating a <b>Section 8 Non-Profit Company</b> under the <b>Companies Act, 2013</b>:<ul><li><b>Rule 19 SPICe+ Integrated Licence (Not INC-12):</b> For <i>new</i> Section 8 incorporations, the Central Government licence (Form INC-16) is issued directly through integrated <b>SPICe+ Part B (INC-32)</b> with specialized <b>Form INC-13 MOA</b>. Prior <b>Form INC-12</b> applies under Rule 20 <i>only</i> when converting an existing commercial company.</li><li><b>Non-Profit Lock:</b> Income and surplus must be applied solely toward social, educational, research, charitable, or healthcare objects; dividend distribution to members is strictly prohibited.</li><li><b>Tax Exemption (Income-tax Act, 2025):</b> Incorporation alone does not grant tax exemption—apply separately under <b>Sections 332 &amp; 354</b> via unified <b>Form No. 105 (Rule 181)</b> (replacing legacy 12AB/80G Forms 10A/10AB), alongside <b>Form CSR-1</b> and NGO Darpan as needed.</li><li><b>CCS Starting Fee:</b> Professional fee starts from <b>₹15,000 + Applicable GST &amp; Govt. Fees</b> (Institutional suite with tax filings from ₹25,000).</li></ul>`,
+    r: `Incorporating a <b>Section 8 Non-Profit Company</b> under the <b>Companies Act, 2013</b>:<ul><li><b>Rule 19 SPICe+ Integrated Licence (Not INC-12):</b> For <i>new</i> Section 8 incorporations, the Central Government licence (Form INC-16) is issued directly through integrated <b>SPICe+ Part B (INC-32)</b> with specialized <b>Form INC-13 MOA</b>. Prior <b>Form INC-12</b> applies under Rule 20 <i>only</i> when converting an existing commercial company.</li><li><b>Non-Profit Lock:</b> Income and surplus must be applied solely toward social, educational, research, charitable, or healthcare objects; dividend distribution to members is strictly prohibited.</li><li><b>Tax Exemption (Income-tax Act, 2025):</b> Incorporation alone does not grant tax exemption. Apply separately under <b>Sections 332 &amp; 354</b> via unified <b>Form No. 105 (Rule 181)</b> (replacing legacy 12AB/80G Forms 10A/10AB), alongside <b>Form CSR-1</b> and NGO Darpan as needed.</li><li><b>CCS Starting Fee:</b> Professional fee starts from <b>₹15,000 + Applicable GST &amp; Govt. Fees</b> (Institutional suite with tax filings from ₹25,000).</li></ul>`,
     a: [
       ['Section 8 Registration Service', '/services/section-8-registration.html'],
       ['Section 8 Governance Guide', '/knowledge/section-8-licensing-governance-guide.html'],
@@ -99,7 +97,7 @@ const KB_TOPICS = {
   },
 
   kerala: {
-    r: `<b>Kerala Launch-to-Operate + Year-1 Governance Bundles</b> (under <b>CraftEgon LLP</b> — Alappuzha Commercial Desk &amp; Malappuram Regd. Office):<ul><li><b>Kerala Single-Window Transition:</b> Pre-launch dossiers align with Kerala's ongoing transition from <b>K-SWIFT</b> (under the 1999 Act / MSME Facilitation Act) toward the <b>SARAL Keralam Act, 2026</b> single-window clearance framework.</li><li><b>Clinics &amp; Diagnostics:</b> Single-window routing, Kerala Clinical Establishments registration readiness, KSPCB BMW &amp; doctor/equipment SLAs.</li><li><b>EXIM &amp; Cold-Chain:</b> DGFT IEC, port AD Code, Export LUT, RCMC, warehouse single-window/KSPCB clearances, CHA &amp; cold-chain SLAs &amp; FEMA.</li><li><b>Food &amp; Spice Units:</b> Entity + Udyam, K-SWIFT / SARAL Keralam &amp; KSPCB CTE/CTO, FSSAI manufacturing, Legal Metrology &amp; distributor pacts.</li><li><b>Hospitality &amp; Resorts:</b> Asset/operating SPV, LSGD/KSPCB STP/Fire dossiers, leases, OTA terms &amp; NRI/FEMA (RBI FLA 15 July / 30 September provisional revision).</li><li><b>EdTech &amp; Academies:</b> Pvt Ltd/DPIIT/KSUM, faculty IP assignment, DPDP minor privacy &amp; refund charter.</li></ul><i>Note: Statutory approvals and clearance dates rest solely with competent government authorities.</i>`,
+    r: `<b>Kerala Launch-to-Operate + Year-1 Governance Bundles</b> (under <b>CraftEgon LLP</b>: Alappuzha Commercial Desk &amp; Malappuram Regd. Office):<ul><li><b>Kerala Single-Window Transition:</b> Pre-launch dossiers align with Kerala's ongoing transition from <b>K-SWIFT</b> (under the 1999 Act / MSME Facilitation Act) toward the <b>SARAL Keralam Act, 2026</b> single-window clearance framework.</li><li><b>Clinics &amp; Diagnostics:</b> Single-window routing, Kerala Clinical Establishments registration readiness, KSPCB BMW &amp; doctor/equipment SLAs.</li><li><b>EXIM &amp; Cold-Chain:</b> DGFT IEC, port AD Code, Export LUT, RCMC, warehouse single-window/KSPCB clearances, CHA &amp; cold-chain SLAs &amp; FEMA.</li><li><b>Food &amp; Spice Units:</b> Entity + Udyam, K-SWIFT / SARAL Keralam &amp; KSPCB CTE/CTO, FSSAI manufacturing, Legal Metrology &amp; distributor pacts.</li><li><b>Hospitality &amp; Resorts:</b> Asset/operating SPV, LSGD/KSPCB STP/Fire dossiers, leases, OTA terms &amp; NRI/FEMA (RBI FLA 15 July / 30 September provisional revision).</li><li><b>EdTech &amp; Academies:</b> Pvt Ltd/DPIIT/KSUM, faculty IP assignment, DPDP minor privacy &amp; refund charter.</li></ul><i>Note: Statutory approvals and clearance dates rest solely with competent government authorities.</i>`,
     a: [
       ['Run Readiness Estimator', '/conversion/calculator.html#readiness'],
       ['Explore Kerala Bundles', '/index.html#kerala-bundles'],
@@ -180,7 +178,7 @@ const KB_TOPICS = {
   },
 
   dir3_kyc: {
-    r: `<b>Director KYC (DIR-3 KYC / Amended Rule 12A):</b><ul><li><b>Triennial Filing Cycle:</b> Under amended Rule 12A (G.S.R. 943(E)), DIR-3 KYC is generally due once in every <b>third consecutive financial year by 30 June</b> following that cycle via <b>DIR-3 KYC Web</b>—confirm your DIN's exact cycle on MCA V3 rather than older September annual assumptions.</li><li><b>30-Day Event Updates:</b> Specified changes to personal mobile number, email address, or residential address must still be intimated within <b>30 days</b> of the change.</li><li><b>Late Fee Separation:</b> Section 403 daily additional fees apply to annual Sec 92/137 filings (AOC-4 / MGT-7), separate from Rule 12A DIN KYC rules.</li></ul>`,
+    r: `<b>Director KYC (DIR-3 KYC / Amended Rule 12A):</b><ul><li><b>Triennial Filing Cycle:</b> Under amended Rule 12A (G.S.R. 943(E)), DIR-3 KYC is generally due once in every <b>third consecutive financial year by 30 June</b> following that cycle via <b>DIR-3 KYC Web</b>; confirm your DIN's exact cycle on MCA V3 rather than older September annual assumptions.</li><li><b>30-Day Event Updates:</b> Specified changes to personal mobile number, email address, or residential address must still be intimated within <b>30 days</b> of the change.</li><li><b>Late Fee Separation:</b> Section 403 daily additional fees apply to annual Sec 92/137 filings (AOC-4 / MGT-7), separate from Rule 12A DIN KYC rules.</li></ul>`,
     a: [
       ['DIR-3 KYC Compliance Service', '/services/dir3-kyc.html'],
       ['MCA V3 Filing Guide', '/knowledge/mca-v3-filing-guide.html'],
@@ -198,7 +196,7 @@ const KB_TOPICS = {
   },
 
   roc_late_fees: {
-    r: `<b>MCA / RoC Late Additional Fees (Section 403 First Proviso):</b><ul><li><b>AOC-4 &amp; MGT-7 (Sec 92 / Sec 137):</b> Overdue annual returns/financials incur <b>₹100/day per overdue form</b> without statutory upper ceiling from due date expiry.</li><li><b>LLP Form 8 &amp; Form 11:</b> Also carry ₹100/day statutory additional filing fees per form upon default.</li><li><b>DIR-3 KYC (Rule 12A):</b> Triennial <b>30 June</b> cycle with 30-day change updates—verify exact DIN reactivation rules directly against MCA V3.</li><li><b>CCFS-2026:</b> Expired <b>15 September 2026</b>; historical relief does not apply to current filings.</li></ul>`,
+    r: `<b>MCA / RoC Late Additional Fees (Section 403 First Proviso):</b><ul><li><b>AOC-4 &amp; MGT-7 (Sec 92 / Sec 137):</b> Overdue annual returns/financials incur <b>₹100/day per overdue form</b> without statutory upper ceiling from due date expiry.</li><li><b>LLP Form 8 &amp; Form 11:</b> Also carry ₹100/day statutory additional filing fees per form upon default.</li><li><b>DIR-3 KYC (Rule 12A):</b> Triennial <b>30 June</b> cycle with 30-day change updates. Verify exact DIN reactivation rules directly against MCA V3.</li><li><b>CCFS-2026:</b> Expired <b>15 September 2026</b>; historical relief does not apply to current filings.</li></ul>`,
     a: [
       ['Open Sec 403 Late Fee Calculator', '/conversion/calculator.html#annual'],
       ['RoC Annual Retainer', '/services/roc-annual-compliance.html'],
@@ -207,7 +205,7 @@ const KB_TOPICS = {
   },
 
   retainer: {
-    r: `<b>CraftEgon Corporate Services (CCS) — Retainer &amp; Governance Desk:</b><ul><li><b>Continuous Compliance Tracking:</b> Planned AOC-4, MGT-7/7A, DPT-3, Rule 12A triennial DIR-3 KYC (30 June), GSTR-1/3B/9, and RBI FLA (15 July / 30 September revision if provisional) calendars.</li><li><b>Commercial Transparency:</b> Separate professional retainer scoping vs. govt portal fees &amp; stamp duty at actuals.</li><li><b>Multi-Stage Advisory:</b> Setup, Kerala pre-launch clearances, contracts &amp; year-round PCS/CA oversight.</li></ul>`,
+    r: `<b>CraftEgon Corporate Services (CCS): Retainer &amp; Governance Desk</b><ul><li><b>Continuous Compliance Tracking:</b> Planned AOC-4, MGT-7/7A, DPT-3, Rule 12A triennial DIR-3 KYC (30 June), GSTR-1/3B/9, and RBI FLA (15 July / 30 September revision if provisional) calendars.</li><li><b>Commercial Transparency:</b> Separate professional retainer scoping vs. govt portal fees &amp; stamp duty at actuals.</li><li><b>Multi-Stage Advisory:</b> Setup, Kerala pre-launch clearances, contracts &amp; year-round PCS/CA oversight.</li></ul>`,
     a: [
       ['Corporate Retainer Desk', '/conversion/retainer-desk.html'],
       ['RoC Compliance Tiers', '/services/roc-annual-compliance.html'],
@@ -279,7 +277,7 @@ const KB_TOPICS = {
   },
 
   contact: {
-    r: `<b>CraftEgon Corporate Services (CCS) — Direct Advisory Desk:</b><ul><li><b>Legal Entity:</b> CraftEgon LLP (LLPIN: ACO-0239)</li><li><b>Phone &amp; WhatsApp:</b> +91 86069 18247 (Mon–Sat, 9 AM – 7 PM IST)</li><li><b>Email:</b> admin@craftegon.com</li><li><b>Operational Footprint:</b> Commercial Desk in <b>Alappuzha, Kerala</b> &amp; MCA Registered Office in Chettipadi, <b>Malappuram</b>, Kerala; Pan-Kerala &amp; Pan-India execution support.</li></ul>`,
+    r: `<b>CraftEgon Corporate Services (CCS): Direct Advisory Desk</b><ul><li><b>Legal Entity:</b> CraftEgon LLP (LLPIN: ACO-0239)</li><li><b>Phone &amp; WhatsApp:</b> +91 86069 18247 (Mon–Sat, 9 AM – 7 PM IST)</li><li><b>Email:</b> admin@craftegon.com</li><li><b>Operational Footprint:</b> Commercial Desk in <b>Alappuzha, Kerala</b> &amp; MCA Registered Office in Chettipadi, <b>Malappuram</b>, Kerala; Pan-Kerala &amp; Pan-India execution support.</li></ul>`,
     a: [
       ['Kerala Readiness Check', '/conversion/calculator.html#readiness'],
       ['Book Scope Call', '/contact.html'],
@@ -915,8 +913,8 @@ function createWidget() {
   t.setAttribute('aria-label', 'Open Jinu compliance chat assistant');
   t.setAttribute('aria-expanded', 'false');
   t.setAttribute('aria-controls', 'craftegon-chat-window');
-  t.setAttribute('title', 'Ask Jinu — Corporate Compliance Assistant');
-  t.innerHTML = `<div class="chat-pulse"></div><svg class="trigger-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg><svg class="close-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`;
+  t.setAttribute('title', 'Ask Jinu: Corporate Compliance Assistant');
+  t.innerHTML = `<svg class="trigger-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg><svg class="close-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`;
 
   const b = document.createElement('div');
   b.id = 'craftegon-chat-badge';
@@ -941,8 +939,8 @@ function createWidget() {
   </div>
   <div class="cchat-header-actions">
     <div class="cchat-mode-toggle" id="cchat-mode-toggle" role="radiogroup" aria-label="Operating Mode" title="Operating mode">
-      <button type="button" class="cchat-mode-btn" id="cchat-mode-ai" role="radio" aria-checked="false" title="Live AI Mode (when backend API connected)">&#9889; AI</button>
-      <button type="button" class="cchat-mode-btn active" id="cchat-mode-guide" role="radio" aria-checked="true" title="Verified Statutory Reference Guide">&#128214; Guide</button>
+      <button type="button" class="cchat-mode-btn" id="cchat-mode-ai" role="radio" aria-checked="false" title="Live AI Mode (when backend API connected)">AI</button>
+      <button type="button" class="cchat-mode-btn active" id="cchat-mode-guide" role="radio" aria-checked="true" title="Verified Statutory Reference Guide">Guide</button>
     </div>
     <button type="button" class="cchat-btn-icon" id="cchat-clear-btn" aria-label="New Chat" title="New Chat"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.5 0 4.8 1 6.5 2.7L21 8M21 3v5h-5"/></svg></button>
     <button type="button" class="cchat-btn-icon" id="cchat-close-btn" aria-label="Close Chat" title="Close"><svg width="15" height="15" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
@@ -954,7 +952,7 @@ function createWidget() {
   </div>
   <div class="cchat-footer">
   <form id="cchat-form" class="cchat-input-row">
-    <textarea id="cchat-input-field" class="cchat-input" rows="1" placeholder="Ask about Pvt Ltd cost, Section 8, GST, MCA V3..." aria-label="Ask compliance question"></textarea>
+    <textarea id="cchat-input-field" class="cchat-input" rows="1" placeholder="Ask about Pvt Ltd, Section 8, GST, MCA V3..." aria-label="Ask compliance question"></textarea>
     <button type="submit" id="cchat-send-btn" class="cchat-send-btn" aria-label="Send message"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/></svg></button>
   </form>
   <div class="cchat-disclaimer"><span>Informational reference only &bull; Not company consent or offer</span> &bull; <button type="button" id="cchat-brakes-btn" class="cchat-disclaimer-btn">Statutory Brakes &amp; Limits</button></div>
@@ -985,7 +983,7 @@ function buildBotFooterHtml(acts, sources, userQuery) {
   if (userQuery && userQuery.trim()) {
     const waPrompt = `Hello CraftEgon Compliance Desk, I checked with Jinu regarding: "${userQuery.trim().slice(0, 180)}". Please assist with scoping.`;
     const waHref = `${WA_NUMBER}?text=${encodeURIComponent(waPrompt)}`;
-    escalateBar = `<div class="cchat-escalation-bar"><a href="${escapeHtml(waHref)}" target="_blank" rel="noopener noreferrer" class="cchat-escalate-wa">&#128172; WhatsApp This Query &rarr;</a><a href="/contact.html" class="cchat-escalate-wa">&#128203; Scoped Consult &rarr;</a></div>`;
+    escalateBar = `<div class="cchat-escalation-bar"><a href="${escapeHtml(waHref)}" target="_blank" rel="noopener noreferrer" class="cchat-escalate-wa"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> WhatsApp This Query</a><a href="/contact.html" class="cchat-escalate-wa"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Scoped Consult</a></div>`;
   }
 
   return sourceHtml + aHtml + escalateBar;
@@ -1304,13 +1302,13 @@ function bind() {
         return;
       }
       setChatMode('ai');
-      appendBotMsg('&#9889; <b>Live AI Mode active</b>. Grounded reasoning enabled.');
+      appendBotMsg('<b>Live AI Mode active.</b> Grounded statutory reasoning enabled.');
     });
   }
   if (modeGuideBtn) {
     modeGuideBtn.addEventListener('click', () => {
       setChatMode('guide');
-      appendBotMsg('&#128214; <b>Verified Statutory Guide active</b>. Instant MCA V3, GST, MSME &amp; fee answers.');
+      appendBotMsg('<b>Verified Statutory Guide active.</b> Instant MCA V3, GST, MSME &amp; fee answers.');
     });
   }
   updateModeToggleUi();
