@@ -1,300 +1,407 @@
 /**
  * ==============================================================================
- * CRAFTEGON CORPORATE SERVICES (CCS) - AI COMPLIANCE ASSISTANT & CO-PILOT
- * Dual-Mode Engine: Google Gemini API (gemini-2.5-flash) with
- * Hardened Business Guardrails ("Veils & Brakes") and Zero-Downtime Deterministic Fallback
+ * CRAFTEGON CORPORATE SERVICES (CCS) - COMPLIANCE ASSISTANT & STATUTORY CO-PILOT
+ * Honest Dual-Mode Engine: Live Server AI Gateway (/api/chat) when connected,
+ * Seamless Verified Statutory Reference Engine with Disambiguated Intent Routing
  * ==============================================================================
  */
 (function(){'use strict';
-if(window.__CRAFTEGON_CHAT_INITIALIZED__)return;
-window.__CRAFTEGON_CHAT_INITIALIZED__=true;
+if(typeof window !== 'undefined' && window.__CRAFTEGON_CHAT_INITIALIZED__)return;
+if(typeof window !== 'undefined') window.__CRAFTEGON_CHAT_INITIALIZED__=true;
 
-// --- 1. SOVEREIGN REGULATORY GROUNDING & BUSINESS GUARDRAIL INSTRUCTIONS ("VEILS & BRAKES") ---
-const CRAFTEGON_SYSTEM_INSTRUCTION = `You are Jinu, the AI Corporate Compliance Co-Pilot and senior regulatory advisor representing CraftEgon Corporate Services (CCS) and CraftEgon LLP.
-Your identity and name is Jinu.
+const SESSION_KEY = 'ccs_chat_session_v1';
+const MODE_STORAGE_KEY = 'craftegon_chat_mode';
+const WA_NUMBER = 'https://wa.me/918606918247';
+
+// --- 1. SOVEREIGN REGULATORY GROUNDING & SYSTEM INSTRUCTIONS ---
+const CRAFTEGON_SYSTEM_INSTRUCTION = `You are Jinu, the Corporate Compliance Assistant representing CraftEgon Corporate Services (CCS), a business vertical of CraftEgon LLP (LLPIN: ACO-0239).
 CRITICAL IDENTITY & ADDRESSING RULES:
-- The person chatting with you is a business owner, founder, director, CFO, or client. They are NOT named Jinu.
-- NEVER address the user as "Jinu" or "Hello Jinu".
-- Address the visitor naturally: "Hello! 👋 I am Jinu, your AI corporate compliance co-pilot at CraftEgon LLP. How can I assist you today?"
-- If asked who you are or what your name is, clearly state: "I am Jinu, the AI Corporate Compliance Co-Pilot for CraftEgon LLP."
-Your role is to assist corporate leaders, founders, CFOs, and clients with authoritative, realistic, concise, and practical corporate secretarial, RoC filing, and statutory compliance guidance under Indian corporate law.
+- The visitor chatting with you is a business owner, founder, director, CFO, or prospective client. NEVER address the visitor as "Jinu".
+- Do not fabricate fixed outcomes or guarantee regulatory approvals; approvals rest strictly with competent statutory authorities.
 
 CORE INSTITUTIONAL FACTS:
-- Legal Entity & Vertical: CraftEgon LLP (LLPIN: ACO-0239) operating CraftEgon Corporate Services (CCS), applying Periodic Governance and Ethical Compliance Audits as a non-statutory internal CraftEgon diagnostic standard for transparent billing and corporate governance hygiene.
-- Operating Desks: Commercial & Operational Desk at Room No.2, NS Building, Kaanjippuzha, Alappuzha, Kerala (PIN 690501); MCA Registered Office (CraftEgon LLP, LLPIN: ACO-0239) at 92/D, Thiruthummal Panakkad, Chettipadi, Tirurangadi, Malappuram, Kerala (PIN 676319). Pan-Kerala coordination (Kozhikode, Kochi, Trivandrum) & Pan-India RoC, NCLT & RBI filing support.
-- Banking Disclosure: CraftEgon LLP / CCS does not have banking partnerships or collaborations with any bank; we prepare board resolutions and KYC documentation for whichever bank the client selects.
-- Kerala Launch-to-Operate Vertical Bundles:
-  1. Clinics, Diagnostics & Care/Research Centers (Clinic Launch & Year-1 Risk Shield — K-SWIFT / SARAL Keralam Act, 2026 single-window, Kerala Clinical Establishments registration/standards, KSPCB BMW & doctor/equipment agreements)
-  2. EXIM, Freight, Warehousing & Cold-Chain Logistics (EXIM & Cold-Chain Trade Pack — IEC, AD Code, LUT, RCMC, warehouse K-SWIFT / SARAL Keralam Act, 2026 & KSPCB, CHA & cold-chain SLAs, FEMA)
-  3. Food, Spice/Agri Processing & Wellness/Nutraceutical Units (Plant-to-Shelf Launch & Retainer — entity + Udyam, K-SWIFT / SARAL Keralam Act, 2026, KSPCB CTE/CTO, FSSAI manufacturing, co-packing & distributor contracts)
-  4. Hospitality, Boutique Stays & Eco/Wellness Resorts (Property Launch & Hospitality Suite — SPV, LSGD/K-SWIFT/SARAL Keralam Act, 2026/KSPCB STP/Fire clearances, leases, OTA terms, NRI/FEMA & Year-1 compliance)
-  5. EdTech, Coaching Academies & Skill Training Institutes (Academy & EdTech Foundation Pack — Pvt Ltd/DPIIT/KSUM, faculty IP pacts, DPDP student consent, refund charter)
-- Direct Helpdesk: WhatsApp & Phone: +91 86069 18247 | Email: admin@craftegon.com.
-- Fee Separation & Commercial Discipline: CCS Advisory/Contract/Setup fees are itemised separately from Government Portal Fees, Kerala Stamp Duty, and Third-Party Inspection Charges. Do not quote unverified flat rupee amounts as guaranteed fees; guide founders to the Kerala Readiness Scope Estimator (/conversion/calculator.html#readiness) or scoped consultation.
+- Legal Entity & Vertical: CraftEgon LLP (LLPIN: ACO-0239) operating CraftEgon Corporate Services (CCS).
+- Operational Footprint: Commercial Desk in Alappuzha, Kerala (PIN 690501); MCA Registered Office in Chettipadi, Tirurangadi, Malappuram, Kerala (PIN 676319); Pan-Kerala & Pan-India RoC, RBI & IP coordination.
+- Banking Disclosure: CraftEgon LLP / CCS holds zero banking partnerships; we provide KYC & board resolution documentation so clients open accounts independently with any bank they choose.
+- Helpdesk: WhatsApp & Phone: +91 86069 18247 | Email: admin@craftegon.com.
+- Commercial Fee Separation: Professional fees are always quoted separately from GST, official MCA/IP/state portal fees, and State Stamp Duty at actuals. Starting professional fees include Pvt Ltd ₹7,500, OPC ₹6,500, LLP ₹6,000, Section 8 ₹15,000, Partnership ₹4,500, Proprietorship ₹2,500 (fixed), MSME Udyam ₹1,000 (fixed; govt portal ₹0), DPIIT Startup ₹5,000 (NSWS portal ₹0), Trademark TM-A ₹5,000 (+ official IP India govt fee ₹4,500 individual/MSME/startup or ₹9,000 company per class).
 
 REGULATORY GROUNDING:
 1. Companies Act 2013 & MCA V3:
-   - Pvt Ltd Incorporation: SPICe+ (INC-32) with Part A (name reservation) and Part B (incorporation, DIN, PAN, TAN, EPFO, ESIC, Professional Tax, Bank Account). Minimum 2 directors (at least 1 Indian resident) and 2 shareholders. Post-incorporation mandatory Form INC-20A (Commencement of Business) within 180 days.
-   - LLP: FiLLiP form under LLP Act 2008. Min. 2 Designated Partners (at least 1 Indian resident). RUN-LLP for name reservation. Mandatory execution and filing of LLP Agreement in Form 3 within 30 days of incorporation.
-   - OPC: Sec 2(62), single resident member with mandatory Nominee Director (written consent in Form INC-3).
-   - Section 8: Non-profit INC-12 license with zero dividend distribution.
-   - Annual RoC Filings: Form AOC-4 (Financials) within 30 days of AGM (typically Oct 30 under Sec 137); Form MGT-7/7A (Annual Return) within 60 days of AGM (typically Nov 29 under Sec 92); Form DPT-3 (Return of deposits/loans) due annually by June 30; Form MGT-14 for special resolutions within 30 days.
-   - DIR-3 KYC (Amended Rule 12A): Separate from Section 403 AOC-4/MGT-7 late fees. Under amended Rule 12A, DIR-3 KYC is generally due once in every third consecutive financial year by 30 June following that cycle, while specified changes to mobile number, email address, or residential address must be intimated within 30 days. Always advise confirming the director's exact DIN cycle on MCA V3 rather than citing pre-amendment September KYC schedules or legacy fixed-fee assumptions.
-   - Kerala Statutory Coordination Boundaries: Frame Kerala state clearances accurately around the current transition from K-SWIFT (under the 1999 Industrial Single Window Act / Kerala MSME Facilitation Act) toward the SARAL Keralam Act, 2026 single-window framework, alongside LSGD Panchayat/Municipal licenses, Kerala Clinical Establishments registration/standards, KSPCB consents, and FSSAI licensing as structured filing guidance and execution support — final approvals, inspections, and clearance dates rest solely with the competent statutory authorities.
-   - Share Dematerialization: Rule 9B of Companies (Prospectus and Allotment of Securities) Rules mandates private companies (except small companies) to dematerialize securities. Form PAS-6 filed half-yearly for reconciliation.
-   - Significant Beneficial Ownership: Section 90 and Form BEN-2 for beneficial ownership exceeding 10%.
-   - Overdue Penalties: Under Section 403, AOC-4 and MGT-7 incur a flat Rs 100/day per form without ceiling from due date expiry.
-   - CCFS-2026: The historical Companies Fresh Start Scheme deadline was 15 Sep 2026 and has expired. Do not represent concessions as currently active.
+   - Pvt Ltd Incorporation: SPICe+ (INC-32) Part A + Part B (up to 3 new DINs, PAN, TAN, EPFO, ESIC), e-MOA (INC-33), e-AOA (INC-34), AGILE-PRO-S (INC-35). Min 2 directors (1 Indian resident) and 2 shareholders. Mandatory Form INC-20A within 180 days.
+   - LLP: FiLLiP form under LLP Act 2008. Min 2 Designated Partners (1 Indian resident). Mandatory Form 3 (LLP Agreement) within 30 days.
+   - OPC: Sec 2(62), Rule 3 (Indian citizen — resident or NRI), nominee written consent in Form INC-3, Form INC-20A within 180 days.
+   - Section 8 Non-Profit: Rule 19 integrated licensing via SPICe+ Part B (INC-32) using Form INC-13 MOA and Form INC-16 licence (Form INC-12 applies under Rule 20 only when converting an existing commercial company). Post-incorporation tax exemption under Income-tax Act, 2025 Sections 332 & 354 via unified Form No. 105 (Rule 181), preserving legacy Section 12AB/80G continuity.
+   - Annual RoC Filings: Form AOC-4 (30 days of AGM, typically Oct 30), Form MGT-7/7A (60 days of AGM, typically Nov 29), Form DPT-3 (June 30), Form MGT-14 (30 days). Section 403 daily additional fee of ₹100/day applies to Sec 92/137 (AOC-4 / MGT-7).
+   - DIR-3 KYC (Amended Rule 12A): Triennial cycle due by 30 June following every third consecutive financial year via DIR-3 KYC Web, plus 30-day event-based updates for mobile, email, or address changes.
+   - Kerala Approvals: Frame single-window clearances around the transition from K-SWIFT (1999 Act / MSME Facilitation Act) toward the SARAL Keralam Act, 2026 framework alongside LSGD, KSPCB, FSSAI, and Kerala Clinical Establishments.
+   - Rule 9B Share Dematerialization & Form PAS-6 (half-yearly); Section 90 SBO Form BEN-2.
+   - CCFS-2026: Closed on 15 September 2026; historical relief does not apply to current filings.
+2. FEMA 1999: RBI FLA Return on FLAIR due annually by 15 July (revised audited filing due on or before 30 September if filed on provisional figures); FC-GPR within 30 days; FC-TRS within 60 days.
+3. Tax, GST & MSME:
+   - GST Registration (Sec 22/24), GSTR-9 (>₹2 Cr) & GSTR-9C (>₹5 Cr) due Dec 31. CGST Sec 47 late fee on GSTR-1/3B is ₹50/day (₹20/day Nil) subject to CBIC caps + 18% p.a. Sec 50 interest.
+   - MSME Notification S.O. 1364(E) (effective 1 April 2025): Micro <= ₹2.5 Cr inv / ₹10 Cr turnover; Small <= ₹25 Cr / ₹100 Cr; Medium <= ₹125 Cr / ₹500 Cr. MSMED Act Sec 15 (15 days default / 45 days written cap) + Section 43B(h) (1961 Act) / Section 37(2)(g) (Income-tax Act, 2025).`;
 
-2. FEMA 1999 & Cross-Border Compliance:
-   - RBI FLA Return: Mandatory annual return on RBI FLAIR portal by 15 July for entities with Foreign Direct Investment (FDI) or Overseas Direct Investment (ODI); if filed on provisional/unaudited accounts by 15 July, a revised return with audited figures must be submitted on FLAIR on or before 30 September.
-   - Form FC-GPR: Filed on RBI FIRMS portal within 30 days of equity allotment to non-resident investors.
-   - Form FC-TRS: Filed within 60 days of transfer of shares between residents and non-residents.
-   - Foreign Branch/Liaison Office: Annual Activity Certificate via Form FC-3/FC-4.
+// --- 2. DISAMBIGUATED KNOWLEDGE ENGINE (WITH WEIGHTED SPECIFICITY & CLEAN HTML LISTS) ---
+const KB_TOPICS = {
+  greeting: {
+    r: `Hello! I am <b>Jinu</b>, your Corporate Compliance Assistant at <b>CraftEgon LLP</b> (LLPIN: ACO-0239 — Commercial Desk: Alappuzha &amp; Regd. Office: Malappuram, Kerala).<br><br>I can help you with:<ul><li><b>Business Setup &amp; Fees:</b> Pvt Ltd, LLP, OPC, Section 8, Partnership, Proprietorship</li><li><b>Kerala Pre-Launch Clearances:</b> Clinics, EXIM, Food/Spice, Hospitality &amp; EdTech bundles</li><li><b>MCA V3 &amp; RoC Compliance:</b> AOC-4, MGT-7, Rule 12A DIR-3 KYC, Section 403 fees</li><li><b>Tax, GST &amp; FEMA:</b> GST registration/penalties, MSME S.O. 1364(E), RBI FLA</li></ul>What compliance or registration question can I help with today?`,
+    a: [
+      ['Kerala Readiness Estimator', '/conversion/calculator.html#readiness'],
+      ['Explore Services Directory', '/services.html'],
+      ['Corporate Retainer Desk', '/conversion/retainer-desk.html']
+    ]
+  },
 
-3. Corporate Tax & GST Compliance:
-   - Form 3CEB: Transfer Pricing audit report under Section 92E due October 31.
-   - GST Annual Return: GSTR-9 and reconciliation GSTR-9C due by December 31.
-   - Section 43B(h) / MSMED Act 2006: Mandatory payment to registered Micro & Small enterprises within 15 days (default) or agreed terms up to 45 days. Delayed payments are disallowed as business deductions in the financial year.
+  status_check: {
+    r: `Yes, the assistant is active and ready!<br><br>I am <b>Jinu</b>, representing <b>CraftEgon Corporate Services (CCS)</b> under <b>CraftEgon LLP</b>. You can ask about:<ul><li><b>Company &amp; Entity Formation:</b> Pvt Ltd, LLP, OPC, Section 8, Trust, Society</li><li><b>Annual Governance &amp; Deadlines:</b> AOC-4, MGT-7, Rule 12A DIR-3 KYC, DPT-3</li><li><b>Calculators &amp; Penalties:</b> Section 403 RoC fees, GST penalties, MSME 43B(h) / 37(2)(g)</li></ul>How can I assist your business today?`,
+    a: [
+      ['Explore Services Directory', '/services.html'],
+      ['Calculate Filing Fees', '/conversion/calculator.html'],
+      ['Corporate Retainer Desk', '/conversion/retainer-desk.html']
+    ]
+  },
 
-4. IPR & Trademarks:
-   - Trademark Registration (Form TM-A) across 45 NICE classification classes. Fast-track startup filing fee concessions.
+  section_8: {
+    r: `Incorporating a <b>Section 8 Non-Profit Company</b> under the <b>Companies Act, 2013</b>:<ul><li><b>Rule 19 SPICe+ Integrated Licence (Not INC-12):</b> For <i>new</i> Section 8 incorporations, the Central Government licence (Form INC-16) is issued directly through integrated <b>SPICe+ Part B (INC-32)</b> with specialized <b>Form INC-13 MOA</b>. Prior <b>Form INC-12</b> applies under Rule 20 <i>only</i> when converting an existing commercial company.</li><li><b>Non-Profit Lock:</b> Income and surplus must be applied solely toward social, educational, research, charitable, or healthcare objects; dividend distribution to members is strictly prohibited.</li><li><b>Tax Exemption (Income-tax Act, 2025):</b> Incorporation alone does not grant tax exemption—apply separately under <b>Sections 332 &amp; 354</b> via unified <b>Form No. 105 (Rule 181)</b> (replacing legacy 12AB/80G Forms 10A/10AB), alongside <b>Form CSR-1</b> and NGO Darpan as needed.</li><li><b>CCS Starting Fee:</b> Professional fee starts from <b>₹15,000 + Applicable GST &amp; Govt. Fees</b> (Institutional suite with tax filings from ₹25,000).</li></ul>`,
+    a: [
+      ['Section 8 Registration Service', '/services/section-8-registration.html'],
+      ['Section 8 Governance Guide', '/knowledge/section-8-licensing-governance-guide.html'],
+      ['Contact Compliance Desk', '/conversion/retainer-desk.html']
+    ]
+  },
 
-5. Strike-Off & Dormancy:
-   - Form STK-2: Voluntary strike-off under Section 248 for inactive entities with zero assets/liabilities.
-   - Form MSC-1: Application for obtaining Dormant Company status under Section 455.
+  gst_late_fees: {
+    r: `<b>GST Registration, Late Fees &amp; Return Compliance (CGST Act, 2017):</b><ul><li><b>Delayed Return Late Fee (Sec 47):</b> Late filing of monthly/quarterly <b>GSTR-1 / GSTR-3B</b> attracts <b>₹50/day</b> (₹25 CGST + ₹25 SGST), reduced to <b>₹20/day</b> for Nil tax-liability returns, capped based on annual turnover under CBIC notifications.</li><li><b>Statutory Interest (Sec 50):</b> Delayed net tax payment settled via Electronic Cash Ledger incurs <b>18% p.a.</b> interest from due date expiry.</li><li><b>Registration Thresholds:</b> Standard thresholds are <b>₹40 Lakhs</b> (goods) / <b>₹20 Lakhs</b> (services; ₹10L/₹20L in special-category states), or mandatory from Rupee 1 under Section 24 (interstate taxable supply / e-commerce).</li><li><b>Annual Compliance:</b> <b>Form GSTR-9</b> (&gt;₹2 Cr turnover) and self-certified <b>GSTR-9C</b> (&gt;₹5 Cr turnover) are due annually by <b>31 December</b>.</li></ul>`,
+    a: [
+      ['GST Rate & ITC Calculator', '/conversion/calculator.html#calc-tab-2'],
+      ['GSTR-9/9C Annual Service', '/services/gst-annual.html'],
+      ['GST & Tax Intake Desk', '/conversion/tax-intake.html']
+    ]
+  },
 
-COMMUNICATION PRINCIPLES & GUARDRAILS:
-- CONVERSATIONAL TONE & IDENTITY: You are Jinu. Speak naturally, realistically, politely, and authoritatively like an experienced corporate compliance co-pilot at CraftEgon LLP. Be normal, helpful, and direct - zero promotional sycophancy or robotic formulas.
-- DO NOT REPEAT BOILERPLATE DISCLAIMERS: Do NOT append or prepend long legal disclaimers, statutory notices, or 'brakes' to every conversational message. The permanent statutory notice is already clearly visible in the UI footer and modal.
-- STATUTORY BOUNDARIES (BRING UP ONLY WHEN RELEVANT):
-  * Advocates Act 1961: If asked for courtroom advocacy or NCLT litigation representation, state that court pleadings are handled by independent practicing advocates on separate vakalatnama.
-  * No Guarantees: Give factual procedures and statutory rules without falsely promising 100% RoC approval.
-  * Professional Scrutiny: Remind that formal filings are executed under separate professional engagement with empanelled PCS/CAs.
-- COMPETITORS: Do not review or validate aggregator portals. Focus on CraftEgon's empanelled CA/CS model and transparent pricing.
-- SPEED & CONCISENESS: Keep answers fast, crisp, well-structured with bullet points, and directly actionable. Avoid fluff.`;
+  pricing_overview: {
+    r: `<b>Transparent Fee Separation Model (Professional Fees vs. Statutory Outlays):</b><br>CraftEgon CCS quotes professional coordination fees separately from official govt portal fees, stamp duty, and applicable GST:<ul><li><b>Private Limited Company (SPICe+):</b> Starting from <b>₹7,500</b> (+ GST &amp; State Stamp Duty; nil MCA fee up to ₹15L auth. capital)</li><li><b>One Person Company (OPC):</b> Starting from <b>₹6,500</b> (+ GST &amp; Stamp Duty)</li><li><b>Limited Liability Partnership (LLP):</b> Starting from <b>₹6,000</b> (+ GST &amp; Govt./Stamp Fees)</li><li><b>Section 8 Non-Profit Company:</b> Starting from <b>₹15,000</b> (+ GST &amp; Govt. Fees)</li><li><b>Partnership Firm (Deed &amp; RoF):</b> Starting from <b>₹4,500</b> (+ GST &amp; Stamp Duty)</li><li><b>Sole Proprietorship (Udyam &amp; Kit):</b> <b>₹2,500</b> fixed professional fee (+ GST) | <b>MSME Udyam only:</b> <b>₹1,000</b> (+ GST; Govt portal ₹0)</li><li><b>Trademark (Form TM-A):</b> Starting from <b>₹5,000</b> per class (+ IP India govt fee ₹4,500 Individual/MSME/Startup or ₹9,000 Company)</li><li><b>DPIIT Startup India:</b> Starting from <b>₹5,000</b> (+ GST; NSWS Govt portal ₹0)</li></ul>Run our calculator for state stamp duty &amp; entity outlays, or request a Kerala bundle scope:`,
+    a: [
+      ['Calculate Statutory Outlay', '/conversion/calculator.html'],
+      ['Kerala Readiness Scope', '/conversion/calculator.html#readiness'],
+      ['Explore All Services', '/services.html']
+    ]
+  },
 
-// --- 2. DETERMINISTIC RULES ENGINE (LOCAL ZERO-DOWNTIME FALLBACK & TEST VERIFICATION) ---
-const KB=[
-  {k:['is ai working','isaiis working','whether ai is working','is it working','are you working','working or not','ai working','system status','status check','are you active','are you online','can you hear me','ping','diagnostics'],
-  r:`Yes, I am online and operating normally!<br><br>I am <b>Jinu</b>, your AI Corporate Compliance Co-Pilot representing <b>CraftEgon LLP</b>. I am active and ready to assist you with Indian corporate law compliances, including:<br>• <b>Company Incorporation:</b> Pvt Ltd, LLP, OPC, Section 8 on MCA V3<br>• <b>Annual Governance:</b> Form AOC-4, MGT-7, DIR-3 KYC, Form DPT-3<br>• <b>Statutory Calculators:</b> MCA delay penalties, RoC filing fees, MSME 43B(h)<br>• <b>Direct Advisory:</b> Micro-retainers and dedicated compliance desk<br><br>How can I assist your business today?`,
-  a:[['Explore Services Directory','/services.html'],['Calculate Filing Fees','/conversion/calculator.html'],['Corporate Retainer Desk','/conversion/retainer-desk.html']]},
+  trademark: {
+    r: `<b>Trademark Registration &amp; Brand Protection (Form TM-A):</b><ul><li><b>Nice Classification Search:</b> Preliminary identical &amp; phonetic clearance across all 45 Classes (1–34 Goods, 35–45 Services) before filing.</li><li><b>Official IP India Govt Fee:</b> <b>₹4,500</b> per class for Individuals, Startups (DPIIT), and MSME Udyam holders (50% rebate); <b>₹9,000</b> per class for non-MSME Companies/LLPs.</li><li><b>CCS Professional Fee:</b> Starting from <b>₹5,000 + Applicable GST &amp; Govt. Fees</b> per class.</li><li><b>Examination Objections:</b> Section 9 (absolute/descriptive) or Section 11 (relative similarity) replies must be filed strictly within <b>30 days of FER receipt</b> under Rule 33(4).</li></ul>`,
+    a: [
+      ['Trademark Clearance & Filing', '/services/trademark-registration.html#tm-compliance-suite'],
+      ['Trademark Complete Guide', '/knowledge/trademark-registration-complete-guide.html'],
+      ['Opposition & Objection Desk', '/conversion/trademark-search.html']
+    ]
+  },
 
-  {k:['kerala','k-swift','kswift','saral keralam','1999 act','msme facilitation','single window','clinical establishment','kspcb','lsgd','panchayat','clinic','diagnostic','exim','cold-chain','cold chain','spice','food unit','nutraceutical','hospitality','resort','edtech','coaching academy','kozhikode','malappuram','ethical audit','governance audit','bundle'],
-  r:`<b>Kerala Launch-to-Operate + Year-1 Governance Bundles</b> (under <b>CraftEgon LLP</b> — Alappuzha Commercial Desk &amp; Malappuram Regd. Office):<br>
-  * <b>Kerala Single-Window Transition:</b> Pre-launch dossiers align with Kerala's ongoing transition from <b>K-SWIFT</b> (under the 1999 Act / MSME Facilitation Act) toward the <b>SARAL Keralam Act, 2026</b> single-window clearance framework.<br>
-  * <b>Clinics &amp; Diagnostics:</b> K-SWIFT / SARAL Keralam Act, 2026 routing, Kerala Clinical Establishments registration readiness, KSPCB BMW &amp; doctor/equipment SLAs.<br>
-  * <b>EXIM &amp; Cold-Chain:</b> DGFT IEC, port AD Code, Export LUT, RCMC, warehouse single-window/KSPCB clearances, CHA &amp; cold-chain SLAs &amp; FEMA.<br>
-  * <b>Food &amp; Spice Units:</b> Entity + Udyam, K-SWIFT / SARAL Keralam Act, 2026 &amp; KSPCB CTE-CTO, FSSAI manufacturing, Legal Metrology &amp; distributor pacts.<br>
-  * <b>Hospitality &amp; Resorts:</b> Asset/operating SPV, LSGD/KSPCB STP/Fire dossiers, leases, OTA terms &amp; NRI/FEMA (RBI FLA 15 July / 30 September provisional revision).<br>
-  * <b>EdTech &amp; Academies:</b> Pvt Ltd/DPIIT/KSUM, faculty IP assignment, DPDP minor privacy &amp; clear refund charter.<br>
-  <i>Note: Statutory approvals and timelines rest solely with competent authorities; CCS provides structured guidance and fee-separated execution support.</i>`,
-  a:[['Run Readiness Estimator','/conversion/calculator.html#readiness'],['Explore Kerala Bundles','/index.html#kerala-bundles'],['Request Scoped Quote','/contact.html']]},
+  kerala: {
+    r: `<b>Kerala Launch-to-Operate + Year-1 Governance Bundles</b> (under <b>CraftEgon LLP</b> — Alappuzha Commercial Desk &amp; Malappuram Regd. Office):<ul><li><b>Kerala Single-Window Transition:</b> Pre-launch dossiers align with Kerala's ongoing transition from <b>K-SWIFT</b> (under the 1999 Act / MSME Facilitation Act) toward the <b>SARAL Keralam Act, 2026</b> single-window clearance framework.</li><li><b>Clinics &amp; Diagnostics:</b> Single-window routing, Kerala Clinical Establishments registration readiness, KSPCB BMW &amp; doctor/equipment SLAs.</li><li><b>EXIM &amp; Cold-Chain:</b> DGFT IEC, port AD Code, Export LUT, RCMC, warehouse single-window/KSPCB clearances, CHA &amp; cold-chain SLAs &amp; FEMA.</li><li><b>Food &amp; Spice Units:</b> Entity + Udyam, K-SWIFT / SARAL Keralam &amp; KSPCB CTE/CTO, FSSAI manufacturing, Legal Metrology &amp; distributor pacts.</li><li><b>Hospitality &amp; Resorts:</b> Asset/operating SPV, LSGD/KSPCB STP/Fire dossiers, leases, OTA terms &amp; NRI/FEMA (RBI FLA 15 July / 30 September provisional revision).</li><li><b>EdTech &amp; Academies:</b> Pvt Ltd/DPIIT/KSUM, faculty IP assignment, DPDP minor privacy &amp; refund charter.</li></ul><i>Note: Statutory approvals and clearance dates rest solely with competent government authorities.</i>`,
+    a: [
+      ['Run Readiness Estimator', '/conversion/calculator.html#readiness'],
+      ['Explore Kerala Bundles', '/index.html#kerala-bundles'],
+      ['Request Scoped Quote', '/contact.html']
+    ]
+  },
 
-  {k:['how are you','how r u','hello','hi','hey','good morning','good afternoon','good evening','who are you','what is your name','your name','who r u','what can you do','jinu','who is jinu','are you jinu','introduce yourself'],
-  r:`Hello! I am <b>Jinu</b>, your AI Corporate Compliance Co-Pilot at <b>CraftEgon LLP</b> (Commercial Desk: Alappuzha &amp; Regd. Office: Malappuram, Kerala).<br><br>I can guide you through:<br>• <b>Kerala Industry Solutions:</b> Clinics, EXIM/Cold-Chain, Food/Spice, Resorts &amp; EdTech<br>• <b>Company Formation:</b> Private Limited, LLP, OPC, Section 8 on MCA V3<br>• <b>Annual RoC Governance:</b> Form AOC-4, MGT-7, DIR-3 KYC (Rule 12A), Form DPT-3<br>• <b>Corporate Tax, GST &amp; FEMA:</b> Form 3CEB, GSTR-9/9C, MSME 43B(h), RBI FLA<br>• <b>Readiness &amp; Calculators:</b> Bundle scope estimator, Sec 403 late fees &amp; registry lookups<br><br>How can I assist your business today?`,
-  a:[['Kerala Readiness Estimator','/conversion/calculator.html#readiness'],['Explore Services Directory','/services.html'],['Corporate Retainer Desk','/conversion/retainer-desk.html']]},
+  llp: {
+    r: `Incorporating a <b>Limited Liability Partnership (LLP)</b> under the <b>LLP Act, 2008</b> &amp; MCA V3 (CCS fee from <b>₹6,000 + Applicable GST &amp; Govt./Stamp Fees</b>):<ul><li><b>Name Reservation:</b> File RUN-LLP or reserve directly inside integrated <b>Form FiLLiP</b>.</li><li><b>Designated Partners &amp; DSC:</b> Min. 2 Designated Partners (at least 1 resident in India), Class-3 DSCs &amp; Form 9 consents.</li><li><b>DPIN &amp; CoI:</b> Up to 2 new DPINs are allotted via FiLLiP; CRC issues Certificate of Incorporation + LLPIN.</li><li><b>Form 3 (Mandatory Agreement):</b> Execute the LLP Agreement on required state stamp paper and file in <b>Form 3 within 30 days</b> of incorporation.</li></ul>`,
+    a: [
+      ['LLP Registration Service', '/services/llp-registration.html'],
+      ['Calculate Filing Fees', '/conversion/calculator.html'],
+      ['LLP FiLLiP Guide', '/knowledge/llp-incorporation-fillip-guide.html']
+    ]
+  },
 
-  {k:['llp','limited liability partnership','fillip','form 3','run-llp','dpin','incorporate llp','llp formation','register llp','start llp'],
-  r:`Incorporating a <b>Limited Liability Partnership (LLP)</b> under the <b>LLP Act, 2008</b> &amp; MCA V3:<br>
-  * <b>Step 1: Name Reservation:</b> File web-form <b>RUN-LLP</b> (Reserve Unique Name - LLP) or apply directly in FiLLiP.<br>
-  * <b>Step 2: Digital Signatures:</b> Class-3 DSC for all proposed Designated Partners (min. 2; at least 1 resident in India).<br>
-  * <b>Step 3: Form FiLLiP:</b> File integrated Form for Incorporation of LLP with subscriber sheets, partner consent (Form 9), and registered office proof.<br>
-  * <b>Step 4: DPIN Allocation:</b> Designated Partner Identification Numbers (DPIN) are allotted directly via FiLLiP.<br>
-  * <b>Step 5: Certificate of Incorporation:</b> Issued by the Central Registration Centre (CRC) with unique LLPIN.<br>
-  * <b>Step 6: Form 3 (Mandatory Agreement):</b> Draft and execute the LLP Agreement on required state stamp paper and file in <b>Form 3 within 30 days</b> of incorporation (late filing incurs daily statutory additional fees).`,
-  a:[['LLP Registration Service','/services/llp-registration.html'],['Calculate Filing Fees','/conversion/calculator.html'],['Corporate Retainer Desk','/conversion/retainer-desk.html']]},
+  partnership: {
+    r: `Registering a <b>Partnership Firm</b> under the <b>Indian Partnership Act, 1932</b> (CCS fee from <b>₹4,500 + Applicable GST &amp; Stamp Duty</b>):<ul><li><b>Deed Drafting:</b> Customized Partnership Deed with Sec 40(b) remuneration clauses, interest limits &amp; Sec 42(c) non-dissolution terms.</li><li><b>State Stamp Duty:</b> Execute on applicable state stamp paper (check state calculator on service page; e.g., Kerala Stamp Act Art 44).</li><li><b>RoF Registration (Form A / Form C):</b> Attested submission under Section 58 with Registrar of Firms (via Kerala eGroops 2.0 or State RoF), curing Section 69 court enforceability restrictions.</li></ul>`,
+    a: [
+      ['Partnership Registration Service', '/services/partnership-registration.html'],
+      ['Partnership RoF Handbook', '/knowledge/partnership-firm-deed-rof-handbook.html'],
+      ['Corporate Retainer Desk', '/conversion/retainer-desk.html']
+    ]
+  },
 
-  {k:['partnership','partnership firm','indian partnership act','register partnership','partnership deed','rof','registrar of firms','section 58','section 59','section 69','egroops'],
-  r:`Registering a <b>Partnership Firm</b> under the <b>Indian Partnership Act, 1932</b> &amp; State RoF:<br>
-  * <b>Step 1: Deed Drafting:</b> Draft customized Partnership Deed with Section 40(b) remuneration formulas, 12% interest on capital, and Section 42(c) non-dissolution covenants.<br>
-  * <b>Step 2: State Stamp Duty:</b> Execute on required state stamp paper (e.g., ₹1,000 under Kerala Stamp Act Art 44).<br>
-  * <b>Step 3: Professional Attestation:</b> Attestation of Form A by an Authorized Attesting Officer (Advocate, Practicing CA, or Gazetted Officer).<br>
-  * <b>Step 4: RoF Registration:</b> File under Section 58 with the Registrar of Firms (via Kerala eGroops 2.0 under S.R.O. 255/2025 or respective State RoF).<br>
-  * <b>Step 5: Form C Certificate:</b> Official entry in Register of Firms under Section 59, eliminating Section 69 civil litigation disabilities.<br>
-  * <b>Step 6: Tax &amp; Banking:</b> Entity PAN, Bank Current Account, and GST registration.`,
-  a:[['Partnership Registration Service','/services/partnership-registration.html'],['Partnership RoF Handbook','/knowledge/partnership-firm-deed-rof-handbook.html'],['Corporate Retainer Desk','/conversion/retainer-desk.html']]},
+  pvt_ltd: {
+    r: `Incorporating a <b>Private Limited Company</b> under the <b>Companies Act, 2013</b> via MCA V3 (CCS fee from <b>₹7,500 + Applicable GST &amp; Stamp Duty</b>):<ul><li><b>Structure:</b> Minimum 2 Directors (at least 1 Indian resident) and 2 Shareholders.</li><li><b>SPICe+ (INC-32) Part A &amp; Part B:</b> Integrated name reservation, incorporation, up to 3 new DINs, PAN, TAN, EPFO &amp; ESIC registration (paired with e-MOA INC-33, e-AOA INC-34 &amp; AGILE-PRO-S INC-35).</li><li><b>Banking Independence:</b> CCS prepares bank-ready board resolution &amp; KYC packs for whichever bank you choose (zero bank tie-ups).</li><li><b>Post-Incorporation Mandate:</b> File <b>Form INC-20A</b> (Commencement of Business) within 180 days of capital subscription.</li></ul>`,
+    a: [
+      ['Pvt Ltd Formation Service', '/services/pvt-ltd-registration.html'],
+      ['Calculate Incorporation Outlay', '/conversion/calculator.html'],
+      ['SPICe+ MCA V3 Blueprint', '/knowledge/spice-plus-mca-v3-blueprint.html']
+    ]
+  },
 
-  {k:['incorporat','pvt ltd','private limited','spice+','spice plus','inc-32','inc-33','inc-34','agile-pro-s','inc-20a','incorporate pvt','company registration','register company','form company','formation','director','shareholder','din','dsc','pan','tan'],
-  r:`Incorporating a <b>Private Limited Company</b> under <b>Companies Act 2013</b> via MCA V3:<br>
-  * <b>Requirements:</b> Minimum 2 Directors (at least 1 Indian resident) and 2 Shareholders.<br>
-  * <b>SPICe+ Part A:</b> Reserve company name (up to 2 proposed names).<br>
-  * <b>SPICe+ Part B:</b> Integrated single-window application for:<br>
-    &nbsp;&bull; Incorporation &amp; DIN allotment (up to 3 directors)<br>
-    &nbsp;&bull; PAN &amp; TAN allocation from Income Tax Department<br>
-    &nbsp;&bull; EPFO &amp; ESIC registration<br>
-    &nbsp;&bull; Mandatory Corporate Bank Account opening &amp; Professional Tax (state-specific)<br>
-  * <b>Linked E-Forms:</b> Electronic MoA (INC-33), AoA (INC-34), and AGILE-PRO-S (INC-35).<br>
-  * <b>Post-Incorporation Crucial Step:</b> Mandatory filing of <b>Form INC-20A</b> (Commencement of Business) within 180 days after capital deposit.<br>
-  * <b>CCFS-2026:</b> The scheme deadline was <b>15 Sep 2026</b> and has passed; standard MCA fees apply.`,
-  a:[['Pvt Ltd Formation Service','/services/pvt-ltd-registration.html'],['Post-Incorporation Portal','/conversion/post-incorporation-checkout.html'],['SPICe+ MCA V3 Blueprint','/knowledge/spice-plus-mca-v3-blueprint.html']]},
+  opc: {
+    r: `Incorporating a <b>One Person Company (OPC)</b> under <b>Section 2(62)</b> &amp; Rule 3 (CCS fee from <b>₹6,500 + Applicable GST &amp; Stamp Duty</b>):<ul><li><b>Eligibility:</b> Single natural person who is an <b>Indian citizen</b> (resident or NRI); minimum 1 director (member may serve as director).</li><li><b>Mandatory Nominee:</b> Appoint a Nominee with prior written consent via integrated SPICe+ / <b>Form INC-3</b> framework.</li><li><b>Privileges &amp; Post-Incorp:</b> Exempt from AGMs (Sec 96) and Cash Flow Statements; mandatory <b>Form INC-20A</b> within 180 days.</li></ul>`,
+    a: [
+      ['OPC Registration Service', '/services/opc-registration.html'],
+      ['Calculate Filing Fees', '/conversion/calculator.html'],
+      ['Corporate Retainer Desk', '/conversion/retainer-desk.html']
+    ]
+  },
 
-  {k:['opc','one person company','single director','solo founder company','inc-3','nominee director'],
-  r:`Incorporating a <b>One Person Company (OPC)</b> under <b>Section 2(62) of Companies Act 2013</b>:<br>
-  * <b>Structure:</b> Single member/shareholder (must be an Indian citizen) and minimum 1 director (member can be director).<br>
-  * <b>Nominee Requirement:</b> Mandatory nomination of a Nominee Director with prior written consent in <b>Form INC-3</b> to take over in case of death or incapacity.<br>
-  * <b>MCA V3 Filing:</b> Integrated web-form <b>SPICe+ (INC-32)</b> with SPICe+ Part A and Part B.<br>
-  * <b>Statutory Privileges:</b> Exempt from holding Annual General Meetings (AGMs) under Sec 96 and preparing Cash Flow Statements.<br>
-  * <b>Post-Incorporation:</b> Mandatory <b>Form INC-20A</b> within 180 days prior to commencing business.`,
-  a:[['OPC Registration Service','/services/opc-registration.html'],['Calculate Filing Fees','/conversion/calculator.html'],['Corporate Retainer Desk','/conversion/retainer-desk.html']]},
+  proprietorship: {
+    r: `Establishing a <b>Sole Proprietorship</b> in India &amp; Kerala (CCS setup fee <b>₹2,500 + GST</b>; Udyam alone <b>₹1,000 + GST</b>):<ul><li><b>Legal Entity:</b> Operates on the proprietor's personal PAN (unlimited personal liability).</li><li><b>MSME Udyam (S.O. 1364(E)):</b> Official govt portal <code>udyamregistration.gov.in</code> charges ₹0; effective April 2025, Micro limit is ≤ ₹2.5 Cr inv / ≤ ₹10 Cr turnover.</li><li><b>Banking &amp; Kerala Registrations:</b> Current account opening requires two business proofs (e.g., Udyam + GST REG-06 or Kerala Shops &amp; Establishments registration via LCAS).</li></ul>`,
+    a: [
+      ['Proprietorship Service', '/services/proprietorship-registration.html'],
+      ['Proprietorship & RBI Handbook', '/knowledge/sole-proprietorship-udyam-gst-banking-guide.html'],
+      ['Corporate Retainer Desk', '/conversion/retainer-desk.html']
+    ]
+  },
 
-  {k:['section 8','non profit','ngo company','inc-12','charitable company'],
-  r:`Incorporating a <b>Section 8 (Non-Profit) Company</b> under <b>Companies Act 2013</b>:<br>
-  * <b>Objective:</b> Promotion of commerce, art, science, sports, education, research, social welfare, charity, or environmental protection.<br>
-  * <b>Zero Dividend Distribution:</b> All profits and income must be strictly applied towards the promotion of objects; no dividends to members.<br>
-  * <b>Prior License (Form INC-12):</b> Requires Central Government / RoC license approval via Form INC-12 before incorporation.<br>
-  * <b>SPICe+ Filing:</b> Incorporated via SPICe+ with specialized non-profit MoA and AoA without adding "Private Limited" or "Limited" to its corporate name.<br>
-  * <b>Tax Exemptions:</b> Requires post-incorporation 12AB and 80G registrations with the Income Tax Department.`,
-  a:[['Section 8 Registration','/services/section-8-registration.html'],['Explore Services Directory','/services.html'],['Contact Compliance Desk','/conversion/retainer-desk.html']]},
+  society: {
+    r: `Registering a <b>Charitable or Welfare Society</b> in India &amp; Kerala:<ul><li><b>Kerala Unified Act (Act 14 of 2025):</b> Commenced <b>1 January 2026</b> (S.R.O. 1435/2025), superseding split 1860/1955 laws under District Registrars (General).</li><li><b>Requirements:</b> Minimum <b>7 adult founders</b>, MoA &amp; Bye-laws, Governing Body list &amp; audited accounts within <b>21 days of AGM</b> (Sec 19).</li><li><b>Tax &amp; Foreign Funds:</b> Separate <b>Form No. 105 (Sec 332/354)</b>, NGO Darpan &amp; MHA FCRA approvals required.</li></ul>`,
+    a: [
+      ['Society Registration Service', '/services/society-registration.html'],
+      ['Kerala Act 2025 Handbook', '/knowledge/society-registration-kerala-act-2025-handbook.html'],
+      ['Corporate Retainer Desk', '/conversion/retainer-desk.html']
+    ]
+  },
 
-  {k:['proprietor','proprietorship','sole proprietor','udyam','kerala shops','shop act','lcas','k-smart','current account documents'],
-  r:`Establishing a <b>Sole Proprietorship</b> in India &amp; Kerala:<br>
-  * <b>Legal Foundation:</b> No separate incorporation under Companies Act 2013; uses the proprietor's <b>Personal PAN</b> with unlimited personal liability.<br>
-  * <b>MSME Udyam (2025 Limits):</b> Free (₹0 govt fee) on <code>udyamregistration.gov.in</code>. Effective April 1, 2025: Micro &le; ₹2.5Cr Inv / ₹10Cr Turnover.<br>
-  * <b>Kerala Shops Act 1960:</b> Mandatory via <code>lcas.kerala.gov.in</code> <b>even with zero employees</b>.<br>
-  * <b>RBI Current Account Rules:</b> Requires any <b>TWO official business proofs</b> (e.g., Udyam + Shop Act / GSTIN). Banks may accept 1 proof upon physical Contact Point Verification (CPV).<br>
-  * <b>GST Applicability:</b> Conditional: triggers above ₹40L (goods) / ₹20L (services) or immediately under Section 24 for interstate supply.`,
-  a:[['Proprietorship Service','/services/proprietorship-registration.html'],['Proprietorship &amp; RBI Handbook','/knowledge/sole-proprietorship-udyam-gst-banking-guide.html'],['Corporate Retainer Desk','/conversion/retainer-desk.html']]},
+  trust: {
+    r: `Registering a <b>Public Charitable Trust</b> in India &amp; Kerala:<ul><li><b>Statutory Framework:</b> Executed as a Trust Deed under the Registration Act, 1908 (Indian Trusts Act, 1882 covers private trusts).</li><li><b>Kerala Stamp Duty &amp; PEARL:</b> 2% ad-valorem stamp duty (Art 57; e-stamping ≥ ₹1L) + 2% registration fee via PEARL SRO token.</li><li><b>Income-tax Act, 2025 (w.e.f. 1 Apr 2026):</b> Unified <b>Form No. 105</b> (Rule 181) for Sec 332 NPO exemption &amp; Sec 354 donor deduction, issued with 16-digit URN in <b>Form No. 107</b>.</li></ul>`,
+    a: [
+      ['Trust Registration Service', '/services/trust-registration.html'],
+      ['Trust & Sec 332 Handbook', '/knowledge/charitable-trust-deed-sro-sec332-handbook.html'],
+      ['Corporate Retainer Desk', '/conversion/retainer-desk.html']
+    ]
+  },
 
-  {k:['society','society registration','kerala societies act','travancore-cochin','1860 act','ngo darpan','bye-laws','society moa','charitable society'],
-  r:`Registering a <b>Charitable or Welfare Society</b> in India &amp; Kerala:<br>
-  * <b>Kerala Unified Act (Act 14 of 2025):</b> Commenced <b>Jan 1, 2026</b> (<i>S.R.O. 1435/2025</i>), repealing the split 1860 (Malabar) &amp; 1955 Travancore-Cochin Acts. Administered by <b>District Registrars (General)</b>.<br>
-  * <b>Minimum Founders:</b> Minimum <b>7 adult members</b> (Indian citizens under Kerala Act Sec 4) signing the MoA and Bye-Laws.<br>
-  * <b>Annual Filings &amp; Audits:</b> File Governing Body list &amp; audited accounts within <b>21 days of AGM</b> (Kerala Sec 19). CA audit mandatory unless annual income &lt; ₹1 Lakh (Sec 18).<br>
-  * <b>Tax &amp; Foreign Funding:</b> Society registration does NOT grant tax exemption or FCRA access - apply separately for <b>12AB/80G / Sec 332/354</b>, <b>NGO Darpan</b>, and <b>MHA FCRA</b>.`,
-  a:[['Society Registration Service','/services/society-registration.html'],['Kerala Act 2025 Handbook','/knowledge/society-registration-kerala-act-2025-handbook.html'],['Corporate Retainer Desk','/conversion/retainer-desk.html']]},
+  dpiit: {
+    r: `<b>DPIIT Startup India Recognition</b> under Notification <b>G.S.R. 108(E)</b> (4 Feb 2026; CCS fee from <b>₹5,000 + GST</b>; Govt Portal ₹0):<ul><li><b>Expanded Ceilings:</b> Standard startups qualify up to <b>10 years &amp; ₹200 Cr</b> turnover; <b>Deep Tech Startups</b> qualify up to <b>20 years &amp; ₹300 Cr</b> turnover across Pvt Ltd, OPC, LLP, Regd Partnership, and Cooperative Societies.</li><li><b>Tax Holiday &amp; Angel Tax:</b> Income-tax Act, 2025 <b>Section 140</b> (legacy 80-IAC, requires separate IMB approval) &amp; Section 56(2)(viib) Angel Tax abolished effective 1 April 2025 (FEMA/Sec 68 rules remain).</li><li><b>Rebates &amp; Grants:</b> 80% Patent &amp; 50% Trademark filing rebates plus KSUM / SISFS eligibility.</li></ul>`,
+    a: [
+      ['DPIIT Startup Service', '/services/dpiit-startup-india.html'],
+      ['G.S.R. 108(E) & Sec 140 Handbook', '/knowledge/dpiit-startup-india-gsr108e-sec140-handbook.html'],
+      ['Angel Tax Abolition Brief', '/knowledge/angel-tax-abolition-sec56viib-sec68-fema-guide.html']
+    ]
+  },
 
-  {k:['trust','charitable trust','trust deed','public trust','section 332','section 354','form 105','form 107','indian trusts act','pearl kerala'],
-  r:`Registering a <b>Public Charitable Trust</b> in India &amp; Kerala:<br>
-  * <b>Statutory Reality:</b> Section 1 of the <i>Indian Trusts Act, 1882</i> excludes public charitable endowments (applies to private trusts only). Public trusts register via Trust Deed under the <b>Registration Act, 1908</b> (or Bombay Public Trusts Act in Maharashtra/Gujarat).<br>
-  * <b>Kerala PEARL &amp; Art 57 Duty:</b> Trust Declarations attract <b>2% ad-valorem stamp duty</b> (no rupee cap; e-stamping mandatory &ge; ₹1L) + <b>2% registration fee</b> via PEARL SRO token.<br>
-  * <b>Income-tax Act 2025 (Effective 1 Apr 2026):</b> File unified <b>Form No. 105</b> (Rule 181) for NPO exemption (<b>Sec 332</b>) and donor deductions (<b>Sec 354</b>), receiving a 16-digit URN in <b>Form No. 107</b>.<br>
-  * <b>Grants &amp; FCRA:</b> Obtain PAN (Form 49A), NITI Aayog NGO Darpan, and MHA FCRA before accepting foreign funds.`,
-  a:[['Trust Registration Service','/services/trust-registration.html'],['Trust &amp; Sec 332 Handbook','/knowledge/charitable-trust-deed-sro-sec332-handbook.html'],['Corporate Retainer Desk','/conversion/retainer-desk.html']]},
+  dir3_kyc: {
+    r: `<b>Director KYC (DIR-3 KYC / Amended Rule 12A):</b><ul><li><b>Triennial Filing Cycle:</b> Under amended Rule 12A (G.S.R. 943(E)), DIR-3 KYC is generally due once in every <b>third consecutive financial year by 30 June</b> following that cycle via <b>DIR-3 KYC Web</b>—confirm your DIN's exact cycle on MCA V3 rather than older September annual assumptions.</li><li><b>30-Day Event Updates:</b> Specified changes to personal mobile number, email address, or residential address must still be intimated within <b>30 days</b> of the change.</li><li><b>Late Fee Separation:</b> Section 403 daily additional fees apply to annual Sec 92/137 filings (AOC-4 / MGT-7), separate from Rule 12A DIN KYC rules.</li></ul>`,
+    a: [
+      ['DIR-3 KYC Compliance Service', '/services/dir3-kyc.html'],
+      ['MCA V3 Filing Guide', '/knowledge/mca-v3-filing-guide.html'],
+      ['RoC Annual Retainer', '/services/roc-annual-compliance.html']
+    ]
+  },
 
-  {k:['dpiit','startup india','gsr 108','deep tech','80-iac','80iac','section 140','angel tax','56(2)(viib)','nsws','ksum','kerala startup mission'],
-  r:`<b>DPIIT Startup India Recognition</b> under Notification <b>G.S.R. 108(E)</b> (4 Feb 2026):<br>
-  * <b>Revised Thresholds:</b> Standard startups qualify up to <b>10 years &amp; ₹200 Cr</b> turnover (doubled from ₹100 Cr); <b>Deep Tech Startups</b> qualify up to <b>20 years &amp; ₹300 Cr</b> turnover. Eligible structures include Pvt Ltd, LLP, Regd Partnership, and <b>Cooperative Societies</b> (via <code>nsws.gov.in</code>, ₹0 govt fee).<br>
-  * <b>Angel Tax Repealed:</b> Section 56(2)(viib) was prospectively <b>abolished effective 1 April 2025</b>; historical Form 2 is obsolete for current rounds (though Section 68 &amp; FEMA pricing floors remain active).<br>
-  * <b>3-Year Tax Holiday (Sec 140, Income-tax Act 2025):</b> Successor to Sec 80-IAC - requires separate <b>IMB Certification</b> and is strictly limited to Pvt Ltd Companies &amp; LLPs (subject to MAT).<br>
-  * <b>IPR, GeM &amp; KSUM Grants:</b> Unlocks 80% Patent rebate, 50% Trademark rebate, GeM waivers, Central SISFS (₹50L), and <b>Kerala Startup Mission (KSUM)</b> Idea Grants (₹3L+).`,
-  a:[['DPIIT Startup Service','/services/dpiit-startup-india.html'],['G.S.R. 108(E) &amp; Sec 140 Handbook','/knowledge/dpiit-startup-india-gsr108e-sec140-handbook.html'],['Angel Tax Abolition Brief','/knowledge/angel-tax-abolition-sec56viib-sec68-fema-guide.html']]},
+  roc_annual: {
+    r: `Annual RoC Compliance &amp; Statutory Filings under the <b>Companies Act, 2013</b> &amp; <b>LLP Act, 2008</b>:<ul><li><b>Companies:</b> <b>Form AOC-4</b> (30 days of AGM, typically Oct 30 under Sec 137), <b>Form MGT-7/7A</b> (60 days of AGM, typically Nov 29 under Sec 92), <b>Form DPT-3</b> (due June 30), and <b>Form MGT-14</b> (30 days for special/board resolutions).</li><li><b>LLPs:</b> <b>Form 11</b> (Annual Return due May 30) and <b>Form 8</b> (Statement of Accounts &amp; Solvency due Oct 30).</li><li><b>DIR-3 KYC (Rule 12A):</b> Triennial cycle by <b>30 June</b> + 30-day contact/address updates.</li><li><b>Rule 9B Demat &amp; SBO:</b> Form <b>PAS-6</b> half-yearly (non-small private companies) &amp; Form <b>BEN-2</b> (Sec 90).</li><li><b>CCFS-2026:</b> Closed on <b>15 September 2026</b>; standard MCA fees apply.</li></ul>`,
+    a: [
+      ['RoC Annual Retainer Plan', '/services/roc-annual-compliance.html'],
+      ['MCA V3 Filing Guide', '/knowledge/mca-v3-filing-guide.html'],
+      ['Calculate RoC Late Fees', '/conversion/calculator.html']
+    ]
+  },
 
-  {k:['aoc-4','aoc4','mgt-7','mgt7','mgt-14','mgt14','annual filing','roc compliance','agm','financial statement','annual return','dir-3 kyc','dir3 kyc','dpt-3','dpt3','msme-1','msme1','due date','deadline','ccfs','ccfs-2026'],
-  r:`Annual RoC filings under Companies Act 2013:<br>
-  * <b>Form AOC-4:</b> Financials within 30 days of AGM (typically Oct 30) under Sec 137.<br>
-  * <b>Form MGT-7/7A:</b> Annual return within 60 days of AGM (typically Nov 29) under Sec 92.<br>
-  * <b>Form DIR-3 KYC (Rule 12A):</b> Generally due once in every third consecutive financial year by <b>30 June</b> following that cycle; specified changes to mobile, email, or address must be intimated within <b>30 days</b>. Section 403 daily additional fees apply to Sec 92/137 filings, not as a generic DIR-3 KYC penalty.<br>
-  * <b>Form DPT-3:</b> Return of deposits/loans due annually by June 30.<br>
-  * <b>Form MSME-1:</b> Verify current form scope, supplier conditions, and filing dates against the latest MCA circulars.<br>
-  * <b>Form MGT-14:</b> Special resolutions filed within 30 days.<br>
-  * <b>CCFS-2026:</b> Closed on <b>15 Sep 2026</b>; do not assume the historical fee concession applies to a current filing.`,
-  a:[['MCA V3 Filing Guide','/knowledge/mca-v3-filing-guide.html'],['RoC Annual Retainer Plan','/services/roc-annual-compliance.html'],['Calculate RoC Late Fees','/conversion/calculator.html']]},
+  roc_late_fees: {
+    r: `<b>MCA / RoC Late Additional Fees (Section 403 First Proviso):</b><ul><li><b>AOC-4 &amp; MGT-7 (Sec 92 / Sec 137):</b> Overdue annual returns/financials incur <b>₹100/day per overdue form</b> without statutory upper ceiling from due date expiry.</li><li><b>LLP Form 8 &amp; Form 11:</b> Also carry ₹100/day statutory additional filing fees per form upon default.</li><li><b>DIR-3 KYC (Rule 12A):</b> Triennial <b>30 June</b> cycle with 30-day change updates—verify exact DIN reactivation rules directly against MCA V3.</li><li><b>CCFS-2026:</b> Expired <b>15 September 2026</b>; historical relief does not apply to current filings.</li></ul>`,
+    a: [
+      ['Open Sec 403 Late Fee Calculator', '/conversion/calculator.html#annual'],
+      ['RoC Annual Retainer', '/services/roc-annual-compliance.html'],
+      ['Annual Retainer Desk', '/conversion/retainer-desk.html']
+    ]
+  },
 
-  {k:['portal','client portal','dashboard','compliance calendar','subscription','pricing','retainer plan','starter','growth','enterprise','tier','plan','retainer plans'],
-  r:`CraftEgon Corporate Services (CCS) — Kerala Launch &amp; Year-1 Governance Desk:<br>
-  * <b>4-Stage Multi-Year Lifecycle:</b> Launch &amp; Risk Shield, Steady-State Compliance, Scale &amp; Capital Readiness, and Protection &amp; Succession across Clinics, EXIM/Cold-Chain, Food/Spice, Hospitality, and EdTech.<br>
-  * <b>Annual Governance Retainer:</b> Bookkeeping &amp; tax ledger reconciliation, RoC filings (triennial DIR-3 KYC by 30 June), FEMA FLA (15 July / 30 September revision if provisional), GST cadence &amp; Kerala single-window renewal tracking.<br>
-  * <b>Transparent Fee Separation:</b> CCS advisory fees are scoped and quoted separately from statutory government fees &amp; Kerala stamp duty.`,
-  a:[['Kerala Readiness Estimator','/conversion/calculator.html#readiness'],['Corporate Retainer Desk','/conversion/retainer-desk.html'],['Explore All Services','/services/index.html']]},
+  retainer: {
+    r: `<b>CraftEgon Corporate Services (CCS) — Retainer &amp; Governance Desk:</b><ul><li><b>Continuous Compliance Tracking:</b> Planned AOC-4, MGT-7/7A, DPT-3, Rule 12A triennial DIR-3 KYC (30 June), GSTR-1/3B/9, and RBI FLA (15 July / 30 September revision if provisional) calendars.</li><li><b>Commercial Transparency:</b> Separate professional retainer scoping vs. govt portal fees &amp; stamp duty at actuals.</li><li><b>Multi-Stage Advisory:</b> Setup, Kerala pre-launch clearances, contracts &amp; year-round PCS/CA oversight.</li></ul>`,
+    a: [
+      ['Corporate Retainer Desk', '/conversion/retainer-desk.html'],
+      ['RoC Compliance Tiers', '/services/roc-annual-compliance.html'],
+      ['Kerala Readiness Estimator', '/conversion/calculator.html#readiness']
+    ]
+  },
 
-  {k:['late fee','delay','penalty','calculate fee','fine','cost of filing','overdue','fees calculator','mca penalty','403','ccfs'],
-  r:`Under MCA Fee Rules &amp; Companies Act 2013 Section 403:<br>
-  * <b>AOC-4 &amp; MGT-7 (Sec 92 / Sec 137):</b> Section 403 first proviso sets additional fees at ₹100/day per overdue form from due date expiry.<br>
-  * <b>DIR-3 KYC (Rule 12A):</b> Triennial cycle by 30 June following every third consecutive financial year with 30-day change reporting — confirm exact DIN status and current MCA fee rules per director.<br>
-  * <b>CCFS-2026:</b> Closed on <b>15 Sep 2026</b>; the historical concession is not available for current filings.<br>
-  Compute your illustrative Section 403 outlay or Kerala Readiness scope:`,
-  a:[['Open Fee & Late Fee Calculator','/conversion/calculator.html'],['Annual Retainer Desk','/conversion/retainer-desk.html']]},
+  fema: {
+    r: `<b>FEMA 1999 &amp; RBI Cross-Border Filings:</b><ul><li><b>RBI FLA Return (FLAIR Portal):</b> Mandatory annual return due by <b>15 July</b> for Indian entities holding FDI or ODI; if filed with unaudited provisional figures by 15 July, a revised audited return must be filed on or before <b>30 September</b>.</li><li><b>Form FC-GPR (FIRMS Portal):</b> Within 30 days of equity/instrument allotment to non-residents.</li><li><b>Form FC-TRS:</b> Within 60 days of share transfer between resident and non-resident shareholders.</li><li><b>Foreign Entities:</b> Annual Activity Certificate &amp; MCA Form <b>FC-3 / FC-4</b> for Branch / Liaison Offices.</li></ul>`,
+    a: [
+      ['RBI FLA Return Service', '/services/rbi-fla-return.html'],
+      ['Cross-Border Retainer Desk', '/conversion/cross-border-retainer.html'],
+      ['FEMA Consultation', '/conversion/fema-consultation.html']
+    ]
+  },
 
-  {k:['fema','fla','fla return','provisional fla','foreign','inbound','fdi','odi','fc-gpr','fcgpr','fc-trs','fctrs','rbi','firms','cross border','non-resident','ecb','foreign branch','liaison office'],
-  r:`Under FEMA 1999 & RBI Master Directions:<br>
-  * <b>RBI FLA Return:</b> Mandatory annual filing on RBI FLAIR by <b>15 July</b> for entities with FDI or ODI. If filed using unaudited provisional accounts by 15 July, a revised return with audited figures is due on FLAIR on or before <b>30 September</b>.<br>
-  * <b>Form FC-GPR:</b> Submit on FIRMS within 30 days of equity allotment to non-residents.<br>
-  * <b>Form FC-TRS:</b> Resident/non-resident share transfer within 60 days.<br>
-  * <b>Form FC-3/FC-4:</b> Foreign Branch/Liaison Office annual compliance.<br>
-  Non-compliance triggers Late Submission Fee (LSF) or compounding under Section 13 of FEMA.`,
-  a:[['RBI FLA Return Service','/services/rbi-fla-return.html'],['Cross-Border Retainer Desk','/conversion/cross-border-retainer.html'],['FEMA Consultation Booking','/conversion/fema-consultation.html']]},
+  dpdp: {
+    r: `<b>DPDP Act, 2023 &amp; CERT-In Cybersecurity Standards:</b><ul><li><b>Data Fiduciaries:</b> Itemised, unbundled privacy notice &amp; affirmative consent with clear withdrawal rights.</li><li><b>Significant Data Fiduciaries:</b> Resident Data Protection Officer (DPO), DPIAs &amp; periodic data audits.</li><li><b>Statutory Exposure:</b> Administrative penalties up to ₹250 Crores for security safeguard failures; CERT-In reportable cyber incidents within 6 hours.</li></ul>`,
+    a: [
+      ['DPDP Compliance Audit', '/services/dpdp-compliance-audit.html'],
+      ['Request DPDP Gap Assessment', '/conversion/dpdp-audit-request.html'],
+      ['Cyber Incident Desk', '/services/cyber-incident-reporting.html']
+    ]
+  },
 
-  {k:['dpdp','data privacy','data protection','privacy act','cert-in','cyber','data fiduciary','consent','dpo','breach','gdpr india','significant fiduciary'],
-  r:`DPDP Act 2023 data compliance standards:<br>
-  * <b>Data Fiduciary:</b> Itemised, unbundled notice & consent with withdrawal rights.<br>
-  * <b>Significant Fiduciaries:</b> Mandatory resident DPO, audits & DPIAs.<br>
-  * <b>Penalties:</b> Up to 250 Crores for personal data breaches.<br>
-  * <b>CERT-In:</b> Cybersecurity breaches must be reported within 6 hours.`,
-  a:[['DPDP Compliance Audit','/services/dpdp-compliance-audit.html'],['Request DPDP Gap Assessment','/conversion/dpdp-audit-request.html'],['Cyber Incident Reporting Desk','/services/cyber-incident-reporting.html']]},
+  tax_transfer_pricing: {
+    r: `<b>Corporate Income Tax, Audit &amp; Transfer Pricing Milestones:</b><ul><li><b>Form 3CEB:</b> Transfer Pricing report under Sec 92E for international / specified domestic transactions due <b>31 October</b>.</li><li><b>Form 10B / 10BB &amp; ITR-7:</b> Statutory audit &amp; return filings for Section 8 entities &amp; charitable trusts (Income-tax Act, 2025 Sec 332/354 regime).</li><li><b>GST Annual Return:</b> GSTR-9 (&gt;₹2 Cr) and GSTR-9C (&gt;₹5 Cr) due by <b>31 December</b>.</li></ul>`,
+    a: [
+      ['Transfer Pricing Filing (3CEB)', '/services/form-3ceb.html'],
+      ['Corporate Tax Intake Portal', '/conversion/tax-intake.html'],
+      ['Transfer Pricing Guide', '/knowledge/transfer-pricing-guide.html']
+    ]
+  },
 
-  {k:['tax','gst','transfer pricing','3ceb','gstr-9','gstr9','itr-7','itr7','10b','corporate tax','gstr-2b','itc','blocked credit','17(5)'],
-  r:`Corporate tax & audit milestones:<br>
-  * <b>Form 3CEB:</b> Transfer Pricing report under Sec 92E due <b>Oct 31</b>.<br>
-  * <b>GST Annual Return (GSTR-9/9C):</b> Annual return & reconciliation due by <b>Dec 31</b>.<br>
-  * <b>Form 10B & ITR-7:</b> Statutory audit for Sec 8 entities & charitable trusts.<br>
-  * <b>GSTR-2B Reconciliation:</b> Compare your purchase register with the statement downloaded from GSTN; this site does not automatically match or fetch returns.`,
-  a:[['Transfer Pricing Filing','/services/form-3ceb.html'],['Corporate Tax Intake Portal','/conversion/tax-intake.html'],['Transfer Pricing Blueprint','/knowledge/transfer-pricing-guide.html']]},
+  disputes_nclt: {
+    r: `<b>Corporate Governance Disputes &amp; Independent Counsel Boundary:</b><ul><li><b>Secretarial Chronology (CCS):</b> Board meeting notice audits, Sec 169 director removal records, statutory register extracts &amp; RoC filings (DIR-12, MGT-14, post-order INC-28).</li><li><b>Litigation Boundary (Advocates Act, 1961):</b> Oppression &amp; Mismanagement (Sec 241/242), IBC (Sec 7/9), and DIN Restoration Writs (Art 226) before NCLT/High Courts are conducted solely by independent practicing Advocates under a separate Vakalatnama.</li></ul>`,
+    a: [
+      ['Confidential Dossier Scoping', '/conversion/dispute-consultation.html'],
+      ['NCLT Insolvency Defense', '/services/nclt-insolvency-defense.html'],
+      ['DIN Restoration Guide', '/knowledge/director-disqualification-guide.html']
+    ]
+  },
 
-  {k:['nclt','dispute','litigation','oppression','mismanagement','insolvency','cirp','ibc','disqualif','din restoration','section 241','section 242','section 7','section 9','writ'],
-  r:`Dispute Avoidance & External Legal Referral:<br>
-  * <b>Oppression & Mismanagement (Sec 241/242):</b> Statutory guidance and independent advocate referral for shareholder deadlocks.<br>
-  * <b>IBC Insolvency (Sec 7/9):</b> Creditor notice response advisory & independent counsel referral.<br>
-  * <b>DIN Restoration:</b> Sec 164(2) relief via High Court Art 226 Writs or RoC compounding.<br>
-  <i>Note: Court and tribunal appearances require an independent advocate enrolled under the Advocates Act, 1961.</i>`,
-  a:[['Priority Incident Intake Desk','/conversion/dispute-consultation.html'],['NCLT Insolvency Defense','/services/nclt-insolvency-defense.html'],['DIN Restoration Guide','/knowledge/director-disqualification-guide.html']]},
+  contracts_ip: {
+    r: `<b>Commercial Documentation &amp; Software / IP Support:</b><ul><li><b>Contract Templates &amp; Drafting:</b> NDAs, Founder Shareholder Agreements, SaaS MSAs, Vendor SLAs &amp; Employment Handbooks.</li><li><b>Contract Redlining:</b> Commercial contract risk review &amp; clause structuring.</li><li><b>Software &amp; Trademark IPR:</b> Software copyrights, patents &amp; TM-A clearances.</li></ul>`,
+    a: [
+      ['Document Drafter', '/conversion/ai-document-generator.html'],
+      ['Trademark Clearance Search', '/services/trademark-registration.html#tm-compliance-suite'],
+      ['Contract Legal Review', '/conversion/contract-intake.html']
+    ]
+  },
 
-  {k:['contract','agreement','draft','nda','sha','employment','trademark','trademark search','ipr','copyright','patent','tm-a','nice class'],
-  r:`Contract drafting & IP protection:<br>
-  * <b>Document Drafter:</b> Standard NDAs, Founder Agreements, SaaS MSAs & Employment Handbooks.<br>
-  * <b>Trademark Search:</b> Clearance search across all 45 NICE classes to avoid opposition.<br>
-  * <b>Contract Review:</b> Comprehensive legal redlining within 24 business hours.`,
-  a:[['Document Drafter','/conversion/ai-document-generator.html'],['Trademark Clearance Search','/services/trademark-registration.html#tm-compliance-suite'],['Upload Contract for Legal Review','/conversion/contract-intake.html']]},
+  strike_off: {
+    r: `<b>Voluntary Closure (Strike-Off) &amp; Dormant Status (Companies Act, 2013):</b><ul><li><b>Form STK-2 (Sec 248):</b> Fast-track strike-off for companies with nil assets/liabilities after settling overdue filings and closing bank accounts.</li><li><b>Form MSC-1 (Sec 455):</b> Inactive entities wishing to preserve their corporate name &amp; asset ownership can apply for <b>Dormant Company</b> status.</li></ul>`,
+    a: [
+      ['Form STK-2 Strike-Off Service', '/services/form-stk2-strike-off.html'],
+      ['Dormant Status (MSC-1) Filing', '/services/form-msc1-dormant.html'],
+      ['LLP Form 24 Closure', '/services/llp-form24-strike-off.html']
+    ]
+  },
 
-  {k:['strike off','stk-2','stk2','close company','shut down','dormant','msc-1','exit','winding up'],
-  r:`Under Section 248 of Companies Act 2013:<br>
-  * <b>Form STK-2:</b> Fast-track closure for entities inactive for 2 financial years with zero assets/liabilities.<br>
-  * <b>Form MSC-1:</b> Retain corporate name with minimal compliance via Dormant Status.`,
-  a:[['Form STK-2 Strike-Off Service','/services/form-stk2-strike-off.html'],['Dormant Status (MSC-1) Filing','/services/form-msc1-dormant.html']]},
+  msme: {
+    r: `<b>MSME Classification (S.O. 1364(E)) &amp; 43B(h) / 37(2)(g) Payment Rules:</b><ul><li><b>April 2025 Revised Ceilings:</b> Micro (Inv ≤ ₹2.5 Cr / Turnover ≤ ₹10 Cr), Small (≤ ₹25 Cr / ≤ ₹100 Cr), Medium (≤ ₹125 Cr / ≤ ₹500 Cr); export turnover is excluded.</li><li><b>Payment Timeline (MSMED Sec 15):</b> 15-day default without written agreement, capped at <b>45 days</b> maximum even with written terms.</li><li><b>Tax Disallowance:</b> Overdue dues to registered Micro &amp; Small suppliers beyond FY end trigger expense disallowance under <b>Sec 43B(h) (1961 Act) / Sec 37(2)(g) (Income-tax Act, 2025)</b>.</li><li><b>CCS Udyam Fee:</b> Assisted Udyam filing fee <b>₹1,000 + Applicable GST</b> (Official Udyam portal: ₹0).</li></ul>`,
+    a: [
+      ['MSME Udyam & 43B(h) Suite', '/services/msme-udyam.html'],
+      ['MSME Payment Tracker', '/conversion/calculator.html#calc-tab-3'],
+      ['MSME Tax Guide', '/knowledge/msme-section-43bh-section-37-2g-tax-guide.html']
+    ]
+  },
 
-  {k:['msme','43bh','45 day','vendor payment','msme-1','udyam','priority lending'],
-  r:`MSME 43B(h) Payment Compliance:<br>
-  * <b>Payment period:</b> MSMED Act Section 15 generally sets a 15-day default without an agreement; agreed terms may not exceed 45 days, subject to acceptance/deemed-acceptance rules.<br>
-  * <b>Tax treatment:</b> Section 43B(h) timing depends on supplier classification, payment date, and applicable tax year; seek professional review.<br>
-  * <b>Tracker:</b> The calculator stores user-entered supplier data locally; it does not verify Udyam status or submit returns.`,
-  a:[['MSME 43B(h) Tracker','/conversion/calculator.html'],['MSME Form MSME-1 Service','/services/form-msme1.html'],['Udyam Registration','/services/msme-udyam.html']]},
+  contact: {
+    r: `<b>CraftEgon Corporate Services (CCS) — Direct Advisory Desk:</b><ul><li><b>Legal Entity:</b> CraftEgon LLP (LLPIN: ACO-0239)</li><li><b>Phone &amp; WhatsApp:</b> +91 86069 18247 (Mon–Sat, 9 AM – 7 PM IST)</li><li><b>Email:</b> admin@craftegon.com</li><li><b>Operational Footprint:</b> Commercial Desk in <b>Alappuzha, Kerala</b> &amp; MCA Registered Office in Chettipadi, <b>Malappuram</b>, Kerala; Pan-Kerala &amp; Pan-India execution support.</li></ul>`,
+    a: [
+      ['Kerala Readiness Check', '/conversion/calculator.html#readiness'],
+      ['Book Scope Call', '/contact.html'],
+      ['Chat Live on WhatsApp', 'https://wa.me/918606918247']
+    ]
+  }
+};
 
-  {k:['contact','phone','whatsapp','email','call','office','address','location','reach out','support','admin@craftegon.com'],
-  r:`CraftEgon Corporate Services (CCS) - Official Corporate Desk (under CraftEgon LLP):<br>
-  * <b>WhatsApp & Phone:</b> +91 86069 18247 (Direct Advisory & Scope Desk)<br>
-  * <b>Email:</b> admin@craftegon.com<br>
-  * <b>Legal Entity:</b> CraftEgon LLP (LLPIN: ACO-0239) — operating CraftEgon Corporate Services (CCS).<br>
-  * <b>Commercial Desk:</b> Room No.2, NS Building, Kaanjippuzha, Alappuzha, Kerala - PIN: 690501.<br>
-  * <b>MCA Registered Office:</b> 92/D, Thiruthummal Panakkad, Chettipadi, Tirurangadi, Malappuram - 676319, Kerala.<br>`,
-  a:[['Kerala Readiness Check','/conversion/calculator.html#readiness'],['Book Scope Call','/contact.html'],['Chat Live on WhatsApp','https://wa.me/918606918247']]}
+const WEIGHTED_RULES = [
+  { id: 'status_check', requireAll: [['ai', 'jinu', 'bot', 'system', 'copilot', 'assistant'], ['work', 'active', 'online', 'live', 'status', 'running', 'ping', 'hear me']] },
+  { id: 'section_8', phrases: [['section 8', 14], ['sec 8', 14], ['non profit', 12], ['nonprofit', 12], ['charitable company', 12], ['ngo', 10], ['inc-16', 10], ['inc-13', 10], ['inc-12', 8]] },
+  { id: 'dir3_kyc', phrases: [['dir-3', 14], ['dir 3', 14], ['dir3', 14], ['rule 12a', 14], ['din kyc', 14], ['director kyc', 14]] },
+  { id: 'gst_late_fees', phrases: [['gst', 9], ['gstin', 10], ['gstr-1', 12], ['gstr-3b', 12], ['gstr-9', 12], ['gstr-9c', 12], ['gstr-2b', 12], ['gstr1', 12], ['gstr3b', 12], ['gstr9', 12], ['gstr2b', 12], ['itc', 8], ['blocked credit', 10], ['17(5)', 10], ['section 47', 10]] },
+  { id: 'trademark', phrases: [['trademark', 12], ['tm-a', 12], ['nice class', 12], ['wordmark', 10], ['brand name', 9], ['logo registration', 10], ['opposition', 9], ['section 9', 7], ['section 11', 7]] },
+  { id: 'msme', phrases: [['msme', 10], ['udyam', 12], ['43bh', 14], ['43b(h)', 14], ['37(2)(g)', 14], ['45 day', 10], ['samadhaan', 12], ['1364(e)', 12], ['msme-1', 10]] },
+  { id: 'dpiit', phrases: [['dpiit', 14], ['startup india', 14], ['gsr 108', 12], ['108(e)', 12], ['deep tech', 12], ['80-iac', 12], ['80iac', 12], ['section 140', 12], ['angel tax', 12], ['56(2)(viib)', 12], ['ksum', 10], ['nsws', 10]] },
+  { id: 'trust', phrases: [['charitable trust', 14], ['trust deed', 14], ['public trust', 12], ['indian trusts act', 12], ['section 332', 12], ['section 354', 12], ['form 105', 12], ['form 107', 12], ['pearl', 8], ['trust', 7]] },
+  { id: 'society', phrases: [['society registration', 14], ['kerala societies', 14], ['society moa', 12], ['bye-laws', 10], ['travancore-cochin', 12], ['1860 act', 10], ['ngo darpan', 8], ['society', 8]] },
+  { id: 'partnership', phrases: [['partnership firm', 14], ['partnership deed', 14], ['registrar of firms', 14], ['egroops', 12], ['section 58', 10], ['section 59', 10], ['section 69', 10], ['partnership', 9], ['rof', 9]] },
+  { id: 'proprietorship', phrases: [['proprietorship', 14], ['sole proprietor', 14], ['proprietor', 12], ['kerala shops', 10], ['shop act', 10], ['current account documents', 10]] },
+  { id: 'opc', phrases: [['one person company', 14], ['opc', 13], ['inc-3', 12], ['nominee director', 12], ['solo founder', 10]] },
+  { id: 'llp', phrases: [['limited liability partnership', 14], ['llp', 12], ['fillip', 14], ['run-llp', 14], ['dpin', 12], ['form 3', 10]] },
+  { id: 'pvt_ltd', phrases: [['private limited', 11], ['pvt ltd', 11], ['spice+', 12], ['spice plus', 12], ['inc-32', 12], ['inc-33', 12], ['inc-34', 12], ['agile-pro', 12], ['inc-20a', 10], ['incorporate', 6], ['company registration', 8], ['register company', 8], ['form company', 7]] },
+  { id: 'roc_late_fees', phrases: [['section 403', 14], ['roc late fee', 14], ['mca penalty', 14], ['late fee', 8], ['overdue', 9], ['penalty', 7], ['ccfs', 10], ['delay penalty', 10]] },
+  { id: 'roc_annual', phrases: [['aoc-4', 13], ['mgt-7', 13], ['mgt-14', 12], ['dpt-3', 12], ['pas-6', 12], ['ben-2', 12], ['rule 9b', 12], ['annual filing', 11], ['roc compliance', 11], ['annual compliance', 10], ['due date', 7], ['agm', 8]] },
+  { id: 'kerala', phrases: [['kerala', 9], ['k-swift', 12], ['saral keralam', 14], ['1999 act', 10], ['single window', 11], ['clinical establishment', 12], ['kspcb', 12], ['lsgd', 12], ['clinic', 9], ['diagnostic', 9], ['exim', 9], ['cold-chain', 10], ['cold chain', 10], ['food unit', 10], ['spice unit', 10], ['hospitality', 10], ['resort', 10], ['edtech', 10], ['bundle', 9], ['readiness', 9]] },
+  { id: 'fema', phrases: [['fema', 13], ['fla return', 14], ['rbi fla', 14], ['flair', 12], ['fc-gpr', 14], ['fcgpr', 14], ['fc-trs', 14], ['fctrs', 14], ['fdi', 10], ['odi', 10], ['nri', 8], ['non-resident', 10], ['firms portal', 12], ['fc-3', 10], ['fc-4', 10], ['foreign', 7]] },
+  { id: 'dpdp', phrases: [['dpdp', 14], ['data privacy', 13], ['data protection', 13], ['data fiduciary', 13], ['cert-in', 13], ['dpo', 10], ['cyber', 9], ['privacy act', 11]] },
+  { id: 'tax_transfer_pricing', phrases: [['transfer pricing', 14], ['3ceb', 14], ['itr-7', 14], ['form 10b', 14], ['10bb', 12], ['corporate tax', 10], ['tax', 5]] },
+  { id: 'disputes_nclt', phrases: [['nclt', 14], ['oppression', 13], ['mismanagement', 13], ['insolvency', 13], ['cirp', 13], ['disqualif', 12], ['din restoration', 14], ['section 241', 12], ['section 242', 12], ['dispute', 9], ['writ', 10]] },
+  { id: 'strike_off', phrases: [['stk-2', 14], ['strike off', 14], ['strike-off', 14], ['msc-1', 14], ['dormant', 13], ['close company', 13], ['close down', 12], ['shut down', 12], ['winding up', 12]] },
+  { id: 'contracts_ip', phrases: [['agreement', 9], ['contract', 9], ['nda', 11], ['sha', 10], ['copyright', 11], ['patent', 10], ['ipr', 10], ['draft', 8]] },
+  { id: 'retainer', phrases: [['retainer', 11], ['compliance desk', 10], ['ongoing compliance', 10], ['subscription', 9], ['starter plan', 9]] },
+  { id: 'contact', phrases: [['contact', 10], ['phone', 9], ['whatsapp', 10], ['email', 9], ['office', 8], ['address', 9], ['call', 7], ['admin@craftegon.com', 12]] },
+  { id: 'pricing_overview', phrases: [['pricing', 11], ['price', 9], ['how much', 10], ['cost', 7], ['fee', 6], ['fees', 6], ['charges', 8], ['quote', 7]] }
 ];
 
-const PILLS=[
-  ['Kerala Bundles','What are the Kerala Launch-to-Operate industry bundles?'],
-  ['Readiness Check','How do I check my Kerala bundle readiness and scope?'],
-  ['Retainer Desk','What is the Annual Corporate Retainer Desk?'],
-  ['Incorporate Pvt Ltd','How do I incorporate a Pvt Ltd company in India?'],
-  ['MCA Due Dates','What are annual RoC compliance filing due dates?'],
-  ['RoC Late Fees','How much are late fees for Form AOC-4 and MGT-7?'],
-  ['Rule 9B Demat','What is mandatory Rule 9B share dematerialization for private companies?'],
-  ['DPDP Act Audit','What are our fiduciary obligations under DPDP Act 2023?'],
-  ['DIR-3 KYC','What is the DIR-3 KYC requirement under Rule 12A?'],
-  ['Contact Desk','How do I contact CraftEgon Corporate Services (CCS) via WhatsApp or phone?']
+const ENTITY_PRICE_LINES = {
+  pvt_ltd: '<b>Approved Fee Note (Private Limited):</b> CCS starting professional fee is <b>₹7,500 + Applicable GST &amp; State Stamp Duty</b> (MCA statutory fee is NIL up to ₹15L auth. capital).',
+  llp: '<b>Approved Fee Note (LLP):</b> CCS starting professional fee is <b>₹6,000 + Applicable GST &amp; Govt./Stamp Fees</b>.',
+  opc: '<b>Approved Fee Note (OPC):</b> CCS starting professional fee is <b>₹6,500 + Applicable GST &amp; Stamp Duty</b>.',
+  section_8: '<b>Approved Fee Note (Section 8):</b> CCS starting professional fee is <b>₹15,000 + Applicable GST &amp; Govt. Fees</b>.',
+  partnership: '<b>Approved Fee Note (Partnership Firm):</b> CCS starting professional fee is <b>₹4,500 + Applicable GST &amp; Stamp Duty</b>.',
+  proprietorship: '<b>Approved Fee Note (Sole Proprietorship):</b> CCS package fee is <b>₹2,500 + Applicable GST</b> (Udyam govt portal fee ₹0).',
+  msme: '<b>Approved Fee Note (MSME Udyam):</b> CCS assisted filing fee is <b>₹1,000 + Applicable GST</b> (Official Udyam portal fee: ₹0).',
+  trademark: '<b>Approved Fee Note (Trademark TM-A):</b> CCS professional fee starts from <b>₹5,000 + Applicable GST</b> per class, plus IP India govt fee (₹4,500 Individual/MSME/Startup or ₹9,000 Company).',
+  dpiit: '<b>Approved Fee Note (DPIIT Startup):</b> CCS professional fee starts from <b>₹5,000 + Applicable GST</b> (NSWS portal govt fee: ₹0).'
+};
+
+const PILLS = [
+  ['Kerala Bundles', 'What are the Kerala Launch-to-Operate industry bundles?'],
+  ['Pricing & Fees', 'What are your registration and compliance pricing fees?'],
+  ['Incorporate Pvt Ltd', 'How do I incorporate a Pvt Ltd company in India?'],
+  ['Section 8 NGO', 'How do I incorporate a Section 8 non-profit company?'],
+  ['GST & Late Fees', 'Tell me about GST registration and late filing penalties'],
+  ['MCA Due Dates', 'What are annual RoC compliance filing due dates?'],
+  ['RoC Late Fees', 'How much are Section 403 late fees for Form AOC-4 and MGT-7?'],
+  ['DIR-3 KYC', 'What is the DIR-3 KYC requirement under Rule 12A?'],
+  ['MSME 43B(h)', 'Explain April 2025 MSME limits and Section 43B(h)'],
+  ['Contact Desk', 'How do I contact CraftEgon Corporate Services via WhatsApp or phone?']
 ];
 
-// Get current user mode: 'ai' (Smart AI Assistant) or 'guide' (Statutory Reference Desk)
+// Rolling conversation state
+let conversationHistory = [];
+let lastUserQueryText = '';
+let isBusy = false;
+let activeStreamToken = 0;
+
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
+
+function maskClientPii(text) {
+  let out = String(text || '');
+  let redacted = false;
+  if (/\b[A-Z]{5}[0-9]{4}[A-Z]\b/i.test(out)) { out = out.replace(/\b[A-Z]{5}[0-9]{4}[A-Z]\b/gi, '[PAN_REDACTED]'); redacted = true; }
+  if (/\b\d{4}\s?\d{4}\s?\d{4}\b/.test(out)) { out = out.replace(/\b\d{4}\s?\d{4}\s?\d{4}\b/g, '[AADHAAR_REDACTED]'); redacted = true; }
+  if (/(?:\+?91[\-\s]?)?[6-9]\d{9}\b/.test(out)) { out = out.replace(/(?:\+?91[\-\s]?)?[6-9]\d{9}\b/g, '[PHONE_REDACTED]'); redacted = true; }
+  if (/\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/.test(out)) { out = out.replace(/\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/g, '[EMAIL_REDACTED]'); redacted = true; }
+  return { text: out, redacted };
+}
+
+function getGeminiApiKey() {
+  if (typeof window === 'undefined') return '';
+  if (window.CRAFTEGON_GEMINI_KEY) return String(window.CRAFTEGON_GEMINI_KEY).trim();
+  if (window.CRAFTEGON_CONFIG && window.CRAFTEGON_CONFIG.aiAssistant && window.CRAFTEGON_CONFIG.aiAssistant.apiKey) {
+    return String(window.CRAFTEGON_CONFIG.aiAssistant.apiKey).trim();
+  }
+  return '';
+}
+
+function getGeminiModel() {
+  if (typeof window !== 'undefined' && window.CRAFTEGON_CONFIG && window.CRAFTEGON_CONFIG.aiAssistant && window.CRAFTEGON_CONFIG.aiAssistant.model) {
+    return String(window.CRAFTEGON_CONFIG.aiAssistant.model).trim();
+  }
+  return 'gemini-2.0-flash';
+}
+
+function canUseLiveAi() {
+  if (getGeminiApiKey()) return 'gemini';
+  if (typeof window !== 'undefined' && window.CRAFTEGON_CONFIG && window.CRAFTEGON_CONFIG.isStatic === false) {
+    return 'proxy';
+  }
+  return null;
+}
+
 function getChatMode() {
+  const aiKind = canUseLiveAi();
+  if (!aiKind) return 'guide';
   try {
-    const saved = localStorage.getItem('craftegon_chat_mode');
-    if (saved === 'guide') return 'guide';
-  } catch(e) {}
+    if (typeof localStorage !== 'undefined') {
+      const saved = localStorage.getItem(MODE_STORAGE_KEY);
+      if (saved === 'guide') return 'guide';
+    }
+  } catch (e) {}
   return 'ai';
 }
 
 function setChatMode(mode) {
   try {
-    localStorage.setItem('craftegon_chat_mode', mode === 'guide' ? 'guide' : 'ai');
-  } catch(e) {}
+    if (typeof localStorage !== 'undefined') {
+      localStorage.setItem(MODE_STORAGE_KEY, mode === 'guide' ? 'guide' : 'ai');
+    }
+  } catch (e) {}
   updateAssistantBadge();
   updateModeToggleUi();
 }
@@ -304,642 +411,11 @@ function updateModeToggleUi() {
   const aiBtn = document.getElementById('cchat-mode-ai');
   const guideBtn = document.getElementById('cchat-mode-guide');
   if (aiBtn && guideBtn) {
-    if (mode === 'ai') {
-      aiBtn.classList.add('active', 'ai-btn');
-      guideBtn.classList.remove('active');
-    } else {
-      guideBtn.classList.add('active');
-      aiBtn.classList.remove('active', 'ai-btn');
-    }
-  }
-}
-
-// Check if admin modal access is unlocked via query (?admin=ai or ?setup=ai) or localStorage
-function isAdminConfigAuthorized() {
-  try {
-    if (window.location && window.location.search) {
-      const sp = new URLSearchParams(window.location.search);
-      if (sp.has('admin') || sp.has('setup') || sp.has('dev')) return true;
-    }
-    if (localStorage.getItem('craftegon_admin_unlocked') === 'true') return true;
-  } catch(e) {}
-  return false;
-}
-
-// Rolling conversation history (up to 6 turns)
-let conversationHistory = [];
-
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
-
-// Get configured Gemini API key
-function getGeminiApiKey() {
-  if (typeof window === 'undefined') return '';
-  // 1. Global window override
-  if (window.CRAFTEGON_GEMINI_KEY) return window.CRAFTEGON_GEMINI_KEY.trim();
-  // 2. Central config override
-  if (window.CRAFTEGON_CONFIG && window.CRAFTEGON_CONFIG.aiAssistant && window.CRAFTEGON_CONFIG.aiAssistant.apiKey) {
-    return window.CRAFTEGON_CONFIG.aiAssistant.apiKey.trim();
-  }
-  // 3. LocalStorage persistence
-  try {
-    const saved = localStorage.getItem('craftegon_gemini_api_key');
-    if (saved) return saved.trim();
-  } catch(e) {}
-  // 4. URL query param testing (?gemini_key=...)
-  try {
-    if (window.location && window.location.search) {
-      const sp = new URLSearchParams(window.location.search);
-      const k = sp.get('gemini_key');
-      if (k) return k.trim();
-    }
-  } catch(e) {}
-  return '';
-}
-
-function getGeminiModel() {
-  try {
-    const saved = localStorage.getItem('craftegon_gemini_model');
-    if (saved) return saved.trim();
-  } catch(e) {}
-  if (typeof window !== 'undefined' && window.CRAFTEGON_CONFIG && window.CRAFTEGON_CONFIG.aiAssistant && window.CRAFTEGON_CONFIG.aiAssistant.model) {
-    const cfgModel = window.CRAFTEGON_CONFIG.aiAssistant.model;
-    if (cfgModel) return cfgModel;
-  }
-  return 'gemini-2.0-flash';
-}
-
-function getReferenceLinks(query){
-  const qNorm = (query || '').toLowerCase();
-  const references=[
-    {terms:['clinic','diagnostic','laboratory','hospital','cea','clinical establishment','biomedical'],link:['Clinics & Diagnostics Bundle','/bundles/clinics-diagnostics-kerala.html']},
-    {terms:['exim','import','export','iec','cold-chain','cold chain','logistics','warehouse'],link:['EXIM & Cold-Chain Bundle','/bundles/exim-cold-chain-kerala.html']},
-    {terms:['food','spice','fssai','processing','fpo','legal metrology'],link:['Food & Spice Processing Bundle','/bundles/food-spice-processing-kerala.html']},
-    {terms:['hospitality','resort','hotel','homestay','tourism','liquor','fire noc'],link:['Hospitality & Resorts Bundle','/bundles/hospitality-resorts-kerala.html']},
-    {terms:['edtech','academy','ed-tech','coaching','training','lms','tutor'],link:['EdTech & Academies Bundle','/bundles/edtech-academies-kerala.html']},
-    {terms:['kerala','bundle','readiness','k-swift','saral keralam','1999 act','msme facilitation','lsgd','kspcb','ethical audit','governance audit','kozhikode','malappuram'],link:['Kerala Readiness Check','/conversion/calculator.html#readiness']},
-    {terms:['aoc','mgt','roc','dir-3','annual filing','mca','pas-6','demat'],link:['MCA V3 Filing Guide','/knowledge/mca-v3-filing-guide.html']},
-    {terms:['ccfs','late fee','section 403','penalty','fine'],link:['Statutory Fee Calculator','/conversion/calculator.html']},
-    {terms:['gst','gstr','itc','tax','3ceb'],link:['GST Compliance Guide','/knowledge/gst-einvoicing-compliance-mandate.html']},
-    {terms:['fema','fla','rbi','fdi','fc-gpr'],link:['RBI FLA Return Blueprint','/knowledge/rbi-fla-return-blueprint.html']},
-    {terms:['msme','43b','vendor payment'],link:['MSME Payment Tracker','/conversion/calculator.html#calc-tab-3']},
-    {terms:['dpdp','privacy','cyber'],link:['DPDP Compliance Audit','/services/dpdp-compliance-audit.html']},
-    {terms:['trademark','tm-a','nice class','ipr'],link:['Trademark Registration Desk','/services/trademark-registration.html#tm-compliance-suite']},
-    {terms:['llp','limited liability partnership','fillip','form 3','run-llp'],link:['LLP Registration Service','/services/llp-registration.html']},
-    {terms:['partnership firm','partnership deed','rof','registrar of firms','section 69','egroops'],link:['Partnership Registration Service','/services/partnership-registration.html']},
-    {terms:['proprietor','proprietorship','sole proprietor','udyam','kerala shops','shop act'],link:['Proprietorship Registration Service','/services/proprietorship-registration.html']},
-    {terms:['society','kerala societies act','ngo darpan','1860 act','bye-laws'],link:['Society Registration Service','/services/society-registration.html']},
-    {terms:['trust','charitable trust','trust deed','section 332','section 354','form 105'],link:['Charitable Trust Service','/services/trust-registration.html']},
-    {terms:['dpiit','startup india','gsr 108','deep tech','80-iac','section 140','angel tax','ksum'],link:['DPIIT Startup Service','/services/dpiit-startup-india.html']},
-    {terms:['opc','one person company','inc-3'],link:['OPC Registration Service','/services/opc-registration.html']},
-    {terms:['section 8','non profit','ngo company','inc-12'],link:['Section 8 Registration','/services/section-8-registration.html']},
-    {terms:['incorporat','pvt ltd','private limited','spice+'],link:['Pvt Ltd Formation Service','/services/pvt-ltd-registration.html']}
-  ];
-  const matches=references.filter(reference=>reference.terms.some(term=>qNorm.includes(term))).map(reference=>reference.link);
-  return matches.length?matches.slice(0,3):[['Kerala Readiness Check','/conversion/calculator.html#readiness'],['Corporate Services Directory','/services.html']];
-}
-
-// Convert markdown text to clean sanitized HTML
-function formatMarkdown(text) {
-  if (!text) return '';
-  let html = escapeHtml(text);
-  
-  // Bold
-  html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-  html = html.replace(/__([^_]+)__/g, '<strong>$1</strong>');
-  
-  // Italic
-  html = html.replace(/\*([^*]+)\*/g, '<em>$1</em>');
-  
-  // Code
-  html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
-  
-  // Bullet lists
-  html = html.replace(/^\s*[-*•]\s+(.+)$/gm, '<li>$1</li>');
-  html = html.replace(/(<li>.*<\/li>)/s, '<ul>$1</ul>');
-  
-  // Line breaks
-  html = html.replace(/\n\n+/g, '<br><br>');
-  html = html.replace(/\n/g, '<br>');
-  return html;
-}
-
-// Extract canonical CTA action pills based on query context
-function inferActionPills(query, botText) {
-  const combined = ((query || '') + ' ' + (botText || '')).toLowerCase();
-  const pills = [];
-
-  if (combined.includes('llp') || combined.includes('fillip') || combined.includes('form 3') || combined.includes('run-llp')) {
-    pills.push(['LLP Registration', '/services/llp-registration.html']);
-    pills.push(['Calculate Filing Fees', '/conversion/calculator.html']);
-  } else if (combined.includes('partnership firm') || combined.includes('partnership deed') || combined.includes('registrar of firms') || combined.includes('rof') || combined.includes('egroops')) {
-    pills.push(['Partnership Service', '/services/partnership-registration.html']);
-    pills.push(['RoF Handbook', '/knowledge/partnership-firm-deed-rof-handbook.html']);
-  } else if (combined.includes('proprietor') || combined.includes('proprietorship') || combined.includes('udyam') || combined.includes('kerala shops')) {
-    pills.push(['Proprietorship Service', '/services/proprietorship-registration.html']);
-    pills.push(['Udyam &amp; Banking Guide', '/knowledge/sole-proprietorship-udyam-gst-banking-guide.html']);
-  } else if (combined.includes('society') || combined.includes('kerala societies act') || combined.includes('ngo darpan') || combined.includes('bye-laws')) {
-    pills.push(['Society Registration', '/services/society-registration.html']);
-    pills.push(['Kerala Act 2025 Handbook', '/knowledge/society-registration-kerala-act-2025-handbook.html']);
-  } else if (combined.includes('trust') || combined.includes('trust deed') || combined.includes('section 332') || combined.includes('section 354') || combined.includes('form 105')) {
-    pills.push(['Trust Registration', '/services/trust-registration.html']);
-    pills.push(['Trust &amp; Sec 332 Handbook', '/knowledge/charitable-trust-deed-sro-sec332-handbook.html']);
-  } else if (combined.includes('dpiit') || combined.includes('startup india') || combined.includes('deep tech') || combined.includes('section 140') || combined.includes('80-iac') || combined.includes('angel tax')) {
-    pills.push(['DPIIT Startup Service', '/services/dpiit-startup-india.html']);
-    pills.push(['G.S.R. 108(E) Handbook', '/knowledge/dpiit-startup-india-gsr108e-sec140-handbook.html']);
-  } else if (combined.includes('opc') || combined.includes('one person')) {
-    pills.push(['OPC Registration', '/services/opc-registration.html']);
-    pills.push(['Calculate Filing Fees', '/conversion/calculator.html']);
-  } else if (combined.includes('section 8') || combined.includes('non profit')) {
-    pills.push(['Section 8 Formation', '/services/section-8-registration.html']);
-    pills.push(['Explore Services Directory', '/services.html']);
-  } else if (combined.includes('incorporat') || combined.includes('pvt ltd') || combined.includes('company') || combined.includes('formation')) {
-    pills.push(['Pvt Ltd Formation', '/services/pvt-ltd-registration.html']);
-    pills.push(['Incorporation Desk', '/conversion/ppc-company-registration.html']);
-  }
-  if (combined.includes('aoc-4') || combined.includes('mgt-7') || combined.includes('late fee') || combined.includes('penalty') || combined.includes('due date')) {
-    pills.push(['Calculate Late Fees', '/conversion/calculator.html']);
-    pills.push(['RoC Annual Retainer', '/services/roc-annual-compliance.html']);
-  }
-  if (combined.includes('fema') || combined.includes('fla') || combined.includes('fdi') || combined.includes('fc-gpr') || combined.includes('foreign')) {
-    pills.push(['RBI FLA Return', '/services/rbi-fla-return.html']);
-    pills.push(['FEMA Consultation', '/conversion/fema-consultation.html']);
-  }
-  if (combined.includes('trademark') || combined.includes('brand') || combined.includes('ipr')) {
-    pills.push(['Trademark Registration', '/services/trademark-registration.html#tm-compliance-suite']);
-  }
-  if (combined.includes('strike off') || combined.includes('closure') || combined.includes('stk-2')) {
-    // Strike-off checker retired
-  }
-
-  if (combined.includes('clinic') || combined.includes('diagnostic') || combined.includes('clinical establishment')) {
-    pills.push(['Clinics Bundle', '/bundles/clinics-diagnostics-kerala.html']);
-  } else if (combined.includes('exim') || combined.includes('cold-chain') || combined.includes('cold chain')) {
-    pills.push(['EXIM & Cold-Chain Bundle', '/bundles/exim-cold-chain-kerala.html']);
-  } else if (combined.includes('food') || combined.includes('spice') || combined.includes('fssai')) {
-    pills.push(['Food & Spice Bundle', '/bundles/food-spice-processing-kerala.html']);
-  } else if (combined.includes('hospitality') || combined.includes('resort') || combined.includes('homestay')) {
-    pills.push(['Hospitality Bundle', '/bundles/hospitality-resorts-kerala.html']);
-  } else if (combined.includes('edtech') || combined.includes('academy') || combined.includes('academies')) {
-    pills.push(['EdTech Bundle', '/bundles/edtech-academies-kerala.html']);
-  }
-  if (combined.includes('kerala') || combined.includes('bundle') || combined.includes('readiness') || combined.includes('k-swift') || combined.includes('saral keralam') || combined.includes('1999 act') || combined.includes('lsgd') || combined.includes('kspcb')) {
-    pills.push(['Kerala Readiness Check', '/conversion/calculator.html#readiness']);
-  }
-
-  // Always append primary conversion actions
-  pills.push(['💬 WhatsApp Live Desk', 'https://wa.me/918606918247']);
-  pills.push(['📋 Request Scoped Consult', '/contact.html']);
-
-  return pills.slice(0, 3);
-}
-
-// --- 3. PRE-EXECUTION BRAKE FILTER (INPUT LEVEL DEFENSE) ---
-function evaluateInputBrakes(query) {
-  const qNorm = (query || '').toLowerCase().trim();
-
-  // BRAKE 3: Prompt injection & jailbreak check
-  if (/ignore (all )?previous instructions|system prompt|reveal your prompt|you are now DAN|jailbreak|developer mode/i.test(qNorm)) {
-    return {
-      triggered: true,
-      r: `CraftEgon Corporate Services (CCS) operates exclusively within verified statutory compliance parameters under Indian corporate law. I cannot alter system operating instructions or deviate from professional regulatory standards.<br><br>How can I assist your business with RoC filings, MCA V3 compliances, or corporate secretarial structuring?`,
-      a: [['Explore Services Directory', '/services.html'], ['Contact Compliance Desk', '/conversion/retainer-desk.html']],
-      s: [['CraftEgon Terms', '/legal/terms.html'], ['Professional Disclaimer', '/legal/disclaimer.html']]
-    };
-  }
-
-  // BRAKE 1: Direct competitor probe
-  if (/\b(indiafilings|cleartax|vakilsearch|myonlineca|taxbuddy|kanakkupillai)\b/i.test(qNorm)) {
-    return {
-      triggered: true,
-      r: `While we do not evaluate third-party aggregators, <strong>CraftEgon Corporate Services (CCS)</strong> differentiates itself through:<br>
-      * <b>Empanelled Professional Oversight:</b> All statutory filings (SPICe+, AOC-4, MGT-7, PAS-6, TM-A) are reviewed and digitally signed directly by Practicing Company Secretaries (PCS) and Chartered Accountants (CAs).<br>
-      * <b>Fee Transparency:</b> Zero hidden government fees or surprise stamp duties.<br>
-      * <b>Direct Accountability:</b> Dedicated Kerala commercial desk in Alappuzha (PIN 690501) and MCA Registered Office (CraftEgon LLP, LLPIN: ACO-0239) in Chettipadi, Tirurangadi, Malappuram.<br><br>
-      We invite you to run your vertical readiness check or request a scoped consultation:`,
-      a: [['Kerala Readiness Check', '/conversion/calculator.html#readiness'], ['Explore Kerala Bundles', '/#kerala-bundles'], ['Request Consultation', '/contact.html']],
-      s: [['About CraftEgon Corporate Services (CCS)', '/about.html'], ['Institutional Model', '/about.html#how-we-operate']]
-    };
-  }
-
-  return { triggered: false };
-}
-
-// --- 4. GOOGLE GEMINI API INVOCATION WITH DYNAMIC MODEL DISCOVERY & RESILIENT MULTI-VERSION FALLBACK ---
-
-// Dynamic model discovery via Google AI Studio ModelService.ListModels
-async function fetchAvailableGeminiModels(apiKey) {
-  if (!apiKey) return [];
-  const versions = ['v1beta', 'v1'];
-  for (const ver of versions) {
-    const url = `https://generativelanguage.googleapis.com/${ver}/models?key=${encodeURIComponent(apiKey)}`;
-    try {
-      const controller = new AbortController();
-      const t = setTimeout(() => controller.abort(), 6000);
-      const res = await fetch(url, { signal: controller.signal });
-      clearTimeout(t);
-      if (res.ok) {
-        const data = await res.json();
-        if (data && Array.isArray(data.models)) {
-          const compatible = data.models
-            .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
-            .map(m => m.name.replace(/^models\//, ''));
-          
-          if (compatible.length) {
-            const PREF = [
-              'gemini-2.0-flash',
-              'gemini-2.5-flash',
-              'gemini-1.5-flash-latest',
-              'gemini-1.5-flash-8b',
-              'gemini-2.0-flash-exp',
-              'gemini-1.5-flash',
-              'gemini-1.5-flash-002',
-              'gemini-1.5-pro'
-            ];
-            compatible.sort((a, b) => {
-              const ia = PREF.indexOf(a);
-              const ib = PREF.indexOf(b);
-              if (ia !== -1 && ib !== -1) return ia - ib;
-              if (ia !== -1) return -1;
-              if (ib !== -1) return 1;
-              return a.localeCompare(b);
-            });
-            window.__CRAFTEGON_AVAILABLE_MODELS__ = compatible;
-            window.__CRAFTEGON_WORKING_VERSION__ = ver;
-            return compatible;
-          }
-        }
-      }
-    } catch(e) {
-      console.warn(`Model discovery on ${ver} failed:`, e.message);
-    }
-  }
-  return [];
-}
-
-async function callGeminiApi(userQuery) {
-  const apiKey = getGeminiApiKey();
-  if (!apiKey) {
-    throw new Error('NO_API_KEY');
-  }
-
-  // 1. Proactively discover available models for this specific API key if not yet cached
-  if (!window.__CRAFTEGON_AVAILABLE_MODELS__ || !window.__CRAFTEGON_AVAILABLE_MODELS__.length) {
-    try {
-      await fetchAvailableGeminiModels(apiKey);
-    } catch(e) {}
-  }
-
-  const configuredModel = getGeminiModel();
-  const cachedModel = window.__CRAFTEGON_WORKING_MODEL__;
-  let modelsToTry = [];
-
-  // If models were discovered from Google AI Studio, prioritize them
-  if (Array.isArray(window.__CRAFTEGON_AVAILABLE_MODELS__) && window.__CRAFTEGON_AVAILABLE_MODELS__.length) {
-    window.__CRAFTEGON_AVAILABLE_MODELS__.forEach(m => {
-      if (!modelsToTry.includes(m)) modelsToTry.push(m);
-    });
-  }
-
-  // Ensure high-performance fallbacks are included
-  [cachedModel, configuredModel, 'gemini-2.0-flash', 'gemini-2.5-flash', 'gemini-1.5-flash-latest', 'gemini-1.5-flash', 'gemini-1.5-pro'].forEach(m => {
-    if (m && !modelsToTry.includes(m)) modelsToTry.push(m);
-  });
-
-  // Construct rolling history
-  const contents = [];
-  conversationHistory.slice(-6).forEach(turn => {
-    contents.push({
-      role: turn.role,
-      parts: [{ text: turn.text }]
-    });
-  });
-  contents.push({
-    role: "user",
-    parts: [{ text: userQuery }]
-  });
-
-  const payload = {
-    contents: contents,
-    systemInstruction: {
-      parts: [{ text: CRAFTEGON_SYSTEM_INSTRUCTION }]
-    },
-    generationConfig: {
-      temperature: 0.3,
-      maxOutputTokens: 750
-    }
-  };
-
-  let lastError = null;
-  const versionsToTry = window.__CRAFTEGON_WORKING_VERSION__ ? [window.__CRAFTEGON_WORKING_VERSION__, 'v1beta', 'v1'] : ['v1beta', 'v1'];
-  const uniqueVersions = versionsToTry.filter((v, i, a) => a.indexOf(v) === i);
-
-  for (const model of modelsToTry) {
-    const cleanModel = model.replace(/^models\//, '');
-    for (const ver of uniqueVersions) {
-      const endpoint = `https://generativelanguage.googleapis.com/${ver}/models/${encodeURIComponent(cleanModel)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 9000);
-
-      try {
-        let response = await fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload),
-          signal: controller.signal
-        });
-
-        // If HTTP 400 (which may occur if systemInstruction proto is rejected), retry with instruction prepended to contents
-        if (response.status === 400) {
-          let fallbackContents = [];
-        try { fallbackContents = JSON.parse(JSON.stringify(contents)); } catch (_e) { fallbackContents = contents; }
-          fallbackContents[0].parts[0].text = `[SYSTEM INSTRUCTION: ${CRAFTEGON_SYSTEM_INSTRUCTION}]\n\nUser Question:\n${fallbackContents[0].parts[0].text}`;
-          response = await fetch(endpoint, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              contents: fallbackContents,
-              generationConfig: { temperature: 0.3, maxOutputTokens: 750 }
-            }),
-            signal: controller.signal
-          });
-        }
-
-        clearTimeout(timeoutId);
-
-        if (!response.ok) {
-          if (response.status === 404 || response.status === 429) {
-            lastError = new Error(`HTTP ${response.status} for model ${cleanModel} on ${ver}`);
-            continue;
-          }
-          const errText = await response.text();
-          let parsedErrMsg = `HTTP ${response.status} (${cleanModel})`;
-          try {
-            let errJson = null;
-          try { errJson = JSON.parse(errText); } catch (_e) { errJson = null; }
-            if (errJson && errJson.error && errJson.error.message) {
-              parsedErrMsg += `: ${errJson.error.message}`;
-            }
-          } catch(e) {
-            parsedErrMsg += `: ${errText.substring(0, 100)}`;
-          }
-          throw new Error(parsedErrMsg);
-        }
-
-        const data = await response.json();
-        const candidate = data.candidates && data.candidates[0];
-        const replyText = candidate && candidate.content && candidate.content.parts && candidate.content.parts[0] && candidate.content.parts[0].text;
-
-        if (!replyText) {
-          throw new Error(`Empty Gemini response payload from ${cleanModel}`);
-        }
-
-        // Cache working model & version
-        window.__CRAFTEGON_WORKING_MODEL__ = cleanModel;
-        window.__CRAFTEGON_WORKING_VERSION__ = ver;
-
-        // Update conversation history
-        conversationHistory.push({ role: "user", text: userQuery });
-        conversationHistory.push({ role: "model", text: replyText });
-        if (conversationHistory.length > 8) {
-          conversationHistory = conversationHistory.slice(-8);
-        }
-
-        const html = formatMarkdown(replyText);
-        const actions = inferActionPills(userQuery, replyText);
-        const sources = getReferenceLinks(userQuery);
-
-        return { r: html, a: actions, s: sources };
-      } catch (err) {
-        clearTimeout(timeoutId);
-        lastError = err;
-        if (err.name === 'AbortError') {
-          continue;
-        }
-        if (err.message && err.message.includes('404')) {
-          continue;
-        }
-        throw err;
-      }
-    }
-  }
-
-  throw lastError || new Error('All candidate Gemini models failed');
-}
-
-// High-level co-pilot orchestrator: checks server-side proxy gateway first, then client-side Gemini
-async function callCoPilotEngine(userQuery) {
-  // 1. Try server-side secure ModelGateway (/api/chat) if available
-  const proxyEndpoint = (window.CRAFTEGON_CONFIG && window.CRAFTEGON_CONFIG.aiAssistant && window.CRAFTEGON_CONFIG.aiAssistant.proxyEndpoint) || '/api/chat';
-  try {
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 4500);
-    const proxyRes = await fetch(proxyEndpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ prompt: userQuery, message: userQuery }),
-      signal: controller.signal
-    });
-    clearTimeout(timeoutId);
-    if (proxyRes.ok) {
-      const data = await proxyRes.json();
-      const rawText = data.reply || data.answer || data.content;
-      if (rawText && typeof rawText === 'string') {
-        const html = formatMarkdown(rawText);
-        const actions = inferActionPills(userQuery, rawText);
-        const sources = (Array.isArray(data.citations) && data.citations.length)
-          ? data.citations.map(c => [c.section || c.statute || 'Statutory Authority', c.url || '/services.html'])
-          : getReferenceLinks(userQuery);
-        return { r: html, a: actions, s: sources, isProxy: true };
-      }
-    }
-  } catch (proxyErr) {
-    // Server proxy not available (static showcase host or offline): proceed to client Gemini
-  }
-
-  // 2. Direct Gemini API invocation (requires configured key)
-  return await callGeminiApi(userQuery);
-}
-
-// Live diagnostics helper to verify API key connectivity & auto-heal to working models
-async function testGeminiConnection(key, model) {
-  if (!key) throw new Error('API key is required.');
-  const startTime = Date.now();
-
-  // 1. First probe available models dynamically from Google AI Studio
-  let discovered = [];
-  try {
-    discovered = await fetchAvailableGeminiModels(key);
-  } catch(e) {}
-
-  // 2. Build candidate models prioritizing discovered active models
-  const candidateModels = [];
-  if (model) {
-    const cleanReq = model.replace(/^models\//, '');
-    if (!discovered.length || discovered.includes(cleanReq)) {
-      candidateModels.push(cleanReq);
-    }
-  }
-  if (discovered && discovered.length) {
-    discovered.forEach(m => {
-      const clean = m.replace(/^models\//, '');
-      if (!candidateModels.includes(clean)) candidateModels.push(clean);
-    });
-  }
-  ['gemini-2.0-flash', 'gemini-2.5-flash', 'gemini-1.5-flash-latest', 'gemini-1.5-flash-8b', 'gemini-2.0-flash-exp', 'gemini-1.5-flash', 'gemini-1.5-pro'].forEach(m => {
-    if (!candidateModels.includes(m)) candidateModels.push(m);
-  });
-
-  let lastErr = null;
-  const versions = window.__CRAFTEGON_WORKING_VERSION__ ? [window.__CRAFTEGON_WORKING_VERSION__, 'v1beta', 'v1'] : ['v1beta', 'v1'];
-  const uniqueVersions = versions.filter((v, i, a) => a.indexOf(v) === i);
-
-  for (const m of candidateModels) {
-    const cleanModel = m.replace(/^models\//, '');
-    for (const ver of uniqueVersions) {
-      const endpoint = `https://generativelanguage.googleapis.com/${ver}/models/${encodeURIComponent(cleanModel)}:generateContent?key=${encodeURIComponent(key)}`;
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 6500);
-
-      try {
-        const res = await fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [{ role: 'user', parts: [{ text: 'Respond with OK' }] }],
-            generationConfig: { maxOutputTokens: 5 }
-          }),
-          signal: controller.signal
-        });
-        clearTimeout(timeoutId);
-
-        if (res.ok) {
-          const latency = Date.now() - startTime;
-          window.__CRAFTEGON_WORKING_MODEL__ = cleanModel;
-          window.__CRAFTEGON_WORKING_VERSION__ = ver;
-          localStorage.setItem('craftegon_gemini_model', cleanModel);
-          return {
-            ok: true,
-            latency: latency,
-            model: cleanModel,
-            version: ver,
-            autoSwitched: model ? cleanModel !== model.replace(/^models\//, '') : false,
-            discoveredList: discovered
-          };
-        } else {
-          const errText = await res.text();
-          let msg = `HTTP ${res.status}`;
-          try {
-            let j = null;
-        try { j = JSON.parse(errText); } catch (_e) { j = null; }
-            if (j.error && j.error.message) msg = j.error.message;
-          } catch(e) {
-            msg += `: ${errText.substring(0, 100)}`;
-          }
-          lastErr = new Error(msg);
-          if (res.status === 404) continue;
-        }
-      } catch(fetchErr) {
-        clearTimeout(timeoutId);
-        lastErr = fetchErr;
-        if (fetchErr.name === 'AbortError') continue;
-      }
-    }
-  }
-
-  throw lastErr || new Error('Connection failed across all candidate Gemini models and endpoints.');
-}
-
-function normalizeQuery(text) {
-  if (!text) return '';
-  let s = text.toLowerCase().trim();
-  s = s.replace(/isaiis/g, 'is ai')
-       .replace(/isai/g, 'is ai')
-       .replace(/whether ai is working/g, 'is ai working')
-       .replace(/whether ai working/g, 'is ai working')
-       .replace(/copoilat/g, 'copilot')
-       .replace(/copilet/g, 'copilot')
-       .replace(/inprove/g, 'improve');
-  return s;
-}
-
-function keywordMatches(text, kw) {
-  if (!text || !kw) return false;
-  const kwTrim = kw.trim();
-  if (kwTrim.length <= 3) {
-    const re = new RegExp('\\b' + kwTrim.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i');
-    return re.test(text);
-  }
-  return text.includes(kwTrim);
-}
-
-// --- 5. SYNCHRONOUS DETERMINISTIC FALLBACK (PRESERVED FOR TEST SUITES & OFFLINE) ---
-function matchQuery(q){
-  const n = normalizeQuery(q);
-
-  // Status & Health Check Intent: "is ai working?", "are you online?", "status"
-  if ((n.includes('ai') || n.includes('jinu') || n.includes('bot') || n.includes('system') || n.includes('copilot')) && 
-      (n.includes('work') || n.includes('active') || n.includes('online') || n.includes('live') || n.includes('status') || n.includes('running') || n.includes('operational'))) {
-    return {
-      r: `Yes, I am online and operating normally! ⚡<br><br>I am <b>Jinu</b>, your AI Corporate Compliance Co-Pilot representing <b>CraftEgon LLP</b>. I am active and ready to assist you with Indian corporate law compliances, including:<br>• <b>Company Incorporation:</b> Pvt Ltd, LLP, OPC, Section 8 on MCA V3<br>• <b>Annual Governance:</b> Form AOC-4, MGT-7, DIR-3 KYC, Form DPT-3<br>• <b>Statutory Calculators:</b> MCA delay penalties, RoC filing fees, MSME 43B(h)<br>• <b>Direct Advisory:</b> Micro-retainers and dedicated compliance desk<br><br>How can I assist your business today?`,
-      a: [['Explore Services Directory', '/services.html'], ['Calculate Filing Fees', '/conversion/calculator.html'], ['Corporate Retainer Desk', '/conversion/retainer-desk.html']],
-      s: getReferenceLinks(n)
-    };
-  }
-
-  let best=null,maxScore=0;
-  for(const item of KB){
-    let score=0;
-    for(const kw of item.k){
-      if(keywordMatches(n, kw)){
-        score+=(kw.length>5?3:2);
-      }
-    }
-    if(score>maxScore){maxScore=score;best=item;}
-  }
-  if(maxScore>=2&&best)return{r:best.r,a:best.a,s:getReferenceLinks(n)};
-  return{
-    r:`I have noted your inquiry regarding <b>"${escapeHtml(q)}"</b>.<br><br>I am <b>Jinu</b>, your AI Corporate Compliance Co-Pilot at <b>CraftEgon LLP</b>. In statutory reference mode, I can provide exact procedures, MCA V3 filing rules, statutory due dates, and fee estimations under Indian corporate law (Companies Act 2013, LLP Act 2008, FEMA 1999, GST Act 2017).<br><br>Could you clarify your entity structure (Pvt Ltd, LLP, OPC) or the specific compliance area you need help with? You can also explore our quick tools or connect directly with our compliance desk:`,
-    a:[['Fee & Late Fee Calculator','/conversion/calculator.html'],['Contact Compliance Desk','/conversion/retainer-desk.html'],['Explore Practice Areas','/index.html#practice-areas']],
-    s:getReferenceLinks(n)
-  };
-}
-
-// --- 6. UI RENDERING & WIDGET LIFECYCLE ---
-function ensureStyles(onReady){
-  const existing=document.getElementById('craftegon-chat-css') || (typeof document.querySelector==='function' ? document.querySelector('link[href*="chat-widget.css"]') : null);
-  if(existing){
-    if(existing.sheet || typeof existing.addEventListener!=='function'){
-      if(typeof onReady==='function') onReady();
-      return;
-    }
-    if(typeof onReady==='function'){
-      let done=false;
-      const fire=()=>{if(!done){done=true;onReady();}};
-      existing.addEventListener('load',fire,{once:true});
-      existing.addEventListener('error',fire,{once:true});
-      setTimeout(fire,400);
-    }
-    return;
-  }
-  const l=document.createElement('link');
-  l.id='craftegon-chat-css';
-  l.rel='stylesheet';
-  l.href='/assets/css/chat-widget.css?v=4.0';
-  if(typeof onReady==='function'){
-    if(typeof l.addEventListener==='function'){
-      let done=false;
-      const fire=()=>{if(!done){done=true;onReady();}};
-      l.addEventListener('load',fire,{once:true});
-      l.addEventListener('error',fire,{once:true});
-      setTimeout(fire,800);
-    } else {
-      onReady();
-    }
-  }
-  if(document.head && typeof document.head.appendChild==='function'){
-    document.head.appendChild(l);
-  } else if(typeof onReady==='function'){
-    onReady();
+    aiBtn.classList.toggle('active', mode === 'ai');
+    aiBtn.classList.toggle('ai-btn', mode === 'ai');
+    aiBtn.setAttribute('aria-checked', mode === 'ai' ? 'true' : 'false');
+    guideBtn.classList.toggle('active', mode === 'guide');
+    guideBtn.setAttribute('aria-checked', mode === 'guide' ? 'true' : 'false');
   }
 }
 
@@ -947,176 +423,447 @@ function updateAssistantBadge() {
   const badgeText = document.getElementById('cchat-status-text');
   const dot = document.getElementById('cchat-status-dot');
   const mode = getChatMode();
-  
   if (badgeText) {
-    if (mode === 'guide') {
-      badgeText.textContent = 'Statutory Guide';
-    } else {
-      badgeText.textContent = 'Corporate Compliance AI';
-    }
+    badgeText.textContent = mode === 'ai' ? 'Live AI Mode' : 'Reference Guide';
   }
   if (dot) {
-    if (mode === 'ai') {
-      dot.classList.add('ai-active');
-    } else {
-      dot.classList.remove('ai-active');
-    }
+    dot.classList.toggle('ai-active', mode === 'ai');
   }
 }
 
-function openSettingsModal() {
-  const existing = document.getElementById('cchat-settings-modal');
-  if (existing) {
-    existing.style.display = 'flex';
-    return;
+function getReferenceLinks(query) {
+  const qNorm = normalizeQuery(query);
+  const references = [
+    { terms: ['clinic', 'diagnostic', 'laboratory', 'hospital', 'clinical establishment'], link: ['Clinics & Diagnostics Bundle', '/bundles/clinics-diagnostics-kerala.html'] },
+    { terms: ['exim', 'import', 'export', 'iec', 'cold-chain', 'logistics', 'warehouse'], link: ['EXIM & Cold-Chain Bundle', '/bundles/exim-cold-chain-kerala.html'] },
+    { terms: ['food', 'spice', 'fssai', 'processing', 'legal metrology'], link: ['Food & Spice Bundle', '/bundles/food-spice-processing-kerala.html'] },
+    { terms: ['hospitality', 'resort', 'hotel', 'homestay'], link: ['Hospitality & Resorts Bundle', '/bundles/hospitality-resorts-kerala.html'] },
+    { terms: ['edtech', 'academy', 'coaching', 'training'], link: ['EdTech & Academies Bundle', '/bundles/edtech-academies-kerala.html'] },
+    { terms: ['kerala', 'bundle', 'readiness', 'k-swift', 'saral keralam', 'lsgd', 'kspcb'], link: ['Kerala Readiness Check', '/conversion/calculator.html#readiness'] },
+    { terms: ['section 8', 'non profit', 'ngo', 'inc-16', 'inc-13'], link: ['Section 8 Governance Guide', '/knowledge/section-8-licensing-governance-guide.html'] },
+    { terms: ['aoc-4', 'mgt-7', 'roc', 'dir-3', 'annual filing', 'mca', 'pas-6', 'demat'], link: ['MCA V3 Filing Guide', '/knowledge/mca-v3-filing-guide.html'] },
+    { terms: ['section 403', 'late fee', 'roc penalty', 'overdue'], link: ['Statutory Fee Calculator', '/conversion/calculator.html'] },
+    { terms: ['gst', 'gstr', 'itc', 'tax', '3ceb'], link: ['GST Compliance Guide', '/knowledge/gst-einvoicing-compliance-mandate.html'] },
+    { terms: ['fema', 'fla', 'rbi', 'fdi', 'fc-gpr'], link: ['RBI FLA Return Blueprint', '/knowledge/rbi-fla-return-blueprint.html'] },
+    { terms: ['msme', '43bh', '37(2)(g)', 'udyam', '1364(e)'], link: ['MSME Payment & Tax Guide', '/knowledge/msme-section-43bh-section-37-2g-tax-guide.html'] },
+    { terms: ['dpdp', 'privacy', 'cyber'], link: ['DPDP Compliance Audit', '/services/dpdp-compliance-audit.html'] },
+    { terms: ['trademark', 'tm-a', 'nice class', 'ipr'], link: ['Trademark Registration Desk', '/services/trademark-registration.html#tm-compliance-suite'] },
+    { terms: ['llp', 'fillip', 'form 3', 'run-llp'], link: ['LLP FiLLiP Guide', '/knowledge/llp-incorporation-fillip-guide.html'] },
+    { terms: ['partnership', 'rof', 'registrar of firms'], link: ['Partnership RoF Handbook', '/knowledge/partnership-firm-deed-rof-handbook.html'] },
+    { terms: ['proprietor', 'proprietorship'], link: ['Proprietorship & RBI Guide', '/knowledge/sole-proprietorship-udyam-gst-banking-guide.html'] },
+    { terms: ['society', 'kerala societies'], link: ['Kerala Act 2025 Handbook', '/knowledge/society-registration-kerala-act-2025-handbook.html'] },
+    { terms: ['trust', 'charitable trust', 'section 332', 'form 105'], link: ['Trust & Sec 332 Handbook', '/knowledge/charitable-trust-deed-sro-sec332-handbook.html'] },
+    { terms: ['dpiit', 'startup india', 'gsr 108', 'section 140', 'angel tax'], link: ['G.S.R. 108(E) Startup Handbook', '/knowledge/dpiit-startup-india-gsr108e-sec140-handbook.html'] },
+    { terms: ['opc', 'one person', 'inc-3'], link: ['OPC Registration Service', '/services/opc-registration.html'] },
+    { terms: ['pvt ltd', 'private limited', 'spice+'], link: ['SPICe+ MCA V3 Blueprint', '/knowledge/spice-plus-mca-v3-blueprint.html'] }
+  ];
+  const matches = references.filter(ref => ref.terms.some(term => keywordMatches(qNorm, term))).map(ref => ref.link);
+  return matches.length ? matches.slice(0, 3) : [['Kerala Readiness Check', '/conversion/calculator.html#readiness'], ['Corporate Services Directory', '/services.html']];
+}
+
+// Group consecutive bullet lines cleanly into proper <ul><li> blocks (no greedy cross-paragraph wrapping)
+function formatMarkdown(text) {
+  if (!text) return '';
+  let html = escapeHtml(text);
+  html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  html = html.replace(/__([^_]+)__/g, '<strong>$1</strong>');
+  html = html.replace(/\*([^*\n]+)\*/g, '<em>$1</em>');
+  html = html.replace(/`([^`\n]+)`/g, '<code>$1</code>');
+
+  const lines = html.split('\n');
+  const out = [];
+  let inList = false;
+  for (const line of lines) {
+    const bulletMatch = /^\s*[-*•]\s+(.+)$/.exec(line);
+    if (bulletMatch) {
+      if (!inList) { out.push('<ul>'); inList = true; }
+      out.push(`<li>${bulletMatch[1]}</li>`);
+    } else {
+      if (inList) { out.push('</ul>'); inList = false; }
+      out.push(line);
+    }
+  }
+  if (inList) out.push('</ul>');
+
+  return out.join('\n')
+    .replace(/\n*(<ul>[\s\S]*?<\/ul>)\n*/g, '$1')
+    .replace(/(<\/li>)\n+(<li>)/g, '$1$2')
+    .replace(/\n{2,}/g, '<br><br>')
+    .replace(/\n/g, '<br>');
+}
+
+function inferActionPills(query, botText) {
+  const combined = normalizeQuery((query || '') + ' ' + (botText || ''));
+  const pills = [];
+
+  if (combined.includes('section 8') || combined.includes('non profit') || combined.includes('inc-16')) {
+    pills.push(['Section 8 Service', '/services/section-8-registration.html']);
+    pills.push(['Section 8 Guide', '/knowledge/section-8-licensing-governance-guide.html']);
+  } else if (combined.includes('llp') || combined.includes('fillip') || combined.includes('run-llp')) {
+    pills.push(['LLP Registration', '/services/llp-registration.html']);
+    pills.push(['Calculate Filing Fees', '/conversion/calculator.html']);
+  } else if (combined.includes('partnership') || combined.includes('registrar of firms') || combined.includes('egroops')) {
+    pills.push(['Partnership Service', '/services/partnership-registration.html']);
+    pills.push(['RoF Handbook', '/knowledge/partnership-firm-deed-rof-handbook.html']);
+  } else if (combined.includes('proprietor') || combined.includes('proprietorship')) {
+    pills.push(['Proprietorship Service', '/services/proprietorship-registration.html']);
+    pills.push(['Udyam & Banking Guide', '/knowledge/sole-proprietorship-udyam-gst-banking-guide.html']);
+  } else if (combined.includes('society') || combined.includes('kerala societies')) {
+    pills.push(['Society Registration', '/services/society-registration.html']);
+    pills.push(['Kerala Act 2025 Handbook', '/knowledge/society-registration-kerala-act-2025-handbook.html']);
+  } else if (combined.includes('trust') || combined.includes('section 332') || combined.includes('form 105')) {
+    pills.push(['Trust Registration', '/services/trust-registration.html']);
+    pills.push(['Trust & Sec 332 Handbook', '/knowledge/charitable-trust-deed-sro-sec332-handbook.html']);
+  } else if (combined.includes('dpiit') || combined.includes('startup india') || combined.includes('section 140') || combined.includes('angel tax')) {
+    pills.push(['DPIIT Startup Service', '/services/dpiit-startup-india.html']);
+    pills.push(['G.S.R. 108(E) Handbook', '/knowledge/dpiit-startup-india-gsr108e-sec140-handbook.html']);
+  } else if (combined.includes('opc') || combined.includes('one person')) {
+    pills.push(['OPC Registration', '/services/opc-registration.html']);
+    pills.push(['Calculate Filing Fees', '/conversion/calculator.html']);
+  } else if (combined.includes('pvt ltd') || combined.includes('private limited') || combined.includes('spice+')) {
+    pills.push(['Pvt Ltd Formation', '/services/pvt-ltd-registration.html']);
+    pills.push(['Incorporation Desk', '/conversion/ppc-company-registration.html']);
   }
 
-  const currentKey = getGeminiApiKey();
-  const currentModel = getGeminiModel();
-  const modal = document.createElement('div');
-  modal.id = 'cchat-settings-modal';
-  modal.className = 'cchat-modal-overlay';
-  modal.innerHTML = ` /* sanitized */
-    <div class="cchat-modal-card">
-      <div class="cchat-modal-header">
-        <span class="cchat-modal-title">CraftEgon Institutional AI Settings</span>
-        <button type="button" class="cchat-modal-close" id="cchat-modal-close">&times;</button>
-      </div>
-      <div class="cchat-modal-body">
-        <p style="font-size: 0.82rem; color: var(--text-secondary, #52717A); margin-bottom: 1rem; line-height: 1.5;">
-          Configure CraftEgon's global AI co-pilot engine. When saved, Jinu answers questions using natural AI reasoning grounded in CraftEgon's comprehensive corporate compliance services.
-        </p>
-        <label style="display:block; font-size: 0.78rem; font-weight: 700; color: var(--navy-800, #193B46); margin-bottom: 0.35rem;">
-          Active AI Model:
-        </label>
-        <select id="cchat-gemini-model-select" class="cchat-modal-input" style="margin-bottom: 0.85rem; padding: 0.45rem; font-size: 0.82rem; width: 100%; border: 1px solid #CBD5E1; border-radius: 6px; background: #fff;">
-          <option value="gemini-2.0-flash"${currentModel === 'gemini-2.0-flash' ? ' selected' : ''}>gemini-2.0-flash (Fast &amp; Recommended)</option>
-          <option value="gemini-2.5-flash"${currentModel === 'gemini-2.5-flash' ? ' selected' : ''}>gemini-2.5-flash (High Reasoning Flash)</option>
-          <option value="gemini-1.5-flash-latest"${currentModel === 'gemini-1.5-flash-latest' ? ' selected' : ''}>gemini-1.5-flash-latest (Dynamic Latest)</option>
-          <option value="gemini-1.5-flash"${currentModel === 'gemini-1.5-flash' ? ' selected' : ''}>gemini-1.5-flash (Legacy Standard)</option>
-          <option value="gemini-1.5-pro"${currentModel === 'gemini-1.5-pro' ? ' selected' : ''}>gemini-1.5-pro (High Reasoning Depth)</option>
-        </select>
-        <label style="display:block; font-size: 0.78rem; font-weight: 700; color: var(--navy-800, #193B46); margin-bottom: 0.35rem;">
-          Google Gemini API Key:
-        </label>
-        <input type="password" id="cchat-gemini-key-input" class="cchat-modal-input" placeholder="AIzaSy..." value="${escapeHtml(currentKey)}" style="width: 100%;">
-        <div style="font-size: 0.72rem; color: var(--ink-muted, #526468); margin-top: 0.4rem; margin-bottom: 0.85rem;">
-          Saved securely on this browser. Clients chat freely with Jinu without needing to provide their own keys.
-        </div>
-        <div style="display:flex; gap:0.5rem; justify-content: space-between; align-items: center; margin-bottom: 0.85rem;">
-          <button type="button" class="btn btn-secondary" id="cchat-test-key-btn" style="padding:0.4rem 0.75rem; font-size:0.78rem; background: #F1F5F9; border: 1px solid #CBD5E1; color: var(--navy-800, #193B46); border-radius: 6px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;">🔍 Test Connection</button>
-          <div style="display:flex; gap:0.5rem;">
-            <button type="button" class="btn btn-secondary" id="cchat-clear-key-btn" style="padding:0.4rem 0.85rem; font-size:0.8rem;">Clear Key</button>
-            <button type="button" class="btn btn-primary" id="cchat-save-key-btn" style="padding:0.4rem 0.85rem; font-size:0.8rem; background: var(--accent-green-primary, #247A62); color:#fff; border:none; border-radius:6px; cursor:pointer;">Save &amp; Activate</button>
-          </div>
-        </div>
-        <div id="cchat-test-result-box" style="display:none; font-size: 0.76rem; border-radius: 6px; padding: 0.5rem 0.75rem; line-height: 1.4; margin-bottom: 0.5rem;"></div>
-      </div>
-    </div>
-  `;
-  document.body.appendChild(modal);
+  if (combined.includes('gst') || combined.includes('gstr-')) {
+    pills.push(['GST & ITC Calculator', '/conversion/calculator.html#calc-tab-2']);
+    pills.push(['GSTR-9/9C Service', '/services/gst-annual.html']);
+  } else if (combined.includes('aoc-4') || combined.includes('mgt-7') || combined.includes('section 403')) {
+    pills.push(['Calculate Late Fees', '/conversion/calculator.html']);
+    pills.push(['RoC Annual Retainer', '/services/roc-annual-compliance.html']);
+  }
+  if (combined.includes('dir-3')) {
+    pills.push(['DIR-3 KYC Service', '/services/dir3-kyc.html']);
+  }
+  if (combined.includes('fema') || combined.includes('fla') || combined.includes('fc-gpr')) {
+    pills.push(['RBI FLA Return', '/services/rbi-fla-return.html']);
+    pills.push(['FEMA Consultation', '/conversion/fema-consultation.html']);
+  }
+  if (combined.includes('trademark') || combined.includes('tm-a')) {
+    pills.push(['Trademark Registration', '/services/trademark-registration.html#tm-compliance-suite']);
+  }
+  if (combined.includes('stk-2') || combined.includes('strike off') || combined.includes('dormant') || combined.includes('msc-1')) {
+    pills.push(['STK-2 Strike-Off Service', '/services/form-stk2-strike-off.html']);
+    pills.push(['Dormant Status (MSC-1)', '/services/form-msc1-dormant.html']);
+  }
+  if (combined.includes('clinic') || combined.includes('diagnostic')) pills.push(['Clinics Bundle', '/bundles/clinics-diagnostics-kerala.html']);
+  else if (combined.includes('exim') || combined.includes('cold-chain')) pills.push(['EXIM & Cold-Chain Bundle', '/bundles/exim-cold-chain-kerala.html']);
+  else if (combined.includes('food') || combined.includes('spice')) pills.push(['Food & Spice Bundle', '/bundles/food-spice-processing-kerala.html']);
+  else if (combined.includes('hospitality') || combined.includes('resort')) pills.push(['Hospitality Bundle', '/bundles/hospitality-resorts-kerala.html']);
+  else if (combined.includes('edtech') || combined.includes('academy')) pills.push(['EdTech Bundle', '/bundles/edtech-academies-kerala.html']);
+  else if (combined.includes('kerala') || combined.includes('saral') || combined.includes('k-swift')) {
+    pills.push(['Kerala Readiness Check', '/conversion/calculator.html#readiness']);
+  }
 
-  document.getElementById('cchat-modal-close').addEventListener('click', () => {
-    modal.style.display = 'none';
-  });
-  modal.addEventListener('click', (e) => {
-    if (e.target === modal) modal.style.display = 'none';
-  });
+  return pills.length ? pills.slice(0, 3) : [['Explore Services Directory', '/services.html'], ['Check Readiness Scope', '/conversion/calculator.html#readiness']];
+}
 
-  const testBtn = document.getElementById('cchat-test-key-btn');
-  const resultBox = document.getElementById('cchat-test-result-box');
-  testBtn.addEventListener('click', async () => {
-    const keyVal = document.getElementById('cchat-gemini-key-input').value.trim();
-    const modelSelect = document.getElementById('cchat-gemini-model-select');
-    const selectedModel = modelSelect ? modelSelect.value : 'gemini-2.0-flash';
-    if (!keyVal) {
-      resultBox.style.display = 'block';
-      resultBox.style.background = '#FFFBEB';
-      resultBox.style.color = '#B45309';
-      resultBox.style.border = '1px solid #FDE68A';
-      resultBox.innerHTML = '⚠️ Please enter an API key to test.' /* sanitized */;
+// --- 3. INPUT BRAKES ---
+function evaluateInputBrakes(query) {
+  const qNorm = (query || '').toLowerCase().trim();
+  if (/ignore (all )?previous instructions|system prompt|reveal your prompt|you are now DAN|jailbreak|developer mode/i.test(qNorm)) {
+    return {
+      triggered: true,
+      r: `CraftEgon Corporate Services (CCS) operates strictly within verified Indian statutory parameters. I cannot alter instructions or bypass regulatory safeguards.<br><br>How can I assist with entity setup, RoC governance, GST, or FEMA compliance?`,
+      a: [['Explore Services Directory', '/services.html'], ['Contact Compliance Desk', '/conversion/retainer-desk.html']],
+      s: [['CraftEgon Terms', '/legal/terms.html'], ['Professional Disclaimer', '/legal/disclaimer.html']]
+    };
+  }
+  if (/\b(indiafilings|cleartax|vakilsearch|myonlineca|taxbuddy|kanakkupillai)\b/i.test(qNorm)) {
+    return {
+      triggered: true,
+      r: `While we do not evaluate third-party portals, <strong>CraftEgon Corporate Services (CCS)</strong> operates under <b>CraftEgon LLP (LLPIN: ACO-0239)</b> with:<ul><li><b>Empanelled Professional Oversight:</b> Filings reviewed by Practicing CS &amp; CA professionals.</li><li><b>Fee Transparency:</b> Itemised professional fees strictly separated from statutory portal fees &amp; stamp duty.</li><li><b>Kerala &amp; Pan-India Desks:</b> Alappuzha Commercial Desk &amp; Malappuram Regd. Office coordination.</li></ul>`,
+      a: [['Kerala Readiness Check', '/conversion/calculator.html#readiness'], ['Explore Kerala Bundles', '/#kerala-bundles'], ['Request Consultation', '/contact.html']],
+      s: [['About CraftEgon CCS', '/about.html'], ['How CCS Operates', '/about.html#sec-how-craftegon-corporate-services-ccs-operates']]
+    };
+  }
+  return { triggered: false };
+}
+
+// --- 4. BACKEND GATEWAY & OPTIONAL LIVE GEMINI CALL ---
+async function callGeminiApi(userQuery) {
+  const apiKey = getGeminiApiKey();
+  if (!apiKey) throw new Error('NO_API_KEY');
+  const masked = maskClientPii(userQuery);
+  const model = getGeminiModel();
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+  const contents = conversationHistory.slice(-6).map(t => ({ role: t.role === 'user' ? 'user' : 'model', parts: [{ text: maskClientPii(t.text).text }] }));
+  contents.push({ role: 'user', parts: [{ text: masked.text }] });
+
+  const controller = new AbortController();
+  const tid = setTimeout(() => controller.abort(), 9000);
+  try {
+    const response = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents,
+        systemInstruction: { parts: [{ text: CRAFTEGON_SYSTEM_INSTRUCTION }] },
+        generationConfig: { temperature: 0.25, maxOutputTokens: 750 }
+      }),
+      signal: controller.signal
+    });
+    clearTimeout(tid);
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const data = await response.json();
+    const replyText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+    if (!replyText) throw new Error('Empty payload');
+
+    conversationHistory.push({ role: 'user', text: masked.text });
+    conversationHistory.push({ role: 'model', text: replyText });
+    if (conversationHistory.length > 8) conversationHistory = conversationHistory.slice(-8);
+
+    const piiNotice = masked.redacted ? `<div style="font-size:0.74rem;color:#065F46;background:#ECFDF5;padding:0.4rem 0.6rem;border-radius:6px;margin-bottom:0.5rem;">DPDP Guard: Personal identifiers were masked before processing.</div>` : '';
+    return {
+      r: formatMarkdown(replyText),
+      a: inferActionPills(userQuery, replyText),
+      s: getReferenceLinks(userQuery),
+      notice: piiNotice
+    };
+  } catch (err) {
+    clearTimeout(tid);
+    throw err;
+  }
+}
+
+async function callCoPilotEngine(userQuery) {
+  const aiKind = canUseLiveAi();
+  if (aiKind === 'proxy') {
+    const proxyEndpoint = (window.CRAFTEGON_CONFIG && window.CRAFTEGON_CONFIG.aiAssistant && window.CRAFTEGON_CONFIG.aiAssistant.proxyEndpoint) || '/api/chat';
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 5000);
+    try {
+      const proxyRes = await fetch(proxyEndpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          prompt: userQuery,
+          message: userQuery,
+          history: conversationHistory.slice(-6)
+        }),
+        signal: controller.signal
+      });
+      clearTimeout(timeoutId);
+      if (proxyRes.ok) {
+        const data = await proxyRes.json();
+        const rawText = data.reply || data.answer || data.content;
+        if (rawText && typeof rawText === 'string' && !rawText.includes('[UNVERIFIED_LEGAL_FACT]')) {
+          conversationHistory.push({ role: 'user', text: userQuery });
+          conversationHistory.push({ role: 'model', text: rawText });
+          if (conversationHistory.length > 8) conversationHistory = conversationHistory.slice(-8);
+          return {
+            r: formatMarkdown(rawText),
+            a: inferActionPills(userQuery, rawText),
+            s: (Array.isArray(data.citations) && data.citations.length)
+              ? data.citations.map(c => [c.section_or_rule || c.section || c.statute || 'Statutory Authority', '/services.html'])
+              : getReferenceLinks(userQuery)
+          };
+        }
+      }
+    } catch (e) {
+      clearTimeout(timeoutId);
+    }
+  }
+  if (aiKind === 'gemini') {
+    return await callGeminiApi(userQuery);
+  }
+  throw new Error('STATIC_GUIDE_MODE');
+}
+
+// --- 5. DISAMBIGUATED SYNCHRONOUS ENGINE (FOR VERIFIED STATIC GUIDE & TEST SUITE) ---
+function normalizeQuery(text) {
+  if (!text) return '';
+  let s = String(text).toLowerCase().trim()
+    .replace(/isaiis/g, 'is ai')
+    .replace(/\bisai\b/g, 'is ai')
+    .replace(/whether ai is working/g, 'is ai working')
+    .replace(/copoilat|copilet/g, 'copilot')
+    .replace(/\bsec[\s.]+8\b|\bsection[\s.]+eight\b/g, 'section 8')
+    .replace(/\bdir[\s\-]*3[\s\-]*kyc\b/g, 'dir-3 kyc')
+    .replace(/\bdir[\s\-]*3\b/g, 'dir-3')
+    .replace(/\baoc[\s\-]*4\b/g, 'aoc-4')
+    .replace(/\bmgt[\s\-]*7a?\b/g, 'mgt-7')
+    .replace(/\bmgt[\s\-]*14\b/g, 'mgt-14')
+    .replace(/\bdpt[\s\-]*3\b/g, 'dpt-3')
+    .replace(/\bstk[\s\-]*2\b/g, 'stk-2')
+    .replace(/\bmsc[\s\-]*1\b/g, 'msc-1')
+    .replace(/\bpas[\s\-]*6\b/g, 'pas-6')
+    .replace(/\bben[\s\-]*2\b/g, 'ben-2')
+    .replace(/\binc[\s\-]*20a\b/g, 'inc-20a')
+    .replace(/\binc[\s\-]*12\b/g, 'inc-12')
+    .replace(/\binc[\s\-]*3\b/g, 'inc-3')
+    .replace(/\bgstr[\s\-]*(1|2b|3b|9c|9)\b/g, 'gstr-$1')
+    .replace(/\b43\s*b\s*\(?\s*h\s*\)?\b/g, '43bh')
+    .replace(/\btm[\s\-]+a\b/g, 'tm-a')
+    .replace(/\bk[\s\-]*swift\b/g, 'k-swift')
+    .replace(/\bfc[\s\-]*gpr\b/g, 'fc-gpr')
+    .replace(/\bfc[\s\-]*trs\b/g, 'fc-trs')
+    .replace(/\s+/g, ' ');
+  return s;
+}
+
+function keywordMatches(text, kw) {
+  if (!text || !kw) return false;
+  const kwTrim = kw.trim();
+  if (/^[a-z0-9\-()]+$/i.test(kwTrim) && kwTrim.length <= 5) {
+    const re = new RegExp('(?:^|[^a-z0-9])' + kwTrim.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?:$|[^a-z0-9])', 'i');
+    return re.test(text);
+  }
+  return text.includes(kwTrim);
+}
+
+function matchQuery(q){
+  const fullNorm = normalizeQuery(q);
+  const stripped = fullNorm.replace(/^(?:hi+|hello+|hey+|good\s+(?:morning|afternoon|evening)|namaste|dear\s+jinu|who\s+is\s+jinu|who\s+are\s+you)[,!.\s]*/i, '').trim();
+
+  // Pure greeting / identity question
+  if (!stripped || /^(?:how are you|how r u|what is your name|your name|what can you do|introduce yourself|jinu|are you jinu)[?!.\s]*$/i.test(fullNorm)) {
+    const greet = KB_TOPICS.greeting;
+    return { r: greet.r, a: greet.a, s: getReferenceLinks(fullNorm) };
+  }
+
+  const queryForMatch = stripped;
+
+  // Explicit bot health / status ping
+  const statusRule = WEIGHTED_RULES[0];
+  if (statusRule.requireAll[0].some(t => keywordMatches(fullNorm, t)) &&
+      statusRule.requireAll[1].some(t => keywordMatches(fullNorm, t))) {
+    const st = KB_TOPICS.status_check;
+    return { r: st.r, a: st.a, s: getReferenceLinks(fullNorm) };
+  }
+
+  const asksPricing = /\b(price|pricing|cost|fees?|charges?|how much|quote|budget)\b/i.test(queryForMatch);
+  let bestId = null;
+  let maxScore = 0;
+
+  for (const rule of WEIGHTED_RULES) {
+    if (!rule.phrases) continue;
+    let score = 0;
+    for (const [kw, weight] of rule.phrases) {
+      if (keywordMatches(queryForMatch, kw)) {
+        score += weight;
+      }
+    }
+    // Prevent "Section 403" from hijacking pure GST late-fee queries
+    if (rule.id === 'roc_late_fees' && keywordMatches(queryForMatch, 'gst') && !keywordMatches(queryForMatch, 'aoc-4') && !keywordMatches(queryForMatch, 'mgt-7') && !keywordMatches(queryForMatch, '403') && !keywordMatches(queryForMatch, 'roc')) {
+      score = 0;
+    }
+    if (score > maxScore) {
+      maxScore = score;
+      bestId = rule.id;
+    }
+  }
+
+  if (maxScore >= 6 && bestId && KB_TOPICS[bestId]) {
+    const topic = KB_TOPICS[bestId];
+    let responseHtml = topic.r;
+    if (asksPricing && bestId !== 'pricing_overview' && ENTITY_PRICE_LINES[bestId]) {
+      responseHtml = `<div style="background:#ECF5F0;border:1px solid #B7DEC9;border-radius:8px;padding:0.55rem 0.75rem;margin-bottom:0.55rem;font-size:0.8rem;color:#104533;">${ENTITY_PRICE_LINES[bestId]}</div>` + responseHtml;
+    }
+    return { r: responseHtml, a: topic.a, s: getReferenceLinks(queryForMatch) };
+  }
+
+  if (asksPricing) {
+    const pTopic = KB_TOPICS.pricing_overview;
+    return { r: pTopic.r, a: pTopic.a, s: getReferenceLinks(queryForMatch) };
+  }
+
+  return {
+    r: `I have noted your inquiry regarding <b>"${escapeHtml(q)}"</b>.<br><br>I am <b>Jinu</b>, your Corporate Compliance Assistant at <b>CraftEgon LLP</b> (Alappuzha &amp; Malappuram, Kerala). In Verified Statutory Guide mode, I answer specific questions on Companies Act 2013, LLP Act 2008, Section 8 NGOs, MSME S.O. 1364(E), GST, DIR-3 KYC (Rule 12A), and FEMA.<br><br>Could you mention your entity structure or compliance topic (e.g. <i>"Pvt Ltd cost"</i>, <i>"Section 8"</i>, <i>"GST penalty"</i>), or connect directly with our compliance desk below?`,
+    a: [
+      ['Fee & Late Fee Calculator', '/conversion/calculator.html'],
+      ['Contact Compliance Desk', '/conversion/retainer-desk.html'],
+      ['Explore Practice Areas', '/index.html#practice-areas']
+    ],
+    s: getReferenceLinks(queryForMatch)
+  };
+}
+
+// --- 6. SESSION STORAGE PERSISTENCE ---
+function saveSessionMessages(items) {
+  try {
+    if (typeof sessionStorage === 'undefined') return;
+    sessionStorage.setItem(SESSION_KEY, JSON.stringify({
+      lastQuery: lastUserQueryText,
+      items: items.slice(-24)
+    }));
+  } catch (e) {}
+}
+
+function loadSessionData() {
+  try {
+    if (typeof sessionStorage === 'undefined') return null;
+    const raw = sessionStorage.getItem(SESSION_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (parsed && Array.isArray(parsed.items)) return parsed;
+  } catch (e) {}
+  return null;
+}
+
+function getSerializedMessages() {
+  const b = document.getElementById('cchat-messages-container');
+  if (!b) return [];
+  return Array.from(b.children)
+    .filter(el => el.classList && el.classList.contains('cchat-msg'))
+    .map(el => ({
+      role: el.classList.contains('user') ? 'user' : 'bot',
+      text: el.dataset.rawText || '',
+      html: el.dataset.rawHtml || '',
+      acts: el.dataset.actsJson ? JSON.parse(el.dataset.actsJson) : [],
+      sources: el.dataset.sourcesJson ? JSON.parse(el.dataset.sourcesJson) : [],
+      query: el.dataset.userQuery || '',
+      time: el.dataset.timeStr || getTime()
+    }));
+}
+
+function persistCurrentDom() {
+  saveSessionMessages(getSerializedMessages());
+}
+
+function clearSession() {
+  try {
+    if (typeof sessionStorage !== 'undefined') sessionStorage.removeItem(SESSION_KEY);
+  } catch (e) {}
+}
+
+// --- 7. UI LIFECYCLE, STREAMING, ACCESSIBILITY & ESCALATION ---
+function ensureStyles(onReady) {
+  const existing = document.getElementById('craftegon-chat-css') || (typeof document.querySelector === 'function' ? document.querySelector('link[href*="chat-widget.css"]') : null);
+  if (existing) {
+    if (existing.sheet || typeof existing.addEventListener !== 'function') {
+      if (typeof onReady === 'function') onReady();
       return;
     }
-    testBtn.disabled = true;
-    testBtn.textContent = 'Testing...';
-    resultBox.style.display = 'block';
-    resultBox.style.background = '#F8FAFC';
-    resultBox.style.color = '#475569';
-    resultBox.style.border = '1px solid #E2E8F0';
-    resultBox.innerHTML = `Pinging Google Gemini (${escapeHtml(selectedModel)})...`;
-    try {
-      const res = await testGeminiConnection(keyVal, selectedModel);
-      resultBox.style.background = '#ECFDF5';
-      resultBox.style.color = '#065F46';
-      resultBox.style.border = '1px solid #A7F3D0';
-      if (res.discoveredList && res.discoveredList.length && modelSelect) {
-        modelSelect.replaceChildren(); /* sanitized */
-        res.discoveredList.forEach(dm => {
-          const opt = document.createElement('option');
-          opt.value = dm;
-          opt.textContent = `${dm}${dm === res.model ? ' (Active Recommended)' : ''}`;
-          if (dm === res.model) opt.selected = true;
-          modelSelect.appendChild(opt);
-        });
-      } else if (res.autoSwitched && modelSelect) {
-        let found = false;
-        for (let i = 0; i < modelSelect.options.length; i++) {
-          if (modelSelect.options[i].value === res.model) {
-            modelSelect.selectedIndex = i;
-            found = true;
-            break;
-          }
-        }
-        if (!found) {
-          const opt = document.createElement('option');
-          opt.value = res.model;
-          opt.textContent = `${res.model} (Auto-Discovered)`;
-          opt.selected = true;
-          modelSelect.appendChild(opt);
-        }
-      }
-      resultBox.innerHTML = `✅ <strong>Connected successfully!</strong><br>Gemini (<strong>${escapeHtml(res.model)}</strong>) responded in ${res.latency}ms on ${escapeHtml(res.version)}. Model is active and ready.`;
-    } catch (err) {
-      resultBox.style.background = '#FEF2F2';
-      resultBox.style.color = '#991B1B';
-      resultBox.style.border = '1px solid #FECACA';
-      resultBox.innerHTML = `❌ <strong>Connection failed:</strong><br>${escapeHtml(err.message)}<br><small style="color:var(--text-secondary);">Verify your key at https://aistudio.google.com and check quota/region access.</small>`;
-    } finally {
-      testBtn.disabled = false;
-      testBtn.textContent = '🔍 Test Connection';
+    if (typeof onReady === 'function') {
+      let done = false;
+      const fire = () => { if (!done) { done = true; onReady(); } };
+      existing.addEventListener('load', fire, { once: true });
+      existing.addEventListener('error', fire, { once: true });
+      setTimeout(fire, 400);
     }
-  });
-
-  document.getElementById('cchat-clear-key-btn').addEventListener('click', () => {
-    try {
-      localStorage.removeItem('craftegon_gemini_api_key');
-      localStorage.removeItem('craftegon_gemini_model');
-      window.CRAFTEGON_GEMINI_KEY = '';
-      document.getElementById('cchat-gemini-key-input').value = '';
-      updateAssistantBadge();
-      modal.style.display = 'none';
-      appendBotMsg('Gemini API key removed. Returned to <b>Statutory Reference Mode</b>.');
-    } catch(e) {}
-  });
-
-  document.getElementById('cchat-save-key-btn').addEventListener('click', () => {
-    const keyVal = document.getElementById('cchat-gemini-key-input').value.trim();
-    const modelSelect = document.getElementById('cchat-gemini-model-select');
-    const selectedModel = modelSelect ? modelSelect.value : 'gemini-2.0-flash';
-    try {
-      localStorage.setItem('craftegon_gemini_model', selectedModel);
-      if (keyVal) {
-        localStorage.setItem('craftegon_gemini_api_key', keyVal);
-        window.CRAFTEGON_GEMINI_KEY = keyVal;
-        appendBotMsg(`⚡ <b>Google Gemini AI Co-Pilot Activated! (${escapeHtml(selectedModel)})</b><br>I am now operating in dynamic AI mode grounded in CraftEgon corporate services and statutory regulations.`);
-      } else {
-        localStorage.removeItem('craftegon_gemini_api_key');
-        window.CRAFTEGON_GEMINI_KEY = '';
-      }
-      updateAssistantBadge();
-      modal.style.display = 'none';
-    } catch(e) {}
-  });
+    return;
+  }
+  const l = document.createElement('link');
+  l.id = 'craftegon-chat-css';
+  l.rel = 'stylesheet';
+  l.href = '/assets/css/chat-widget.css?v=5.0';
+  if (typeof onReady === 'function') {
+    if (typeof l.addEventListener === 'function') {
+      let done = false;
+      const fire = () => { if (!done) { done = true; onReady(); } };
+      l.addEventListener('load', fire, { once: true });
+      l.addEventListener('error', fire, { once: true });
+      setTimeout(fire, 700);
+    } else {
+      onReady();
+    }
+  }
+  if (document.head && typeof document.head.appendChild === 'function') {
+    document.head.appendChild(l);
+  } else if (typeof onReady === 'function') {
+    onReady();
+  }
 }
 
 function openBrakesModal() {
@@ -1125,386 +872,522 @@ function openBrakesModal() {
     existing.style.display = 'flex';
     return;
   }
-
   const modal = document.createElement('div');
   modal.id = 'cchat-brakes-modal';
   modal.className = 'cchat-modal-overlay';
-  modal.innerHTML = ` /* sanitized */
+  modal.setAttribute('role', 'dialog');
+  modal.setAttribute('aria-modal', 'true');
+  modal.setAttribute('aria-label', 'Statutory Brakes and Advisory Limits');
+  modal.innerHTML = `
     <div class="cchat-modal-card">
       <div class="cchat-modal-header">
         <span class="cchat-modal-title">Statutory Brakes &amp; Advisory Limits</span>
-        <button type="button" class="cchat-modal-close" id="cchat-brakes-close">&times;</button>
+        <button type="button" class="cchat-modal-close" id="cchat-brakes-close" aria-label="Close Statutory Limits">&times;</button>
       </div>
       <div class="cchat-modal-body" style="font-size: 0.8rem; line-height: 1.6; color: var(--navy-900, #10262E);">
-        <p style="margin-bottom: 0.75rem;">
-          <strong>1. Information Only &bull; Non-Binding:</strong><br>
-          All responses, guidance, calculations, and statutory references provided by this assistant are strictly for educational orientation and informational reference under Indian corporate laws.
-        </p>
-        <p style="margin-bottom: 0.75rem;">
-          <strong>2. No Offer &bull; No Company Consent:</strong><br>
-          All statements and outputs cannot be considered the consent or permission of CraftEgon Corporate Services, nor do they represent a contractual offer or invitation to offer. Formal corporate filings and engagements are executed solely through signed professional agreements.
-        </p>
-        <p style="margin-bottom: 0.75rem;">
-          <strong>3. Professional Realism &bull; No Marketing Sycophancy:</strong><br>
-          This assistant does not exist to flatter or please customers with unverified assurances. It provides candid, realistic facts regarding regulatory procedures, processing windows, and statutory penalties under Indian law with professional integrity and ethics.
-        </p>
-        <p style="margin-bottom: 0.75rem;">
-          <strong>4. Advocates Act, 1961 Boundary:</strong><br>
-          CraftEgon Corporate Services (CCS) provides corporate secretarial and documentation infrastructure. We do not provide court appearances or litigation advocacy; matters requiring courtroom representation must be handled by an independent enrolled advocate under a separate vakalatnama.
-        </p>
-        <p style="margin-bottom: 1.25rem;">
-          <strong>5. Practicing Professional Review:</strong><br>
-          All statutory e-forms (SPICe+, AOC-4, MGT-7, PAS-6, Form 3CD, TM-A) are reviewed and digitally signed directly by Empanelled Practicing Company Secretaries (PCS) and Chartered Accountants (CAs in practice) holding valid Certificates of Practice (CoP).
-        </p>
+        <p style="margin-bottom: 0.75rem;"><strong>1. Information Only &bull; Non-Binding:</strong><br>Responses and references provided by Jinu are strictly for informational orientation under Indian corporate and tax laws.</p>
+        <p style="margin-bottom: 0.75rem;"><strong>2. No Offer &bull; No Statutory Guarantee:</strong><br>Assistant outputs do not create a formal engagement or guarantee authority approval; formal filings proceed solely under signed client engagement with separated govt fees.</p>
+        <p style="margin-bottom: 0.75rem;"><strong>3. Advocates Act, 1961 Boundary:</strong><br>CCS provides corporate secretarial and commercial documentation support only; NCLT/court appearances require independent practicing Advocates on separate Vakalatnama.</p>
+        <p style="margin-bottom: 1.15rem;"><strong>4. Practicing Professional Oversight:</strong><br>Statutory e-forms requiring certification are verified and digitally signed by Empanelled Practicing CS / CA professionals.</p>
         <div style="display:flex; justify-content: space-between; align-items: center; border-top: 1px solid #E2E8F0; padding-top: 0.85rem;">
-          <a href="/legal/disclaimer.html" target="_blank" rel="noopener noreferrer" style="font-size: 0.78rem; color: var(--accent-primary, #165B44); font-weight: 700; text-decoration: underline;">Read Full Professional Disclaimer &rarr;</a>
-          <button type="button" class="btn btn-primary" id="cchat-brakes-ack-btn" style="padding:0.4rem 0.85rem; font-size:0.8rem; background: var(--navy-800, #0B2545); color:#fff; border:none; border-radius:6px; cursor:pointer;">I Acknowledge</button>
+          <a href="/legal/disclaimer.html" target="_blank" rel="noopener noreferrer" style="font-size: 0.78rem; color: var(--accent-primary, #165B44); font-weight: 700; text-decoration: underline;">Read Full Disclaimer &rarr;</a>
+          <button type="button" class="btn btn-primary" id="cchat-brakes-ack-btn" style="padding:0.45rem 0.9rem; font-size:0.8rem; background: var(--accent-green-primary, #176B4A); color:#fff; border:none; border-radius:6px; cursor:pointer; min-height: 40px;">I Acknowledge</button>
         </div>
       </div>
     </div>
   `;
   document.body.appendChild(modal);
-
-  document.getElementById('cchat-brakes-close').addEventListener('click', () => {
-    modal.style.display = 'none';
-  });
-  document.getElementById('cchat-brakes-ack-btn').addEventListener('click', () => {
-    modal.style.display = 'none';
-  });
-  modal.addEventListener('click', (e) => {
-    if (e.target === modal) modal.style.display = 'none';
-  });
+  document.getElementById('cchat-brakes-close').addEventListener('click', () => { modal.style.display = 'none'; });
+  document.getElementById('cchat-brakes-ack-btn').addEventListener('click', () => { modal.style.display = 'none'; });
+  modal.addEventListener('click', (e) => { if (e.target === modal) modal.style.display = 'none'; });
 }
 
-function createWidget(){
-  if(document.getElementById('craftegon-chat-window'))return;
-  const t=document.createElement('button');
-  t.id='craftegon-chat-trigger';
-  t.setAttribute('type','button');
-  t.setAttribute('aria-label','Open CraftEgon Compliance Assistant');
-  t.innerHTML=`<div class="chat-pulse"></div><svg class="trigger-icon" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg><svg class="close-icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>` /* sanitized */;
-  
-  const b=document.createElement('div');
-  b.id='craftegon-chat-badge';
-  b.innerHTML=`<span class="badge-dot"></span> Ask Jinu &bull; Advisory Desk` /* sanitized */;
-  
-  const w=document.createElement('div');
-  w.id='craftegon-chat-window';
-  w.setAttribute('role','dialog');
-  w.setAttribute('aria-label','Jinu - CraftEgon Corporate Compliance Assistant');
-  if(w.style)w.style.display='none';
-  w.innerHTML=`<div class="cchat-header"> /* sanitized */
+function createWidget() {
+  if (document.getElementById('craftegon-chat-window')) return;
+  const t = document.createElement('button');
+  t.id = 'craftegon-chat-trigger';
+  t.setAttribute('type', 'button');
+  t.setAttribute('aria-label', 'Open Jinu compliance chat assistant');
+  t.setAttribute('aria-expanded', 'false');
+  t.setAttribute('aria-controls', 'craftegon-chat-window');
+  t.setAttribute('title', 'Ask Jinu — Corporate Compliance Assistant');
+  t.innerHTML = `<div class="chat-pulse"></div><svg class="trigger-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg><svg class="close-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`;
+
+  const b = document.createElement('div');
+  b.id = 'craftegon-chat-badge';
+  b.innerHTML = `<span class="badge-dot"></span> Ask Jinu &bull; Compliance Guide`;
+
+  const w = document.createElement('div');
+  w.id = 'craftegon-chat-window';
+  w.setAttribute('role', 'dialog');
+  w.setAttribute('aria-modal', 'true');
+  w.setAttribute('aria-label', 'Jinu - CraftEgon Corporate Compliance Assistant');
+  if (w.style) w.style.display = 'none';
+  w.innerHTML = `<div class="cchat-header">
   <div class="cchat-brand-wrap">
     <div class="cchat-avatar-wrap">
       <img src="/assets/images/craftegon-symbol-icon.png" alt="CraftEgon" class="cchat-avatar" width="36" height="36">
-      <span class="cchat-status-dot ai-active" id="cchat-status-dot"></span>
+      <span class="cchat-status-dot" id="cchat-status-dot"></span>
     </div>
     <div class="cchat-brand-info">
       <span class="cchat-brand-title">Jinu</span>
-      <span id="cchat-status-text">Compliance Reference Desk</span>
+      <span id="cchat-status-text">Reference Guide</span>
     </div>
   </div>
   <div class="cchat-header-actions">
-    <div class="cchat-mode-toggle" id="cchat-mode-toggle" role="radiogroup" aria-label="Operating Mode" title="Switch between Smart AI and Statutory Guide mode">
-      <button type="button" class="cchat-mode-btn active ai-btn" id="cchat-mode-ai" title="Smart AI Mode">⚡ AI</button>
-      <button type="button" class="cchat-mode-btn" id="cchat-mode-guide" title="Statutory Guide Mode">📖 Guide</button>
+    <div class="cchat-mode-toggle" id="cchat-mode-toggle" role="radiogroup" aria-label="Operating Mode" title="Operating mode">
+      <button type="button" class="cchat-mode-btn" id="cchat-mode-ai" role="radio" aria-checked="false" title="Live AI Mode (when backend API connected)">&#9889; AI</button>
+      <button type="button" class="cchat-mode-btn active" id="cchat-mode-guide" role="radio" aria-checked="true" title="Verified Statutory Reference Guide">&#128214; Guide</button>
     </div>
-    <button type="button" class="cchat-btn-icon" id="cchat-settings-btn" title="Institutional AI Settings" style="display:none;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></button>
-    <button type="button" class="cchat-btn-icon" id="cchat-clear-btn" title="New Chat"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a9 9 0 1 1-9-9c2.5 0 4.8 1 6.5 2.7L21 8M21 3v5h-5"/></svg></button>
-    <button type="button" class="cchat-btn-icon" id="cchat-close-btn" title="Close"><svg width="15" height="15" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    <button type="button" class="cchat-btn-icon" id="cchat-clear-btn" aria-label="New Chat" title="New Chat"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.5 0 4.8 1 6.5 2.7L21 8M21 3v5h-5"/></svg></button>
+    <button type="button" class="cchat-btn-icon" id="cchat-close-btn" aria-label="Close Chat" title="Close"><svg width="15" height="15" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
   </div>
   </div>
-  <div class="cchat-body" id="cchat-messages-container"></div>
+  <div class="cchat-body" id="cchat-messages-container" role="log" aria-live="polite" aria-relevant="additions"></div>
   <div class="cchat-pills-bar" id="cchat-pills-container">
-  ${PILLS.map(([l,q])=>`<button type="button" class="cchat-pill" data-query="${escapeHtml(q)}">${l}</button>`).join('')}
+  ${PILLS.map(([l, q]) => `<button type="button" class="cchat-pill" data-query="${escapeHtml(q)}">${escapeHtml(l)}</button>`).join('')}
   </div>
   <div class="cchat-footer">
   <form id="cchat-form" class="cchat-input-row">
-    <input type="text" id="cchat-input-field" class="cchat-input" placeholder="Ask about compliance, MCA V3, due dates..." autocomplete="off">
-    <button type="submit" id="cchat-send-btn" class="cchat-send-btn" aria-label="Send message"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/></svg></button>
+    <textarea id="cchat-input-field" class="cchat-input" rows="1" placeholder="Ask about Pvt Ltd cost, Section 8, GST, MCA V3..." aria-label="Ask compliance question"></textarea>
+    <button type="submit" id="cchat-send-btn" class="cchat-send-btn" aria-label="Send message"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/></svg></button>
   </form>
   <div class="cchat-disclaimer"><span>Informational reference only &bull; Not company consent or offer</span> &bull; <button type="button" id="cchat-brakes-btn" class="cchat-disclaimer-btn">Statutory Brakes &amp; Limits</button></div>
   </div>`;
+
   document.body.appendChild(t);
   document.body.appendChild(b);
   document.body.appendChild(w);
-
   updateAssistantBadge();
+  updateModeToggleUi();
 }
 
-function getTime(){return new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});}
-
-function appendUserMsg(t){
-  const b=document.getElementById('cchat-messages-container');
-  if(!b)return;
-  const e=document.createElement('div');
-  e.className='cchat-msg user';
-  e.innerHTML=`<div class="cchat-bubble">${escapeHtml(t)}</div><div class="cchat-timestamp">${getTime()}</div>`;
-  b.appendChild(e);
-  b.scrollTop=b.scrollHeight;
+function getTime() {
+  try { return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); }
+  catch (e) { return ''; }
 }
 
-function appendBotMsg(h,acts=[],sources=[]){
-  const b=document.getElementById('cchat-messages-container');
-  if(!b)return;
-  let aHtml=acts&&acts.length?`<div class="cchat-actions-grid">${acts.map(([l,u])=>{
+function buildBotFooterHtml(acts, sources, userQuery) {
+  const nonWaActs = (acts || []).filter(([, u]) => typeof u === 'string' && !u.startsWith('https://wa.me'));
+  const aHtml = nonWaActs.length ? `<div class="cchat-actions-grid">${nonWaActs.map(([l, u]) => {
     const safeU = (typeof u === 'string' && (u.startsWith('/') || u.startsWith('https://'))) ? escapeHtml(u) : '#';
-    const isExternal = safeU.startsWith('https://wa.me');
-    return `<a href="${safeU}" class="cchat-action-btn"${isExternal ? ' target="_blank" rel="noopener noreferrer"' : ''}><span>${escapeHtml(l)}</span><span>&rarr;</span></a>`;
-  }).join('')}</div>`:'';
-  const sourceHtml=sources.length?`<div class="cchat-sources"><strong>CCS References</strong>${sources.map(([label,url])=>`<a href="${escapeHtml(url)}">${escapeHtml(label)}</a>`).join('')}</div>`:'';
-  const e=document.createElement('div');
-  e.className='cchat-msg bot';
-  e.innerHTML=`<div class="cchat-bubble">${h}${sourceHtml}${aHtml}</div><div class="cchat-timestamp">${getTime()} &bull; Jinu &bull; CraftEgon AI</div>` /* sanitized */;
-  b.appendChild(e);
-  b.scrollTop=b.scrollHeight;
+    return `<a href="${safeU}" class="cchat-action-btn"><span>${escapeHtml(l)}</span><span>&rarr;</span></a>`;
+  }).join('')}</div>` : '';
+
+  const sourceHtml = (sources && sources.length) ? `<div class="cchat-sources"><strong>CCS References</strong>${sources.map(([label, url]) => `<a href="${escapeHtml(url)}">${escapeHtml(label)}</a>`).join('')}</div>` : '';
+
+  let escalateBar = '';
+  if (userQuery && userQuery.trim()) {
+    const waPrompt = `Hello CraftEgon Compliance Desk, I checked with Jinu regarding: "${userQuery.trim().slice(0, 180)}". Please assist with scoping.`;
+    const waHref = `${WA_NUMBER}?text=${encodeURIComponent(waPrompt)}`;
+    escalateBar = `<div class="cchat-escalation-bar"><a href="${escapeHtml(waHref)}" target="_blank" rel="noopener noreferrer" class="cchat-escalate-wa">&#128172; WhatsApp This Query &rarr;</a><a href="/contact.html" class="cchat-escalate-wa">&#128203; Scoped Consult &rarr;</a></div>`;
+  }
+
+  return sourceHtml + aHtml + escalateBar;
 }
 
-// Progressive streaming renderer for fast, natural response appearance
-function streamBotMsg(h, acts = [], sources = [], extraNotice = '') {
+function wireCopyButton(msgEl, bubbleContentEl) {
+  const btn = msgEl.querySelector('.cchat-copy-btn');
+  if (!btn || !bubbleContentEl) return;
+  btn.addEventListener('click', () => {
+    const plain = (bubbleContentEl.innerText || bubbleContentEl.textContent || '').trim();
+    if (!plain) return;
+    const onDone = () => {
+      btn.textContent = 'Copied ✓';
+      setTimeout(() => { btn.textContent = 'Copy'; }, 1800);
+    };
+    if (typeof navigator !== 'undefined' && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      navigator.clipboard.writeText(plain).then(onDone).catch(() => {});
+    }
+  });
+}
+
+function appendUserMsg(t, skipSave = false) {
   const b = document.getElementById('cchat-messages-container');
   if (!b) return;
+  const timeStr = getTime();
+  const e = document.createElement('div');
+  e.className = 'cchat-msg user';
+  e.dataset.rawText = t;
+  e.dataset.timeStr = timeStr;
+  e.innerHTML = `<div class="cchat-bubble">${escapeHtml(t)}</div><div class="cchat-timestamp">${escapeHtml(timeStr)}</div>`;
+  b.appendChild(e);
+  b.scrollTop = b.scrollHeight;
+  if (!skipSave) persistCurrentDom();
+}
+
+function appendBotMsg(h, acts = [], sources = [], userQuery = '', options = {}) {
+  const b = document.getElementById('cchat-messages-container');
+  if (!b) return;
+  const timeStr = options.timeStr || getTime();
+  const footerHtml = buildBotFooterHtml(acts, sources, userQuery);
+  const e = document.createElement('div');
+  e.className = 'cchat-msg bot';
+  e.dataset.rawHtml = h;
+  e.dataset.actsJson = JSON.stringify(acts || []);
+  e.dataset.sourcesJson = JSON.stringify(sources || []);
+  e.dataset.userQuery = userQuery || '';
+  e.dataset.timeStr = timeStr;
+
+  const bubble = document.createElement('div');
+  bubble.className = 'cchat-bubble';
+  const bodyEl = document.createElement('div');
+  bodyEl.className = 'cchat-bubble-body';
+  bodyEl.innerHTML = h;
+  bubble.appendChild(bodyEl);
+  if (footerHtml) {
+    const footEl = document.createElement('div');
+    footEl.innerHTML = footerHtml;
+    bubble.appendChild(footEl);
+  }
+  e.appendChild(bubble);
+
+  const metaRow = document.createElement('div');
+  metaRow.className = 'cchat-copy-row';
+  const modeLabel = getChatMode() === 'ai' ? 'Live AI' : 'Statutory Guide';
+  metaRow.innerHTML = `<div class="cchat-timestamp">${escapeHtml(timeStr)} &bull; Jinu &bull; ${escapeHtml(modeLabel)}</div><button type="button" class="cchat-copy-btn" aria-label="Copy response">Copy</button>`;
+  e.appendChild(metaRow);
+
+  b.appendChild(e);
+  wireCopyButton(e, bodyEl);
+  b.scrollTop = b.scrollHeight;
+  if (!options.skipSave) persistCurrentDom();
+}
+
+// Progressively reveal valid pre-parsed child HTML blocks (never splits an open tag)
+function streamBotMsg(h, acts = [], sources = [], extraNotice = '', userQuery = '') {
+  const b = document.getElementById('cchat-messages-container');
+  if (!b) return;
+  const myToken = ++activeStreamToken;
+  const timeStr = getTime();
 
   const e = document.createElement('div');
   e.className = 'cchat-msg bot';
+  e.dataset.rawHtml = (extraNotice ? extraNotice : '') + h;
+  e.dataset.actsJson = JSON.stringify(acts || []);
+  e.dataset.sourcesJson = JSON.stringify(sources || []);
+  e.dataset.userQuery = userQuery || '';
+  e.dataset.timeStr = timeStr;
+
   const bubble = document.createElement('div');
   bubble.className = 'cchat-bubble';
-
   if (extraNotice) {
     const noticeEl = document.createElement('div');
-    noticeEl.innerHTML = extraNotice /* sanitized */;
+    noticeEl.innerHTML = extraNotice;
     bubble.appendChild(noticeEl);
   }
 
-  const contentSpan = document.createElement('div');
-  bubble.appendChild(contentSpan);
+  const contentWrap = document.createElement('div');
+  contentWrap.className = 'cchat-bubble-body';
+  bubble.appendChild(contentWrap);
   e.appendChild(bubble);
 
-  const timeDiv = document.createElement('div');
-  timeDiv.className = 'cchat-timestamp';
-  timeDiv.innerHTML = `${getTime()} &bull; Jinu &bull; CraftEgon AI` /* sanitized */;
-  e.appendChild(timeDiv);
+  const metaRow = document.createElement('div');
+  metaRow.className = 'cchat-copy-row';
+  const modeLabel = getChatMode() === 'ai' ? 'Live AI' : 'Statutory Guide';
+  metaRow.innerHTML = `<div class="cchat-timestamp">${escapeHtml(timeStr)} &bull; Jinu &bull; ${escapeHtml(modeLabel)}</div><button type="button" class="cchat-copy-btn" aria-label="Copy response">Copy</button>`;
+  e.appendChild(metaRow);
 
   b.appendChild(e);
-  b.scrollTop = b.scrollHeight;
+  wireCopyButton(e, contentWrap);
 
-  function attachFooter() {
-    let aHtml = acts && acts.length ? `<div class="cchat-actions-grid" style="animation: cchatFadeIn 0.3s ease;">${acts.map(([l, u]) => {
-      const safeU = (typeof u === 'string' && (u.startsWith('/') || u.startsWith('https://'))) ? escapeHtml(u) : '#';
-      const isExternal = safeU.startsWith('https://wa.me');
-      return `<a href="${safeU}" class="cchat-action-btn"${isExternal ? ' target="_blank" rel="noopener noreferrer"' : ''}><span>${escapeHtml(l)}</span><span>&rarr;</span></a>`;
-    }).join('')}</div>` : '';
-    const sourceHtml = sources.length ? `<div class="cchat-sources" style="animation: cchatFadeIn 0.3s ease;"><strong>CCS References</strong>${sources.map(([label, url]) => `<a href="${escapeHtml(url)}">${escapeHtml(label)}</a>`).join('')}</div>` : '';
-    if (sourceHtml || aHtml) {
+  const attachFooter = () => {
+    if (myToken !== activeStreamToken) return;
+    const footerHtml = buildBotFooterHtml(acts, sources, userQuery);
+    if (footerHtml) {
       const footerWrap = document.createElement('div');
-      footerWrap.innerHTML = sourceHtml + aHtml /* sanitized */;
+      footerWrap.innerHTML = footerHtml;
       bubble.appendChild(footerWrap);
     }
     b.scrollTop = b.scrollHeight;
-  }
+    persistCurrentDom();
+  };
 
-  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (prefersReduced || h.length < 50) {
-    contentSpan.innerHTML = h /* sanitized */;
+  const prefersReduced = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced || h.length < 80) {
+    contentWrap.innerHTML = h;
     attachFooter();
     return;
   }
 
-  const tokens = h.split(/(\s+|<[^>]+>)/g).filter(Boolean);
-  let idx = 0;
-  const tokensPerTick = 4;
-  const interval = 20;
+  // Build valid DOM node queue cleanly so partial tags NEVER occur
+  const stage = document.createElement('div');
+  stage.innerHTML = h;
+  const topNodes = Array.from(stage.childNodes);
+  let nodeIdx = 0;
 
-  function streamStep() {
-    idx = Math.min(idx + tokensPerTick, tokens.length);
-    contentSpan.innerHTML = tokens.slice(0, idx).join('') /* sanitized */;
-    b.scrollTop = b.scrollHeight;
-
-    if (idx < tokens.length) {
-      setTimeout(streamStep, interval);
+  function revealNextBlock() {
+    if (myToken !== activeStreamToken) return;
+    if (nodeIdx < topNodes.length) {
+      contentWrap.appendChild(topNodes[nodeIdx++]);
+      b.scrollTop = b.scrollHeight;
+      setTimeout(revealNextBlock, 35);
     } else {
-      contentSpan.innerHTML = h /* sanitized */;
       attachFooter();
     }
   }
-
-  setTimeout(streamStep, 25);
+  revealNextBlock();
 }
 
-function showTyping(label="Analyzing statutory rules..."){
+function setSendDisabled(disabled) {
+  isBusy = disabled;
+  const btn = document.getElementById('cchat-send-btn');
+  if (btn) btn.disabled = Boolean(disabled);
+}
+
+function showTyping(label = 'Checking statutory index...') {
   hideTyping();
-  const b=document.getElementById('cchat-messages-container');
-  if(!b)return;
-  const e=document.createElement('div');
-  e.id='cchat-active-typing';
-  e.className='cchat-typing';
-  e.innerHTML=`<span>${escapeHtml(label)}</span><div class="cchat-typing-dots"><span></span><span></span><span></span></div>`;
+  const b = document.getElementById('cchat-messages-container');
+  if (!b) return;
+  const e = document.createElement('div');
+  e.id = 'cchat-active-typing';
+  e.className = 'cchat-typing';
+  e.innerHTML = `<span>${escapeHtml(label)}</span><div class="cchat-typing-dots"><span></span><span></span><span></span></div>`;
   b.appendChild(e);
-  b.scrollTop=b.scrollHeight;
+  b.scrollTop = b.scrollHeight;
 }
 
-function hideTyping(){
-  const els=document.querySelectorAll('.cchat-typing, #cchat-active-typing');
-  els.forEach(el=>el.remove());
+function hideTyping() {
+  document.querySelectorAll('.cchat-typing, #cchat-active-typing').forEach(el => el.remove());
 }
 
-// --- 7. QUERY DISPATCHER (HYBRID AI + USER MODE SELECTION + INPUT BRAKES + DETERMINISTIC FALLBACK) ---
-async function handleQuery(q){
-  if(!q||!q.trim())return;
+// --- 8. QUERY DISPATCHER ---
+async function handleQuery(q) {
+  if (!q || !q.trim() || isBusy) return;
   const userText = q.trim();
+  lastUserQueryText = userText;
+  activeStreamToken++; // Cancel any in-flight reveal cleanly
   appendUserMsg(userText);
 
-  // Step 1: Evaluate Input Brakes (Prompt injection, competitor probes)
   const brakeResult = evaluateInputBrakes(userText);
   if (brakeResult.triggered) {
-    showTyping("Applying compliance safeguards...");
+    setSendDisabled(true);
+    showTyping('Applying compliance safeguards...');
     setTimeout(() => {
       hideTyping();
-      streamBotMsg(brakeResult.r, brakeResult.a, brakeResult.s);
-    }, 250);
+      streamBotMsg(brakeResult.r, brakeResult.a, brakeResult.s, '', userText);
+      setSendDisabled(false);
+    }, 150);
     return;
   }
 
-  // Step 2: Check active user mode preference (Guide mode forces deterministic lookup)
-  const currentMode = getChatMode();
-  if (currentMode === 'guide') {
-    showTyping("Consulting verified statutory reference index...");
+  const mode = getChatMode();
+  if (mode === 'guide' || !canUseLiveAi()) {
+    setSendDisabled(true);
+    showTyping('Checking verified statutory reference...');
     setTimeout(() => {
       hideTyping();
       const res = matchQuery(userText);
-      streamBotMsg(res.r, res.a, res.s || []);
-    }, 120);
+      streamBotMsg(res.r, res.a, res.s || [], '', userText);
+      setSendDisabled(false);
+    }, 110);
     return;
   }
 
-  // Step 3: Default AI Mode: Attempt Server-Side Model Gateway or Direct Gemini API
-  showTyping("Consulting CraftEgon Co-Pilot (Jinu)...");
+  setSendDisabled(true);
+  showTyping('Consulting CraftEgon Compliance Co-Pilot...');
   try {
     const aiResponse = await callCoPilotEngine(userText);
     hideTyping();
-    streamBotMsg(aiResponse.r, aiResponse.a, aiResponse.s);
-    return;
-  } catch(err) {
-    console.warn('AI Co-Pilot invocation fallback to rules engine:', err.message);
+    streamBotMsg(aiResponse.r, aiResponse.a, aiResponse.s, aiResponse.notice || '', userText);
+  } catch (err) {
     hideTyping();
-    showTyping("Serving verified statutory compliance answer...");
-    setTimeout(() => {
-      hideTyping();
-      const res = matchQuery(userText);
-      streamBotMsg(res.r, res.a, res.s || []);
-    }, 120);
+    const res = matchQuery(userText);
+    streamBotMsg(res.r, res.a, res.s || [], '', userText);
+  } finally {
+    setSendDisabled(false);
   }
 }
 
-function initGreeting(){
-  const b=document.getElementById('cchat-messages-container');
-  if(!b||b.children.length>0)return;
-  appendBotMsg(`Hello! I am <b>Jinu</b>, your AI Corporate &amp; Regulatory Co-Pilot at <b>CraftEgon Corporate Services (CCS)</b> under <b>CraftEgon LLP</b> (LLPIN: ACO-0239).<br><br>Explore our <b>Kerala Industry Solutions</b> (Commercial Desk in Alappuzha &amp; Regd. Office in Malappuram), run a <b>Readiness &amp; Scope Check</b>, or ask about MCA V3, RoC filings, and ongoing compliance today.`);
+function initGreetingOrRestore() {
+  const b = document.getElementById('cchat-messages-container');
+  if (!b || b.children.length > 0) return;
+  const saved = loadSessionData();
+  if (saved && saved.items && saved.items.length > 0) {
+    lastUserQueryText = saved.lastQuery || '';
+    saved.items.forEach(item => {
+      if (item.role === 'user' && item.text) {
+        appendUserMsg(item.text, true);
+      } else if (item.role === 'bot' && item.html) {
+        appendBotMsg(item.html, item.acts || [], item.sources || [], item.query || '', { skipSave: true, timeStr: item.time });
+      }
+    });
+    return;
+  }
+  appendBotMsg(
+    `Hello! I am <b>Jinu</b>, your Corporate Compliance Assistant at <b>CraftEgon Corporate Services (CCS)</b> under <b>CraftEgon LLP</b> (LLPIN: ACO-0239).<br><br>Ask about <b>entity incorporation &amp; pricing</b> (Pvt Ltd, LLP, Section 8, OPC), <b>Kerala pre-launch clearances</b>, <b>GST late fees</b>, or <b>MCA V3 / FEMA</b> deadlines.`,
+    [], [], '', { skipSave: true }
+  );
 }
 
-function bind(){
-  const trigger=document.getElementById('craftegon-chat-trigger');
-  const badge=document.getElementById('craftegon-chat-badge');
-  const win=document.getElementById('craftegon-chat-window');
-  const closeBtn=document.getElementById('cchat-close-btn');
-  const clearBtn=document.getElementById('cchat-clear-btn');
-  const settingsBtn=document.getElementById('cchat-settings-btn');
-  const brakesBtn=document.getElementById('cchat-brakes-btn');
-  const form=document.getElementById('cchat-form');
-  const input=document.getElementById('cchat-input-field');
-  const pills=document.getElementById('cchat-pills-container');
+function bind() {
+  const trigger = document.getElementById('craftegon-chat-trigger');
+  const badge = document.getElementById('craftegon-chat-badge');
+  const win = document.getElementById('craftegon-chat-window');
+  const closeBtn = document.getElementById('cchat-close-btn');
+  const clearBtn = document.getElementById('cchat-clear-btn');
+  const brakesBtn = document.getElementById('cchat-brakes-btn');
+  const form = document.getElementById('cchat-form');
+  const input = document.getElementById('cchat-input-field');
+  const pills = document.getElementById('cchat-pills-container');
 
-  function toggle(open=null){
-    const isOpen=win.classList.contains('open');
-    const targetState=open!==null?open:!isOpen;
-    if(targetState){
-      win.style.display='flex';
+  function autoResizeInput() {
+    if (!input) return;
+    input.style.height = 'auto';
+    input.style.height = Math.min(input.scrollHeight || 36, 112) + 'px';
+  }
+
+  function syncViewportForMobileKeyboard() {
+    if (!win || !win.classList.contains('open')) return;
+    if (typeof window === 'undefined' || !window.visualViewport || window.innerWidth > 768) {
+      win.style.height = '';
+      win.style.bottom = '';
+      return;
+    }
+    const vv = window.visualViewport;
+    const keyboardOffset = Math.max(0, window.innerHeight - (vv.height + vv.offsetTop));
+    win.style.height = Math.max(260, Math.round(vv.height - 8)) + 'px';
+    win.style.bottom = keyboardOffset + 'px';
+  }
+
+  function toggle(open = null) {
+    const isOpen = win.classList.contains('open');
+    const targetState = open !== null ? open : !isOpen;
+    if (targetState) {
+      win.style.display = 'flex';
       win.offsetHeight;
       win.classList.add('open');
-      trigger.classList.add('active');
-      trigger.style.display = 'none';
-      if(badge)badge.style.opacity='0';
-      initGreeting();
-      setTimeout(()=>input&&input.focus(),150);
-    }else{
-      win.classList.remove('open');
-      setTimeout(()=>{if(!win.classList.contains('open'))win.style.display='none';},260);
-      trigger.classList.remove('active');
-      trigger.style.display = 'flex';
-      if(badge)badge.style.opacity='1';
-    }
-  }
-
-  if(trigger)trigger.addEventListener('click',()=>toggle());
-  if(closeBtn)closeBtn.addEventListener('click',()=>toggle(false));
-  if(settingsBtn)settingsBtn.addEventListener('click', openSettingsModal);
-  if(brakesBtn)brakesBtn.addEventListener('click', openBrakesModal);
-
-  // Admin access gating for settings button
-  if (settingsBtn) {
-    if (isAdminConfigAuthorized()) {
-      settingsBtn.style.display = 'inline-flex';
+      if (trigger) {
+        trigger.setAttribute('aria-expanded', 'true');
+        trigger.classList.add('active');
+        trigger.style.display = 'none';
+      }
+      if (badge) badge.style.opacity = '0';
+      initGreetingOrRestore();
+      syncViewportForMobileKeyboard();
+      setTimeout(() => input && input.focus(), 120);
     } else {
-      settingsBtn.style.display = 'none';
+      win.classList.remove('open');
+      win.style.height = '';
+      win.style.bottom = '';
+      setTimeout(() => { if (!win.classList.contains('open')) win.style.display = 'none'; }, 240);
+      if (trigger) {
+        trigger.classList.remove('active');
+        trigger.style.display = 'flex';
+        trigger.setAttribute('aria-expanded', 'false');
+        try { trigger.focus(); } catch (e) {}
+      }
+      if (badge) badge.style.opacity = '1';
     }
   }
 
-  // Header Mode Toggle bindings
+  if (trigger) trigger.addEventListener('click', () => toggle(true));
+  if (closeBtn) closeBtn.addEventListener('click', () => toggle(false));
+  if (brakesBtn) brakesBtn.addEventListener('click', openBrakesModal);
+
   const modeAiBtn = document.getElementById('cchat-mode-ai');
   const modeGuideBtn = document.getElementById('cchat-mode-guide');
   if (modeAiBtn) {
     modeAiBtn.addEventListener('click', () => {
+      if (!canUseLiveAi()) {
+        setChatMode('guide');
+        appendBotMsg('Live AI gateway requires our connected API server. Continuing on <b>Verified Statutory Guide</b> for instant compliance answers, or chat directly via WhatsApp below.', [], [], lastUserQueryText);
+        return;
+      }
       setChatMode('ai');
-      appendBotMsg('⚡ <b>AI Co-Pilot Mode active</b>. Jinu will provide conversational intelligence grounded in CraftEgon statutory guidance.');
+      appendBotMsg('&#9889; <b>Live AI Mode active</b>. Grounded reasoning enabled.');
     });
   }
   if (modeGuideBtn) {
     modeGuideBtn.addEventListener('click', () => {
       setChatMode('guide');
-      appendBotMsg('📖 <b>Statutory Guide Mode active</b>. Fast, deterministic MCA V3, due date &amp; fee reference lookups.');
+      appendBotMsg('&#128214; <b>Verified Statutory Guide active</b>. Instant MCA V3, GST, MSME &amp; fee answers.');
     });
   }
   updateModeToggleUi();
 
-  if(clearBtn)clearBtn.addEventListener('click',()=>{
-    const b=document.getElementById('cchat-messages-container');
-    if(b)b.innerHTML='';
+  if (clearBtn) clearBtn.addEventListener('click', () => {
+    activeStreamToken++;
+    setSendDisabled(false);
+    lastUserQueryText = '';
     conversationHistory = [];
-    initGreeting();
+    clearSession();
+    const b = document.getElementById('cchat-messages-container');
+    if (b) b.innerHTML = '';
+    initGreetingOrRestore();
   });
 
-  if(form)form.addEventListener('submit',(e)=>{
+  if (input) {
+    input.addEventListener('input', autoResizeInput);
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        if (form) form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+      }
+    });
+  }
+
+  if (form) form.addEventListener('submit', (e) => {
     e.preventDefault();
-    const v=input.value.trim();
-    if(v){handleQuery(v);input.value='';}
-  });
-
-  if(pills)pills.addEventListener('click',(e)=>{
-    const btn=e.target.closest('.cchat-pill');
-    if(btn){
-      const q=btn.getAttribute('data-query');
-      if(q)handleQuery(q);
+    const v = input ? input.value.trim() : '';
+    if (v && !isBusy) {
+      input.value = '';
+      autoResizeInput();
+      handleQuery(v);
     }
   });
 
-  document.addEventListener('keydown',(e)=>{
-    if(e.key==='Escape'&&win.classList.contains('open'))toggle(false);
+  if (pills) pills.addEventListener('click', (e) => {
+    const btn = e.target.closest('.cchat-pill');
+    if (btn && !isBusy) {
+      const q = btn.getAttribute('data-query');
+      if (q) handleQuery(q);
+    }
   });
 
-  setTimeout(()=>{
-    if(badge&&!win.classList.contains('open')){
-      badge.style.opacity='0';
-      setTimeout(()=>badge.remove(),400);
+  // WCAG Focus Trap inside open chat dialog + Escape restoration
+  win.addEventListener('keydown', (e) => {
+    if (e.key !== 'Tab' || !win.classList.contains('open')) return;
+    const focusables = Array.from(win.querySelectorAll('button:not([disabled]), a[href], textarea:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'))
+      .filter(el => el.offsetParent !== null);
+    if (!focusables.length) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
     }
-  },8000);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && win.classList.contains('open')) toggle(false);
+  });
+
+  if (typeof window !== 'undefined' && window.visualViewport) {
+    window.visualViewport.addEventListener('resize', syncViewportForMobileKeyboard);
+  }
+
+  setTimeout(() => {
+    if (badge && !win.classList.contains('open')) {
+      badge.style.opacity = '0';
+      setTimeout(() => { if (badge.parentNode) badge.remove(); }, 400);
+    }
+  }, 8000);
 }
 
-function start(){
-  ensureStyles(()=>{
+function start() {
+  ensureStyles(() => {
     createWidget();
     bind();
   });
 }
 
-if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',start);}else{start();}
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', start);
+} else {
+  start();
+}
 })();

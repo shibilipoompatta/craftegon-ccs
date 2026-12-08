@@ -255,7 +255,7 @@ const formsSandbox = {
     readyState: 'loading',
     addEventListener: () => {},
     querySelectorAll: () => [],
-    createElement: (tag) => ({ tagName: tag, style: {} })
+    createElement: (tag) => ({ tagName: tag, style: {}, setAttribute: () => {}, getAttribute: () => null })
   },
   URLSearchParams,
   console

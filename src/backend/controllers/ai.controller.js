@@ -38,11 +38,13 @@ async function handleAiQuery(req, res, config, body) {
   }
 
   try {
+    const history = Array.isArray(body.history) ? body.history.slice(-6) : [];
     const result = await reasoner.answerQuery(prompt.trim(), {
       topK: body.topK,
       statuteFilter: body.statuteFilter,
       authorityFilter: body.authorityFilter,
-      temperature: body.temperature
+      temperature: body.temperature,
+      history
     });
 
     const responsePayload = {

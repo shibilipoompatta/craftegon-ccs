@@ -1,7 +1,7 @@
 {
   "projectName": "CraftEgon Corporate Services (CCS)",
   "buildTarget": "Cloudflare Pages Static Production Distribution",
-  "buildTimestamp": "2026-12-01T18:17:18.917Z",
+  "buildTimestamp": "2026-12-08T10:24:49.096Z",
   "buildStatus": "SUCCESS",
   "environment": {
     "nodeVersion": "v24.20.0",
@@ -11,7 +11,7 @@
   },
   "metrics": {
     "totalFilesIncluded": 263,
-    "totalOutputSizeBytes": 16652262,
+    "totalOutputSizeBytes": 16651674,
     "totalOutputSizeFormatted": "15.88 MB",
     "sanitizedResidualLinksCount": 0,
     "preRenderedSSGPagesCount": 0,
@@ -90,7 +90,7 @@
     },
     {
       "path": "assets/css/chat-widget.css",
-      "bytes": 13483
+      "bytes": 17059
     },
     {
       "path": "assets/css/checkout.css",
@@ -286,7 +286,7 @@
     },
     {
       "path": "assets/js/chat-widget.js",
-      "bytes": 86913
+      "bytes": 82638
     },
     {
       "path": "assets/js/checkout.js",
@@ -326,7 +326,7 @@
     },
     {
       "path": "assets/js/navigation.js",
-      "bytes": 44572
+      "bytes": 44570
     },
     {
       "path": "assets/js/search-engine.js",
@@ -786,7 +786,7 @@
     },
     {
       "path": "services/dpiit-startup-india.html",
-      "bytes": 90064
+      "bytes": 90177
     },
     {
       "path": "services/fast-track-mergers.html",

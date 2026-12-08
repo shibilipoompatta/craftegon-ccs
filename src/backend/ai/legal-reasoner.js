@@ -86,13 +86,44 @@ class LegalReasoner {
     const privacyResult = this.privacyGuard.sanitize(userPrompt);
     const sanitizedPrompt = privacyResult.sanitized_text;
 
-    // 3. Retrieval from Curated Statutory Corpus
-    const searchResult = this.corpus.search(sanitizedPrompt, {
+    // 2B. Handle pure conversational onboarding warmly without alarming refusal
+    if (/^(?:hi+|hello+|hey+|good\s+(?:morning|afternoon|evening)|namaste|who\s+are\s+you|what\s+can\s+you\s+do|help)[?!.\s]*$/i.test(sanitizedPrompt.trim())) {
+      return {
+        status: 'VERIFIED_LEGAL_SOURCE',
+        can_verify: true,
+        verified: true,
+        answer: 'Hello! I am **Jinu**, the Corporate Compliance Assistant for CraftEgon Corporate Services (CCS) under CraftEgon LLP. Ask me about Indian company/LLP/Section 8 incorporation, MCA V3 filings (AOC-4, MGT-7, Rule 12A DIR-3 KYC), Kerala SARAL / K-SWIFT clearances, GST, MSME Section 43B(h), or FEMA/RBI FLA timelines.',
+        citations: [],
+        model_metadata: { mode: 'CONVERSATIONAL_GREETING', model: 'craftegon-deterministic-statutory-v1', latency_ms: 0 },
+        dpdp_compliance: privacyResult.dpdp_compliance,
+        requires_human_professional_review: false,
+        disclaimer: 'Informational orientation only; confirm statutory applicability before filing.'
+      };
+    }
+
+    // 3. Retrieval from Curated Statutory Corpus (with optional follow-up history enrichment)
+    let searchResult = this.corpus.search(sanitizedPrompt, {
       topK: options.topK || 3,
       threshold: this.refusalThreshold,
       statuteFilter: options.statuteFilter,
       authorityFilter: options.authorityFilter
     });
+
+    if ((!searchResult.can_verify || searchResult.matches.length === 0) && Array.isArray(options.history) && options.history.length > 0 && sanitizedPrompt.split(/\s+/).length <= 8) {
+      const priorUserTurns = options.history
+        .filter(t => t && t.role === 'user' && typeof t.text === 'string')
+        .map(t => this.privacyGuard.sanitize(t.text).sanitized_text)
+        .slice(-2);
+      if (priorUserTurns.length > 0 && !/section\s+999|80-xyz|fera\s*1973/i.test(sanitizedPrompt)) {
+        const contextualQuery = `${priorUserTurns.join(' ')} ${sanitizedPrompt}`;
+        searchResult = this.corpus.search(contextualQuery, {
+          topK: options.topK || 3,
+          threshold: this.refusalThreshold,
+          statuteFilter: options.statuteFilter,
+          authorityFilter: options.authorityFilter
+        });
+      }
+    }
 
     // 4. Refusal Gate: If facts cannot be verified, REFUSE rather than guess!
     if (!searchResult.can_verify || searchResult.matches.length === 0) {

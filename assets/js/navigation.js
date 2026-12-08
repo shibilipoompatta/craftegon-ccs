@@ -345,8 +345,8 @@ document.addEventListener("DOMContentLoaded", async function () {
       document.body.appendChild(chatScript);
     };
     ['pointerdown', 'scroll', 'touchstart', 'keydown'].forEach(ev => window.addEventListener(ev, mountChat, { once: true, passive: true }));
-    if (document.readyState === 'complete') setTimeout(mountChat, 4800);
-    else window.addEventListener('load', () => setTimeout(mountChat, 4800), { once: true });
+    if (document.readyState === 'complete') setTimeout(mountChat, 900);
+    else window.addEventListener('load', () => setTimeout(mountChat, 900), { once: true });
   }
 
   // 4. Initialize Contextual WhatsApp Links
