@@ -326,7 +326,8 @@ const ENTITY_PRICE_LINES = {
   proprietorship: '<b>Approved Fee Note (Sole Proprietorship):</b> CCS package fee is <b>₹2,500 + Applicable GST</b> (Udyam govt portal fee ₹0).',
   msme: '<b>Approved Fee Note (MSME Udyam):</b> CCS assisted filing fee is <b>₹1,000 + Applicable GST</b> (Official Udyam portal fee: ₹0).',
   trademark: '<b>Approved Fee Note (Trademark TM-A):</b> CCS professional fee starts from <b>₹5,000 + Applicable GST</b> per class, plus IP India govt fee (₹4,500 Individual/MSME/Startup or ₹9,000 Company).',
-  dpiit: '<b>Approved Fee Note (DPIIT Startup):</b> CCS professional fee starts from <b>₹5,000 + Applicable GST</b> (NSWS portal govt fee: ₹0).'
+  dpiit: '<b>Approved Fee Note (DPIIT Startup):</b> CCS professional fee starts from <b>₹5,000 + Applicable GST</b> (NSWS portal govt fee: ₹0).',
+  gst_late_fees: '<b>GST Fee Separation Note:</b> Official GST registration (Form REG-01 on gst.gov.in) carries <b>₹0 statutory government fee</b>. CCS GSTR-9 Annual Return reconciliation starts from <b>₹12,000 + Applicable GST</b> (GSTR-9 + 9C from ₹20,000); standalone REG-01/monthly filing retainers are scoped via our Tax Intake Desk.'
 };
 
 const PILLS = [
@@ -443,7 +444,7 @@ function getReferenceLinks(query) {
     { terms: ['section 8', 'non profit', 'ngo', 'inc-16', 'inc-13'], link: ['Section 8 Governance Guide', '/knowledge/section-8-licensing-governance-guide.html'] },
     { terms: ['aoc-4', 'mgt-7', 'roc', 'dir-3', 'annual filing', 'mca', 'pas-6', 'demat'], link: ['MCA V3 Filing Guide', '/knowledge/mca-v3-filing-guide.html'] },
     { terms: ['section 403', 'late fee', 'roc penalty', 'overdue'], link: ['Statutory Fee Calculator', '/conversion/calculator.html'] },
-    { terms: ['gst', 'gstr', 'itc', 'tax', '3ceb'], link: ['GST Compliance Guide', '/knowledge/gst-einvoicing-compliance-mandate.html'] },
+    { terms: ['gst', 'gstr', 'gstin', 'itc', 'blocked credit', '3ceb'], link: ['GST Compliance Guide', '/knowledge/gst-einvoicing-compliance-mandate.html'] },
     { terms: ['fema', 'fla', 'rbi', 'fdi', 'fc-gpr'], link: ['RBI FLA Return Blueprint', '/knowledge/rbi-fla-return-blueprint.html'] },
     { terms: ['msme', '43bh', '37(2)(g)', 'udyam', '1364(e)'], link: ['MSME Payment & Tax Guide', '/knowledge/msme-section-43bh-section-37-2g-tax-guide.html'] },
     { terms: ['dpdp', 'privacy', 'cyber'], link: ['DPDP Compliance Audit', '/services/dpdp-compliance-audit.html'] },
@@ -453,7 +454,7 @@ function getReferenceLinks(query) {
     { terms: ['proprietor', 'proprietorship'], link: ['Proprietorship & RBI Guide', '/knowledge/sole-proprietorship-udyam-gst-banking-guide.html'] },
     { terms: ['society', 'kerala societies'], link: ['Kerala Act 2025 Handbook', '/knowledge/society-registration-kerala-act-2025-handbook.html'] },
     { terms: ['trust', 'charitable trust', 'section 332', 'form 105'], link: ['Trust & Sec 332 Handbook', '/knowledge/charitable-trust-deed-sro-sec332-handbook.html'] },
-    { terms: ['dpiit', 'startup india', 'gsr 108', 'section 140', 'angel tax'], link: ['G.S.R. 108(E) Startup Handbook', '/knowledge/dpiit-startup-india-gsr108e-sec140-handbook.html'] },
+    { terms: ['dpiit', 'startup india', 'gsr 108', 'section 140', 'angel tax', 'tax holiday'], link: ['G.S.R. 108(E) Startup Handbook', '/knowledge/dpiit-startup-india-gsr108e-sec140-handbook.html'] },
     { terms: ['opc', 'one person', 'inc-3'], link: ['OPC Registration Service', '/services/opc-registration.html'] },
     { terms: ['pvt ltd', 'private limited', 'spice+'], link: ['SPICe+ MCA V3 Blueprint', '/knowledge/spice-plus-mca-v3-blueprint.html'] }
   ];
@@ -714,10 +715,13 @@ function keywordMatches(text, kw) {
 
 function matchQuery(q){
   const fullNorm = normalizeQuery(q);
-  const stripped = fullNorm.replace(/^(?:hi+|hello+|hey+|good\s+(?:morning|afternoon|evening)|namaste|dear\s+jinu|who\s+is\s+jinu|who\s+are\s+you)[,!.\s]*/i, '').trim();
+  const stripped = fullNorm
+    .replace(/^(?:hi+|hello+|hey+|good\s+(?:morning|afternoon|evening)|namaste|dear\s+jinu|who\s+is\s+jinu|who\s+are\s+you)[,!.\s]*/i, '')
+    .replace(/^[?!.,\s]+|[?!.,\s]+$/g, '')
+    .trim();
 
   // Pure greeting / identity question
-  if (!stripped || /^(?:how are you|how r u|what is your name|your name|what can you do|introduce yourself|jinu|are you jinu)[?!.\s]*$/i.test(fullNorm)) {
+  if (!stripped || /^(?:how are you|how r u|what is your name|your name|what can you do|introduce yourself|jinu|are you jinu)$/i.test(stripped)) {
     const greet = KB_TOPICS.greeting;
     return { r: greet.r, a: greet.a, s: getReferenceLinks(fullNorm) };
   }
@@ -737,7 +741,7 @@ function matchQuery(q){
   let maxScore = 0;
 
   for (const rule of WEIGHTED_RULES) {
-    if (!rule.phrases) continue;
+    if (!rule.phrases || rule.id === 'pricing_overview') continue;
     let score = 0;
     for (const [kw, weight] of rule.phrases) {
       if (keywordMatches(queryForMatch, kw)) {
@@ -754,10 +758,11 @@ function matchQuery(q){
     }
   }
 
-  if (maxScore >= 6 && bestId && KB_TOPICS[bestId]) {
+  // Prefer specific topic when it clearly matched (>= 8) or when pricing wasn't explicitly requested (>= 6)
+  if (bestId && KB_TOPICS[bestId] && (maxScore >= 8 || (maxScore >= 6 && !asksPricing))) {
     const topic = KB_TOPICS[bestId];
     let responseHtml = topic.r;
-    if (asksPricing && bestId !== 'pricing_overview' && ENTITY_PRICE_LINES[bestId]) {
+    if (asksPricing && ENTITY_PRICE_LINES[bestId]) {
       responseHtml = `<div style="background:#ECF5F0;border:1px solid #B7DEC9;border-radius:8px;padding:0.55rem 0.75rem;margin-bottom:0.55rem;font-size:0.8rem;color:#104533;">${ENTITY_PRICE_LINES[bestId]}</div>` + responseHtml;
     }
     return { r: responseHtml, a: topic.a, s: getReferenceLinks(queryForMatch) };
@@ -1037,6 +1042,7 @@ function appendBotMsg(h, acts = [], sources = [], userQuery = '', options = {}) 
   bubble.appendChild(bodyEl);
   if (footerHtml) {
     const footEl = document.createElement('div');
+    footEl.className = 'cchat-msg-footer';
     footEl.innerHTML = footerHtml;
     bubble.appendChild(footEl);
   }
@@ -1096,6 +1102,7 @@ function streamBotMsg(h, acts = [], sources = [], extraNotice = '', userQuery = 
     const footerHtml = buildBotFooterHtml(acts, sources, userQuery);
     if (footerHtml) {
       const footerWrap = document.createElement('div');
+      footerWrap.className = 'cchat-msg-footer';
       footerWrap.innerHTML = footerHtml;
       bubble.appendChild(footerWrap);
     }
@@ -1230,6 +1237,8 @@ function bind() {
   const form = document.getElementById('cchat-form');
   const input = document.getElementById('cchat-input-field');
   const pills = document.getElementById('cchat-pills-container');
+
+  if (!win) return;
 
   function autoResizeInput() {
     if (!input) return;

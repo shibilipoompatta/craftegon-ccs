@@ -851,9 +851,18 @@ body.mobile-nav-open #craftegon-chat-window {
     padding: 0.45rem 0.9rem !important;
     font-size: 0.8rem !important;
   }
+  #craftegon-chat-window .cchat-disclaimer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.1rem 0.35rem;
+    margin-top: 0.3rem;
+    line-height: 1.3;
+  }
   #craftegon-chat-window .cchat-disclaimer-btn {
     min-height: 44px !important;
-    padding: 0.35rem 0.4rem !important;
+    padding: 0 0.25rem !important;
     display: inline-flex !important;
     align-items: center !important;
   }
@@ -917,6 +926,35 @@ body.mobile-nav-open #craftegon-chat-window {
     height: 34px !important;
     min-width: 34px !important;
     min-height: 34px !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .cchat-header {
+    padding: 0.55rem 0.6rem;
+    gap: 0.25rem;
+  }
+  .cchat-avatar-wrap {
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+  }
+  .cchat-brand-wrap {
+    gap: 0.35rem;
+    min-width: 96px;
+  }
+  .cchat-brand-info {
+    min-width: 66px;
+  }
+  .cchat-brand-info span {
+    font-size: 0.63rem;
+  }
+  .cchat-header-actions {
+    gap: 0.15rem;
+  }
+  #craftegon-chat-window .cchat-mode-btn {
+    padding: 3px 6px;
+    font-size: 0.67rem;
   }
 }
 

@@ -1,7 +1,7 @@
 {
   "projectName": "CraftEgon Corporate Services (CCS)",
   "buildTarget": "Cloudflare Pages Static Production Distribution",
-  "buildTimestamp": "2026-12-08T10:24:49.096Z",
+  "buildTimestamp": "2026-12-08T16:16:16.762Z",
   "buildStatus": "SUCCESS",
   "environment": {
     "nodeVersion": "v24.20.0",
@@ -11,7 +11,7 @@
   },
   "metrics": {
     "totalFilesIncluded": 263,
-    "totalOutputSizeBytes": 16651674,
+    "totalOutputSizeBytes": 16652742,
     "totalOutputSizeFormatted": "15.88 MB",
     "sanitizedResidualLinksCount": 0,
     "preRenderedSSGPagesCount": 0,
@@ -90,7 +90,7 @@
     },
     {
       "path": "assets/css/chat-widget.css",
-      "bytes": 17059
+      "bytes": 17576
     },
     {
       "path": "assets/css/checkout.css",
@@ -286,7 +286,7 @@
     },
     {
       "path": "assets/js/chat-widget.js",
-      "bytes": 82638
+      "bytes": 83189
     },
     {
       "path": "assets/js/checkout.js",
