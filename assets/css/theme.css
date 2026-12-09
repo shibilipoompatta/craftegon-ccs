@@ -1258,6 +1258,8 @@ a.ccs-btn-compact,
 .ccs-page-index-link,
 .if-consent-field a,
 label a[href*="privacy"],
+.privacy-notice a,
+.disclaimer a,
 .v01-note a,
 .stage-card-link {
   min-height: 44px;

@@ -153,9 +153,9 @@
           sub: "+ Applicable GST, Govt Fees & Stamp Duty",
           h1: "Complete limited liability protection ring-fencing personal assets",
           h2: "Zero MCA government filing fee for authorized capital up to ₹15 Lakhs",
-          h3: "3–5 working days turnaround supervised by practicing CS & CA",
+          h3: "4–7 working days turnaround supervised by practicing CS & CA",
           url: "/services/pvt-ltd-registration.html",
-          ctaText: "Incorporate Company →",
+          ctaText: "Incorporate Company",
           waMsg: "Hello CraftEgon Corporate Services (CCS), I used the Entity Selector and was recommended a Private Limited Company. I want to proceed with incorporation."
         };
       }

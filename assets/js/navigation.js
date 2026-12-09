@@ -351,15 +351,15 @@ document.addEventListener("DOMContentLoaded", async function () {
       document.body.appendChild(chatScript);
     };
     ['pointerdown', 'scroll', 'touchstart', 'keydown'].forEach(ev => window.addEventListener(ev, mountChat, { once: true, passive: true }));
-    if (document.readyState === 'complete') setTimeout(mountChat, 900);
-    else window.addEventListener('load', () => setTimeout(mountChat, 900), { once: true });
+    if (document.readyState === 'complete') setTimeout(mountChat, 3800);
+    else window.addEventListener('load', () => setTimeout(mountChat, 3800), { once: true });
   }
 
   // 4. Initialize Contextual WhatsApp Links
   initContextualWhatsApp();
 
-  // 5. On-Page Section Index Scroll-Spy, Reading Progress & Back-to-Top
-  initOnPageNavigation();
+  // 5. On-Page Section Index Scroll-Spy, Reading Progress & Back-to-Top (yielded after initial DOMContentLoaded frame)
+  setTimeout(initOnPageNavigation, 0);
 });
 
 function initDropdowns() {
@@ -608,10 +608,10 @@ function preserveConversionContext() {
   if (pageType === "conversion") return;
   const pageId = pathParts[pathParts.length - 1]?.replace(/\.(html|htm)$/i, "") || "index";
 
-  document.querySelectorAll('a').forEach((link) => {
+  document.querySelectorAll('a[href*="/conversion/"]').forEach((link) => {
     try {
       const rawHref = link.getAttribute('href') || link.href;
-      if (!rawHref || !rawHref.includes('/conversion/')) return;
+      if (!rawHref) return;
       const destination = new URL(link.href, window.location.origin);
       if (destination.pathname === '/conversion/' || destination.pathname === '/conversion/index.html') return;
       // Strip .html for clean URLs on Cloudflare Pages to prevent 308 redirect roundtrips & loops
@@ -1028,7 +1028,7 @@ function initOnPageNavigation() {
               if (hit) setActiveLink(hit.link);
             }
           });
-        }, { rootMargin: '-20% 0px -65% 0px', threshold: 0 });
+        }, { rootMargin: '-8% 0px -45% 0px', threshold: 0 });
         pairs.forEach(({ target }) => observer.observe(target));
       }
     });
@@ -1047,13 +1047,22 @@ function initOnPageNavigation() {
       bar.setAttribute('aria-hidden', 'true');
       document.body.appendChild(bar);
       const updateBar = () => {
+        const y = window.scrollY || window.pageYOffset || 0;
+        if (y <= 0) {
+          bar.style.width = '0%';
+          return;
+        }
         const docEl = document.documentElement;
         const max = Math.max(1, (docEl.scrollHeight || 0) - (window.innerHeight || 0));
-        const pct = Math.min(100, Math.max(0, ((window.scrollY || 0) / max) * 100));
+        const pct = Math.min(100, Math.max(0, (y / max) * 100));
         bar.style.width = pct.toFixed(1) + '%';
       };
       window.addEventListener('scroll', updateBar, { passive: true });
-      updateBar();
+      if ((window.scrollY || window.pageYOffset || 0) > 0) {
+        updateBar();
+      } else {
+        bar.style.width = '0%';
+      }
     }
 
     // Floating Back-to-Top button on long scrollable pages when article-navigation didn't mount one
@@ -1068,8 +1077,12 @@ function initOnPageNavigation() {
 
       const toggleVisibility = () => {
         const scrollTop = window.scrollY || window.pageYOffset || 0;
+        if (scrollTop <= 360) {
+          if (btt.classList.contains('visible')) btt.classList.remove('visible');
+          return;
+        }
         const tallEnough = (document.documentElement.scrollHeight || 0) > (window.innerHeight || 800) * 1.45;
-        btt.classList.toggle('visible', tallEnough && scrollTop > 360);
+        btt.classList.toggle('visible', tallEnough);
       };
       window.addEventListener('scroll', toggleVisibility, { passive: true });
       btt.addEventListener('click', () => {
@@ -1077,7 +1090,9 @@ function initOnPageNavigation() {
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }
       });
-      toggleVisibility();
+      if ((window.scrollY || window.pageYOffset || 0) > 360) {
+        requestAnimationFrame(toggleVisibility);
+      }
     }
   } catch (e) {
     // Non-fatal enhancement

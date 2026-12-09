@@ -1362,7 +1362,7 @@ const KERALA_ESTIMATOR_SPECS = {
     bundleName: 'Clinic Launch & Year-1 Risk Shield',
     title: 'Clinics, Diagnostics & Care/Research Centers',
     phase1: [
-      'Kerala single-window routing (K-SWIFT under 1999 Act / MSME Facilitation Act → SARAL Keralam Act, 2026) & facility dossier',
+      'Kerala single-window routing (K-SWIFT under 1999 Act / MSME Facilitation Act to SARAL Keralam Act, 2026) & facility dossier',
       'Kerala Clinical Establishments registration standards & display checklist',
       'KSPCB Bio-Medical Waste (BMW) consent + CBMWTF (e.g., IMAGE) linkage',
       'LSGD commercial occupancy / trade license & conditional AERB / Pharmacy scope'
@@ -1747,6 +1747,12 @@ function bindCalculatorInteractions() {
   if (memoModal) {
     memoModal.addEventListener('click', (e) => {
       if (e.target === memoModal) closeStatutoryMemo();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && memoModal.style.display === 'flex') {
+        e.preventDefault();
+        closeStatutoryMemo();
+      }
     });
     memoModal.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {

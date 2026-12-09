@@ -435,7 +435,7 @@ function renderBundlePage(bundle) {
   const calcCardsHtml = bundle.catalogCrossReferences.calculatorTabs.map(c => `
           <a href="/conversion/calculator.html#${esc(c.tabId)}" class="kl-tool-link-card">
             <strong>${esc(c.label)}</strong>
-            <span>Interactive ${esc(c.label.toLowerCase())} breakdown &amp; thresholds</span>
+            <span>Interactive breakdown &amp; statutory thresholds</span>
           </a>`).join('');
 
   const diagCardsHtml = bundle.catalogCrossReferences.relatedDiagnosticRoutes.map(route => `
@@ -545,7 +545,7 @@ ${ssgNavbar}
                 ${milestoneBadgesHtml}
               </li>
             </ul>
-            <a href="#package-tiers" class="kl-card-compare-link">Compare 3 Engagement Tiers &darr;</a>
+            <a href="#package-tiers" class="kl-card-compare-link">Compare 3 Engagement Tiers</a>
           </aside>
         </div>
 

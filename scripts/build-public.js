@@ -600,7 +600,7 @@ function optimizeHomepageStylesheets(html, bundledCss) {
   }
 
   const res = splitCritAndRest(bundledCss);
-  const preHideCrit = '.if-dropdown-content,.if-mobile-drawer,.if-mobile-backdrop{display:none}#kerala-bundles,#four-stage-lifecycle,#fee-estimator,#entity-selector,#practice-areas,#consultation-cta{contain:layout style}#four-stage-lifecycle,#fee-estimator,#entity-selector,#practice-areas,#founder-faqs,.if-footer{content-visibility:auto;contain-intrinsic-size:auto 520px}';
+  const preHideCrit = '.if-dropdown-content,.if-mobile-drawer,.if-mobile-backdrop{display:none}#kerala-bundles,#four-stage-lifecycle,#fee-estimator,#entity-selector,#practice-areas,#consultation-cta{contain:layout style}#kerala-bundles,#four-stage-lifecycle,#fee-estimator,#entity-selector,#practice-areas,#founder-faqs,.if-footer{content-visibility:auto;contain-intrinsic-size:auto 560px}';
   return { critCss: minifyCSS(res.crit) + preHideCrit, restCss: minifyCSS(res.rest) };
 }
 
@@ -647,9 +647,10 @@ function optimizeHomepageStylesheets(html, bundledCss) {
 
             let newHead = head;
             let inserted = false;
+            const fontPreloads = '<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/plus-jakarta-sans-latin.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin.woff2" crossorigin>';
             for (const m of matches) {
               if (!inserted) {
-                const nonBlockingTag = `<style id="ccs-critical-css">${critCss}</style><link rel="stylesheet" media="print" id="ccs-main-pack" href="/${restRel}"><script>(function(){var l=document.getElementById('ccs-main-pack');if(!l)return;var s=function(){l.media='all';};if(l.sheet)s();else l.addEventListener('load',s,{once:true});setTimeout(s,900);})();</script><noscript><link rel="stylesheet" href="/${restRel}"></noscript>`;
+                const nonBlockingTag = `${fontPreloads}<style id="ccs-critical-css">${critCss}</style><link rel="stylesheet" media="print" id="ccs-main-pack" href="/${restRel}"><script>(function(){var l=document.getElementById('ccs-main-pack');if(!l)return;var s=function(){l.media='all';};if(l.sheet)s();else l.addEventListener('load',s,{once:true});setTimeout(s,900);})();</script><noscript><link rel="stylesheet" href="/${restRel}"></noscript>`;
                 newHead = newHead.replace(m[0], nonBlockingTag);
                 inserted = true;
               } else {
@@ -681,6 +682,21 @@ function optimizeHomepageStylesheets(html, bundledCss) {
             html = newHead + html.slice(headEnd);
             changed = true;
           }
+        }
+      }
+      // Non-blocking chat-widget.css load on pages declaring it statically (e.g. bundles)
+      const curHeadEnd = html.search(/<\/head>/i);
+      if (curHeadEnd !== -1) {
+        const curHead = html.slice(0, curHeadEnd);
+        const nextHead = curHead.replace(
+          /<link\b[^>]*rel=["']stylesheet["'][^>]*href=["'](\/assets\/css\/chat-widget\.css(?:\?[^"']*)?)["'][^>]*>/i,
+          (full, href) => /\bmedia\s*=/i.test(full)
+            ? full
+            : `<link rel="stylesheet" media="print" id="ccs-chat-css" href="${href}"><script>(function(){var l=document.getElementById('ccs-chat-css');if(!l)return;var s=function(){l.media='all';};if(l.sheet)s();else l.addEventListener('load',s,{once:true});setTimeout(s,1200);})();</script><noscript><link rel="stylesheet" href="${href}"></noscript>`
+        );
+        if (nextHead !== curHead) {
+          html = nextHead + html.slice(curHeadEnd);
+          changed = true;
         }
       }
     }

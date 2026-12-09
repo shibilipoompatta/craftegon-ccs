@@ -682,14 +682,14 @@ function showNotFound(containerId, query, type) {
         </span>
         <span style="font-size: 0.8rem; color: var(--text-secondary);">Curated Benchmark Index</span>
       </div>
-      <h3 style="font-family: var(--font-heading, var(--font-heading, 'Manrope', sans-serif)); font-size: 1.15rem; color: var(--navy-800, #0B2545); margin: 0 0 0.5rem;">
+      <h3 style="font-family: var(--font-heading, var(--font-heading, 'Manrope', sans-serif)); font-size: 1.15rem; color: var(--navy-800, #0F1F24); margin: 0 0 0.5rem;">
         No Sample Record Found in Local Index for "${escapeHtml(query)}"
       </h3>
       <p style="font-size: 0.88rem; color: var(--text-main, #334155); line-height: 1.6; margin-bottom: 1rem;">
         This browser lookup uses our curated static benchmark index. Direct government registry APIs are not queried automatically from this static page, and CraftEgon Corporate Services (CCS) <strong>never fabricates synthetic corporate records, filing histories, or statutory penalty numbers</strong>.
       </p>
       <div style="background: var(--bg-slate, #F8FAFC); border: 1px solid var(--border-color, #E2E8F0); border-radius: 6px; padding: 1rem; margin-bottom: 1.25rem; font-size: 0.82rem; color: var(--text-secondary); line-height: 1.5;">
-        <strong style="color: var(--navy-800, #0B2545); display: block; margin-bottom: 0.25rem;">How to obtain verified registry data:</strong>
+        <strong style="color: var(--navy-800, #0F1F24); display: block; margin-bottom: 0.25rem;">How to obtain verified registry data:</strong>
         1. <strong>Official Verification:</strong> Inspect certified records directly on the <a href="${escapeHtml(registryUrl)}" target="_blank" rel="noopener noreferrer" style="color: var(--text-dark-gold, #8C6D14); text-decoration: underline;">${escapeHtml(registryName)}</a>.<br>
         2. <strong>Compliance Advisory:</strong> Connect with our corporate desk for manual statutory search, entity standing verification, or incorporation assistance.
       </div>
@@ -728,7 +728,7 @@ function switchCompanySubTab(btn, targetPanelId) {
   btn.classList.add('active');
   btn.style.background = 'rgba(22, 91, 68, 0.08)';
   btn.style.borderBottomColor = '#165B44';
-  btn.style.color = '#0B2545';
+  btn.style.color = '#0F1F24';
   btn.style.fontWeight = '700';
   const target = card.querySelector('#' + targetPanelId);
   if (target) target.style.display = 'block';
@@ -895,7 +895,7 @@ function renderCompanyResult(entity) {
       <!-- Executive Header -->
       <div class="result-header" style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.25rem;">
         <div>
-          <h2 class="entity-name" style="margin: 0 0 0.35rem 0; font-size: 1.6rem; color: #0B2545;">${entity.name}</h2>
+          <h2 class="entity-name" style="margin: 0 0 0.35rem 0; font-size: 1.6rem; color: #0F1F24;">${entity.name}</h2>
           <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
             <span class="entity-cin-badge">${entity.cin || entity.llpin || 'Identification Pending'}</span>
             <span class="entity-status-pill ${statusClass}" style="background: ${entity.status === 'Active' ? '#ECFDF5' : '#FEF3C7'}; color: ${entity.status === 'Active' ? '#065F46' : '#92400E'}; border: 1px solid ${entity.status === 'Active' ? 'rgba(6, 95, 70, 0.25)' : 'rgba(146, 64, 14, 0.25)'}; padding: 3px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: 700;">
@@ -908,7 +908,7 @@ function renderCompanyResult(entity) {
           </div>
         </div>
         <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center;">
-          <button type="button" class="dossier-print-btn" onclick="window.printCompanyDossier()" style="background: #0B2545; color: #ffffff; border: none; padding: 0.55rem 0.95rem; border-radius: 6px; font-size: 0.82rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem;">
+          <button type="button" class="dossier-print-btn" onclick="window.printCompanyDossier()" style="background: #0F1F24; color: #ffffff; border: none; padding: 0.55rem 0.95rem; border-radius: 6px; font-size: 0.82rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem;">
             Print Dossier (PDF)
           </button>
           <a href="https://www.mca.gov.in/content/mca/global/en/mca/fo-llp-services/company-llp-name-search.html" target="_blank" rel="noopener noreferrer" style="background: #f8fafc; color: #1e293b; border: 1.5px solid #cbd5e1; padding: 0.55rem 0.95rem; border-radius: 6px; font-size: 0.82rem; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 0.3rem;">
@@ -922,7 +922,7 @@ function renderCompanyResult(entity) {
 
       <!-- Multi-Tab Intelligence Bar -->
       <div class="company-tabs-nav" style="display: flex; gap: 0.4rem; border-bottom: 2px solid #e2e8f0; margin-bottom: 1.25rem; overflow-x: auto; padding-bottom: 2px;">
-        <button type="button" class="comp-tab-btn active" onclick="switchCompanySubTab(this, 'comp-panel-master')" style="background: rgba(22, 91, 68, 0.08); border: none; border-bottom: 2px solid #165B44; color: #0B2545; font-weight: 700; font-size: 0.85rem; padding: 0.6rem 1rem; cursor: pointer; border-radius: 6px 6px 0 0; white-space: nowrap;">
+        <button type="button" class="comp-tab-btn active" onclick="switchCompanySubTab(this, 'comp-panel-master')" style="background: rgba(22, 91, 68, 0.08); border: none; border-bottom: 2px solid #165B44; color: #0F1F24; font-weight: 700; font-size: 0.85rem; padding: 0.6rem 1rem; cursor: pointer; border-radius: 6px 6px 0 0; white-space: nowrap;">
           Master Profile &amp; Capital
         </button>
         <button type="button" class="comp-tab-btn" onclick="switchCompanySubTab(this, 'comp-panel-directors')" style="background: transparent; border: none; border-bottom: 2px solid transparent; color: #64748b; font-weight: 500; font-size: 0.85rem; padding: 0.6rem 1rem; cursor: pointer; border-radius: 6px 6px 0 0; white-space: nowrap;">
@@ -1015,7 +1015,7 @@ function renderCompanyResult(entity) {
                 <path d="M12 2v20M2 12h20"/>
                 <path d="m4.93 4.93 14.14 14.14M19.07 4.93 4.93 19.07"/>
               </svg>
-              CraftEgon AI Statutory Risk &amp; Penalty Diagnostic
+              Statutory Risk &amp; Penalty Diagnostic
             </h3>
             <span class="risk-score">Compliance Health: ${entity.health}</span>
           </div>
@@ -1035,24 +1035,24 @@ function renderCompanyResult(entity) {
 
       <!-- Actionable Remediation Center -->
       <div style="margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid #e2e8f0;">
-        <div style="font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #0B2545; margin-bottom: 0.75rem;">
+        <div style="font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #0F1F24; margin-bottom: 0.75rem;">
           Actionable Statutory Remedies &amp; Compliance Desk
         </div>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem;">
           <a href="/services/roc-annual-compliance.html" style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 0.75rem 1rem; text-decoration: none; color: #1e293b; display: block; transition: all 0.2s ease;">
-            <strong style="display: block; font-size: 0.82rem; color: #0B2545; margin-bottom: 0.2rem;">File Overdue ROC Forms</strong>
+            <strong style="display: block; font-size: 0.82rem; color: #0F1F24; margin-bottom: 0.2rem;">File Overdue ROC Forms</strong>
             <span style="font-size: 0.75rem; color: #64748b;">AOC-4, MGT-7 &amp; ADT-1 Regularization</span>
           </a>
           <a href="/services/dir3-kyc.html" style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 0.75rem 1rem; text-decoration: none; color: #1e293b; display: block; transition: all 0.2s ease;">
-            <strong style="display: block; font-size: 0.82rem; color: #0B2545; margin-bottom: 0.2rem;">Director DIN-KYC Desk</strong>
+            <strong style="display: block; font-size: 0.82rem; color: #0F1F24; margin-bottom: 0.2rem;">Director DIN-KYC Desk</strong>
             <span style="font-size: 0.75rem; color: var(--ink-muted, #64748b);">Triennial 30 June cycle &amp; 30-day updates (Rule 12A)</span>
           </a>
           <a href="/services/board-governance-risk-assessment.html" style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 0.75rem 1rem; text-decoration: none; color: #1e293b; display: block; transition: all 0.2s ease;">
-            <strong style="display: block; font-size: 0.82rem; color: #0B2545; margin-bottom: 0.2rem;">Satisfy Open Bank Charge</strong>
+            <strong style="display: block; font-size: 0.82rem; color: #0F1F24; margin-bottom: 0.2rem;">Satisfy Open Bank Charge</strong>
             <span style="font-size: 0.75rem; color: #64748b;">Section 82 Form CHG-4 Satisfaction</span>
           </a>
           <a href="/services/form-stk2-strike-off.html" style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 0.75rem 1rem; text-decoration: none; color: #1e293b; display: block; transition: all 0.2s ease;">
-            <strong style="display: block; font-size: 0.82rem; color: #0B2545; margin-bottom: 0.2rem;">Voluntary Strike-Off (STK-2)</strong>
+            <strong style="display: block; font-size: 0.82rem; color: #0F1F24; margin-bottom: 0.2rem;">Voluntary Strike-Off (STK-2)</strong>
             <span style="font-size: 0.75rem; color: #64748b;">Section 248 Form STK-2 Entity Exit</span>
           </a>
         </div>

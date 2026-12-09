@@ -120,6 +120,12 @@
     backdrop.addEventListener("click", function (e) {
       if (e.target === backdrop) closeCheckout();
     });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && activeModal && activeModal.classList.contains("active")) {
+        e.preventDefault();
+        closeCheckout();
+      }
+    });
     backdrop.addEventListener("keydown", function (e) {
       if (e.key === "Escape") {
         e.preventDefault();

@@ -1,7 +1,7 @@
 {
   "projectName": "CraftEgon Corporate Services (CCS)",
   "buildTarget": "Cloudflare Pages Static Production Distribution",
-  "buildTimestamp": "2026-12-09T08:29:50.657Z",
+  "buildTimestamp": "2026-12-09T11:46:15.788Z",
   "buildStatus": "SUCCESS",
   "environment": {
     "nodeVersion": "v24.20.0",
@@ -11,7 +11,7 @@
   },
   "metrics": {
     "totalFilesIncluded": 258,
-    "totalOutputSizeBytes": 15739337,
+    "totalOutputSizeBytes": 15742067,
     "totalOutputSizeFormatted": "15.01 MB",
     "sanitizedResidualLinksCount": 0,
     "preRenderedSSGPagesCount": 0,
@@ -77,7 +77,7 @@
     },
     {
       "path": "about.html",
-      "bytes": 70560
+      "bytes": 70557
     },
     {
       "path": "apple-touch-icon.png",
@@ -133,7 +133,7 @@
     },
     {
       "path": "assets/css/theme.css",
-      "bytes": 42269
+      "bytes": 42301
     },
     {
       "path": "assets/css/tokens.css",
@@ -277,7 +277,7 @@
     },
     {
       "path": "assets/js/calculator.js",
-      "bytes": 83704
+      "bytes": 83861
     },
     {
       "path": "assets/js/campaign-pixels.js",
@@ -289,7 +289,7 @@
     },
     {
       "path": "assets/js/checkout.js",
-      "bytes": 9242
+      "bytes": 9422
     },
     {
       "path": "assets/js/config.js",
@@ -301,7 +301,7 @@
     },
     {
       "path": "assets/js/entity-wizard.js",
-      "bytes": 10315
+      "bytes": 10311
     },
     {
       "path": "assets/js/forms.js",
@@ -321,11 +321,11 @@
     },
     {
       "path": "assets/js/navigation.js",
-      "bytes": 43463
+      "bytes": 43800
     },
     {
       "path": "assets/js/search-engine.js",
-      "bytes": 71517
+      "bytes": 71504
     },
     {
       "path": "assets/js/search-index.js",
@@ -345,23 +345,23 @@
     },
     {
       "path": "bundles/clinics-diagnostics-kerala.html",
-      "bytes": 110821
+      "bytes": 111069
     },
     {
       "path": "bundles/edtech-academies-kerala.html",
-      "bytes": 107430
+      "bytes": 107694
     },
     {
       "path": "bundles/exim-cold-chain-kerala.html",
-      "bytes": 107423
+      "bytes": 107681
     },
     {
       "path": "bundles/food-spice-processing-kerala.html",
-      "bytes": 106018
+      "bytes": 106280
     },
     {
       "path": "bundles/hospitality-resorts-kerala.html",
-      "bytes": 106615
+      "bytes": 106866
     },
     {
       "path": "c7a4e8d21b9f4056a2e8c1d3f5b709a2.txt",
@@ -413,7 +413,7 @@
     },
     {
       "path": "conversion/calculator.html",
-      "bytes": 122206
+      "bytes": 122321
     },
     {
       "path": "conversion/contract-intake.html",
@@ -445,7 +445,7 @@
     },
     {
       "path": "conversion/index.html",
-      "bytes": 105593
+      "bytes": 105596
     },
     {
       "path": "conversion/license-qualification.html",
@@ -461,7 +461,7 @@
     },
     {
       "path": "conversion/partner-ecosystems.html",
-      "bytes": 106037
+      "bytes": 106145
     },
     {
       "path": "conversion/post-incorporation-checkout.html",
@@ -481,7 +481,7 @@
     },
     {
       "path": "conversion/retainer-desk.html",
-      "bytes": 63007
+      "bytes": 62976
     },
     {
       "path": "conversion/secretarial-audit-scope.html",
@@ -557,7 +557,7 @@
     },
     {
       "path": "index.html",
-      "bytes": 145609
+      "bytes": 145823
     },
     {
       "path": "knowledge/angel-tax-abolition-sec56viib-sec68-fema-guide.html",
@@ -673,7 +673,7 @@
     },
     {
       "path": "knowledge/spice-plus-mca-v3-blueprint.html",
-      "bytes": 89984
+      "bytes": 89979
     },
     {
       "path": "knowledge/trademark-nice-classification-45-classes-handbook.html",
@@ -729,7 +729,7 @@
     },
     {
       "path": "search/index.html",
-      "bytes": 64987
+      "bytes": 64970
     },
     {
       "path": "services/aoc4-xbrl.html",
@@ -845,7 +845,7 @@
     },
     {
       "path": "services/index.html",
-      "bytes": 69423
+      "bytes": 69411
     },
     {
       "path": "services/ip-enforcement-cease-desist.html",
@@ -965,7 +965,7 @@
     },
     {
       "path": "services.html",
-      "bytes": 69423
+      "bytes": 69411
     },
     {
       "path": "site.webmanifest",
@@ -1032,56 +1032,56 @@
       "bytes": 67567
     },
     {
-      "path": "assets/css/pack-25f2d2459a.css",
-      "bytes": 88813
+      "path": "assets/css/pack-ac13e281aa.css",
+      "bytes": 88845
     },
     {
-      "path": "assets/css/pack-67735a54df.css",
-      "bytes": 147535
+      "path": "assets/css/pack-dd01436473.css",
+      "bytes": 147567
     },
     {
-      "path": "assets/css/pack-669c5b05ac.css",
-      "bytes": 105660
+      "path": "assets/css/pack-a184795c73.css",
+      "bytes": 105692
     },
     {
-      "path": "assets/css/pack-40c9b3a9b0.css",
-      "bytes": 142681
+      "path": "assets/css/pack-39d1785916.css",
+      "bytes": 142713
     },
     {
-      "path": "assets/css/pack-4f0f1ae223.css",
-      "bytes": 110742
+      "path": "assets/css/pack-ba0178cb2d.css",
+      "bytes": 110774
     },
     {
-      "path": "assets/css/pack-058e413835.css",
-      "bytes": 112053
+      "path": "assets/css/pack-683d071001.css",
+      "bytes": 112085
     },
     {
-      "path": "assets/css/pack-f2e6da5b6a.css",
-      "bytes": 117332
+      "path": "assets/css/pack-a0bf5a1ed0.css",
+      "bytes": 117364
     },
     {
-      "path": "assets/css/pack-home-465ba3472f.css",
-      "bytes": 72096
+      "path": "assets/css/pack-home-6d647afa9b.css",
+      "bytes": 72110
     },
     {
-      "path": "assets/css/pack-ec1a32e202.css",
-      "bytes": 111289
+      "path": "assets/css/pack-b0f2d30021.css",
+      "bytes": 111321
     },
     {
-      "path": "assets/css/pack-60194fee0e.css",
-      "bytes": 138164
+      "path": "assets/css/pack-2f2361215f.css",
+      "bytes": 138196
     },
     {
-      "path": "assets/css/pack-3ddc642222.css",
-      "bytes": 114098
+      "path": "assets/css/pack-eb6a4d044c.css",
+      "bytes": 114130
     },
     {
-      "path": "assets/css/pack-307c5c69a0.css",
-      "bytes": 102549
+      "path": "assets/css/pack-8b5f3cab98.css",
+      "bytes": 102581
     },
     {
-      "path": "assets/css/pack-f6048245dc.css",
-      "bytes": 114648
+      "path": "assets/css/pack-f385411c21.css",
+      "bytes": 114680
     },
     {
       "path": "_redirects",

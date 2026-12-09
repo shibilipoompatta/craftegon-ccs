@@ -1533,7 +1533,9 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   });
   document.querySelectorAll('[data-bank-onboard]').forEach(function(btn) {
-    btn.addEventListener('click', function() {
+    btn.addEventListener('click', function(e) {
+      e.preventDefault();
+      e.stopPropagation();
       if (typeof openBankOnboarding === 'function') {
         openBankOnboarding(this.getAttribute('data-bank-onboard'));
         var panel = document.getElementById('panel-resolutions');
@@ -1544,7 +1546,9 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   });
   document.querySelectorAll('[data-marketplace-onboard]').forEach(function(btn) {
-    btn.addEventListener('click', function() {
+    btn.addEventListener('click', function(e) {
+      e.preventDefault();
+      e.stopPropagation();
       if (typeof openMarketplaceOnboarding === 'function') {
         openMarketplaceOnboarding(this.getAttribute('data-marketplace-onboard'));
         var panel = document.getElementById('panel-resolutions');
