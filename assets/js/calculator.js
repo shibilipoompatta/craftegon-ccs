@@ -308,7 +308,7 @@ function setTab1Mode(mode) {
     if (profFeeLabel) profFeeLabel.textContent = 'Professional Retainer:';
     if (govtFeeLabel) govtFeeLabel.textContent = 'MCA Filing Fee:';
     if (bannerLabel) bannerLabel.textContent = 'Total Estimated Statutory Outlay';
-    if (turnaroundLabel) turnaroundLabel.textContent = 'Turnaround SLA: 3-5 Working Days';
+    if (turnaroundLabel) turnaroundLabel.textContent = 'Turnaround SLA: 4-7 Business Days';
     if (noteEl) {
       noteEl.innerHTML = '<strong>STATUTORY TRANSPARENCY:</strong> MCA Government filing fee is ₹0 under Rule 38 for companies with nominal capital up to ₹15 Lakhs. State stamp duty varies slightly by registered office location. All filings supervised directly by practicing CS & CA.' /* sanitized */;
     }
@@ -440,20 +440,20 @@ function calculateCost() {
     const entityLabel = entityLabels[entityType] || 'Company';
 
     let targetCheckoutUrl = `/conversion/ppc-company-registration.html?service=pvt-ltd&capital=${tier}&state=${state}&total=${total}`;
-    let targetButtonText = 'Proceed to Incorporation Desk →';
+    let targetButtonText = 'Proceed to Incorporation Desk';
 
     if (entityType === 'llp') {
       targetCheckoutUrl = `/services/llp-registration.html?capital=${tier}&state=${state}&total=${total}`;
-      targetButtonText = 'Incorporate LLP (FiLLiP) →';
+      targetButtonText = 'Incorporate LLP (FiLLiP)';
     } else if (entityType === 'opc') {
       targetCheckoutUrl = `/services/opc-registration.html?capital=${tier}&state=${state}&total=${total}`;
-      targetButtonText = 'Incorporate OPC (SPICe+) →';
+      targetButtonText = 'Incorporate OPC (SPICe+)';
     } else if (entityType === 'section-8') {
       targetCheckoutUrl = `/services/section-8-registration.html?capital=${tier}&state=${state}&total=${total}`;
-      targetButtonText = 'Incorporate Section 8 Non-Profit →';
+      targetButtonText = 'Incorporate Section 8 Non-Profit';
     } else if (entityType === 'public-ltd') {
       targetCheckoutUrl = `/services.html?q=public-limited`;
-      targetButtonText = 'Inquire Public Limited Desk →';
+      targetButtonText = 'Inquire Public Limited Desk';
     }
 
     if (primaryCta) {
@@ -532,7 +532,7 @@ function calculateCost() {
     const primaryCta = document.getElementById('tab1-primary-cta');
     const whatsappCta = document.getElementById('tab1-whatsapp-cta');
     if (primaryCta) {
-      primaryCta.textContent = 'Engage RoC Compliance Desk →';
+      primaryCta.textContent = 'Engage RoC Compliance Desk';
       primaryCta.href = appendAttribution(`/conversion/retainer-desk.html?service=${service}&delay=${delayDays}&exposure=${total}`);
     }
     if (whatsappCta) {
@@ -1249,14 +1249,23 @@ function generateStatutoryMemo() {
     waBtn.href = 'https://wa.me/918606918247?text=' + encodeURIComponent(waText);
   }
 
+  previousMemoTrigger = document.activeElement;
   modal.style.display = 'flex';
   document.body.style.overflow = 'hidden';
+  const focusTarget = modal.querySelector('[data-close-statutory-memo]');
+  if (focusTarget) focusTarget.focus();
 }
+
+let previousMemoTrigger = null;
 
 function closeStatutoryMemo() {
   const modal = document.getElementById('statutory-memo-modal');
   if (modal) modal.style.display = 'none';
   document.body.style.overflow = '';
+  if (previousMemoTrigger && typeof previousMemoTrigger.focus === 'function') {
+    previousMemoTrigger.focus();
+    previousMemoTrigger = null;
+  }
 }
 
 function updateMobileDockForTab(tabIndex) {
@@ -1269,11 +1278,11 @@ function updateMobileDockForTab(tabIndex) {
 
   const configs = {
     1: {
-      label: 'Estimated Outlay',
+      label: 'Outlay',
       showOutlay: true,
       context: '',
       target: '#calc-summary-anchor',
-      btnText: 'View Breakdown'
+      btnText: 'Breakdown'
     },
     2: {
       label: 'GST & ITC Summary',
@@ -1663,7 +1672,7 @@ function renderKeralaReadinessScope() {
   }
   if (bundleCta) {
     bundleCta.href = `/bundles/${spec.slug}.html`;
-    bundleCta.textContent = `View ${spec.bundleName} Roadmap →`;
+    bundleCta.textContent = `View ${spec.bundleName} Roadmap`;
   }
   if (waCta) {
     const waText = `Hello CraftEgon Kerala Desk, ${scopeBrief}`;
@@ -1733,6 +1742,33 @@ function bindCalculatorInteractions() {
 
   const exportMemoBtn = document.getElementById('btn-export-statutory-memo');
   if (exportMemoBtn) exportMemoBtn.addEventListener('click', generateStatutoryMemo);
+
+  const memoModal = document.getElementById('statutory-memo-modal');
+  if (memoModal) {
+    memoModal.addEventListener('click', (e) => {
+      if (e.target === memoModal) closeStatutoryMemo();
+    });
+    memoModal.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeStatutoryMemo();
+        return;
+      }
+      if (e.key === 'Tab') {
+        const focusables = Array.from(memoModal.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')).filter(el => el.offsetParent !== null);
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
+  }
 
   document.querySelectorAll('[data-close-statutory-memo]').forEach(btn => {
     btn.addEventListener('click', closeStatutoryMemo);

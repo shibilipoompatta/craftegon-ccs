@@ -763,6 +763,10 @@ body:not(.home-page) {
   color: #FFFFFF;
 }
 .if-footer-disclaimer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.25rem 0.5rem;
   color: var(--footer-link-accent, #7ED4B0);
   text-decoration: underline;
   font-weight: 600;
@@ -1603,6 +1607,8 @@ body.mobile-nav-open .if-header {
 .if-return-cancel-link {
   display: inline-flex;
   align-items: center;
+  min-height: 44px;
+  padding: 0.25rem 0.5rem;
   gap: 4px;
   font-size: 0.825rem;
   color: #64748B;

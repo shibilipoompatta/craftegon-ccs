@@ -43,10 +43,10 @@ const BENCHMARK_ENTITIES = {
         dpt3: { filed: true, status: 'Nil Deposit Return Filed' }
       },
       risks: [
-        { title: 'Section 137 / 92 RoC Deadline', level: 'NOMINAL', color: '#10B981', desc: 'Upcoming AOC-4 / MGT-7 filing due within 30/60 days of next AGM. Projected daily late fee exposure under Section 403 is currently ₹0 (Filing window active).' },
-        { title: 'Director DIN KYC (Rule 12A)', level: 'TRIENNIAL CHECK', color: '#E8C868', desc: 'Under amended Rule 12A, DIR-3 KYC follows a triennial cycle by 30 June following every third consecutive financial year, with 30-day reporting for mobile, email, or address changes. Confirm exact DIN status on MCA V3.' },
-        { title: 'MSME Section 43B(h) Audit', level: 'ACTIVE', color: '#10B981', desc: 'Supplier payments to registered micro and small enterprises must be reconciled within 45 days under written contracts to preserve income tax expense deductions.' },
-        { title: 'Rule 9B PAS-6 Demat Audit', level: 'COMPLIANT', color: '#10B981', desc: 'Private company shares subject to half-yearly ISIN reconciliation via NSDL/CDSL for non-small entities under MCA notification dated 27 October 2023.' }
+        { title: 'Section 137 / 92 RoC Deadline', level: 'NOMINAL', color: '#6EE7B7', desc: 'Upcoming AOC-4 / MGT-7 filing due within 30/60 days of next AGM. Projected daily late fee exposure under Section 403 is currently ₹0 (Filing window active).' },
+        { title: 'Director DIN KYC (Rule 12A)', level: 'TRIENNIAL CHECK', color: '#FDE68A', desc: 'Under amended Rule 12A, DIR-3 KYC follows a triennial cycle by 30 June following every third consecutive financial year, with 30-day reporting for mobile, email, or address changes. Confirm exact DIN status on MCA V3.' },
+        { title: 'MSME Section 43B(h) Audit', level: 'ACTIVE', color: '#6EE7B7', desc: 'Supplier payments to registered micro and small enterprises must be reconciled within 45 days under written contracts to preserve income tax expense deductions.' },
+        { title: 'Rule 9B PAS-6 Demat Audit', level: 'COMPLIANT', color: '#6EE7B7', desc: 'Private company shares subject to half-yearly ISIN reconciliation via NSDL/CDSL for non-small entities under MCA notification dated 27 October 2023.' }
       ]
     },
     'u72900ka2021ptc148562': {
@@ -85,10 +85,10 @@ const BENCHMARK_ENTITIES = {
         dpt3: { filed: true, status: 'Nil Deposit Return Filed' }
       },
       risks: [
-        { title: 'Section 137 / 92 RoC Deadline', level: 'NOMINAL', color: '#10B981', desc: 'Upcoming AOC-4 / MGT-7 filing due within 30/60 days of next AGM. Projected daily late fee exposure under Section 403 is currently ₹0 (Filing window active).' },
-        { title: 'Director DIN KYC (Rule 12A)', level: 'TRIENNIAL CHECK', color: '#E8C868', desc: 'Under amended Rule 12A, DIR-3 KYC follows a triennial cycle by 30 June following every third consecutive financial year, with 30-day reporting for mobile, email, or address changes. Confirm exact DIN status on MCA V3.' },
-        { title: 'MSME Section 43B(h) Audit', level: 'ACTIVE', color: '#10B981', desc: 'Supplier payments to registered micro and small enterprises must be reconciled within 45 days under written contracts to preserve income tax expense deductions.' },
-        { title: 'Rule 9B PAS-6 Demat Audit', level: 'COMPLIANT', color: '#10B981', desc: 'Private company shares subject to half-yearly ISIN reconciliation via NSDL/CDSL for non-small entities under MCA notification dated 27 October 2023.' }
+        { title: 'Section 137 / 92 RoC Deadline', level: 'NOMINAL', color: '#6EE7B7', desc: 'Upcoming AOC-4 / MGT-7 filing due within 30/60 days of next AGM. Projected daily late fee exposure under Section 403 is currently ₹0 (Filing window active).' },
+        { title: 'Director DIN KYC (Rule 12A)', level: 'TRIENNIAL CHECK', color: '#FDE68A', desc: 'Under amended Rule 12A, DIR-3 KYC follows a triennial cycle by 30 June following every third consecutive financial year, with 30-day reporting for mobile, email, or address changes. Confirm exact DIN status on MCA V3.' },
+        { title: 'MSME Section 43B(h) Audit', level: 'ACTIVE', color: '#6EE7B7', desc: 'Supplier payments to registered micro and small enterprises must be reconciled within 45 days under written contracts to preserve income tax expense deductions.' },
+        { title: 'Rule 9B PAS-6 Demat Audit', level: 'COMPLIANT', color: '#6EE7B7', desc: 'Private company shares subject to half-yearly ISIN reconciliation via NSDL/CDSL for non-small entities under MCA notification dated 27 October 2023.' }
       ]
     },
     'aab-9821': {
@@ -150,10 +150,10 @@ const BENCHMARK_ENTITIES = {
         dpt3: { filed: true, status: 'Return of Exempted Deposits Filed' }
       },
       risks: [
-        { title: 'Section 137 / 92 RoC Deadline', level: 'NOMINAL', color: '#10B981', desc: 'AOC-4 / MGT-7 filing window active for listed entity.' },
-        { title: 'Director DIN KYC (Rule 12A)', level: 'TRIENNIAL CHECK', color: '#E8C868', desc: 'Confirm director DIN cycle under amended Rule 12A (triennial by 30 June + 30-day contact update rule) on MCA V3.' },
-        { title: 'SEBI LODR Compliance', level: 'ACTIVE', color: '#10B981', desc: 'Quarterly corporate governance reports and shareholding pattern filings current.' },
-        { title: 'Related Party Transaction Review', level: 'NOMINAL', color: '#10B981', desc: 'Material RPTs approved by Audit Committee and shareholders per Regulation 23.' }
+        { title: 'Section 137 / 92 RoC Deadline', level: 'NOMINAL', color: '#6EE7B7', desc: 'AOC-4 / MGT-7 filing window active for listed entity.' },
+        { title: 'Director DIN KYC (Rule 12A)', level: 'TRIENNIAL CHECK', color: '#FDE68A', desc: 'Confirm director DIN cycle under amended Rule 12A (triennial by 30 June + 30-day contact update rule) on MCA V3.' },
+        { title: 'SEBI LODR Compliance', level: 'ACTIVE', color: '#6EE7B7', desc: 'Quarterly corporate governance reports and shareholding pattern filings current.' },
+        { title: 'Related Party Transaction Review', level: 'NOMINAL', color: '#6EE7B7', desc: 'Material RPTs approved by Audit Committee and shareholders per Regulation 23.' }
       ]
     },
     'tata consultancy services limited': {
@@ -195,10 +195,10 @@ const BENCHMARK_ENTITIES = {
         dpt3: { filed: true, status: 'Return of Exempted Deposits Filed' }
       },
       risks: [
-        { title: 'Section 137 / 92 RoC Deadline', level: 'NOMINAL', color: '#10B981', desc: 'AOC-4 / MGT-7 filings completed within statutory deadlines.' },
-        { title: 'SEBI LODR Compliance', level: 'COMPLIANT', color: '#10B981', desc: 'Board composition, independent director quorum, and secretarial audit in compliance.' },
-        { title: 'MSME Section 43B(h) Audit', level: 'VERIFIED', color: '#10B981', desc: 'Supplier payment aging within 45 days under master service contracts.' },
-        { title: 'Secretarial Audit (MR-3)', level: 'COMPLETED', color: '#10B981', desc: 'Annual Secretarial Audit completed by practicing Company Secretary with unqualified opinion.' }
+        { title: 'Section 137 / 92 RoC Deadline', level: 'NOMINAL', color: '#6EE7B7', desc: 'AOC-4 / MGT-7 filings completed within statutory deadlines.' },
+        { title: 'SEBI LODR Compliance', level: 'COMPLIANT', color: '#6EE7B7', desc: 'Board composition, independent director quorum, and secretarial audit in compliance.' },
+        { title: 'MSME Section 43B(h) Audit', level: 'VERIFIED', color: '#6EE7B7', desc: 'Supplier payment aging within 45 days under master service contracts.' },
+        { title: 'Secretarial Audit (MR-3)', level: 'COMPLETED', color: '#6EE7B7', desc: 'Annual Secretarial Audit completed by practicing Company Secretary with unqualified opinion.' }
       ]
     },
     'infosys limited': {
@@ -238,9 +238,9 @@ const BENCHMARK_ENTITIES = {
         dpt3: { filed: true, status: 'Nil Return Filed' }
       },
       risks: [
-        { title: 'Section 137 / 92 RoC Deadline', level: 'NOMINAL', color: '#10B981', desc: 'AOC-4 / MGT-7 filings completed within statutory deadlines.' },
-        { title: 'Director DIN KYC (Rule 12A)', level: 'COMPLIANT', color: '#10B981', desc: 'All resident and foreign directors verified on MCA portal.' },
-        { title: 'SEBI LODR Compliance', level: 'ACTIVE', color: '#10B981', desc: 'Quarterly compliance and ESG disclosures current.' }
+        { title: 'Section 137 / 92 RoC Deadline', level: 'NOMINAL', color: '#6EE7B7', desc: 'AOC-4 / MGT-7 filings completed within statutory deadlines.' },
+        { title: 'Director DIN KYC (Rule 12A)', level: 'COMPLIANT', color: '#6EE7B7', desc: 'All resident and foreign directors verified on MCA portal.' },
+        { title: 'SEBI LODR Compliance', level: 'ACTIVE', color: '#6EE7B7', desc: 'Quarterly compliance and ESG disclosures current.' }
       ]
     },
     'zomato limited': {
@@ -281,9 +281,9 @@ const BENCHMARK_ENTITIES = {
         dpt3: { filed: true, status: 'Filed' }
       },
       risks: [
-        { title: 'Open Registered Charge (Sec 77)', level: 'ACTIVE FACILITY', color: '#E8C868', desc: 'Registered charge of ₹300 Cr active with HDFC Bank. Verify satisfaction status under Section 82 upon loan repayment.' },
-        { title: 'Section 137 / 92 RoC Deadline', level: 'NOMINAL', color: '#10B981', desc: 'AOC-4 / MGT-7 filings completed within statutory deadlines.' },
-        { title: 'SEBI LODR Compliance', level: 'ACTIVE', color: '#10B981', desc: 'Public listed compliance and shareholding governance active.' }
+        { title: 'Open Registered Charge (Sec 77)', level: 'ACTIVE FACILITY', color: '#FDE68A', desc: 'Registered charge of ₹300 Cr active with HDFC Bank. Verify satisfaction status under Section 82 upon loan repayment.' },
+        { title: 'Section 137 / 92 RoC Deadline', level: 'NOMINAL', color: '#6EE7B7', desc: 'AOC-4 / MGT-7 filings completed within statutory deadlines.' },
+        { title: 'SEBI LODR Compliance', level: 'ACTIVE', color: '#6EE7B7', desc: 'Public listed compliance and shareholding governance active.' }
       ]
     }
   },
@@ -566,10 +566,10 @@ function generateSyntheticCompany(query) {
       dir3kyc: { all: false, status: 'Unknown' }
     },
     risks: [
-      { title: 'Section 137 / 92 RoC Deadline', level: 'HIGH RISK', color: '#EF4444', desc: 'AOC-4 / MGT-7 filings appear overdue. Immediate Section 403 statutory late fee exposure at ₹100/day per form. Verify current fee schedule on official MCA portal.' },
-      { title: 'Director DIN KYC (Rule 12A)', level: 'UNKNOWN', color: '#F59E0B', desc: 'DIN KYC status unverified. Confirm triennial Rule 12A schedule and mobile/email/address change compliance directly on MCA V3.' },
-      { title: 'MSME Section 43B(h) Audit', level: 'REVIEW NEEDED', color: '#F59E0B', desc: 'Verify vendor MSME status and payment aging. 45-day rule compliance required for tax deduction preservation.' },
-      { title: 'Rule 9B PAS-6 Demat Audit', level: 'CHECK APPLICABILITY', color: '#F59E0B', desc: 'Determine if entity qualifies as non-small private company requiring half-yearly ISIN reconciliation.' }
+      { title: 'Section 137 / 92 RoC Deadline', level: 'HIGH RISK', color: '#FCA5A5', desc: 'AOC-4 / MGT-7 filings appear overdue. Immediate Section 403 statutory late fee exposure at ₹100/day per form. Verify current fee schedule on official MCA portal.' },
+      { title: 'Director DIN KYC (Rule 12A)', level: 'UNKNOWN', color: '#FDE68A', desc: 'DIN KYC status unverified. Confirm triennial Rule 12A schedule and mobile/email/address change compliance directly on MCA V3.' },
+      { title: 'MSME Section 43B(h) Audit', level: 'REVIEW NEEDED', color: '#FDE68A', desc: 'Verify vendor MSME status and payment aging. 45-day rule compliance required for tax deduction preservation.' },
+      { title: 'Rule 9B PAS-6 Demat Audit', level: 'CHECK APPLICABILITY', color: '#FDE68A', desc: 'Determine if entity qualifies as non-small private company requiring half-yearly ISIN reconciliation.' }
     ],
     source: 'synthetic'
   };
@@ -651,7 +651,7 @@ function showError(containerId, message) {
     <div class="error-msg">
       <strong>Search Unavailable:</strong> <span class="error-msg-text"></span>
       <br><br>
-      <a href="/search/" class="btn-royal-outline" style="margin-top: 0.5rem; display: inline-block;">Try Again &rarr;</a>
+      <a href="/search/" class="btn-royal-outline" style="margin-top: 0.5rem; display: inline-block;">Try Again</a>
     </div>
   `;
   const textSpan = container.querySelector('.error-msg-text');
@@ -677,7 +677,7 @@ function showNotFound(containerId, query, type) {
   container.innerHTML = ` /* sanitized */
     <div class="result-card" style="border-left: 4px solid var(--text-dark-gold, #8C6D14); background: #FFFFFF; padding: 1.5rem; border-radius: 8px;">
       <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;">
-        <span class="noble-badge" style="background: rgba(140, 109, 20, 0.1); color: var(--text-dark-gold, #8C6D14); border-color: rgba(140, 109, 20, 0.3);">
+        <span class="entity-status-pill" style="display: inline-flex; align-items: center; padding: 0.25rem 0.65rem; border-radius: 6px; font-size: 0.75rem; font-weight: 700;" style="background: rgba(140, 109, 20, 0.1); color: var(--text-dark-gold, #8C6D14); border-color: rgba(140, 109, 20, 0.3);">
           Registry Status Notice
         </span>
         <span style="font-size: 0.8rem; color: var(--text-secondary);">Curated Benchmark Index</span>
@@ -690,22 +690,22 @@ function showNotFound(containerId, query, type) {
       </p>
       <div style="background: var(--bg-slate, #F8FAFC); border: 1px solid var(--border-color, #E2E8F0); border-radius: 6px; padding: 1rem; margin-bottom: 1.25rem; font-size: 0.82rem; color: var(--text-secondary); line-height: 1.5;">
         <strong style="color: var(--navy-800, #0B2545); display: block; margin-bottom: 0.25rem;">How to obtain verified registry data:</strong>
-        1. <strong>Official Verification:</strong> Inspect certified records directly on the <a href="${escapeHtml(registryUrl)}" target="_blank" rel="noopener noreferrer" style="color: var(--text-dark-gold, #8C6D14); text-decoration: underline;">${escapeHtml(registryName)} &rarr;</a>.<br>
+        1. <strong>Official Verification:</strong> Inspect certified records directly on the <a href="${escapeHtml(registryUrl)}" target="_blank" rel="noopener noreferrer" style="color: var(--text-dark-gold, #8C6D14); text-decoration: underline;">${escapeHtml(registryName)}</a>.<br>
         2. <strong>Compliance Advisory:</strong> Connect with our corporate desk for manual statutory search, entity standing verification, or incorporation assistance.
       </div>
       <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
         <a href="${escapeHtml(registryUrl)}" target="_blank" rel="noopener noreferrer" class="if-btn-primary" style="padding: 0.55rem 1rem; font-size: 0.85rem; text-decoration: none; border-radius: 6px; font-weight: 600;">
-          Open ${escapeHtml(registryName)} &rarr;
+          Open ${escapeHtml(registryName)}
         </a>
         ${type === 'company' ? `
         <a href="https://www.mca.gov.in/mcafoportal/viewCompanyMasterData.do" target="_blank" rel="noopener noreferrer" class="btn-royal-outline" style="padding: 0.55rem 1rem; font-size: 0.85rem; text-decoration: none; border-radius: 6px;">
-          MCA V3 Master Data Lookup &rarr;
+          MCA V3 Master Data Lookup
         </a>` : ''}
         <a href="https://wa.me/918606918247?text=${encodeURIComponent('Hello CraftEgon Compliance Desk, I would like to verify entity/trademark records for: ' + query)}" target="_blank" rel="noopener noreferrer" class="if-btn-secondary" style="border: 1px solid rgba(37, 211, 102, 0.6); color: #15803d; background: #f0fdf4; padding: 0.55rem 1rem; font-size: 0.85rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 600; border-radius: 6px;">
-          Request Desk Search (+91 86069 18247) &rarr;
+          Request Desk Search (+91 86069 18247)
         </a>
         <a href="/search/" class="btn-royal-outline" style="padding: 0.55rem 1rem; font-size: 0.85rem; text-decoration: none; border-radius: 6px;">
-          Explore Curated Directory
+          Browse Benchmark Directory
         </a>
       </div>
     </div>
@@ -726,8 +726,8 @@ function switchCompanySubTab(btn, targetPanelId) {
     p.style.display = 'none';
   });
   btn.classList.add('active');
-  btn.style.background = 'rgba(197, 155, 39, 0.1)';
-  btn.style.borderBottomColor = '#C59B27';
+  btn.style.background = 'rgba(22, 91, 68, 0.08)';
+  btn.style.borderBottomColor = '#165B44';
   btn.style.color = '#0B2545';
   btn.style.fontWeight = '700';
   const target = card.querySelector('#' + targetPanelId);
@@ -764,7 +764,7 @@ function renderCompanyResult(entity) {
   if (hasDirectorsList) {
     const rows = entity.directorsList.map(d => `
       <tr style="border-bottom: 1px solid #e2e8f0;">
-        <td style="padding: 10px 12px; font-family: var(--font-mono, monospace); font-size: 0.82rem; color: var(--brand-gold, #C59B27); font-weight: 600;">${d.din}</td>
+        <td style="padding: 10px 12px; font-family: var(--font-mono, monospace); font-size: 0.82rem; color: var(--accent-primary, #165B44); font-weight: 600;">${d.din}</td>
         <td style="padding: 10px 12px; font-weight: 600; color: var(--charcoal, #0f172a);">${d.name}</td>
         <td style="padding: 10px 12px; color: #475569;">${d.designation}</td>
         <td style="padding: 10px 12px; color: #64748b; font-size: 0.82rem;">${d.appointmentDate}</td>
@@ -804,7 +804,7 @@ function renderCompanyResult(entity) {
   if (hasChargesList) {
     const rows = entity.chargesList.map(c => `
       <tr style="border-bottom: 1px solid #e2e8f0;">
-        <td style="padding: 10px 12px; font-family: var(--font-mono, monospace); font-size: 0.82rem; color: var(--brand-gold, #C59B27); font-weight: 600;">${c.id}</td>
+        <td style="padding: 10px 12px; font-family: var(--font-mono, monospace); font-size: 0.82rem; color: var(--accent-primary, #165B44); font-weight: 600;">${c.id}</td>
         <td style="padding: 10px 12px; font-weight: 600; color: var(--charcoal, #0f172a);">${c.holder}</td>
         <td style="padding: 10px 12px; font-family: var(--font-mono, monospace); font-weight: 700; color: #047857;">${c.amount}</td>
         <td style="padding: 10px 12px; color: #64748b; font-size: 0.82rem;">${c.creationDate}</td>
@@ -852,19 +852,19 @@ function renderCompanyResult(entity) {
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.75rem; font-size: 0.82rem;">
         <div style="background: #FFFFFF; padding: 0.75rem 0.85rem; border-radius: 6px; border: 1px solid var(--silver-border, #e2e8f0);">
           <strong style="color: var(--charcoal, #0f172a); display: block; margin-bottom: 0.2rem;">Form AOC-4 (Sec 137):</strong>
-          ${f.aoc4 && f.aoc4.filed ? 'Filed (FY ' + (f.aoc4.fy || 'Recent') + ') &bull; <span style="color: #10B981; font-weight: 600;">' + f.aoc4.status + '</span>' : '<span style="color: #EF4444; font-weight: 600;">Pending / Overdue</span>'}
+          ${f.aoc4 && f.aoc4.filed ? 'Filed (FY ' + (f.aoc4.fy || 'Recent') + ') &bull; <span style="color: #065F46; font-weight: 600;">' + f.aoc4.status + '</span>' : '<span style="color: #991B1B; font-weight: 600;">Pending / Overdue</span>'}
         </div>
         <div style="background: #FFFFFF; padding: 0.75rem 0.85rem; border-radius: 6px; border: 1px solid var(--silver-border, #e2e8f0);">
           <strong style="color: var(--charcoal, #0f172a); display: block; margin-bottom: 0.2rem;">Form MGT-7 (Sec 92):</strong>
-          ${f.mgt7 && f.mgt7.filed ? 'Filed (FY ' + (f.mgt7.fy || 'Recent') + ') &bull; <span style="color: #10B981; font-weight: 600;">' + f.mgt7.status + '</span>' : '<span style="color: #EF4444; font-weight: 600;">Pending / Overdue</span>'}
+          ${f.mgt7 && f.mgt7.filed ? 'Filed (FY ' + (f.mgt7.fy || 'Recent') + ') &bull; <span style="color: #065F46; font-weight: 600;">' + f.mgt7.status + '</span>' : '<span style="color: #991B1B; font-weight: 600;">Pending / Overdue</span>'}
         </div>
         <div style="background: #FFFFFF; padding: 0.75rem 0.85rem; border-radius: 6px; border: 1px solid var(--silver-border, #e2e8f0);">
           <strong style="color: var(--charcoal, #0f172a); display: block; margin-bottom: 0.2rem;">Form ADT-1 (Sec 139):</strong>
-          ${f.adt1 && f.adt1.valid ? 'Auditor Active &bull; <span style="color: #10B981; font-weight: 600;">' + f.adt1.status + '</span>' : '<span style="color: #EF4444; font-weight: 600;">' + ((f.adt1 && f.adt1.status) || 'Not Filed') + '</span>'}
+          ${f.adt1 && f.adt1.valid ? 'Auditor Active &bull; <span style="color: #065F46; font-weight: 600;">' + f.adt1.status + '</span>' : '<span style="color: #991B1B; font-weight: 600;">' + ((f.adt1 && f.adt1.status) || 'Not Filed') + '</span>'}
         </div>
         <div style="background: #FFFFFF; padding: 0.75rem 0.85rem; border-radius: 6px; border: 1px solid var(--silver-border, #e2e8f0);">
           <strong style="color: var(--charcoal, #0f172a); display: block; margin-bottom: 0.2rem;">DIR-3 KYC (Rule 12A):</strong>
-          ${f.dir3kyc && f.dir3kyc.all ? 'All Board Members &bull; <span style="color: #10B981; font-weight: 600;">' + f.dir3kyc.status + '</span>' : '<span style="color: #EF4444; font-weight: 600;">' + ((f.dir3kyc && f.dir3kyc.status) || 'Pending KYC') + '</span>'}
+          ${f.dir3kyc && f.dir3kyc.all ? 'All Board Members &bull; <span style="color: #065F46; font-weight: 600;">' + f.dir3kyc.status + '</span>' : '<span style="color: #991B1B; font-weight: 600;">' + ((f.dir3kyc && f.dir3kyc.status) || 'Pending KYC') + '</span>'}
         </div>
         <div style="background: #FFFFFF; padding: 0.75rem 0.85rem; border-radius: 6px; border: 1px solid var(--silver-border, #e2e8f0);">
           <strong style="color: var(--charcoal, #0f172a); display: block; margin-bottom: 0.2rem;">Form PAS-6 (Rule 9B):</strong>
@@ -898,7 +898,7 @@ function renderCompanyResult(entity) {
           <h2 class="entity-name" style="margin: 0 0 0.35rem 0; font-size: 1.6rem; color: #0B2545;">${entity.name}</h2>
           <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
             <span class="entity-cin-badge">${entity.cin || entity.llpin || 'Identification Pending'}</span>
-            <span class="noble-badge ${statusClass}" style="background: ${entity.status === 'Active' ? 'rgba(16, 185, 129, 0.12)' : 'rgba(245, 158, 11, 0.12)'}; color: ${entity.status === 'Active' ? '#10B981' : '#F59E0B'}; border: 1px solid ${entity.status === 'Active' ? 'rgba(16, 185, 129, 0.25)' : 'rgba(245, 158, 11, 0.25)'}; padding: 3px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: 700;">
+            <span class="entity-status-pill ${statusClass}" style="background: ${entity.status === 'Active' ? '#ECFDF5' : '#FEF3C7'}; color: ${entity.status === 'Active' ? '#065F46' : '#92400E'}; border: 1px solid ${entity.status === 'Active' ? 'rgba(6, 95, 70, 0.25)' : 'rgba(146, 64, 14, 0.25)'}; padding: 3px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: 700;">
               <span class="live-pulse-dot" style="display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: currentColor; margin-right: 4px;"></span>
               ${entity.status} &bull; ${(entity.roc || '').replace('RoC ', '')}
             </span>
@@ -912,7 +912,7 @@ function renderCompanyResult(entity) {
             Print Dossier (PDF)
           </button>
           <a href="https://www.mca.gov.in/content/mca/global/en/mca/fo-llp-services/company-llp-name-search.html" target="_blank" rel="noopener noreferrer" style="background: #f8fafc; color: #1e293b; border: 1.5px solid #cbd5e1; padding: 0.55rem 0.95rem; border-radius: 6px; font-size: 0.82rem; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 0.3rem;">
-            Official MCA V3 &rarr;
+            Official MCA V3
           </a>
           <a href="https://wa.me/918606918247?text=${encodeURIComponent('Hello CraftEgon Compliance Desk, I would like to verify records for: ' + (entity.name || '') + ' (' + (entity.cin || '') + ')')}" target="_blank" rel="noopener noreferrer" style="background: #f0fdf4; color: #15803d; border: 1.5px solid #86efac; padding: 0.55rem 0.95rem; border-radius: 6px; font-size: 0.82rem; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 0.3rem;">
             CS Desk
@@ -922,7 +922,7 @@ function renderCompanyResult(entity) {
 
       <!-- Multi-Tab Intelligence Bar -->
       <div class="company-tabs-nav" style="display: flex; gap: 0.4rem; border-bottom: 2px solid #e2e8f0; margin-bottom: 1.25rem; overflow-x: auto; padding-bottom: 2px;">
-        <button type="button" class="comp-tab-btn active" onclick="switchCompanySubTab(this, 'comp-panel-master')" style="background: rgba(197, 155, 39, 0.1); border: none; border-bottom: 2px solid #C59B27; color: #0B2545; font-weight: 700; font-size: 0.85rem; padding: 0.6rem 1rem; cursor: pointer; border-radius: 6px 6px 0 0; white-space: nowrap;">
+        <button type="button" class="comp-tab-btn active" onclick="switchCompanySubTab(this, 'comp-panel-master')" style="background: rgba(22, 91, 68, 0.08); border: none; border-bottom: 2px solid #165B44; color: #0B2545; font-weight: 700; font-size: 0.85rem; padding: 0.6rem 1rem; cursor: pointer; border-radius: 6px 6px 0 0; white-space: nowrap;">
           Master Profile &amp; Capital
         </button>
         <button type="button" class="comp-tab-btn" onclick="switchCompanySubTab(this, 'comp-panel-directors')" style="background: transparent; border: none; border-bottom: 2px solid transparent; color: #64748b; font-weight: 500; font-size: 0.85rem; padding: 0.6rem 1rem; cursor: pointer; border-radius: 6px 6px 0 0; white-space: nowrap;">
@@ -1027,7 +1027,7 @@ function renderCompanyResult(entity) {
               <strong>Protect this entity from regulatory penalties:</strong> Automate statutory filings, secretarial audits, and board resolutions.
             </div>
             <a href="/conversion/retainer-desk.html" class="cta-btn">
-              Explore Corporate Retainer (from ₹1,499/mo) &rarr;
+              Corporate Retainer Packages (From ₹15,000/yr)
             </a>
           </div>
         </div>
@@ -1088,7 +1088,7 @@ function renderTrademarkResult(tm) {
           <h2 class="entity-name">${tm.name}</h2>
           <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
             <span class="entity-cin-badge">App No: ${tm.applicationNo}</span>
-            <span class="noble-badge ${statusClass}" style="background: ${tm.status === 'REGISTERED' ? 'rgba(16, 185, 129, 0.12)' : 'rgba(245, 158, 11, 0.12)'}; color: ${tm.status === 'REGISTERED' ? '#10B981' : '#F59E0B'}; border-color: ${tm.status === 'REGISTERED' ? 'rgba(16, 185, 129, 0.25)' : 'rgba(245, 158, 11, 0.25)'};">
+            <span class="entity-status-pill ${statusClass}" style="display: inline-flex; align-items: center; padding: 0.25rem 0.65rem; border-radius: 6px; font-size: 0.75rem; font-weight: 700; border: 1px solid ${tm.status === 'REGISTERED' ? 'rgba(6, 95, 70, 0.25)' : 'rgba(146, 64, 14, 0.25)'}; background: ${tm.status === 'REGISTERED' ? '#ECFDF5' : '#FEF3C7'}; color: ${tm.status === 'REGISTERED' ? '#065F46' : '#92400E'};">
               ${tm.status}
             </span>
           </div>
@@ -1146,28 +1146,28 @@ function renderTrademarkResult(tm) {
             <div class="risk-item">
               <div class="risk-item-title">
                 <span>Registration Status</span>
-                <span style="font-family: var(--font-mono); font-size: 0.72rem; color: #10B981;">REGISTERED</span>
+                <span style="font-family: var(--font-mono); font-size: 0.72rem; color: #6EE7B7;">REGISTERED</span>
               </div>
               <p class="risk-item-desc">Trademark is registered and valid. Renewal due before ${tm.validUntil}. Monitor for conflicting applications in IP India Journal.</p>
             </div>
             <div class="risk-item">
               <div class="risk-item-title">
                 <span>Renewal Timeline</span>
-                <span style="font-family: var(--font-mono); font-size: 0.72rem; color: #E8C868;">MONITOR</span>
+                <span style="font-family: var(--font-mono); font-size: 0.72rem; color: #FDE68A;">MONITOR</span>
               </div>
               <p class="risk-item-desc">Renewal can be filed 6 months before expiry. Late renewal within 6 months post-expiry attracts additional fees.</p>
             </div>
             <div class="risk-item">
               <div class="risk-item-title">
                 <span>Watch Service Recommended</span>
-                <span style="font-family: var(--font-mono); font-size: 0.72rem; color: #E8C868;">ACTIVE</span>
+                <span style="font-family: var(--font-mono); font-size: 0.72rem; color: #FDE68A;">ACTIVE</span>
               </div>
               <p class="risk-item-desc">Enable automated IP India Journal monitoring for similar marks in Class ${tm.class.split(' ')[1]?.replace('&', '').trim()} and related classes.</p>
             </div>
             <div class="risk-item">
               <div class="risk-item-title">
                 <span>International Protection</span>
-                <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-secondary);">OPTIONAL</span>
+                <span style="font-family: var(--font-mono); font-size: 0.75rem; color: #E2E8F0;">OPTIONAL</span>
               </div>
               <p class="risk-item-desc">Consider Madrid Protocol filing for international brand protection if expanding beyond India.</p>
             </div>
@@ -1175,28 +1175,28 @@ function renderTrademarkResult(tm) {
             <div class="risk-item">
               <div class="risk-item-title">
                 <span>Registry Status</span>
-                <span style="font-family: var(--font-mono); font-size: 0.72rem; color: #EF4444;">NOT FOUND</span>
+                <span style="font-family: var(--font-mono); font-size: 0.72rem; color: #FCA5A5;">NOT FOUND</span>
               </div>
               <p class="risk-item-desc">No matching record found in benchmark dataset. Official IP India registry search required for definitive clearance.</p>
             </div>
             <div class="risk-item">
               <div class="risk-item-title">
                 <span>Clearance Action</span>
-                <span style="font-family: var(--font-mono); font-size: 0.72rem; color: #E8C868;">REQUIRED</span>
+                <span style="font-family: var(--font-mono); font-size: 0.72rem; color: #FDE68A;">REQUIRED</span>
               </div>
               <p class="risk-item-desc">Conduct comprehensive phonetic and visual similarity search across all 45 NICE classes before filing Form TM-A.</p>
             </div>
             <div class="risk-item">
               <div class="risk-item-title">
                 <span>Filing Readiness</span>
-                <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-secondary);">PREPARE</span>
+                <span style="font-family: var(--font-mono); font-size: 0.75rem; color: #E2E8F0;">PREPARE</span>
               </div>
               <p class="risk-item-desc">Prepare user affidavit, power of attorney, and mark representation sheets for TM-A submission.</p>
             </div>
             <div class="risk-item">
               <div class="risk-item-title">
                 <span>Professional Assistance</span>
-                <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-secondary);">RECOMMENDED</span>
+                <span style="font-family: var(--font-mono); font-size: 0.75rem; color: #E2E8F0;">RECOMMENDED</span>
               </div>
               <p class="risk-item-desc">Engage registered trademark agent for official registry search, filing, and prosecution management.</p>
             </div>
@@ -1207,14 +1207,14 @@ function renderTrademarkResult(tm) {
             <strong>${tm.status === 'REGISTERED' ? 'Maintain trademark protection:' : 'Secure your brand identity:'}</strong> ${tm.status === 'REGISTERED' ? 'Renewal monitoring, watch service, and opposition defense.' : 'Comprehensive clearance search and TM-A filing.'}
           </div>
           <a href="/services/trademark-registration.html" class="cta-btn">
-            ${tm.status === 'REGISTERED' ? 'Manage Trademark Portfolio &rarr;' : 'File Trademark (Form TM-A) &rarr;'}
+            ${tm.status === 'REGISTERED' ? 'Manage Trademark Portfolio' : 'File Trademark (Form TM-A)'}
           </a>
         </div>
       </div>
 
       <p style="font-size: 0.72rem; color: var(--text-muted); text-align: center; margin-top: 1.5rem; font-style: italic;">
         Data Source: ${tm.source === 'live' ? 'IP India Live Registry' : tm.source === 'benchmark' ? 'Curated Benchmark Dataset' : 'Synthetic Estimate (Demo Only)'} &bull; 
-        <a href="https://ipindiaservices.gov.in/tmrpublicsearch/" target="_blank" rel="noopener" style="color: var(--brand-gold);">Verify on Official IP India Portal &rarr;</a>
+        <a href="https://ipindiaservices.gov.in/tmrpublicsearch/" target="_blank" rel="noopener" style="color: var(--brand-gold);">Verify on Official IP India Portal</a>
       </p>
     </div>
   `;
@@ -1244,13 +1244,13 @@ function renderGstinResult(gstin) {
       </div>
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem; font-size: 0.82rem;">
         <div style="background: #FFFFFF; padding: 0.65rem 0.85rem; border-radius: 6px; border: 1px solid var(--silver-border);">
-          <strong style="color: var(--charcoal);">GSTR-1:</strong> ${gstin.returns.gstr1.filed ? 'Filed (' + gstin.returns.gstr1.period + ') &bull; <span style="color: #10B981;">' + gstin.returns.gstr1.status + '</span>' : '<span style="color: #EF4444;">Not Filed</span>'}
+          <strong style="color: var(--charcoal);">GSTR-1:</strong> ${gstin.returns.gstr1.filed ? 'Filed (' + gstin.returns.gstr1.period + ') &bull; <span style="color: #065F46; font-weight: 600;">' + gstin.returns.gstr1.status + '</span>' : '<span style="color: #991B1B; font-weight: 600;">Not Filed</span>'}
         </div>
         <div style="background: #FFFFFF; padding: 0.65rem 0.85rem; border-radius: 6px; border: 1px solid var(--silver-border);">
-          <strong style="color: var(--charcoal);">GSTR-3B:</strong> ${gstin.returns.gstr3b.filed ? 'Filed (' + gstin.returns.gstr3b.period + ') &bull; <span style="color: #10B981;">' + gstin.returns.gstr3b.status + '</span>' : '<span style="color: #EF4444;">Not Filed</span>'}
+          <strong style="color: var(--charcoal);">GSTR-3B:</strong> ${gstin.returns.gstr3b.filed ? 'Filed (' + gstin.returns.gstr3b.period + ') &bull; <span style="color: #065F46; font-weight: 600;">' + gstin.returns.gstr3b.status + '</span>' : '<span style="color: #991B1B; font-weight: 600;">Not Filed</span>'}
         </div>
         <div style="background: #FFFFFF; padding: 0.65rem 0.85rem; border-radius: 6px; border: 1px solid var(--silver-border);">
-          <strong style="color: var(--charcoal);">GSTR-9:</strong> ${gstin.returns.gstr9.filed ? 'Filed (' + gstin.returns.gstr9.period + ') &bull; <span style="color: #10B981;">' + gstin.returns.gstr9.status + '</span>' : '<span style="color: #EF4444;">Not Filed</span>'}
+          <strong style="color: var(--charcoal);">GSTR-9:</strong> ${gstin.returns.gstr9.filed ? 'Filed (' + gstin.returns.gstr9.period + ') &bull; <span style="color: #065F46; font-weight: 600;">' + gstin.returns.gstr9.status + '</span>' : '<span style="color: #991B1B; font-weight: 600;">Not Filed</span>'}
         </div>
       </div>
     </div>
@@ -1260,28 +1260,28 @@ function renderGstinResult(gstin) {
     <div class="risk-item">
       <div class="risk-item-title">
         <span>GSTIN Status</span>
-        <span style="font-family: var(--font-mono); font-size: 0.72rem; color: #10B981;">ACTIVE</span>
+        <span style="font-family: var(--font-mono); font-size: 0.72rem; color: #6EE7B7;">ACTIVE</span>
       </div>
       <p class="risk-item-desc">GSTIN is active and compliant. Ensure monthly GSTR-1/3B filings and annual GSTR-9/9C reconciliation are current.</p>
     </div>
     <div class="risk-item">
       <div class="risk-item-title">
         <span>ITC Reconciliation (GSTR-2B)</span>
-        <span style="font-family: var(--font-mono); font-size: 0.72rem; color: #E8C868;">MONTHLY</span>
+        <span style="font-family: var(--font-mono); font-size: 0.72rem; color: #FDE68A;">MONTHLY</span>
       </div>
       <p class="risk-item-desc">Auto-match purchase register against GSTR-2B before 11th of each month to secure valid ITC and avoid Rule 88C/88D notices.</p>
     </div>
     <div class="risk-item">
       <div class="risk-item-title">
         <span>E-Invoicing Compliance</span>
-        <span style="font-family: var(--font-mono); font-size: 0.72rem; color: #E8C868;">IF APPLICABLE</span>
+        <span style="font-family: var(--font-mono); font-size: 0.72rem; color: #FDE68A;">IF APPLICABLE</span>
       </div>
       <p class="risk-item-desc">If turnover > ₹5 Cr, ensure IRN generation within 30 days of invoice date (Rule 48(4)). Biometric auth required for new registrations.</p>
     </div>
     <div class="risk-item">
       <div class="risk-item-title">
         <span>Annual Reconciliation (GSTR-9C)</span>
-        <span style="font-family: var(--font-mono); font-size: 0.72rem; color: #E8C868;">ANNUAL</span>
+        <span style="font-family: var(--font-mono); font-size: 0.72rem; color: #FDE68A;">ANNUAL</span>
       </div>
       <p class="risk-item-desc">Self-certified reconciliation statement by CA due by 31 Dec. High-value discrepancy triggers Section 143(3) IT scrutiny.</p>
     </div>
@@ -1289,28 +1289,28 @@ function renderGstinResult(gstin) {
     <div class="risk-item">
       <div class="risk-item-title">
         <span>GSTIN Validation</span>
-        <span style="font-family: var(--font-mono); font-size: 0.72rem; color: #F59E0B;">FORMAT ONLY</span>
+        <span style="font-family: var(--font-mono); font-size: 0.72rem; color: #FDE68A;">FORMAT ONLY</span>
       </div>
       <p class="risk-item-desc">GSTIN format is structurally valid (checksum verified). Official GSTN portal validation required for legal confirmation.</p>
     </div>
     <div class="risk-item">
       <div class="risk-item-title">
         <span>Registration Status</span>
-        <span style="font-family: var(--font-mono); font-size: 0.72rem; color: #EF4444;">UNKNOWN</span>
+        <span style="font-family: var(--font-mono); font-size: 0.75rem; color: #FCA5A5;">UNKNOWN</span>
       </div>
       <p class="risk-item-desc">Entity may be unregistered, cancelled, or suspended. Verify on official GST portal before transacting.</p>
     </div>
     <div class="risk-item">
       <div class="risk-item-title">
         <span>ITC Eligibility</span>
-        <span style="font-family: var(--font-mono); font-size: 0.72rem; color: #EF4444;">BLOCKED</span>
+        <span style="font-family: var(--font-mono); font-size: 0.75rem; color: #FCA5A5;">BLOCKED</span>
       </div>
       <p class="risk-item-desc">Cannot claim ITC from vendors with invalid/cancelled GSTIN. Verify supplier GSTIN status before recording purchase invoices.</p>
     </div>
     <div class="risk-item">
       <div class="risk-item-title">
         <span>Compliance Action</span>
-        <span style="font-family: var(--font-mono); font-size: 0.72rem; color: #E8C868;">VERIFY</span>
+        <span style="font-family: var(--font-mono); font-size: 0.75rem; color: #FDE68A;">VERIFY</span>
       </div>
       <p class="risk-item-desc">Check official GST portal at https://services.gst.gov.in for definitive registration status and filing history.</p>
     </div>
@@ -1324,7 +1324,7 @@ function renderGstinResult(gstin) {
           <h2 class="entity-name">${gstin.legalName}</h2>
           <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
             <span class="entity-cin-badge">${gstin.gstin}</span>
-            <span class="noble-badge ${statusClass}" style="background: ${gstin.status === 'Active' ? 'rgba(16, 185, 129, 0.12)' : 'rgba(245, 158, 11, 0.12)'}; color: ${gstin.status === 'Active' ? '#10B981' : '#F59E0B'}; border-color: ${gstin.status === 'Active' ? 'rgba(16, 185, 129, 0.25)' : 'rgba(245, 158, 11, 0.25)'};">
+            <span class="entity-status-pill ${statusClass}" style="display: inline-flex; align-items: center; padding: 0.25rem 0.65rem; border-radius: 6px; font-size: 0.75rem; font-weight: 700; border: 1px solid ${gstin.status === 'Active' ? 'rgba(6, 95, 70, 0.25)' : 'rgba(146, 64, 14, 0.25)'}; background: ${gstin.status === 'Active' ? '#ECFDF5' : '#FEF3C7'}; color: ${gstin.status === 'Active' ? '#065F46' : '#92400E'};">
               <span class="live-pulse-dot" style="margin-right: 4px;"></span> ${gstin.status}
             </span>
           </div>
@@ -1380,14 +1380,14 @@ function renderGstinResult(gstin) {
             <strong>${gstin.status === 'Active' ? 'Maintain GST compliance:' : 'Verify GST registration:'}</strong> ${gstin.status === 'Active' ? 'Automated return filing, ITC reconciliation, and notice response.' : 'Official portal validation and registration assistance.'}
           </div>
           <a href="${gstin.status === 'Active' ? '/conversion/tax-intake.html' : '/services/gst-annual.html'}" class="cta-btn">
-            ${gstin.status === 'Active' ? 'GST Filing Desk &rarr;' : 'GST Registration &rarr;'}
+            ${gstin.status === 'Active' ? 'GST Filing Desk' : 'GST Registration'}
           </a>
         </div>
       </div>
 
-      <p style="font-size: 0.72rem; color: var(--text-muted); text-align: center; margin-top: 1.5rem; font-style: italic;">
+      <p style="font-size: 0.75rem; color: var(--text-muted); text-align: center; margin-top: 1.5rem;">
         Data Source: ${gstin.source === 'live' ? 'GSTN Live API' : gstin.source === 'benchmark' ? 'Curated Benchmark Dataset' : 'Format Validation Only (Demo)'} &bull; 
-        <a href="https://services.gst.gov.in/services/searchtp" target="_blank" rel="noopener" style="color: var(--brand-gold);">Verify on Official GST Portal &rarr;</a>
+        <a href="https://services.gst.gov.in/services/searchtp" target="_blank" rel="noopener noreferrer" style="color: var(--accent-primary, #165B44); font-weight: 600;">Verify on Official GST Portal</a>
       </p>
     </div>
   `;

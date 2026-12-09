@@ -269,7 +269,7 @@ function ensureLeadFormConsent(form) {
     consent=document.createElement("input");consent.type="checkbox";consent.id=(form.id||"lead-form")+"-privacy-consent";consent.name="dpdp_consent";consent.value="yes";consent.required=true;consent.style.cssText="margin-top:.25rem;flex:0 0 auto;";
     const label=document.createElement("label");label.htmlFor=consent.id;label.style.cssText="font-size:.82rem;line-height:1.5;color:var(--text-main,#334155);";
     label.append("I consent to CraftEgon Corporate Services (CCS) using the details I choose to submit to respond to this enquiry, as explained in the ");
-    const link=document.createElement("a");link.href="/legal/privacy.html";link.textContent="Privacy Policy";link.style.color="var(--accent-green-primary,#176B4A)";link.style.textDecoration="underline";link.style.textUnderlineOffset="2px";link.style.fontWeight="600";label.appendChild(link);
+    const link=document.createElement("a");link.href="/legal/privacy.html";link.textContent="Privacy Policy";link.style.color="var(--accent-green-primary,#176B4A)";link.style.textDecoration="underline";link.style.textUnderlineOffset="2px";link.style.fontWeight="600";link.style.display="inline-flex";link.style.alignItems="center";link.style.minHeight="44px";link.style.padding="0 0.2rem";label.appendChild(link);
     label.append(". If I choose WhatsApp or email, the information is shared with that provider only when I send the message.");
     wrapper.append(consent,label);const submit=form.querySelector('button[type="submit"],input[type="submit"]');
     if(submit&&submit.parentNode)submit.parentNode.insertBefore(wrapper,submit);else form.appendChild(wrapper);
@@ -417,8 +417,8 @@ function initLeadCaptureForms() {
 
       const endpoint = form.dataset.endpoint || cfg.apiEndpoint || "/api/v1/enquiries";
 
-      // 2. Only bypass live API when the form explicitly sets data-static-fallback="true"
-      if (form.dataset.staticFallback === "true") {
+      // 2. Bypass live API on explicit static-fallback forms or when client config resolves static mode
+      if (form.dataset.staticFallback === "true" || cfg.isStatic === true) {
         showFormFallbackNotice(form, data);
         const submitBtn = form.querySelector("button[type='submit']");
         if (submitBtn) {
@@ -754,16 +754,16 @@ function showFormFallbackNotice(form, data, options = {}) {
       To consult with our corporate compliance desk regarding <strong>${escapeHtml(serviceName)}</strong>, please connect directly using WhatsApp or email:
     </p>
     <p style="font-size: 0.8rem; color: #475569; margin: 0 0 0.5rem 0; line-height: 1.45; font-family: var(--font-body, 'Manrope', sans-serif);">
-      <strong>Review &amp; Response Expectation:</strong> Our corporate compliance desk reviews enquiries during regular business hours (Monday – Saturday, 9:00 AM – 7:00 PM IST) to understand statutory scope, jurisdiction, and filing timeline.
+      <strong>Review &amp; Response Expectation:</strong> Our corporate compliance desk reviews enquiries during regular business hours (Mon–Sat, 9:30 AM – 6:30 PM IST) to understand statutory scope, jurisdiction, and filing timeline.
     </p>
     <p style="font-size: 0.78rem; color: var(--text-secondary); margin: 0 0 1rem 0; line-height: 1.45; font-family: var(--font-body, 'Manrope', sans-serif);">
       <em>Privacy note:</em> Selecting an alternative channel opens your external WhatsApp application or default email composer with a pre-filled enquiry. Your details are sent only if you choose to press Send in that application.
     </p>
     <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
-      <a href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer" class="if-btn-secondary" style="border: 1px solid rgba(37, 211, 102, 0.6); color: #15803d; background: #f0fdf4; padding: 0.55rem 1rem; font-size: 0.85rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 600; border-radius: 6px;">
-        WhatsApp (${phoneDisplay}) &rarr;
+      <a href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer" class="if-btn-secondary" style="border: 1px solid rgba(37, 211, 102, 0.6); color: #15803d; background: #f0fdf4; padding: 0.55rem 1rem; min-height: 44px; font-size: 0.85rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 600; border-radius: 6px;">
+        WhatsApp (${phoneDisplay})
       </a>
-      <a href="${escapeHtml(mailUrl)}" class="if-btn-secondary" style="border: 1px solid var(--gold-border, rgba(197, 155, 39, 0.28)); color: var(--text-dark-gold, #785B0D); background: #fefce8; padding: 0.55rem 1rem; font-size: 0.85rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 600; border-radius: 6px;">
+      <a href="${escapeHtml(mailUrl)}" class="if-btn-secondary" style="border: 1px solid var(--gold-border, rgba(197, 155, 39, 0.28)); color: var(--text-dark-gold, #785B0D); background: #fefce8; padding: 0.55rem 1rem; min-height: 44px; font-size: 0.85rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 600; border-radius: 6px;">
         Email Desk (${emailDisplay})
       </a>
     </div>

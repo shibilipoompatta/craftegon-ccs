@@ -384,7 +384,50 @@ header h1, .v01-main header h1, .v04-main header h1, .if-service-hero h1 {
   }
 }
 
-/* Iteration 2 pillar touch target */
+/* Iteration 2 pillar touch target & responsive table reflow */
 .parent-pillar-pill {
   min-height: 44px;
+}
+@media (max-width: 767.98px) {
+  .vertical-matrix-wrap {
+    overflow: visible;
+    border: none;
+    background: transparent;
+  }
+  .vertical-matrix,
+  .vertical-matrix tbody,
+  .vertical-matrix tr,
+  .vertical-matrix td {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .vertical-matrix thead {
+    display: none;
+  }
+  .vertical-matrix tr {
+    background: #FFFFFF;
+    border: 1px solid var(--border-subtle, #DCE3DD);
+    border-radius: 10px;
+    padding: 0.9rem 1rem;
+    margin-bottom: 0.85rem;
+  }
+  .vertical-matrix td {
+    padding: 0.35rem 0;
+    border-bottom: none;
+  }
+  .vertical-matrix td:nth-child(3),
+  .vertical-matrix td:nth-child(4) {
+    display: inline-block;
+    width: auto;
+    margin-right: 0.85rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--accent-primary, #165B44);
+  }
+  .vertical-matrix td:last-child {
+    padding-top: 0.6rem;
+    margin-top: 0.35rem;
+    border-top: 1px solid var(--border-subtle, #DCE3DD);
+  }
 }

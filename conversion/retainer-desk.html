@@ -631,9 +631,9 @@
       <span class="if-return-badge">Originating Desk</span>
     </div>
     
-    <div class="if-service-hero" style="text-align: left; padding: 2rem 0;">
-      <h1>Annual Corporate Compliance Retainer Desk</h1>
-      <p>Secure full-year statutory protection, RoC annual filings, secretarial maintenance, and priority advisory by engaging our institutional retainer desk.</p>
+    <div class="if-service-hero" style="text-align: left; padding: 1.75rem clamp(1.25rem, 3vw, 2.25rem); background: var(--bg-warm, #F7F8F5); border: 1px solid var(--border-subtle, #DCE3DD); border-radius: 12px; margin-bottom: 1.75rem;">
+      <h1 style="margin: 0 0 0.65rem;">Annual Corporate Compliance Retainer Desk</h1>
+      <p style="margin: 0; max-width: 72ch;">Secure full-year statutory protection, RoC annual filings, secretarial maintenance, and priority advisory by engaging our institutional retainer desk.</p>
     </div>
 
     <div class="retainer-form-wrapper" style="background: var(--bg-main); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 2.5rem; box-shadow: var(--shadow-sm);">
@@ -667,9 +667,9 @@
           <div>
             <label for="retainer-desk-retainer-package" class="ccs-label">Select Retainer Package</label>
             <select id="retainer-desk-retainer-package" name="retainer_package" style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); background: white;">
-              <option value="standard-roc">Tier 1: Small Company Retainer (AOC-4, MGT-7A, DIR-3 KYC — Scoped Annual Fee)</option>
-              <option value="enterprise-roc">Tier 2: Active Enterprise Retainer (Full MGT-7, DPT-3, MSME-1 — Scoped Annual Fee)</option>
-              <option value="dual-tax-roc">Tier 3: Dual Corporate &amp; Tax Governance (RoC + ITR-6 + Advance Tax — Scoped Annual Fee)</option>
+              <option value="standard-roc">Tier 1: Small Co (AOC-4, MGT-7A, KYC)</option>
+              <option value="enterprise-roc">Tier 2: Enterprise (MGT-7, DPT-3, MSME-1)</option>
+              <option value="dual-tax-roc">Tier 3: Dual Governance (RoC + ITR-6)</option>
               <option value="custom">Custom Multi-Entity Group Retainer</option>
             </select>
           </div>
@@ -710,7 +710,14 @@
           <input id="retainer-desk-email-4" class="ccs-input" aria-label="Email Address" type="email" name="email" required placeholder="compliance@company.com" autocomplete="email">
         </div>
 
-        <button type="submit" class="if-btn-primary" style="margin-top: 0.5rem; width: 100%; padding: 0.85rem; font-size: 1rem;">Submit Retainer Intake for Partner Review</button>
+        <div class="if-consent-field" style="display:flex;align-items:flex-start;gap:.65rem;margin:0.25rem 0;padding:.85rem;border:1px solid var(--border-color,#DCE8E5);border-radius:6px;background:var(--bg-warm,#F7F8F5);">
+          <input type="checkbox" id="retainer-desk-dpdp-consent" name="dpdp_consent" value="yes" required>
+          <label for="retainer-desk-dpdp-consent" style="font-size:.82rem;line-height:1.5;color:var(--text-main,#24353A);">
+            I consent to CraftEgon Corporate Services (CCS) using the details I choose to submit to respond to this retainer enquiry, as explained in the <a href="/legal/privacy.html" style="color:var(--accent-green-primary,#165B44);text-decoration:underline;font-weight:600;">Privacy Policy</a>.
+          </label>
+        </div>
+
+        <button type="submit" class="if-btn-primary" style="margin-top: 0.5rem; width: 100%; min-height: 44px; padding: 0.85rem; font-size: 1rem;">Submit Retainer Intake for Partner Review</button>
         
       
         <div class="form-return-action ccs-center-mt2">
@@ -737,7 +744,7 @@
         <div class="ccs-panel-emerald">
           <div class="ccs-row-between-md">
             <span class="ccs-pill-emerald-tag">Service Process &amp; Turnaround Guide</span>
-            <span class="ccs-stat-emerald">2-Hour Triage • 24-Hour Compliance Gap Assessment • Annual Execution</span>
+            <span class="ccs-stat-emerald">1 Business Day Triage &bull; Scoped Compliance Review • Annual Execution</span>
           </div>
           <h3 class="ccs-h3-card ccs-mb-2">
             Turnaround &amp; Response SLA:
@@ -746,13 +753,12 @@
             <div class="ccs-row-start">
               <span class="ccs-step-badge-emerald">1</span>
               <div>
-                <strong>2-Hour Intake Triage:</strong> Immediate acknowledgment, conflicts check, and jurisdictional verification by Principal Corporate Secretarial Lead.
-              </div>
+                <strong>1 Business Day Intake Triage:</strong> Acknowledgment, conflicts check, and jurisdictional verification by our Corporate Secretarial Desk.</div>
             </div>
             <div class="ccs-row-start">
               <span class="ccs-step-badge-emerald">2</span>
               <div>
-                <strong>24-Hour Dossier Review:</strong> Senior PCS or Corporate Counsel examines uploaded instruments, performs statutory risk audit, and issues fixed-fee quotation memo.
+                <strong>Scoped Document Review:</strong> A qualified Company Secretary or Chartered Accountant in practice reviews your submitted entity brief and issues an itemised quotation memo separating professional fees from statutory charges.
               </div>
             </div>
             <div class="ccs-row-start">
@@ -763,7 +769,7 @@
             </div>
           </div>
           <div class="ccs-card-foot-dashed">
-            🛡️ <em>All statutory disbursements held in client escrow under Rule 33 of CGST Rules 2017 with 100% receipt pass-through.</em>
+            <em>All statutory disbursements held in client escrow under Rule 33 of CGST Rules 2017 with 100% receipt pass-through.</em>
           </div>
         </div>
 
@@ -771,7 +777,7 @@
         <div class="ccs-panel-info">
           <div class="ccs-row-between-md">
             <span class="ccs-pill-info-tag">Preparation Guide</span>
-            <span class="ccs-stat-info">📋 Keep These Ready</span>
+            <span class="ccs-stat-info">Keep These Ready</span>
           </div>
           <h3 class="ccs-h3-card">
             Pre-Consultation Document Checklist:
@@ -805,7 +811,7 @@
   
           </ul>
           <div class="ccs-card-foot-dashed">
-            <em>Encrypted upload pipeline. Confidential client records protected under ICSI &amp; ICAI statutory non-disclosure standards.</em>
+            <em>Structured confidentiality under CraftEgon LLP (LLPIN: ACO-0239). No file uploads or third-party cloud transfers occur on this form.</em>
           </div>
         </div>
       </div>

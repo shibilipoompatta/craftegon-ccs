@@ -31,9 +31,21 @@
     },
     "retainer-annual-small": {
       id: "retainer-annual-small",
-      title: "Year-1 Corporate Governance Retainer",
+      title: "Tier 1: Small Co Annual Retainer (From ₹15,000)",
       sla: "Scoped Retainer",
       description: "Annual RoC secretarial calendar, AOC-4/MGT-7A prep, tax/GST coordination, and register maintenance."
+    },
+    "retainer-annual-active": {
+      id: "retainer-annual-active",
+      title: "Tier 2: Active Enterprise Retainer (From ₹25,000)",
+      sla: "Scoped Retainer",
+      description: "Full MGT-7, DPT-3, MSME-1, board minutes, and statutory compliance tracking."
+    },
+    "retainer-annual-dual": {
+      id: "retainer-annual-dual",
+      title: "Tier 3: Dual Corporate & Tax Governance (From ₹40,000)",
+      sla: "Scoped Retainer",
+      description: "Full annual RoC secretarial compliance combined with ITR-6 coordination and advance tax scheduling."
     },
     "tm-standard": {
       id: "tm-standard",
@@ -95,8 +107,8 @@
       '      <h4 class="ccs-utr-title">Next Step: Confirm Scope with Commercial Desk (Alappuzha)</h4>',
       '      <p style="font-size:0.84rem;color:#334155;margin:0 0 0.85rem;line-height:1.5;">Reference: <strong id="ccs-scope-ref"></strong>. Choose your preferred intake path below to receive a written fee split (CCS professional fee vs. actual statutory challans/stamp duty).</p>',
       '      <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">',
-      '        <a href="/contact.html" id="ccs-modal-contact-link" class="if-btn-primary" style="text-decoration:none;padding:0.65rem 1.15rem;border-radius:6px;font-weight:700;">Open Formal Scope Form &rarr;</a>',
-      '        <a href="https://wa.me/918606918247" id="ccs-modal-wa-link" target="_blank" rel="noopener noreferrer" class="if-btn-secondary" style="text-decoration:none;padding:0.65rem 1.15rem;border-radius:6px;font-weight:700;">WhatsApp Desk (+91 86069 18247) &rarr;</a>',
+      '        <a href="/contact.html" id="ccs-modal-contact-link" class="if-btn-primary" style="text-decoration:none;min-height:44px;display:inline-flex;align-items:center;padding:0.65rem 1.15rem;border-radius:6px;font-weight:700;">Open Formal Scope Form</a>',
+      '        <a href="https://wa.me/918606918247" id="ccs-modal-wa-link" target="_blank" rel="noopener noreferrer" class="if-btn-secondary" style="text-decoration:none;min-height:44px;display:inline-flex;align-items:center;padding:0.65rem 1.15rem;border-radius:6px;font-weight:700;">WhatsApp Desk (+91 86069 18247)</a>',
       '      </div>',
       '    </div>',
       '  </div>',
@@ -108,16 +120,44 @@
     backdrop.addEventListener("click", function (e) {
       if (e.target === backdrop) closeCheckout();
     });
+    backdrop.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeCheckout();
+        return;
+      }
+      if (e.key === "Tab") {
+        var focusables = Array.from(backdrop.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')).filter(function (el) {
+          return el.offsetParent !== null;
+        });
+        if (!focusables.length) return;
+        var first = focusables[0];
+        var last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
     return backdrop;
   }
+
+  var previousModalTrigger = null;
 
   function renderTierCards(container, selectedTierId) {
     container.replaceChildren(); /* sanitized */
     Object.keys(PRESET_TIERS).forEach(function (key) {
       var tier = PRESET_TIERS[key];
       var card = document.createElement("div");
-      card.className = "ccs-tier-card" + (key === selectedTierId ? " selected" : "");
+      var isSelected = key === selectedTierId;
+      card.className = "ccs-tier-card" + (isSelected ? " selected" : "");
       card.dataset.tierKey = key;
+      card.setAttribute("role", "button");
+      card.setAttribute("tabindex", "0");
+      card.setAttribute("aria-pressed", isSelected ? "true" : "false");
 
       var nameEl = document.createElement("div");
       nameEl.className = "ccs-tier-name";
@@ -133,10 +173,21 @@
       slaEl.textContent = tier.sla;
 
       card.append(nameEl, priceEl, slaEl);
-      card.addEventListener("click", function () {
-        container.querySelectorAll(".ccs-tier-card").forEach(function (c) { c.classList.remove("selected"); });
+      function activateCard() {
+        container.querySelectorAll(".ccs-tier-card").forEach(function (c) {
+          c.classList.remove("selected");
+          c.setAttribute("aria-pressed", "false");
+        });
         card.classList.add("selected");
+        card.setAttribute("aria-pressed", "true");
         selectTier(key);
+      }
+      card.addEventListener("click", activateCard);
+      card.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          activateCard();
+        }
       });
       container.appendChild(card);
     });
@@ -159,6 +210,7 @@
 
   function openCheckout(options) {
     ensureCheckoutStyles();
+    previousModalTrigger = document.activeElement;
     options = options || {};
     if (!activeModal) activeModal = createCheckoutModal();
 
@@ -172,12 +224,18 @@
 
     activeModal.classList.add("active");
     document.body.style.overflow = "hidden";
+    var closeBtn = activeModal.querySelector("#ccs-modal-close");
+    if (closeBtn) closeBtn.focus();
   }
 
   function closeCheckout() {
     if (activeModal) {
       activeModal.classList.remove("active");
       document.body.style.overflow = "";
+    }
+    if (previousModalTrigger && typeof previousModalTrigger.focus === "function") {
+      previousModalTrigger.focus();
+      previousModalTrigger = null;
     }
   }
 

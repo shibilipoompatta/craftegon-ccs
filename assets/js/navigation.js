@@ -249,7 +249,7 @@ document.addEventListener("DOMContentLoaded", async function () {
                   <li><a href="/bundles/hospitality-resorts-kerala.html">Hospitality &amp; Resorts</a></li>
                   <li><a href="/bundles/edtech-academies-kerala.html">EdTech &amp; Training Institutes</a></li>
                   <li><a href="/conversion/calculator.html#readiness">Check Your Business Readiness</a></li>
-                  <li class="if-footer-all-link"><a href="/services.html">Explore All Services (57) &rarr;</a></li>
+                  <li class="if-footer-all-link"><a href="/services.html">Browse All Services (57)</a></li>
                 </ul>
               </div>
 
@@ -263,7 +263,7 @@ document.addEventListener("DOMContentLoaded", async function () {
                   <li><a href="/verticals/12-data-privacy-tech-law.html">Data Privacy &amp; Tech Law</a></li>
                   <li><a href="/verticals/10-litigation-dispute.html">Dispute Avoidance (Non-Litigation)</a></li>
                   <li><a href="/categories/index.html">6 Core Service Categories</a></li>
-                  <li class="if-footer-all-link"><a href="/verticals/index.html">All Practice Verticals &rarr;</a></li>
+                  <li class="if-footer-all-link"><a href="/verticals/index.html">All Practice Verticals</a></li>
                 </ul>
               </div>
 
@@ -306,7 +306,7 @@ document.addEventListener("DOMContentLoaded", async function () {
             <!-- Statutory Disclosure Summary & Copyright -->
             <div class="if-footer-bottom">
               <div class="if-footer-disclaimer">
-                <strong>Statutory Disclosure:</strong> CraftEgon Corporate Services (CCS), under <strong>CraftEgon LLP</strong> (LLPIN: ACO-0239), provides non-contentious corporate and compliance coordination; we are not a law firm or bank, and statutory approvals rest with authorities. <a href="/legal/disclaimer.html">Read full statutory disclosures &rarr;</a>
+                <strong>Statutory Disclosure:</strong> CraftEgon Corporate Services (CCS), under <strong>CraftEgon LLP</strong> (LLPIN: ACO-0239), provides non-contentious corporate and compliance coordination; we are not a law firm or bank, and statutory approvals rest with authorities. <a href="/legal/disclaimer.html">Read full statutory disclosures</a>
               </div>
               <p class="if-footer-copy">
                 &copy; 2026 CraftEgon LLP (LLPIN: ACO-0239 &bull; operating CraftEgon Corporate Services, CCS).

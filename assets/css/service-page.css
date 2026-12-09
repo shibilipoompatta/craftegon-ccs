@@ -673,6 +673,7 @@
 }
 .passport-contact-link {
   flex: 1;
+  min-height: 44px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -680,7 +681,7 @@
   background: #FFFFFF;
   border: 1px solid var(--border-color, #D8E3DC);
   border-radius: 6px;
-  padding: 0.45rem 0.5rem;
+  padding: 0.5rem 0.65rem;
   font-size: 0.75rem;
   font-weight: 600;
   color: var(--navy-800, #17251F);

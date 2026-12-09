@@ -1197,22 +1197,74 @@ main section[id] {
   color: var(--accent-primary, #165B44);
 }
 
-/* Touch target hygiene for checkboxes, radios, and CTAs */
+/* Touch target hygiene for checkboxes, radios, and CTAs (44x44 accessible hit box with 20x20 visual control) */
 :where(input[type="checkbox"], input[type="radio"]) {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  margin: -10px -8px -10px 0;
+  display: inline-grid;
+  place-content: center;
+  background: transparent;
+  border: none;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+:where(input[type="checkbox"])::before,
+:where(input[type="radio"])::before {
+  content: "";
   width: 20px;
   height: 20px;
-  min-width: 20px;
-  min-height: 20px;
-  flex-shrink: 0;
-  accent-color: var(--accent-primary, #165B44);
-  cursor: pointer;
+  border: 1.75px solid var(--border-strong, #64746B);
+  background: #FFFFFF;
+  box-sizing: border-box;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+:where(input[type="checkbox"])::before {
+  border-radius: 5px;
+}
+:where(input[type="radio"])::before {
+  border-radius: 50%;
+}
+:where(input[type="checkbox"]):checked::before {
+  background: var(--accent-primary, #165B44);
+  border-color: var(--accent-primary, #165B44);
+}
+:where(input[type="checkbox"]):checked::after {
+  content: "";
+  position: absolute;
+  width: 5px;
+  height: 10px;
+  border-right: 2.2px solid #FFFFFF;
+  border-bottom: 2.2px solid #FFFFFF;
+  transform: rotate(42deg);
+  top: 15px;
+  left: 19px;
+}
+:where(input[type="radio"]):checked::before {
+  border-color: var(--accent-primary, #165B44);
+  border-width: 6px;
 }
 a.ccs-btn-compact,
 .passport-btn-primary,
 .passport-btn-secondary,
-.passport-desk-actions a {
+.passport-contact-link,
+.if-return-cancel-link,
+.ccs-page-index-link,
+.if-consent-field a,
+label a[href*="privacy"],
+.v01-note a,
+.stage-card-link {
   min-height: 44px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+}
+.stage-card-link {
+  justify-content: flex-start;
 }

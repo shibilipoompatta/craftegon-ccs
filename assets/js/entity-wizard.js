@@ -54,9 +54,9 @@
       sub: "+ Applicable GST, Govt Fees & Stamp Duty",
       h1: "Complete limited liability protection ring-fencing personal assets",
       h2: "Zero MCA government filing fee for authorized capital up to ₹15 Lakhs",
-      h3: "3–5 working days turnaround supervised by practicing CS & CA",
+      h3: "4–7 working days turnaround supervised by practicing CS & CA",
       url: "/services/pvt-ltd-registration.html",
-      ctaText: "Incorporate Company →",
+      ctaText: "Incorporate Company",
       waMsg: "Hello CraftEgon Corporate Services (CCS), I used the Entity Selector and was recommended a Private Limited Company. I want to proceed with incorporation."
     };
 
@@ -73,7 +73,7 @@
         h2: "Central Government Section 8 License issued by CRC/MCA",
         h3: "Complete statutory MOA/AOA drafting with mandatory non-profit clauses",
         url: "/services/section-8-registration.html",
-        ctaText: "Register Section 8 Company →",
+        ctaText: "Register Section 8 Company",
         waMsg: "Hello CraftEgon Corporate Services (CCS), I used the Entity Selector and was recommended a Section 8 Non-Profit Company. I want to discuss registration."
       };
     } else if (goal === 'vc') {
@@ -86,9 +86,9 @@
         sub: "+ Applicable GST, Govt Fees & Stamp Duty",
         h1: "Complete limited liability protection ring-fencing personal assets",
         h2: "Zero MCA government filing fee for authorized capital up to ₹15 Lakhs",
-        h3: "3–5 working days turnaround supervised by practicing CS & CA",
+        h3: "4–7 working days turnaround supervised by practicing CS & CA",
         url: "/services/pvt-ltd-registration.html",
-        ctaText: "Incorporate Company →",
+        ctaText: "Incorporate Company",
         waMsg: "Hello CraftEgon Corporate Services (CCS), I used the Entity Selector and was recommended a Private Limited Company. I want to proceed with incorporation."
       };
     } else if (team === 'solo' || goal === 'solo') {
@@ -106,7 +106,7 @@
           h2: "Sole member nominee consent recorded within SPICe+ (INC-32)",
           h3: "Statutory exemption from holding formal AGMs under Section 96",
           url: "/services/opc-registration.html",
-          ctaText: "Incorporate OPC →",
+          ctaText: "Incorporate OPC",
           waMsg: "Hello CraftEgon Corporate Services (CCS), I used the Entity Selector and was recommended an OPC. I want to discuss formation."
         };
       } else {
@@ -121,7 +121,7 @@
           h2: "Zero MCA RoC annual filings & zero statutory audit requirements",
           h3: "Section 43B(h) 45-day statutory payment protection under MSMED Act",
           url: "/services/proprietorship-registration.html",
-          ctaText: "Start Sole Proprietorship →",
+          ctaText: "Start Sole Proprietorship",
           waMsg: "Hello CraftEgon Corporate Services (CCS), I used the Entity Selector and was recommended a Sole Proprietorship. I want to discuss registration."
         };
       }
@@ -139,7 +139,7 @@
           h2: "Flexible profit distribution without corporate dividend distribution taxes",
           h3: "Customized LLP Agreement drafting and Form 3 e-filing with RoC",
           url: "/services/llp-registration.html",
-          ctaText: "Incorporate LLP →",
+          ctaText: "Incorporate LLP",
           waMsg: "Hello CraftEgon Corporate Services (CCS), I used the Entity Selector and was recommended an LLP. I want to discuss registration."
         };
       } else {

@@ -621,7 +621,7 @@
         <form id="company-search-form" data-search-form="company">
           <div class="search-input-wrap">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--brand-gold)" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
-            <input type="text" id="company-query" class="search-input-field" placeholder="Enter Company Name, CIN (21 digits), or LLPIN" autocomplete="off" aria-label="Search Company Name, CIN, or LLPIN" required>
+            <input type="text" id="company-query" class="search-input-field" placeholder="Company Name, CIN, or LLPIN" autocomplete="off" aria-label="Search Company Name, CIN, or LLPIN" required>
             <button type="submit" class="search-btn">Search MCA Master Data</button>
           </div>
         </form>
@@ -631,7 +631,6 @@
           <button type="button" class="preset-chip-btn" data-search-type="company" data-search-query="Reliance Industries Limited">Reliance Industries</button>
           <button type="button" class="preset-chip-btn" data-search-type="company" data-search-query="Infosys Limited">Infosys Ltd</button>
           <button type="button" class="preset-chip-btn" data-search-type="company" data-search-query="Zomato Limited">Zomato Ltd</button>
-          <button type="button" class="preset-chip-btn" data-search-type="company" data-search-query="Craftegon Technologies Private Limited">Craftegon Technologies (Demo Preview)</button>
           <button type="button" class="preset-chip-btn" data-search-type="company" data-search-query="L17110MH1973PLC019786">CIN: L17110MH1973PLC019786</button>
           <button type="button" class="preset-chip-btn" data-search-type="company" data-search-query="AAB-9821">LLPIN: AAB-9821</button>
         </div>
@@ -778,7 +777,7 @@
       </div>
     </section>
 
-    <p class="disclaimer">Search results are sourced from public MCA Master Data, IP India Trademark Registry, and GSTN APIs. Data freshness: MCA/IP India ~24hr cache; GSTIN ~1hr cache. This tool provides preliminary intelligence only. Certified extracts require official registry requests. <a href="/legal/disclaimer.html" style="color: var(--brand-gold);">Full Disclaimer</a></p>
+    <p class="disclaimer">Public lookup runs preliminary format validation and local reference-set checks inside your browser; live MCA V3, IP India, and GSTN APIs are not queried directly from this static portal. Always verify official records on mca.gov.in, tmsearch.ipindia.gov.in, and services.gst.gov.in. <a href="/legal/disclaimer.html" style="color: var(--accent-primary, #165B44); font-weight: 600;">Full Disclaimer</a></p>
   </main>
 
   <div id="global-footer">

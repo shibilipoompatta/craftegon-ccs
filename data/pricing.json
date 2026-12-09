@@ -1492,15 +1492,16 @@
     "package_title": "Legal Notice & Infringement Enforcement",
     "website_price_type": "FIXED_ALL_INCLUSIVE",
     "included_charges": [
-      "Trademark Registry Pre-Search across 45 classes",
-      "NICE Class & Goods/Services Specification Drafting",
-      "Form TM-A Electronic Drafting & Portal Upload",
-      "Official Filing Receipt & Application Number Generation",
-      "24/7 Status Monitoring until Examination Report"
+      "Preliminary Infringement Evidence & Prior Registration Review",
+      "Drafting Formal Statutory Cease and Desist Legal Notice",
+      "Registered Post AD & Electronic Dispatch Tracking Dossier",
+      "Pre-Litigation Settlement Correspondence Support (15-Day Window)",
+      "Advocate Referral Handoff Readiness (if Suit Injunction Required)"
     ],
     "excluded_charges": [
       "Applicable GST (payable over professional fee)",
-      "Statutory Registry Filing Fee: ₹4,500 for Individual / MSME / Startup; ₹9,000 for Non-MSME Corporate bodies"
+      "Registered Post / Courier Dispatch & Stamp Expenses (at actuals)",
+      "Court Filing Fees & Senior Advocate Litigation Engagement (referred separately under Advocates Act, 1961 if civil suit is required)"
     ],
     "additional_tiers": [],
     "statutory_thresholds": [],

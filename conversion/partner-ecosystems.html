@@ -1532,6 +1532,28 @@ document.addEventListener('DOMContentLoaded', function() {
       if (typeof switchPartnerTab === 'function') switchPartnerTab(this.getAttribute('data-partner-tab'));
     });
   });
+  document.querySelectorAll('[data-bank-onboard]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      if (typeof openBankOnboarding === 'function') {
+        openBankOnboarding(this.getAttribute('data-bank-onboard'));
+        var panel = document.getElementById('panel-resolutions');
+        if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        var companyInput = document.getElementById('company-name');
+        if (companyInput) companyInput.focus({ preventScroll: true });
+      }
+    });
+  });
+  document.querySelectorAll('[data-marketplace-onboard]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      if (typeof openMarketplaceOnboarding === 'function') {
+        openMarketplaceOnboarding(this.getAttribute('data-marketplace-onboard'));
+        var panel = document.getElementById('panel-resolutions');
+        if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        var companyInput = document.getElementById('company-name');
+        if (companyInput) companyInput.focus({ preventScroll: true });
+      }
+    });
+  });
   try {
     var params = new URLSearchParams(window.location.search);
     var requestedTab = params.get('tab') || (window.location.hash ? window.location.hash.replace('#', '') : '');

@@ -93,8 +93,8 @@
         "areaServed": "IN",
         "offers": {
           "@type": "Offer",
-          "price": "7499",
-          "priceCurrency": "INR"
+          "priceCurrency": "INR",
+          "description": "Tiered annual corporate compliance retainer starting from INR 15,000 + applicable GST"
         }
       }
     ]
@@ -724,7 +724,7 @@
           </div>
           <div style="background: #FFFFFF; border: 1px solid var(--border-subtle); padding: 1.1rem; border-radius: 8px;">
             <div style="font-weight: 700; color: #17251F; font-size: 0.95rem; margin-bottom: 0.25rem;">DIR-3 KYC Directors</div>
-            <div class="ccs-text-muted-sm">Annual mobile/email OTP authentication preventing DIN deactivation.</div>
+            <div class="ccs-text-muted-sm">Rule 12A triennial verification (due 30 June) plus 30-day change reporting.</div>
           </div>
           <div style="background: #FFFFFF; border: 1px solid var(--border-subtle); padding: 1.1rem; border-radius: 8px;">
             <div style="font-weight: 700; color: #17251F; font-size: 0.95rem; margin-bottom: 0.25rem;">Rule 9B Demat Audit</div>
@@ -746,7 +746,7 @@
         <form class="if-lead-form" data-service-id="V02-SVC-017" data-vertical-id="V02" style="display: flex; flex-direction: column; gap: 1.1rem;">
           <div>
             <label for="ppc-annual-compliance-company-name-1">Corporate Entity / Business Name</label>
-            <input id="ppc-annual-compliance-company-name-1" class="ccs-input" aria-label="Company or Entity Name" type="text" name="company_name" required placeholder="e.g. CraftEgon Technologies Pvt Ltd" autocomplete="organization">
+            <input id="ppc-annual-compliance-company-name-1" class="ccs-input" aria-label="Company or Entity Name" type="text" name="company_name" required placeholder="e.g. Malabar Ventures Pvt Ltd" autocomplete="organization">
           </div>
 
           <div>
@@ -788,7 +788,7 @@
             <span class="ccs-text-muted-sm">OR REQUEST SCOPED ENGAGEMENT INVOICE</span>
           </div>
 
-          <button type="button" class="if-btn-secondary" data-checkout="true" data-checkout-tier="retainer-annual-small" style="width: 100%; padding: 0.75rem; border-color: #176B4A; color: #176B4A; font-weight: 700; background: #FFFFFF; font-size: 0.9rem;">
+          <button type="button" id="ppc-retainer-checkout-btn" class="if-btn-secondary" data-checkout="true" data-checkout-tier="retainer-annual-small" style="width: 100%; min-height: 44px; padding: 0.75rem; border-color: #176B4A; color: #176B4A; font-weight: 700; background: #FFFFFF; font-size: 0.9rem;">
             <span>Request Scoped Retainer Invoice (₹15,000)</span>
           </button>
         
@@ -977,5 +977,26 @@
   <script src="/assets/js/navigation.js" defer></script>
   <script src="/assets/js/forms.js" defer></script>
   <script src="/assets/js/checkout.js" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var select = document.getElementById('ppc-annual-compliance-service-tier');
+      var btn = document.getElementById('ppc-retainer-checkout-btn');
+      if (!select || !btn) return;
+      var tierMap = {
+        'small-14999': { id: 'retainer-annual-small', label: 'Request Scoped Retainer Invoice (₹15,000)' },
+        'active-24999': { id: 'retainer-annual-active', label: 'Request Scoped Retainer Invoice (₹25,000)' },
+        'dual-39999': { id: 'retainer-annual-dual', label: 'Request Scoped Retainer Invoice (₹40,000)' },
+        'backlog-condonation': { id: 'retainer-annual-small', label: 'Request Custom Backlog Compliance Scope' }
+      };
+      function syncTier() {
+        var meta = tierMap[select.value] || tierMap['small-14999'];
+        btn.setAttribute('data-checkout-tier', meta.id);
+        var span = btn.querySelector('span');
+        if (span) span.textContent = meta.label;
+      }
+      select.addEventListener('change', syncTier);
+      syncTier();
+    });
+  </script>
 </body>
 </html>

@@ -407,16 +407,41 @@ function renderBundlePage(bundle) {
     return `<a href="${esc(m.canonicalRoute)}" class="kl-service-chip"><span>${esc(m.serviceId)}</span> &middot; ${esc(m.serviceName)} <small class="kl-chip-phase">(${esc(shortPhase)})</small></a>`;
   }).join('\n            ');
 
+  const routeSubtextMap = {
+    '/conversion/calculator.html': 'Outlay, stamp duty & Section 403 estimator',
+    '/conversion/dpdp-audit-request.html': 'Patient, guest & student privacy gap intake',
+    '/conversion/retainer-desk.html': 'Annual RoC & statutory calendar scope review',
+    '/services/trademark-registration.html': 'NICE class clearance & Form TM-A filing guide',
+    '/conversion/license-qualification.html': 'Sectoral K-SWIFT, LSGD & board permit screener',
+    '/conversion/tax-intake.html': 'GST return, TDS & income-tax scope intake',
+    '/conversion/contract-intake.html': 'Vendor, SLA & commercial agreement scoping',
+    '/conversion/cross-border-retainer.html': 'FEMA FDI, FLA return & NRI desk intake',
+    '/locations/kozhikode-corporate-services.html': 'North Kerala regional corporate coordination desk',
+    '/locations/malappuram-nri-business-desk.html': 'NRI & Gulf promoter structuring desk'
+  };
+  const routeTitle = route => route
+    .replace('/conversion/', '')
+    .replace('/services/', '')
+    .replace('/locations/', '')
+    .replace('.html', '')
+    .replace(/-/g, ' ')
+    .replace(/\b\w/g, ch => ch.toUpperCase())
+    .replace(/\bDpdp\b/g, 'DPDP')
+    .replace(/\bNri\b/g, 'NRI')
+    .replace(/\bFema\b/g, 'FEMA')
+    .replace(/\bGst\b/g, 'GST')
+    .replace(/\bMsme\b/g, 'MSME');
+
   const calcCardsHtml = bundle.catalogCrossReferences.calculatorTabs.map(c => `
           <a href="/conversion/calculator.html#${esc(c.tabId)}" class="kl-tool-link-card">
             <strong>${esc(c.label)}</strong>
-            <span>Interactive outlay, stamp duty, or compliance estimation</span>
+            <span>Interactive ${esc(c.label.toLowerCase())} breakdown &amp; thresholds</span>
           </a>`).join('');
 
   const diagCardsHtml = bundle.catalogCrossReferences.relatedDiagnosticRoutes.map(route => `
           <a href="${esc(route)}" class="kl-tool-link-card">
-            <strong>${esc(route.replace('/conversion/', '').replace('/services/', '').replace('/locations/', '').replace('.html', '').replace(/-/g, ' ').replace(/\b\w/g, ch => ch.toUpperCase()))} &rarr;</strong>
-            <span>Diagnostic intake &amp; requirement review</span>
+            <strong>${esc(routeTitle(route))}</strong>
+            <span>${esc(routeSubtextMap[route] || 'Structured compliance & documentation intake')}</span>
           </a>`).join('');
 
   const milestoneBadgesHtml = bundle.catalogCrossReferences.dashboardMilestoneRules
@@ -478,8 +503,8 @@ ${ssgNavbar}
     <section class="kl-page-hero" aria-labelledby="bundle-hero-title">
       <div class="kl-container">
         <nav class="if-breadcrumb kl-mb-md" aria-label="Breadcrumb">
-          <a href="/index.html">Home</a> &gt;
-          <a href="/index.html#kerala-bundles">Industry Solutions</a> &gt;
+          <a href="/index.html">Home</a> /
+          <a href="/index.html#kerala-bundles">Industry Solutions</a> /
           <span aria-current="page">${esc(bundle.title)}</span>
         </nav>
 
@@ -881,7 +906,7 @@ ${ssgNavbar}
                   <textarea id="bundle-lead-notes" name="message" rows="3" placeholder="Share your district in Kerala, entity status, premises type, and timeline..."></textarea>
                 </div>
                 <div class="intake-field" style="flex-direction: row; align-items: flex-start; gap: 0.55rem; margin-bottom: 0.85rem;">
-                  <input type="checkbox" id="bundle-dpdp-consent" name="dpdp_consent" value="yes" required style="width: 18px; height: 18px; min-width: 18px; margin-top: 2px; flex-shrink: 0;">
+                  <input type="checkbox" id="bundle-dpdp-consent" name="dpdp_consent" value="yes" required>
                   <label for="bundle-dpdp-consent" style="font-size: 0.8125rem; font-weight: 400; color: var(--ink-body, #24353A); line-height: 1.45;">I consent to CraftEgon LLP processing my scoping details in accordance with the <a href="/legal/privacy.html" style="text-decoration: underline;">Privacy Policy</a>.</label>
                 </div>
                 <button type="submit" class="intake-submit-btn">Request a Scoped Quote</button>
