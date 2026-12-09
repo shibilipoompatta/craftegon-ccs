@@ -2,12 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
   <meta name="description" content="CraftEgon Corporate Services (CCS) Business Search Directory: Instant MCA Company/LLP Lookup, IP India Trademark Search & GSTIN Validation.">
   <title>Business Search Directory | CraftEgon Corporate Services (CCS)</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap">
   <link rel="stylesheet" href="/assets/css/tokens.css?v=4.0">
   <link rel="stylesheet" href="/assets/css/theme.css?v=4.0">
   <link rel="stylesheet" href="/assets/css/navbar.css?v=4.0">
@@ -24,7 +22,7 @@
   <meta property="og:site_name" content="CraftEgon Corporate Services (CCS)">
   <meta property="og:url" content="https://ccs.craftegon.com/search/">
   <meta property="og:title" content="Business Search Directory | CraftEgon Corporate Services (CCS)">
-  <meta property="og:description" content="Instant MCA Company/LLP Lookup, IP India Trademark Search & GSTIN Validation. Free regulatory intelligence with AI penalty diagnostics.">
+  <meta property="og:description" content="Instant MCA Company/LLP Lookup, IP India Trademark Search & GSTIN Validation. Preliminary MCA, IP India &amp; GSTIN checks with statutory penalty calculators.">
   <meta property="og:image" content="https://ccs.craftegon.com/assets/images/craftegon-logo.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@craftegon">
@@ -48,145 +46,14 @@
         "@id": "https://ccs.craftegon.com/search/#webpage",
         "url": "https://ccs.craftegon.com/search/",
         "name": "Business Search Directory | CraftEgon Corporate Services (CCS)",
-        "description": "Instant MCA Company/LLP Lookup, IP India Trademark Search & GSTIN Validation with autonomous statutory penalty diagnostics.",
+        "description": "Instant MCA Company/LLP Lookup, IP India Trademark Search & GSTIN Validation with statutory penalty calculators.",
         "isPartOf": { "@type": "WebSite", "@id": "https://ccs.craftegon.com/#website", "name": "CraftEgon Corporate Services (CCS)", "url": "https://ccs.craftegon.com" },
         "publisher": { "@type": "Organization", "@id": "https://ccs.craftegon.com/#organization", "name": "CraftEgon Corporate Services (CCS)", "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg" }
       }
     ]
   }
   </script>
-  <style>
-    .search-hero {
-      background: radial-gradient(circle at 50% 20%, rgba(197, 155, 39, 0.08) 0%, transparent 60%),
-                  radial-gradient(circle at 80% 80%, rgba(241, 245, 249, 0.7) 0%, transparent 50%),
-                  var(--royal-gradient);
-      color: var(--text-dark);
-      padding: 4.5rem 1.5rem 3.5rem;
-      border-bottom: 1px solid var(--border-color);
-    }
-    .search-tabs {
-      display: flex;
-      gap: 0.5rem;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-bottom: 2rem;
-    }
-    .search-tab-btn {
-      background: #FFFFFF;
-      border: 2px solid var(--border-color);
-      color: var(--text-main);
-      padding: 0.75rem 1.35rem;
-      min-height: 44px;
-      border-radius: var(--radius-md);
-      font-size: 0.92rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      transition: all 0.2s ease;
-    }
-    .search-tab-btn:hover, .search-tab-btn.active {
-      background: var(--cta-gradient);
-      color: #FFFFFF;
-      border-color: var(--brand-gold);
-      box-shadow: var(--shadow-gold);
-    }
-    .search-tab-panel { display: none; }
-    .search-tab-panel.active { display: block; animation: fadeIn 0.3s ease; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-    .search-input-shell {
-      max-width: 720px;
-      margin: 0 auto 2rem;
-    }
-    .search-input-wrap {
-      display: flex;
-      gap: 0.5rem;
-      align-items: center;
-      background: #FFFFFF;
-      border: 2px solid var(--border-color);
-      border-radius: 14px;
-      padding: 0.5rem 0.75rem 0.5rem 1.25rem;
-      box-shadow: 0 4px 20px rgba(9, 13, 22, 0.05);
-    }
-    .search-input-wrap:focus-within { border-color: var(--accent-primary, #165B44); outline: 2px solid var(--accent-primary, #165B44); outline-offset: 2px; }
-    .search-input-field { width: 100%; border: none; background: transparent; outline: 2px solid transparent; font-size: 1.05rem; font-family: var(--font-body); color: var(--charcoal); }
-    .search-btn { background: linear-gradient(135deg, var(--accent-primary, #165B44) 0%, #104533 100%); color: #FFFFFF; border: none; border-radius: 10px; padding: 0.75rem 1.5rem; min-height: 44px; font-size: 0.92rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; white-space: nowrap; transition: all 0.2s ease; }
-    .search-btn:hover { box-shadow: 0 4px 14px rgba(22, 91, 68, 0.35); transform: translateY(-1px); }
-    .preset-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; align-items: center; margin-top: 1rem; font-size: 0.82rem; color: var(--text-muted); }
-    .preset-chip-btn { background: #FFFFFF; border: 1px solid var(--border-color); border-radius: 6px; padding: 0.45rem 0.75rem; min-height: 40px; display: inline-flex; align-items: center; font-family: var(--font-mono); font-size: 0.75rem; color: var(--charcoal); cursor: pointer; transition: all 0.15s ease; }
-    .preset-chip-btn:hover { border-color: var(--accent-primary, #165B44); color: var(--accent-primary, #165B44); background: rgba(22, 91, 68, 0.05); }
-    @media (max-width: 640px) {
-      .search-input-wrap { flex-wrap: wrap; padding: 0.65rem 0.75rem; gap: 0.6rem; }
-      .search-input-wrap svg { display: none; }
-      .search-input-field { flex: 1 1 100%; font-size: 16px; min-height: 44px; }
-      .search-btn { width: 100%; justify-content: center; }
-      .preset-chip-btn { min-height: 42px; }
-    }
-    .reg-card { background: #FFFFFF; border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; text-align: center; transition: all 0.2s ease; }
-    .reg-card:hover { border-color: var(--brand-gold); box-shadow: var(--shadow-gold); }
-    .reg-card h2, .reg-card h4 { font-family: var(--font-serif); font-size: 1.1rem; margin: 0.75rem 0 0.5rem; color: var(--text-dark); }
-    .reg-card p { font-size: 0.85rem; color: var(--text-muted); margin: 0 0 1rem; }
-    .reg-btn { background: var(--cta-gradient); color: #FFFFFF; border: none; border-radius: 8px; padding: 0.65rem 1.25rem; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all 0.2s ease; }
-    .reg-btn:hover { box-shadow: var(--shadow-gold); }
-    .results-container { margin-top: 2rem; display: none; }
-    .result-card { background: #FFFFFF; border: 1px solid var(--border-color); border-radius: 12px; padding: 1.75rem; box-shadow: var(--shadow-standard); animation: cardAppear 0.3s ease-out; }
-    .search-preview-notice { margin: 0 0 1.25rem; padding: 0.75rem 1rem; border: 1px solid var(--brand-gold-border); border-left: 4px solid var(--brand-gold); background: var(--brand-gold-subtle); color: var(--text-dark); font-size: 0.85rem; }
-    @keyframes cardAppear { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-    .result-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.25rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-color); flex-wrap: wrap; gap: 1rem; }
-    .entity-name { font-family: var(--font-serif); font-size: 1.5rem; color: var(--charcoal); margin: 0 0 0.35rem; }
-    .entity-id { font-family: var(--font-mono); font-size: 0.85rem; color: var(--brand-gold); background: rgba(197, 155, 39, 0.08); border: 1px solid rgba(197, 155, 39, 0.25); padding: 0.25rem 0.75rem; border-radius: 6px; display: inline-block; }
-    .status-badge { padding: 0.35rem 0.85rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
-    .status-active { background: #D1FAE5; color: #065F46; border: 1px solid #A7F3D0; }
-    .status-pending { background: #FEF3C7; color: #92400E; border: 1px solid #FDE68A; }
-    .status-inactive { background: #FEE2E2; color: #991B1B; border: 1px solid #FECACA; }
-    .data-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem; margin-bottom: 1.5rem; }
-    .data-item label { display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 0.25rem; font-weight: 600; }
-    .data-item .val { font-size: 0.9rem; font-weight: 600; color: var(--charcoal); }
-    .data-item .val.mono { font-family: var(--font-mono); }
-    .risk-box { background: #0B111E; color: #FFFFFF; border: 1px solid rgba(197, 155, 39, 0.35); border-radius: 10px; padding: 1.5rem; margin-top: 1rem; }
-    .risk-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid rgba(255,255,255,0.1); }
-    .risk-header h3 { font-family: var(--font-heading); font-size: 1.05rem; margin: 0; display: flex; align-items: center; gap: 0.5rem; }
-    .risk-score { font-family: var(--font-mono); font-size: 0.75rem; padding: 0.25rem 0.65rem; border-radius: 6px; background: rgba(16, 185, 129, 0.15); color: #10B981; border: 1px solid rgba(16, 185, 129, 0.3); }
-    .risk-items { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.75rem; }
-    .risk-item { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 0.85rem; }
-    .risk-item-title { font-size: 0.8rem; font-weight: 700; color: #E8C868; margin-bottom: 0.25rem; display: flex; justify-content: space-between; }
-    .risk-item-desc { font-size: 0.75rem; color: #CBD5E1; line-height: 1.5; margin: 0; }
-    .cta-bar { display: flex; justify-content: space-between; align-items: center; background: rgba(197, 155, 39, 0.12); border: 1px solid rgba(197, 155, 39, 0.3); padding: 1rem 1.25rem; border-radius: 8px; margin-top: 1.5rem; flex-wrap: wrap; gap: 1rem; }
-    .cta-text { font-size: 0.85rem; color: var(--navy-800, #17251F); font-weight: 600; }
-    .cta-btn { background: var(--accent-primary, #165B44); color: #FFFFFF !important; font-weight: 700; font-size: 0.85rem; padding: 0.65rem 1.25rem; min-height: 44px; border-radius: 6px; text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem; box-shadow: 0 2px 10px rgba(22, 91, 68, 0.24); transition: all 0.2s ease; }
-    .cta-btn:hover { box-shadow: 0 4px 16px rgba(197, 155, 39, 0.5); transform: translateY(-1px); }
-    .disclaimer { font-size: 0.75rem; color: var(--text-muted); text-align: center; margin-top: 2rem; font-style: italic; }
-    .loading { text-align: center; padding: 3rem; color: var(--text-muted); }
-    .spinner { width: 32px; height: 32px; border: 3px solid var(--border-color); border-top-color: var(--brand-gold); border-radius: 50%; margin: 0 auto 1rem; animation: spin 1s linear infinite; }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    .error-msg { background: #FEF2F2; border: 1px solid #FECACA; color: #991B1B; padding: 1rem; border-radius: 8px; margin-top: 1rem; }
-    @media print {
-      #global-navbar, #global-footer, .search-hero, .search-tabs, .search-input-shell, .reg-card, .company-tabs-nav, .dossier-print-btn, .intelligence-benchmark-section, .disclaimer, .cta-bar, .if-header-actions, .search-preview-notice {
-        display: none !important;
-      }
-      body, main, #main-content {
-        background: #ffffff !important;
-        padding: 0 !important;
-        margin: 0 !important;
-        max-width: 100% !important;
-      }
-      .comp-tab-panel {
-        display: block !important;
-        margin-bottom: 2rem !important;
-        page-break-inside: avoid;
-      }
-      .result-card {
-        border: none !important;
-        box-shadow: none !important;
-        padding: 0 !important;
-      }
-      .entity-name {
-        font-size: 2rem !important;
-        color: #17251F !important;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="/assets/css/search-directory.css?v=4.0">
 </head>
 <body>
   <div id="global-navbar">
@@ -274,8 +141,7 @@
           </ul>
           <hr class="dropdown-divider">
           <a href="/conversion/calculator.html#readiness" class="megamenu-directory-btn" role="menuitem">
-            <span>Check Your Business Readiness</span>
-            <span class="btn-arrow">&rarr;</span>
+            <span>Check Business Readiness</span>
           </a>
         </div>
       </div>
@@ -303,7 +169,7 @@
                   id="universal-search-input"
                   name="q"
                   class="universal-search-input"
-                  placeholder="Search incorporation, SARAL / K-SWIFT, AOC-4, GST..."
+                  placeholder="Search SPICe+, AOC-4, GST..."
                   autocomplete="off"
                   spellcheck="false"
                   aria-label="Universal Service Search"
@@ -431,23 +297,20 @@
               <span class="heading-tag">4 Stages</span>
             </div>
             <ul class="dropdown-list" role="none">
-              <li role="none"><a href="/services.html?stage=launch" class="menu-item-link" role="menuitem"><span class="stage-dot stage-dot-formation"></span> Stage 1: Launch &amp; Risk Shield</a></li>
-              <li role="none"><a href="/services.html?stage=compliance" class="menu-item-link" role="menuitem"><span class="stage-dot stage-dot-compliance"></span> Stage 2: Steady-State Compliance</a></li>
-              <li role="none"><a href="/services.html?stage=scale" class="menu-item-link" role="menuitem"><span class="stage-dot stage-dot-governance"></span> Stage 3: Scale &amp; Capital Readiness</a></li>
-              <li role="none"><a href="/services.html?stage=protection" class="menu-item-link" role="menuitem"><span class="stage-dot stage-dot-dispute"></span> Stage 4: Protection &amp; Succession</a></li>
+              <li role="none"><a href="/services.html?stage=launch" class="menu-item-link" role="menuitem">Stage 1: Launch &amp; Risk Shield</a></li>
+              <li role="none"><a href="/services.html?stage=compliance" class="menu-item-link" role="menuitem">Stage 2: Steady-State Compliance</a></li>
+              <li role="none"><a href="/services.html?stage=scale" class="menu-item-link" role="menuitem">Stage 3: Scale &amp; Capital Readiness</a></li>
+              <li role="none"><a href="/services.html?stage=protection" class="menu-item-link" role="menuitem">Stage 4: Protection &amp; Succession</a></li>
             </ul>
             <div class="megamenu-directory-callout" style="display: flex; flex-direction: column; gap: 0.5rem;">
               <a href="/services.html" class="btn btn-primary megamenu-directory-btn" role="menuitem">
-                <span>Explore All Services (57)</span>
-                <span class="btn-arrow">&rarr;</span>
+                <span>Browse All Services (57)</span>
               </a>
               <a href="/categories/index.html" class="btn btn-secondary megamenu-directory-btn megamenu-directory-btn-dark" role="menuitem">
                 <span>6 Core Categories Hub</span>
-                <span class="btn-arrow">&rarr;</span>
               </a>
               <a href="/verticals/index.html" class="btn btn-secondary megamenu-directory-btn megamenu-directory-btn-dark" role="menuitem">
                 <span>All Practice Verticals Hub</span>
-                <span class="btn-arrow">&rarr;</span>
               </a>
             </div>
           </div>
@@ -628,7 +491,7 @@
         <span class="if-mobile-search-icon">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
         </span>
-        <input type="text" name="q" class="if-mobile-search-input" placeholder="Search SPICe+, SARAL, ROC..." aria-label="Search services on mobile">
+        <input type="text" name="q" class="if-mobile-search-input" placeholder="Search SPICe+, AOC-4, GST..." aria-label="Search services on mobile">
       </form>
     </div>
 
@@ -668,7 +531,7 @@
           <a href="/categories/legal-contracts-ip.html"><span>Contracts &amp; Documentation</span></a>
           <a href="/categories/workforce-operations.html"><span>Governance &amp; Business Support</span></a>
           <a href="/verticals/index.html"><span>All Practice Verticals</span></a>
-          <a href="/services.html" class="sublink-view-all"><span>Explore All Services (57) &rarr;</span></a>
+          <a href="/services.html" class="sublink-view-all"><span>Browse All Services (57)</span></a>
         </div>
       </details>
 
@@ -687,7 +550,7 @@
           <a href="/conversion/calculator.html"><span>Statutory Calculators</span></a>
           <a href="/search/"><span>Trademark &amp; GSTIN Search</span></a>
           <a href="/search/index.html"><span>CIN &amp; LLPIN Lookup</span></a>
-          <a href="/conversion/index.html" class="sublink-view-all"><span>All Diagnostic Tools &rarr;</span></a>
+          <a href="/conversion/index.html" class="sublink-view-all"><span>All Calculators &amp; Desks</span></a>
         </div>
       </details>
 
@@ -723,7 +586,6 @@
 
   <header class="search-hero">
     <div style="width: 100%; max-width: 1000px; margin: 0 auto; text-align: center; box-sizing: border-box;">
-      <span style="display: inline-block; background: rgba(197, 155, 39, 0.12); border: 1px solid rgba(197, 155, 39, 0.35); color: var(--brand-gold); padding: 0.4rem 1.1rem; border-radius: var(--radius-full); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 1.25rem;">Regulatory Intelligence Engine</span>
       <h1 style="font-size: var(--type-display); font-weight: 700; line-height: 1.2; margin-bottom: 1rem;">Business Search Directory</h1>
       <p style="width: 100%; font-size: 1.1rem; color: var(--text-muted); max-width: 720px; margin: 0 auto; line-height: 1.6; box-sizing: border-box;">Instant MCA Company/LLP Master Data Lookup, IP India Trademark Search & GSTIN Validation. Structured statutory penalty diagnostics under Companies Act 2013.</p>
     </div>
@@ -739,17 +601,17 @@
       <button type="button" class="search-tab-btn active" id="tab-company" data-tab="company" role="tab" aria-selected="true" aria-controls="panel-company">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
         <span>Company / LLP</span>
-        <span style="font-size: 0.75rem; background: rgba(197,155,39,0.15); color: var(--brand-gold); padding: 2px 6px; border-radius: 999px;">MCA V3</span>
+        <span class="search-tab-tag">MCA V3</span>
       </button>
       <button type="button" class="search-tab-btn" id="tab-trademark" data-tab="trademark" role="tab" aria-selected="false" aria-controls="panel-trademark">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
         <span>Trademark</span>
-        <span style="font-size: 0.75rem; background: rgba(197,155,39,0.15); color: var(--brand-gold); padding: 2px 6px; border-radius: 999px;">IP India</span>
+        <span class="search-tab-tag">IP India</span>
       </button>
       <button type="button" class="search-tab-btn" id="tab-gstin" data-tab="gstin" role="tab" aria-selected="false" aria-controls="panel-gstin">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8"></path><path d="M12 17v4"></path></svg>
         <span>GSTIN</span>
-        <span style="font-size: 0.75rem; background: rgba(197,155,39,0.15); color: var(--brand-gold); padding: 2px 6px; border-radius: 999px;">GSTN</span>
+        <span class="search-tab-tag">GSTN</span>
       </button>
     </div>
 
@@ -760,7 +622,7 @@
           <div class="search-input-wrap">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--brand-gold)" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
             <input type="text" id="company-query" class="search-input-field" placeholder="Enter Company Name, CIN (21 digits), or LLPIN" autocomplete="off" aria-label="Search Company Name, CIN, or LLPIN" required>
-            <button type="submit" class="search-btn">Search MCA Master Data &rarr;</button>
+            <button type="submit" class="search-btn">Search MCA Master Data</button>
           </div>
         </form>
         <div class="preset-chips">
@@ -769,7 +631,7 @@
           <button type="button" class="preset-chip-btn" data-search-type="company" data-search-query="Reliance Industries Limited">Reliance Industries</button>
           <button type="button" class="preset-chip-btn" data-search-type="company" data-search-query="Infosys Limited">Infosys Ltd</button>
           <button type="button" class="preset-chip-btn" data-search-type="company" data-search-query="Zomato Limited">Zomato Ltd</button>
-          <button type="button" class="preset-chip-btn" data-search-type="company" data-search-query="Craftegon Technologies Private Limited">Craftegon Technologies</button>
+          <button type="button" class="preset-chip-btn" data-search-type="company" data-search-query="Craftegon Technologies Private Limited">Craftegon Technologies (Demo Preview)</button>
           <button type="button" class="preset-chip-btn" data-search-type="company" data-search-query="L17110MH1973PLC019786">CIN: L17110MH1973PLC019786</button>
           <button type="button" class="preset-chip-btn" data-search-type="company" data-search-query="AAB-9821">LLPIN: AAB-9821</button>
         </div>
@@ -784,13 +646,13 @@
           <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--brand-gold)" stroke-width="2" style="margin: 0 auto;"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20"></path><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
           <h2>Kerala&ndash;NRI &amp; Cross-Border FEMA Desk</h2>
           <p>India-side NRI structuring, RBI FLA / FC-GPR / FC-TRS, Export LUT &amp; returnee Kerala setup</p>
-          <a href="/locations/malappuram-nri-business-desk.html" class="reg-btn">Explore FEMA &amp; NRI Desk &rarr;</a>
+          <a href="/locations/malappuram-nri-business-desk.html" class="reg-btn">Open FEMA &amp; NRI Desk</a>
         </article>
         <article class="reg-card">
           <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--brand-gold)" stroke-width="2" style="margin: 0 auto;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
           <h2>Trademark &amp; Brand Filing</h2>
           <p>Form TM-A across 45 NICE classes with Class clearance and objection readiness</p>
-          <a href="/services/trademark-registration.html" class="reg-btn">Explore Trademark Desk &rarr;</a>
+          <a href="/services/trademark-registration.html" class="reg-btn">Open Trademark Desk</a>
         </article>
       </div>
     </div>
@@ -802,7 +664,7 @@
           <div class="search-input-wrap">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--brand-gold)" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
             <input type="text" id="tm-query" class="search-input-field" placeholder="Enter Brand Name, Wordmark, or Trademark Application Number" autocomplete="off" aria-label="Search Trademark" required>
-            <button type="submit" class="search-btn">Search IP India Registry &rarr;</button>
+            <button type="submit" class="search-btn">Search IP India Registry</button>
           </div>
         </form>
         <div class="preset-chips">
@@ -818,13 +680,13 @@
           <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--brand-gold)" stroke-width="2" style="margin: 0 auto;"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
           <h2>File Trademark (Form TM-A)</h2>
           <p>Single-class filing, examination response, opposition handling, renewal</p>
-          <a href="/services/trademark-registration.html" class="reg-btn">Start Filing &rarr;</a>
+          <a href="/services/trademark-registration.html" class="reg-btn">Start Filing</a>
         </article>
         <article class="reg-card">
           <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--brand-gold)" stroke-width="2" style="margin: 0 auto;"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path><path d="M12 6v6l4 2"></path></svg>
           <h2>Trademark Watch Service</h2>
           <p>Automated journal monitoring, similarity alerts, opposition deadline tracking</p>
-          <a href="/services/trademark-registration.html#tm-compliance-suite" class="reg-btn">Configure Watch &rarr;</a>
+          <a href="/services/trademark-registration.html#tm-compliance-suite" class="reg-btn">Configure Watch</a>
         </article>
       </div>
 
@@ -838,7 +700,7 @@
           <div class="search-input-wrap">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--brand-gold)" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
             <input type="text" id="gstin-query" class="search-input-field" placeholder="Enter 15-digit GSTIN (e.g., 29AAACA1234A1Z5)" autocomplete="off" aria-label="Search GSTIN" required maxlength="15" pattern="[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}">
-            <button type="submit" class="search-btn">Validate GSTIN &rarr;</button>
+            <button type="submit" class="search-btn">Validate GSTIN</button>
           </div>
         </form>
         <div class="preset-chips">
@@ -850,14 +712,14 @@
         <article class="reg-card">
           <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--brand-gold)" stroke-width="2" style="margin: 0 auto;"><rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8"></path><path d="M12 17v4"></path></svg>
           <h2>GST Registration</h2>
-          <p>New GSTIN, ARN generation, certificate download, LEDGERS software</p>
-          <a href="/services/gst-annual.html" class="reg-btn">Register for GST &rarr;</a>
+          <p>New GSTIN, ARN generation, and GST registration coordination</p>
+          <a href="/services/gst-annual.html" class="reg-btn">Register for GST</a>
         </article>
         <article class="reg-card">
           <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--brand-gold)" stroke-width="2" style="margin: 0 auto;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
           <h2>GST Return Filing</h2>
           <p>GSTR-1, GSTR-3B, GSTR-9, GSTR-9C: reconciliation & notices</p>
-          <a href="/conversion/tax-intake.html" class="reg-btn">File Returns &rarr;</a>
+          <a href="/conversion/tax-intake.html" class="reg-btn">File Returns</a>
         </article>
       </div>
 
@@ -966,7 +828,7 @@
           <li><a href="/bundles/hospitality-resorts-kerala.html">Hospitality &amp; Resorts</a></li>
           <li><a href="/bundles/edtech-academies-kerala.html">EdTech &amp; Training Institutes</a></li>
           <li><a href="/conversion/calculator.html#readiness">Check Your Business Readiness</a></li>
-          <li class="if-footer-all-link"><a href="/services.html">Explore All Services (57) &rarr;</a></li>
+          <li class="if-footer-all-link"><a href="/services.html">Browse All Services (57)</a></li>
         </ul>
       </div>
 
@@ -980,7 +842,7 @@
           <li><a href="/verticals/12-data-privacy-tech-law.html">Data Privacy &amp; Tech Law</a></li>
           <li><a href="/verticals/10-litigation-dispute.html">Dispute Avoidance (Non-Litigation)</a></li>
           <li><a href="/categories/index.html">6 Core Service Categories</a></li>
-          <li class="if-footer-all-link"><a href="/verticals/index.html">All Practice Verticals &rarr;</a></li>
+          <li class="if-footer-all-link"><a href="/verticals/index.html">All Practice Verticals</a></li>
         </ul>
       </div>
 
@@ -993,12 +855,14 @@
           <li><a href="/conversion/retainer-desk.html">Retainer Scope Assessment</a></li>
           <li><a href="/conversion/pan-india-federal-desk.html">Pan-India Federal Desk</a></li>
           <li><a href="/conversion/cross-border-retainer.html">Kerala–NRI &amp; FEMA Desk</a></li>
-          <li><a href="/locations/kozhikode-corporate-services.html">Kozhikode Desk</a> &bull; <a href="/locations/malappuram-nri-business-desk.html" class="if-inline-link">Malappuram NRI Desk</a></li>
+          <li><a href="/locations/kozhikode-corporate-services.html">Kozhikode Desk</a></li>
+          <li><a href="/locations/malappuram-nri-business-desk.html">Malappuram NRI Desk</a></li>
           <li><a href="/search/">Trademark &amp; GSTIN Search</a></li>
           <li><a href="/search/index.html">CIN, LLPIN &amp; Entity Lookup</a></li>
           <li><a href="/knowledge/index.html">Knowledge Resources</a></li>
-          <li><a href="/conversion/partner-ecosystems.html">Ecosystem, Marketplace &amp; Resolution Kits</a></li>
-          <li><a href="/about.html">About CCS</a> &bull; <a href="/contact.html" class="if-inline-link">Contact</a></li>
+          <li><a href="/conversion/partner-ecosystems.html">Banking &amp; Ecosystem Kits</a></li>
+          <li><a href="/about.html">About CCS</a></li>
+          <li><a href="/contact.html">Contact Desk</a></li>
         </ul>
       </div>
     </div>
@@ -1021,10 +885,10 @@
     <!-- Statutory Disclosure Summary & Copyright -->
     <div class="if-footer-bottom">
       <div class="if-footer-disclaimer">
-        <strong>Statutory Disclosure:</strong> CraftEgon Corporate Services (CCS), under <strong>CraftEgon LLP</strong> (LLPIN: ACO-0239), provides non-contentious corporate and compliance coordination; we are not a law firm or bank, and statutory approvals rest with authorities. <a href="/legal/disclaimer.html">Read full statutory disclosures &rarr;</a>
+        <strong>Statutory Disclosure:</strong> CraftEgon Corporate Services (CCS), under <strong>CraftEgon LLP</strong> (LLPIN: ACO-0239), provides non-contentious corporate and compliance coordination; we are not a law firm or bank, and statutory approvals rest with authorities. <a href="/legal/disclaimer.html">Read full statutory disclosures</a>
       </div>
       <p class="if-footer-copy">
-        &copy; 2026 CraftEgon LLP (LLPIN: ACO-0239 &bull; operating CraftEgon Corporate Services &mdash; CCS).
+        &copy; 2026 CraftEgon LLP (LLPIN: ACO-0239 &bull; operating CraftEgon Corporate Services, CCS).
       </p>
     </div>
   </div>
@@ -1033,21 +897,25 @@
 <!-- Single Unobtrusive Mobile Action Bar (Screens < 768px) -->
 <nav class="if-mobile-bottom-bar" id="mobile-sticky-dock" aria-label="Mobile Quick Contacts">
   <a href="https://wa.me/918606918247?text=Hello%20CraftEgon%20CCS,%20I%20would%20like%20to%20discuss%20our%20business%20requirements." target="_blank" rel="noopener noreferrer" class="dock-btn dock-btn-whatsapp" aria-label="WhatsApp">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766 0-3.18-2.588-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.144.39-.086s1.011.477 1.184.564.289.13.332.202c.043.073.043.419-.101.824z"/></svg>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.39-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.196 8.196 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24m4.52 11.66c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.03-1.25-.75-.67-1.26-1.5-1.41-1.75-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.44.13-.14.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.34-.76-1.84-.2-.49-.4-.42-.56-.43h-.47c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.78 2.71 4.3 3.8.6.26 1.07.42 1.44.54.6.19 1.15.16 1.58.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.12-.23-.19-.48-.32z"/></svg>
     <span>WhatsApp</span>
   </a>
   <a href="tel:+918606918247" class="dock-btn dock-btn-call" aria-label="Call Desk">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-    <span>Call Desk</span>
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    <span>Call</span>
   </a>
+  <button type="button" class="dock-btn dock-btn-chat" aria-label="Open Jinu compliance guide">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <span>Jinu</span>
+  </button>
   <a href="/contact.html" class="dock-btn dock-btn-consult" aria-label="Scoped Quote">
-    <span>Scoped Quote</span>
+    <span>Quote</span>
   </a>
 </nav>
 
 </div>
-  <script src="/assets/js/navigation.js"></script>
-  <script src="/assets/js/search-engine.js"></script>
+  <script src="/assets/js/navigation.js" defer></script>
+  <script src="/assets/js/search-engine.js" defer></script>
   <script>
     function switchTab(tab) {
       document.querySelectorAll('.search-tab-btn').forEach(btn => { btn.classList.remove('active'); btn.setAttribute('aria-selected', 'false'); });

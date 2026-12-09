@@ -53,7 +53,7 @@ const SERVICES_DATA = [
   { name: 'Corporate Tax & GST Annual Return (GSTR-9/9C)', code: 'Section 44 GST', url: '/services/gst-annual.html', tags: 'gst gstr9 gstr9c annual return reconciliation' },
   { name: 'Form 3CEB Transfer Pricing Report', code: 'Section 92E', url: '/services/form-3ceb.html', tags: 'transfer pricing 3ceb arm length cross border' },
   { name: 'Form 10B / 10BB Trust Audit Report', code: 'Section 12A', url: '/services/form-10b.html', tags: '10b 10bb trust audit income tax' },
-  { name: 'ITR-7 Return for Companies & Trusts', code: 'ITR-7', url: '/services/itr7.html', tags: 'itr7 tax return trust non profit' },
+  { name: 'ITR-7 Return for Section 8 Companies & Trusts', code: 'ITR-7', url: '/services/itr7.html', tags: 'itr7 tax return trust section 8 non profit' },
   { name: 'Proprietorship & SME Income Tax Returns', code: 'ITR-3/4', url: '/services/proprietorship-tax.html', tags: 'proprietorship itr business tax' },
 
   { name: 'Brand Name & Logo Trademark Registration', code: 'Form TM-A', url: '/services/trademark-registration.html', tags: 'trademark tm-a logo brand name nice classes' },
@@ -80,7 +80,7 @@ const SERVICES_DATA = [
   { name: 'Board Minutes & Statutory Registers Maintenance', code: 'Section 88 & 118', url: '/services/board-minutes.html', tags: 'board minutes registers sh1 sh2 mgt1' },
   { name: 'Form CSR-2 Annual CSR Report', code: 'Section 135', url: '/services/form-csr2.html', tags: 'csr2 corporate social responsibility' },
 
-  { name: 'AI Legal Document Drafter Online', code: 'Flagship AI Tool', url: '/conversion/ai-document-generator.html', tags: 'ai drafter board resolution agreement generate' },
+  { name: 'Corporate Document & Board Resolution Drafter', code: 'Drafting Desk', url: '/conversion/ai-document-generator.html', tags: 'drafter board resolution agreement generate' },
   { name: 'MCA Late Fee & Retainer Computor', code: 'Interactive Tool', url: '/conversion/calculator.html', tags: 'calculator late fee mca penalty retainer' },
   { name: 'NICE Trademark Class Screener', code: 'IP Search Tool', url: '/services/trademark-registration.html#tm-compliance-suite', tags: 'trademark search class 1 to 45' },
 ];
@@ -353,7 +353,7 @@ function initTrademarkScreener() {
         <p class="tm-class-desc">${c.name}</p>
         <div style="margin-top: 0.75rem; text-align: right;">
           <a href="/services/trademark-registration.html" style="font-size: 0.75rem; font-weight: 600; color: var(--brand-gold); text-decoration: none;">
-            File TM-A &rarr;
+            File TM-A
           </a>
         </div>
       </div>

@@ -34,6 +34,18 @@
       title: "Year-1 Corporate Governance Retainer",
       sla: "Scoped Retainer",
       description: "Annual RoC secretarial calendar, AOC-4/MGT-7A prep, tax/GST coordination, and register maintenance."
+    },
+    "tm-standard": {
+      id: "tm-standard",
+      title: "Trademark Clearance & Form TM-A Filing",
+      sla: "24–48 Hours Draft",
+      description: "NICE class search, phonetic conflict review, and Form TM-A filing coordination under the Trade Marks Act, 1999."
+    },
+    "post-incorporation": {
+      id: "post-incorporation",
+      title: "Post-Incorporation Compliance Bundle (Day 0–180)",
+      sla: "Scoped Mandate",
+      description: "First auditor Form ADT-1, share certificate SH-1 assembly, and Form INC-20A commencement filing support."
     }
   };
 

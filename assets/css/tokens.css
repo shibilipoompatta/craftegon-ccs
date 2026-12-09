@@ -153,12 +153,13 @@
   --warning: #8F6A28;
   --warning-light: #FDF9EE;
   --danger: #991B1B;
+  --status-danger: var(--danger);
   --danger-light: #FEF2F2;
 
-  --accent-gradient: linear-gradient(135deg, #165B44 0%, #0F1F24 100%);
-  --cta-gradient: linear-gradient(135deg, #165B44 0%, #104533 100%);
-  --royal-gradient: linear-gradient(180deg, #FFFFFF 0%, #F7F8F5 100%);
-  --mint-sky-gradient: linear-gradient(135deg, #EBF1ED 0%, #F7F8F5 100%);
+  --accent-gradient: #165B44;
+  --cta-gradient: #165B44;
+  --royal-gradient: #F7F8F5;
+  --mint-sky-gradient: #EBF1ED;
   --mint-sky-hero: #F7F8F5;
   --card-gradient: #FFFFFF;
 
@@ -190,13 +191,31 @@
   --font-cinzel: var(--font-heading);
   --font-tabular: var(--font-mono);
 
-  /* --- Strict 6-Level Typographic Scale (Refined Cross-Device Proportions) --- */
-  --type-display: clamp(1.26rem, 1.75vw, 1.82rem); /* Level 1: Hero H1 (20px–29px) */
-  --type-h2:      clamp(1.06rem, 1.35vw, 1.32rem); /* Level 2: Section H2 (17px–21px) */
-  --type-h3:      clamp(0.95rem, 1.05vw, 1.05rem); /* Level 3: Card / Panel H3 (15.2px–16.8px) */
-  --type-lead:    clamp(0.875rem, 0.95vw, 0.95rem); /* Level 4: Editorial Lead (14px–15.2px) */
-  --type-body:    clamp(0.84rem, 0.9vw, 0.90625rem); /* Level 5: Body Prose (13.4px–14.5px) */
-  --type-caption: 0.75rem;                           /* Level 6: Metadata / Legal (12px) */
+  /* --- Strict 6-Level Typographic Scale (Aligned with DESIGN.md Cross-Device Proportions) --- */
+  --type-display: clamp(1.75rem, 3.2vw + 0.45rem, 3.125rem); /* Level 1: Hero H1 (28px mobile -> 50px desktop) */
+  --type-h2:      clamp(1.375rem, 2vw + 0.3rem, 2.125rem);   /* Level 2: Section H2 (22px mobile -> 34px desktop) */
+  --type-h3:      clamp(1.0625rem, 0.8vw + 0.65rem, 1.25rem); /* Level 3: Card / Panel H3 (17px -> 20px) */
+  --type-lead:    clamp(1rem, 0.4vw + 0.8rem, 1.125rem);     /* Level 4: Editorial Lead (16px -> 18px) */
+  --type-body:    1rem;                                       /* Level 5: Body Prose (16px) */
+  --type-caption: 0.8125rem;                                  /* Level 6: Metadata / Legal (13px) */
+
+  /* Proportional Scale Aliases */
+  --text-2xs: 0.75rem;
+  --text-xs: var(--type-caption);
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+  --text-5xl: 3rem;
+
+  /* Line Heights */
+  --lh-tight: 1.15;
+  --lh-snug: 1.3;
+  --lh-normal: 1.5;
+  --lh-relaxed: 1.65;
 
   /* Backward-compatible scale aliases mapped cleanly to the 6 levels */
   --fs-hero: var(--type-display);
@@ -222,22 +241,6 @@
   --text-fluid-xl: var(--type-h3);
   --text-fluid-2xl: var(--type-h2);
   --text-fluid-3xl: var(--type-display);
-
-  --text-xs: 0.72rem;
-  --text-sm: 0.8125rem;
-  --text-base: 0.90625rem;
-  --text-lg: 0.96rem;
-  --text-xl: 1.04rem;
-  --text-2xl: 1.24rem;
-  --text-3xl: 1.5rem;
-  --text-4xl: 1.72rem;
-  --text-5xl: 1.88rem;
-
-  /* Line Heights */
-  --lh-tight: 1.18;
-  --lh-snug: 1.35;
-  --lh-normal: 1.5;
-  --lh-relaxed: 1.6;
 
   /* --- Strict 8px Spacing System --- */
   --space-1: 4px;
@@ -282,6 +285,8 @@
   --focus-ring: 0 0 0 3px rgba(22, 91, 68, 0.25);
   --focus-gold: 0 0 0 3px rgba(22, 91, 68, 0.25);
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-standard: var(--ease-editorial);
+  --duration-base: 0.18s;
 
   /* --- Strict 4-Breakpoint Responsive Contract --- */
   --bp-sm: 640px;

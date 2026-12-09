@@ -390,11 +390,10 @@
               </div>
               <div class="service-card-footer">
                 <span class="service-status-pill ${statusClass}">
-                  <span style="font-size: 0.9em;">●</span> ${escapeHtml(statusText)}
+                  ${escapeHtml(statusText)}
                 </span>
                 <a href="${escapeHtml(item.route)}" class="service-card-btn">
-                  <span>${isReferral ? 'View Advisory Guide' : 'Access Filing'}</span>
-                  <span>&rarr;</span>
+                  <span>${isReferral ? 'View Advisory Guide' : 'Open Filing'}</span>
                 </a>
               </div>
             </article>

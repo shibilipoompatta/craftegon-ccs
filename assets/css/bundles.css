@@ -18,20 +18,15 @@
   text-align: center;
 }
 .kl-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.35rem 0.9rem;
-  border-radius: 9999px;
+  display: inline-block;
+  padding: 0;
   font-family: var(--font-mono, monospace);
-  font-size: 0.75rem;
+  font-size: 0.78rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--brand-emerald, #176B4A);
-  background: var(--brand-soft-mint, #E8F2EC);
-  border: 1px solid var(--border-color, #D8E3DC);
-  margin-bottom: 0.9rem;
+  color: var(--accent-primary, #165B44);
+  margin-bottom: 0.65rem;
 }
 .kl-h1 {
   font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
@@ -243,18 +238,13 @@
 }
 /* --- Individual Bundle Page Hero & Structure --- */
 .kl-page-hero {
-  background: linear-gradient(155deg, #FFFFFF 0%, #F5F8F5 60%, #E8F2EC 100%);
-  border-bottom: 1px solid var(--border-color, #D8E3DC);
-  padding: 2.25rem 1.5rem 3rem;
+  background: var(--bg-warm, #F7F8F5);
+  border-bottom: 1px solid var(--border-subtle, #DCE3DD);
+  padding: 2.25rem 1.5rem 2.75rem;
 }
 @media (max-width: 768px) {
 .kl-page-hero {
     padding: 1.25rem 1rem 1.75rem;
-  }
-.kl-page-hero h1 {
-    font-size: clamp(1.38rem, 5vw, 1.85rem);
-    line-height: 1.18;
-    margin-bottom: 0.65rem;
   }
 .kl-page-hero .kl-eyebrow {
     font-size: 0.75rem;
@@ -262,8 +252,8 @@
     margin-bottom: 0.75rem;
   }
 .kl-lead-hero {
-    font-size: 0.92rem;
-    line-height: 1.5;
+    font-size: var(--type-lead);
+    line-height: 1.55;
     margin-bottom: 0.85rem;
   }
 .kl-hero-actions {
@@ -1093,11 +1083,17 @@
   border-top: 1px solid var(--border-subtle, #DCE3DD);
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2, 8px) var(--space-4, 24px);
+  align-items: center;
+  gap: var(--space-2, 8px) var(--space-3, 16px);
   justify-content: center;
   font-size: 0.875rem;
 }
 .kl-sector-directory-strip a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.25rem 0.65rem;
+  border-radius: 6px;
   color: var(--ink-primary, #0F1F24);
   font-weight: 600;
   text-decoration: underline;
@@ -1159,7 +1155,7 @@
 .kl-card-compare-link { display: inline-block; color: #E8F2EC; font-weight: 700; font-size: 0.875rem; text-decoration: underline; }
 .kl-sop-box { background: var(--bg-warm, #F7F8F5); border: 1px solid var(--border-subtle, #DCE3DD); border-radius: 8px; padding: 1.15rem 1.35rem; }
 .kl-sop-title { display: block; font-size: 0.875rem; color: var(--ink-primary, #0F1F24); margin-bottom: 0.5rem; }
-.kl-white-border-left { background: #FFFFFF; border-left: 4px solid var(--accent-primary, #165B44); }
+.kl-white-border-left { background: #FFFFFF; border: 1px solid var(--border-subtle, #DCE3DD); }
 .kl-card-white { background: #FFFFFF; }
 .kl-subnote { font-size: 0.875rem; color: var(--ink-muted, #526468); line-height: 1.55; margin: 0.85rem 0 0; }
 .kl-tool-featured { border-color: var(--accent-primary, #165B44); background: var(--bg-warm, #F7F8F5); }
@@ -1184,4 +1180,12 @@
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Iteration 2 bundle link touch targets */
+.kl-card-compare-link,
+.kl-view-link {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
 }

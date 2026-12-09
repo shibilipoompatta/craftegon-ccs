@@ -4,495 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="light">
-  <meta name="description" content="Explore CraftEgon CCS compliance calculators and desks: RoC late-fee estimator, STK-2 strike-off analyzer, trademark NICE checker, and retainer intake.">
-  <title>Diagnostic Tools & Compliance Engines | CraftEgon Corporate Services (CCS)</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap">
+  <meta name="description" content="CraftEgon CCS statutory calculators and intake desks: RoC late-fee estimator, STK-2 strike-off screener, trademark NICE checker, and scoped retainer intake.">
+  <title>Statutory Calculators &amp; Intake Desks | CraftEgon Corporate Services (CCS)</title>
   <link rel="stylesheet" href="/assets/css/tokens.css?v=4.0">
   <link rel="stylesheet" href="/assets/css/theme.css?v=4.0">
   <link rel="stylesheet" href="/assets/css/navbar.css?v=4.0">
   <link rel="stylesheet" href="/assets/css/service-page.css?v=4.0">
-
-  <style>
-    /* ==========================================================================
-       CRAFTEGON CONVERSION & DIAGNOSTIC HUB: 2026 PREMIUM DESIGN SYSTEM
-       ========================================================================== */
-    :root {
-      --conv-navy-deep: #17251F;
-      --conv-navy-dark: #17251F;
-      --conv-mint-soft: #E8F2EC;
-      --conv-mint-vibrant: #2D8A65;
-      --conv-mint-primary: #176B4A;
-      --conv-sky-soft: #E8F2EC;
-      --conv-sky-secondary: #1E5C45;
-      --conv-border: #D8E3DC;
-      --conv-border-hover: #2D8A65;
-      --conv-card-shadow: 0 4px 16px rgba(16, 38, 46, 0.05);
-      --conv-card-shadow-hover: 0 16px 36px -8px rgba(16, 38, 46, 0.12), 0 0 20px rgba(188, 235, 213, 0.25);
-    }
-
-    /* 1. Diagnostic Suite Hero */
-    .conv-hero-v2 {
-      position: relative;
-      padding: clamp(1.75rem, 4.5vw, 3.25rem) 1.25rem clamp(1.75rem, 3.5vw, 2.75rem);
-      background: radial-gradient(circle at 85% 15%, rgba(184, 227, 247, 0.45) 0%, transparent 50%),
-                  radial-gradient(circle at 15% 85%, rgba(188, 235, 213, 0.5) 0%, transparent 50%),
-                  #FFFFFF;
-      border-bottom: 1px solid var(--conv-border);
-      text-align: center;
-      overflow: hidden;
-    }
-    @media (max-width: 768px) {
-      .conv-hero-v2 {
-        padding: 4rem 1rem 3rem;
-      }
-    }
-    .conv-hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: linear-gradient(135deg, var(--conv-mint-soft) 0%, var(--conv-sky-soft) 100%);
-      border: 1px solid var(--conv-mint-vibrant);
-      color: var(--conv-mint-primary);
-      padding: 0.4rem 1.1rem;
-      border-radius: 9999px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      box-shadow: 0 2px 10px rgba(36, 122, 98, 0.08);
-      margin-bottom: 1.25rem;
-    }
-    .conv-hero-title {
-      font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
-      font-size: var(--type-display);
-      font-weight: 700;
-      color: var(--conv-navy-deep);
-      line-height: 1.18;
-      letter-spacing: -0.03em;
-      max-width: 900px;
-      margin: 0 auto 1.1rem;
-    }
-    .conv-hero-title-accent {
-      background: linear-gradient(135deg, var(--conv-mint-primary) 0%, var(--conv-sky-secondary) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      display: inline-block;
-    }
-    .conv-hero-lead {
-      font-size: var(--type-lead);
-      color: var(--text-secondary, #64746B);
-      line-height: 1.65;
-      max-width: 760px;
-      margin: 0 auto 2rem;
-    }
-
-    /* --- Hero Quick Problem Launchers --- */
-    .conv-quick-launchers {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: center;
-      gap: 0.65rem;
-      max-width: 980px;
-      margin: 0 auto 2.25rem;
-    }
-    .quick-launcher-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.5rem 1rem;
-      background: #FFFFFF;
-      border: 1.5px solid var(--conv-border);
-      border-radius: 9999px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--conv-navy-dark);
-      text-decoration: none;
-      box-shadow: 0 2px 6px rgba(16, 38, 46, 0.04);
-      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .quick-launcher-pill:hover {
-      background: var(--conv-mint-soft);
-      border-color: var(--conv-mint-primary);
-      color: var(--conv-mint-primary);
-      transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(36, 122, 98, 0.15);
-    }
-    .quick-launcher-pill .pill-icon {
-      font-size: 1rem;
-    }
-
-    /* --- Hero Universal Search Box --- */
-    .conv-search-container {
-      max-width: 640px;
-      margin: 0 auto;
-      position: relative;
-    }
-    .conv-search-input {
-      width: 100%;
-      padding: 0.95rem 1.25rem 0.95rem 2.85rem;
-      border-radius: 12px;
-      border: 1.5px solid var(--conv-border);
-      background: #FFFFFF;
-      color: var(--conv-navy-deep);
-      font-size: 1rem;
-      box-shadow: 0 4px 16px rgba(16, 38, 46, 0.06);
-      transition: all 0.2s ease;
-      font-family: var(--font-body, 'Inter', sans-serif);
-    }
-    .conv-search-input:focus {
-      outline: 2px solid transparent;
-      border-color: var(--conv-mint-primary);
-      box-shadow: 0 0 0 3px rgba(36, 122, 98, 0.22);
-    }
-    .conv-search-icon {
-      position: absolute;
-      left: 1.1rem;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--text-secondary);
-      pointer-events: none;
-    }
-
-    /* --- 2. STATUTORY NOTICE STRIP --- */
-    .conv-statutory-strip {
-      background: linear-gradient(135deg, var(--surface-mint-white, #F5F8F5) 0%, var(--surface-sky-white, #F5F8F5) 100%);
-      border: 1px solid var(--conv-border);
-      border-radius: 10px;
-      padding: 0.85rem 1.25rem;
-      margin: 2rem auto;
-      display: flex;
-      align-items: center;
-      gap: 0.85rem;
-      font-size: 0.82rem;
-      color: var(--text-main, #22342C);
-      line-height: 1.5;
-    }
-    .conv-statutory-strip-icon {
-      font-size: 1.2rem;
-      flex-shrink: 0;
-    }
-
-    /* --- 3. FILTER PILLS BAR --- */
-    .conv-filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.5rem;
-      margin: 2rem 0 2.5rem;
-    }
-    .conv-filter-chip {
-      background: #FFFFFF;
-      border: 1.5px solid var(--conv-border);
-      color: var(--conv-navy-dark);
-      padding: 0.5rem 1.15rem;
-      border-radius: 9999px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-    .conv-filter-chip:hover {
-      border-color: var(--conv-mint-primary);
-      color: var(--conv-mint-primary);
-      background: var(--conv-mint-soft);
-    }
-    .conv-filter-chip.active {
-      background: var(--conv-mint-primary);
-      border-color: var(--conv-mint-primary);
-      color: #FFFFFF !important;
-      box-shadow: 0 4px 12px rgba(36, 122, 98, 0.25);
-    }
-
-    /* --- 4. THE "BIG 4" SPOTLIGHT SUITE --- */
-    .spotlight-section {
-      margin-bottom: 3.5rem;
-    }
-    .section-eyebrow-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      font-size: 0.76rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--conv-mint-primary);
-      background: var(--conv-mint-soft);
-      border: 1px solid var(--conv-mint-vibrant);
-      padding: 0.3rem 0.85rem;
-      border-radius: 9999px;
-      margin-bottom: 0.6rem;
-    }
-    .section-headline-wrap {
-      margin-bottom: 1.75rem;
-    }
-    .section-headline-title {
-      font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
-      font-size: var(--type-h2);
-      font-weight: 700;
-      color: var(--conv-navy-deep);
-      margin: 0 0 0.35rem;
-    }
-    .section-headline-desc {
-      font-size: 0.92rem;
-      color: var(--text-secondary);
-      margin: 0;
-    }
-
-    .spotlight-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.75rem;
-    }
-    @media (max-width: 900px) {
-      .spotlight-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .spotlight-card {
-      background: #FFFFFF;
-      border: 2px solid var(--conv-mint-vibrant);
-      border-radius: 16px;
-      padding: 2rem;
-      box-shadow: 0 6px 24px rgba(36, 122, 98, 0.08);
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .spotlight-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--conv-card-shadow-hover);
-      border-color: var(--conv-mint-primary);
-    }
-
-    /* --- 5. UNIFIED BENTO CARDS & SECTIONS --- */
-    .bento-section {
-      margin-bottom: 3.5rem;
-    }
-    .tools-hub-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
-      gap: 1.5rem;
-      margin-top: 1.25rem;
-    }
-    @media (max-width: 640px) {
-      .tools-hub-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .tools-hub-card {
-      background: #FFFFFF;
-      border: 1.5px solid var(--conv-border);
-      border-radius: 14px;
-      padding: 1.75rem;
-      display: flex;
-      flex-direction: column;
-      box-shadow: var(--conv-card-shadow);
-      transition: all 0.24s cubic-bezier(0.16, 1, 0.3, 1);
-      position: relative;
-    }
-    .tools-hub-card:hover {
-      border-color: var(--conv-mint-primary);
-      box-shadow: var(--conv-card-shadow-hover);
-      transform: translateY(-3px);
-    }
-
-    /* --- Card Header & Badges --- */
-    .card-top-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 0.85rem;
-      gap: 0.5rem;
-    }
-    .badge-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      padding: 0.25rem 0.7rem;
-      border-radius: 6px;
-    }
-    .badge-pill.badge-tool {
-      background: var(--conv-mint-soft);
-      color: var(--conv-mint-primary);
-      border: 1px solid var(--conv-mint-vibrant);
-    }
-    .badge-pill.badge-desk {
-      background: var(--conv-sky-soft);
-      color: var(--conv-sky-secondary);
-      border: 1px solid var(--accent-sky-vibrant);
-    }
-    .badge-pill.badge-gw {
-      background: #E8F0FE;
-      color: #1A73E8;
-      border: 1px solid #1A73E8;
-    }
-    .time-indicator {
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
-    }
-
-    /* --- Card Typography --- */
-    .tool-card-title {
-      font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
-      font-size: 1.04rem;
-      font-weight: 700;
-      color: var(--conv-navy-deep);
-      line-height: 1.3;
-      margin: 0 0 0.6rem;
-    }
-    .tool-card-desc {
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-      line-height: 1.58;
-      margin: 0 0 1.25rem;
-      flex-grow: 1;
-    }
-
-    /* --- Micro-Pills Tags Row --- */
-    .tool-micro-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      margin-bottom: 1.15rem;
-    }
-    .micro-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--conv-navy-dark);
-      background: var(--surface-mint-white);
-      border: 1px solid var(--conv-border);
-      padding: 0.2rem 0.55rem;
-      border-radius: 5px;
-    }
-
-    /* --- Key Output Callout Box --- */
-    .tool-output-box {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.55rem;
-      background: var(--surface-mint-white);
-      border-left: 3px solid var(--conv-mint-primary);
-      padding: 0.65rem 0.85rem;
-      border-radius: 0 6px 6px 0;
-      margin-bottom: 1.35rem;
-      font-size: 0.78rem;
-      color: var(--text-main);
-      line-height: 1.45;
-    }
-    .tool-output-icon {
-      font-size: 0.95rem;
-      flex-shrink: 0;
-      margin-top: -1px;
-    }
-
-    /* --- Action Buttons --- */
-    .card-action-bar {
-      margin-top: auto;
-      padding-top: 1rem;
-      border-top: 1px solid var(--conv-border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .btn-action-tool {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.45rem;
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: #FFFFFF !important;
-      background: var(--conv-mint-primary);
-      border: 1.5px solid var(--conv-mint-primary);
-      padding: 0.65rem 1.25rem;
-      border-radius: 8px;
-      text-decoration: none;
-      box-shadow: 0 2px 8px rgba(36, 122, 98, 0.2);
-      transition: all 0.2s ease;
-      width: 100%;
-    }
-    .btn-action-tool:hover {
-      background: #115238;
-      border-color: #115238;
-      transform: translateY(-2px);
-      box-shadow: 0 4px 14px rgba(36, 122, 98, 0.3);
-    }
-    .btn-action-desk {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.45rem;
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--conv-navy-deep) !important;
-      background: #FFFFFF;
-      border: 1.5px solid var(--conv-border);
-      padding: 0.65rem 1.25rem;
-      border-radius: 8px;
-      text-decoration: none;
-      transition: all 0.2s ease;
-      width: 100%;
-    }
-    .btn-action-desk:hover {
-      background: var(--surface-sky-white);
-      border-color: var(--conv-sky-secondary);
-      color: var(--conv-sky-secondary) !important;
-      transform: translateY(-2px);
-    }
-    .btn-action-gw {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.45rem;
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: #FFFFFF !important;
-      background: #1A73E8;
-      border: 1.5px solid #1557B0;
-      padding: 0.65rem 1.25rem;
-      border-radius: 8px;
-      text-decoration: none;
-      box-shadow: 0 2px 8px rgba(26, 115, 232, 0.22);
-      transition: all 0.2s ease;
-      width: 100%;
-    }
-    .btn-action-gw:hover {
-      background: #1557B0;
-      transform: translateY(-2px);
-      box-shadow: 0 4px 14px rgba(26, 115, 232, 0.32);
-    }
-
-    /* --- Empty State --- */
-    .conv-empty-state {
-      display: none;
-      text-align: center;
-      padding: 3.5rem 1.5rem;
-      background: #FFFFFF;
-      border: 1.5px dashed var(--conv-border);
-      border-radius: 12px;
-      margin: 2.5rem 0;
-    }
-  </style>
+  <link rel="stylesheet" href="/assets/css/conversion-hub.css?v=4.0">
 
   <!-- Favicon & Brand Icons -->
   <link rel="canonical" href="https://ccs.craftegon.com/conversion/index.html">
@@ -508,15 +26,15 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="CraftEgon Corporate Services (CCS)">
   <meta property="og:url" content="https://ccs.craftegon.com/conversion/index.html">
-  <meta property="og:title" content="Diagnostic Tools, Statutory Calculators &amp; Compliance Engines | CraftEgon Corporate Services (CCS)">
-  <meta property="og:description" content="Explore CraftEgon CCS compliance calculators and desks: RoC late-fee estimator, STK-2 strike-off analyzer, trademark NICE checker, and retainer intake.">
+  <meta property="og:title" content="Statutory Calculators &amp; Intake Desks | CraftEgon Corporate Services (CCS)">
+  <meta property="og:description" content="CraftEgon CCS statutory calculators and intake desks: RoC late-fee estimator, STK-2 strike-off screener, trademark NICE checker, and scoped retainer intake.">
   <meta property="og:image" content="https://ccs.craftegon.com/assets/images/craftegon-logo.jpg">
 
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@craftegon">
-  <meta name="twitter:title" content="Diagnostic Tools, Statutory Calculators &amp; Compliance Engines | CraftEgon Corporate Services (CCS)">
-  <meta name="twitter:description" content="Explore CraftEgon CCS compliance calculators and desks: RoC late-fee estimator, STK-2 strike-off analyzer, trademark NICE checker, and retainer intake.">
+  <meta name="twitter:title" content="Statutory Calculators &amp; Intake Desks | CraftEgon Corporate Services (CCS)">
+  <meta name="twitter:description" content="CraftEgon CCS statutory calculators and desks: RoC late-fee estimator, STK-2 strike-off screener, trademark NICE checker, and scoped retainer intake.">
   <meta name="twitter:image" content="https://ccs.craftegon.com/assets/images/craftegon-logo.jpg">
 
   <!-- Structured Schema Data (JSON-LD) -->
@@ -537,13 +55,13 @@
           {
             "@type": "ListItem",
             "position": 2,
-            "name": "Diagnostic Tools & AI",
+            "name": "Calculators & Intake Desks",
             "item": "https://ccs.craftegon.com/conversion/index.html"
           },
           {
             "@type": "ListItem",
             "position": 3,
-            "name": "Compliance Tools & Conversion Tools Suite",
+            "name": "Calculators & Intake Desks Hub",
             "item": "https://ccs.craftegon.com/conversion/index.html"
           }
         ]
@@ -552,8 +70,8 @@
         "@type": "WebPage",
         "@id": "https://ccs.craftegon.com/conversion/index.html#webpage",
         "url": "https://ccs.craftegon.com/conversion/index.html",
-        "name": "Compliance Tools & Conversion Tools Suite | CraftEgon Corporate Services (CCS)",
-        "description": "Explore CraftEgon Corporate Services (CCS) Compliance Tools & Conversion Suite: AI Legal Document Drafter, RoC Late Fee Calculator, Trademark Class Checker, STK-2 Strike-Off Analyzer, and Compliance Desks.",
+        "name": "Statutory Calculators & Intake Desks | CraftEgon Corporate Services (CCS)",
+        "description": "CraftEgon Corporate Services (CCS) statutory calculators and intake desks: Document Drafter, RoC Late Fee Calculator, Trademark Class Screener, STK-2 Analyzer, and Retainer Desks.",
         "isPartOf": {
           "@type": "WebSite",
           "@id": "https://ccs.craftegon.com/#website",
@@ -657,8 +175,7 @@
           </ul>
           <hr class="dropdown-divider">
           <a href="/conversion/calculator.html#readiness" class="megamenu-directory-btn" role="menuitem">
-            <span>Check Your Business Readiness</span>
-            <span class="btn-arrow">&rarr;</span>
+            <span>Check Business Readiness</span>
           </a>
         </div>
       </div>
@@ -686,7 +203,7 @@
                   id="universal-search-input"
                   name="q"
                   class="universal-search-input"
-                  placeholder="Search incorporation, SARAL / K-SWIFT, AOC-4, GST..."
+                  placeholder="Search SPICe+, AOC-4, GST..."
                   autocomplete="off"
                   spellcheck="false"
                   aria-label="Universal Service Search"
@@ -814,23 +331,20 @@
               <span class="heading-tag">4 Stages</span>
             </div>
             <ul class="dropdown-list" role="none">
-              <li role="none"><a href="/services.html?stage=launch" class="menu-item-link" role="menuitem"><span class="stage-dot stage-dot-formation"></span> Stage 1: Launch &amp; Risk Shield</a></li>
-              <li role="none"><a href="/services.html?stage=compliance" class="menu-item-link" role="menuitem"><span class="stage-dot stage-dot-compliance"></span> Stage 2: Steady-State Compliance</a></li>
-              <li role="none"><a href="/services.html?stage=scale" class="menu-item-link" role="menuitem"><span class="stage-dot stage-dot-governance"></span> Stage 3: Scale &amp; Capital Readiness</a></li>
-              <li role="none"><a href="/services.html?stage=protection" class="menu-item-link" role="menuitem"><span class="stage-dot stage-dot-dispute"></span> Stage 4: Protection &amp; Succession</a></li>
+              <li role="none"><a href="/services.html?stage=launch" class="menu-item-link" role="menuitem">Stage 1: Launch &amp; Risk Shield</a></li>
+              <li role="none"><a href="/services.html?stage=compliance" class="menu-item-link" role="menuitem">Stage 2: Steady-State Compliance</a></li>
+              <li role="none"><a href="/services.html?stage=scale" class="menu-item-link" role="menuitem">Stage 3: Scale &amp; Capital Readiness</a></li>
+              <li role="none"><a href="/services.html?stage=protection" class="menu-item-link" role="menuitem">Stage 4: Protection &amp; Succession</a></li>
             </ul>
             <div class="megamenu-directory-callout" style="display: flex; flex-direction: column; gap: 0.5rem;">
               <a href="/services.html" class="btn btn-primary megamenu-directory-btn" role="menuitem">
-                <span>Explore All Services (57)</span>
-                <span class="btn-arrow">&rarr;</span>
+                <span>Browse All Services (57)</span>
               </a>
               <a href="/categories/index.html" class="btn btn-secondary megamenu-directory-btn megamenu-directory-btn-dark" role="menuitem">
                 <span>6 Core Categories Hub</span>
-                <span class="btn-arrow">&rarr;</span>
               </a>
               <a href="/verticals/index.html" class="btn btn-secondary megamenu-directory-btn megamenu-directory-btn-dark" role="menuitem">
                 <span>All Practice Verticals Hub</span>
-                <span class="btn-arrow">&rarr;</span>
               </a>
             </div>
           </div>
@@ -1011,7 +525,7 @@
         <span class="if-mobile-search-icon">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
         </span>
-        <input type="text" name="q" class="if-mobile-search-input" placeholder="Search SPICe+, SARAL, ROC..." aria-label="Search services on mobile">
+        <input type="text" name="q" class="if-mobile-search-input" placeholder="Search SPICe+, AOC-4, GST..." aria-label="Search services on mobile">
       </form>
     </div>
 
@@ -1051,7 +565,7 @@
           <a href="/categories/legal-contracts-ip.html"><span>Contracts &amp; Documentation</span></a>
           <a href="/categories/workforce-operations.html"><span>Governance &amp; Business Support</span></a>
           <a href="/verticals/index.html"><span>All Practice Verticals</span></a>
-          <a href="/services.html" class="sublink-view-all"><span>Explore All Services (57) &rarr;</span></a>
+          <a href="/services.html" class="sublink-view-all"><span>Browse All Services (57)</span></a>
         </div>
       </details>
 
@@ -1070,7 +584,7 @@
           <a href="/conversion/calculator.html"><span>Statutory Calculators</span></a>
           <a href="/search/"><span>Trademark &amp; GSTIN Search</span></a>
           <a href="/search/index.html"><span>CIN &amp; LLPIN Lookup</span></a>
-          <a href="/conversion/index.html" class="sublink-view-all"><span>All Diagnostic Tools &rarr;</span></a>
+          <a href="/conversion/index.html" class="sublink-view-all"><span>All Calculators &amp; Desks</span></a>
         </div>
       </details>
 
@@ -1107,40 +621,12 @@
   <!-- 1. Diagnostic Suite Hero and Quick-Intent Launchers -->
   <header class="conv-hero-v2">
     <div class="container" style="width: 100%; max-width: 1040px; margin: 0 auto; box-sizing: border-box;">
-      <div class="conv-hero-badge">
-        <span>Interactive Regulatory Diagnostic Suite</span>
-      </div>
       <h1 class="conv-hero-title">
-        Enterprise Compliance Engines &amp; <span class="conv-hero-title-accent">Diagnostic Software.</span>
+        Statutory Calculators &amp; <span class="conv-hero-title-accent">Intake Desks</span>
       </h1>
       <p class="conv-hero-lead">
-        Instant Section 403 daily late-fee estimators, automated board resolution drafters, trademark clearance screeners, and dedicated corporate secretarial intake desks - engineered for high-velocity Indian enterprises.
+        Compute Section 403 late-fee exposure, prepare ICSI-aligned board resolution drafts, run preliminary NICE class checks, and submit scoped secretarial requests.
       </p>
-
-      <!-- 1-Click Problem Launchers -->
-      <div class="conv-quick-launchers" role="navigation" aria-label="Quick Intent Launchers">
-        <a href="/conversion/calculator.html#readiness" class="quick-launcher-pill">
-          <span class="pill-icon"></span>
-          <span>Kerala Readiness Estimator</span>
-        </a>
-        <a href="/index.html#entity-selector" class="quick-launcher-pill">
-          <span class="pill-icon"></span>
-          <span>Business Structure Selector</span>
-        </a>
-        <a href="/conversion/calculator.html" class="quick-launcher-pill">
-          <span class="pill-icon"></span>
-          <span>Calculate RoC Late Fees</span>
-        </a>
-        <a href="/conversion/ai-document-generator.html" class="quick-launcher-pill">
-          <span class="pill-icon"></span>
-          <span>Draft Board Resolutions</span>
-        </a>
-        <a href="/services/trademark-registration.html" class="quick-launcher-pill">
-          <span class="pill-icon"></span>
-          <span>Trademark Registration (TM-A)</span>
-        </a>
-        
-      </div>
 
       <!-- Live Search & Filtering -->
       <div class="conv-search-container">
@@ -1152,7 +638,7 @@
           type="text" 
           id="conv-search-input" 
           class="conv-search-input" 
-          placeholder="Search by need (e.g. late fees, stamp duty, STK-2, NDA, trademark, CSR, FEMA)..." data-conv-filter-input 
+          placeholder="Search calculators, STK-2, TM-A, FEMA, retainer..." data-conv-filter-input 
           aria-label="Search diagnostic tools and desks"
         >
       </div>
@@ -1163,25 +649,17 @@
     <!-- Breadcrumb -->
     <nav class="if-breadcrumb" aria-label="Breadcrumb" style="margin-bottom: 1.5rem; font-size: 0.85rem;">
       <a href="/index.html" style="color: var(--conv-mint-primary); text-decoration: none;">Home</a> / 
-      <span class="ccs-text-muted" aria-current="page">Diagnostic Tools Hub</span>
+      <span class="ccs-text-muted" aria-current="page">Calculators &amp; Intake Desks</span>
     </nav>
-
-    <!-- Statutory Notice Strip -->
-    <div class="conv-statutory-strip">
-      <span class="conv-statutory-strip-icon" aria-hidden="true"></span>
-      <div>
-        <strong>Statutory Architecture Notice:</strong> Computational engines provide instantaneous calculations under the <em>Companies Act 2013</em>, <em>GST Act 2017</em>, and <em>MSMED Act 2006</em>. All formal certifications, MCA V3 e-filings, and statutory board records are audited and executed directly by verified Company Secretaries and legal professionals at CraftEgon Corporate Services (CCS).
-      </div>
-    </div>
 
     <!-- Category Filter Bar -->
     <div class="conv-filter-bar" role="tablist" aria-label="Tool Categories">
-      <button type="button" class="conv-filter-chip active" data-filter-cat="all">All Engines (24)</button>
-      <button type="button" class="conv-filter-chip" data-filter-cat="calc">Fee Calculators (4)</button>
-      <button type="button" class="conv-filter-chip" data-filter-cat="drafting">Legal Drafters &amp; Setup (4)</button>
+      <button type="button" class="conv-filter-chip active" data-filter-cat="all">All Calculators &amp; Desks (24)</button>
+      <button type="button" class="conv-filter-chip" data-filter-cat="calc">Fee Calculators (3)</button>
+      <button type="button" class="conv-filter-chip" data-filter-cat="drafting">Drafting &amp; Setup (4)</button>
       <button type="button" class="conv-filter-chip" data-filter-cat="search">Trademark &amp; Registry (3)</button>
       <button type="button" class="conv-filter-chip" data-filter-cat="eligibility">Audits &amp; Governance (3)</button>
-      <button type="button" class="conv-filter-chip" data-filter-cat="intake">Corporate Desks (10)</button>
+      <button type="button" class="conv-filter-chip" data-filter-cat="intake">Corporate Desks (11)</button>
     </div>
 
     <!-- Empty Search State -->
@@ -1214,9 +692,9 @@
     </nav>
 <section class="spotlight-section" id="spotlight-suite">
       <div class="section-headline-wrap">
-        <span class="section-eyebrow-tag">Crown Jewel Utilities</span>
+        <span class="section-eyebrow-tag">Core Utilities</span>
         <h2 class="section-headline-title" id="sec-featured-interactive-diagnostic-software">Featured Interactive Diagnostic Software</h2>
-        <p class="section-headline-desc">Instant client-side utilities with zero wait time - get accurate statutory estimates, legal resolution drafts, and registry screenings in seconds.</p>
+        <p class="section-headline-desc">Client-side statutory calculators, resolution drafting helpers, and preliminary registry look-ups.</p>
       </div>
 
       <div class="spotlight-grid">
@@ -1237,10 +715,10 @@
           </div>
           <div class="tool-output-box">
             <span class="tool-output-icon"><svg class="ccs-icon-inline-md" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span>
-            <div><strong>Instant Output:</strong> Exact daily late fee penalties, required stamp duty, and statutory payment cutoff dates.</div>
+            <div><strong>Output:</strong> Exact daily late fee penalties, required stamp duty, and statutory payment cutoff dates.</div>
           </div>
           <div class="card-action-bar">
-            <a href="/conversion/calculator.html" class="btn-action-tool">Launch Calculator Free &rarr;</a>
+            <a href="/conversion/calculator.html" class="btn-action-tool">Launch Calculator Free</a>
           </div>
         </article>
 
@@ -1261,15 +739,15 @@
           </div>
           <div class="tool-output-box">
             <span class="tool-output-icon"><svg class="ccs-icon-inline-md" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span>
-            <div><strong>Instant Output:</strong> Complete structured secretarial draft ready for director review, export, and signature.</div>
+            <div><strong>Output:</strong> Complete structured secretarial draft ready for director review, export, and signature.</div>
           </div>
           <div class="card-action-bar">
-            <a href="/conversion/ai-document-generator.html" class="btn-action-tool">Launch Drafter Free &rarr;</a>
+            <a href="/conversion/ai-document-generator.html" class="btn-action-tool">Launch Drafter Free</a>
           </div>
         </article>
 
         <!-- SPOTLIGHT 3: Trademark Registration Desk -->
-        <article class="spotlight-card tools-hub-card" data-category="ipr">
+        <article class="spotlight-card tools-hub-card" data-category="search">
           <div class="card-top-meta">
             <span class="badge-pill badge-tool">IPR Protection</span>
             <span class="time-indicator"><svg class="ccs-icon-inline" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Form TM-A</span>
@@ -1288,7 +766,7 @@
             <div><strong>Deliverable:</strong> Trademark application number, official receipt, and legal representation.</div>
           </div>
           <div class="card-action-bar">
-            <a href="/services/trademark-registration.html" class="btn-action-tool">File Trademark Form TM-A &rarr;</a>
+            <a href="/services/trademark-registration.html" class="btn-action-tool">File Trademark Form TM-A</a>
           </div>
         </article>
 
@@ -1324,7 +802,7 @@
             <span class="micro-pill">INC-20A Included</span>
           </div>
           <div class="card-action-bar" style="margin-top: auto; padding-top: 1rem;">
-            <a href="/conversion/ppc-company-registration.html" class="btn-action-tool">Launch Incorporation Desk &rarr;</a>
+            <a href="/conversion/ppc-company-registration.html" class="btn-action-tool">Launch Incorporation Desk</a>
           </div>
         </article>
 
@@ -1344,7 +822,7 @@
             <span class="micro-pill">DIR-3 KYC</span>
           </div>
           <div class="card-action-bar" style="margin-top: auto; padding-top: 1rem;">
-            <a href="/conversion/ppc-annual-compliance.html" class="btn-action-tool">Open Retainer Desk &rarr;</a>
+            <a href="/conversion/ppc-annual-compliance.html" class="btn-action-tool">Open Retainer Desk</a>
           </div>
         </article>
 
@@ -1364,7 +842,7 @@
             <span class="micro-pill">Objection Defense</span>
           </div>
           <div class="card-action-bar" style="margin-top: auto; padding-top: 1rem;">
-            <a href="/conversion/ppc-trademark-registration.html" class="btn-action-tool">Start Trademark Filing &rarr;</a>
+            <a href="/conversion/ppc-trademark-registration.html" class="btn-action-tool">Start Trademark Filing</a>
           </div>
         </article>
       </div>
@@ -1401,7 +879,7 @@
             <div><strong>Output:</strong> Mandatory CSR applicability status, computed 2% expenditure allocation, and CSR committee scope.</div>
           </div>
           <div class="card-action-bar">
-            <a href="/conversion/csr-audit-form.html" class="btn-action-tool">Assess CSR Obligation &rarr;</a>
+            <a href="/conversion/csr-audit-form.html" class="btn-action-tool">Assess CSR Obligation</a>
           </div>
         </article>
 
@@ -1425,7 +903,7 @@
             <div><strong>Output:</strong> Customized statutory license roadmap detailing mandatory registrations vs optional endorsements.</div>
           </div>
           <div class="card-action-bar">
-            <a href="/conversion/license-qualification.html" class="btn-action-tool">Run License Diagnostic &rarr;</a>
+            <a href="/conversion/license-qualification.html" class="btn-action-tool">Run License Diagnostic</a>
           </div>
         </article>
       </div>
@@ -1462,7 +940,7 @@
             <div><strong>Output:</strong> Lawyer-reviewed clause schedule, IP assignment framework, and tailored contract execution draft.</div>
           </div>
           <div class="card-action-bar">
-            <a href="/conversion/contract-intake.html" class="btn-action-desk">Submit Contract Request &rarr;</a>
+            <a href="/conversion/contract-intake.html" class="btn-action-desk">Submit Contract Request</a>
           </div>
         </article>
 
@@ -1486,7 +964,7 @@
             <div><strong>Output:</strong> Step-by-step 180-day compliance schedule with automated statutory deadline tracking.</div>
           </div>
           <div class="card-action-bar">
-            <a href="/conversion/post-incorporation-checkout.html" class="btn-action-tool">View Setup Packages &rarr;</a>
+            <a href="/conversion/post-incorporation-checkout.html" class="btn-action-tool">View Setup Packages</a>
           </div>
         </article>
 
@@ -1510,7 +988,7 @@
             <div><strong>Output:</strong> Review-required banking board resolution draft template and marketplace KYC checklist.</div>
           </div>
           <div class="card-action-bar">
-            <a href="/conversion/partner-ecosystems.html" class="btn-action-desk">Open Banking Desk &rarr;</a>
+            <a href="/conversion/partner-ecosystems.html" class="btn-action-desk">Open Banking Desk</a>
           </div>
         </article>
       </div>
@@ -1547,17 +1025,16 @@
             <div><strong>Output:</strong> Benchmark director standing, authorized capital structure, and incorporation records format.</div>
           </div>
           <div class="card-action-bar">
-            <a href="/search/index.html" class="btn-action-tool">Execute Master Lookup &rarr;</a>
+            <a href="/search/index.html" class="btn-action-tool">Execute Master Lookup</a>
           </div>
         </article>
 
-        <!-- TOOL 10: Universal Corporate Services Discovery Catalog -->
-        <article class="tools-hub-card" data-category="search">
+        <!-- TOOL 10: Corporate Services Directory -->
           <div class="card-top-meta">
             <span class="badge-pill badge-tool">Full Directory</span>
-            <span class="time-indicator"><svg class="ccs-icon-inline" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Directory</span>
+            <span class="time-indicator"><svg class="ccs-icon-inline" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 57 Services</span>
           </div>
-          <h3 class="tool-card-title">Universal Corporate Services Discovery Catalog</h3>
+          <h3 class="tool-card-title">Corporate Services Directory (57)</h3>
           <p class="tool-card-desc">
             Unified directory indexing corporate secretarial, tax, IPR, and RoC compliance services with instant multi-facet stage and vertical filtering.
           </p>
@@ -1571,7 +1048,7 @@
             <div><strong>Output:</strong> Canonical service scope, prerequisites, and transparent statutory fee schedule.</div>
           </div>
           <div class="card-action-bar">
-            <a href="/services.html" class="btn-action-tool">Explore Services Directory &rarr;</a>
+            <a href="/services.html" class="btn-action-tool">Open Services Directory</a>
           </div>
         </article>
       </div>
@@ -1608,7 +1085,7 @@
             <div><strong>Output:</strong> Formal Form MR-3 applicability determination and secretarial audit governance scope.</div>
           </div>
           <div class="card-action-bar">
-            <a href="/conversion/secretarial-audit-scope.html" class="btn-action-tool">Configure Audit Scope &rarr;</a>
+            <a href="/conversion/secretarial-audit-scope.html" class="btn-action-tool">Configure Audit Scope</a>
           </div>
         </article>
 
@@ -1632,7 +1109,7 @@
             <div><strong>Output:</strong> Immediate labor law applicability matrix, committee deadlines, and statutory filing calendar.</div>
           </div>
           <div class="card-action-bar">
-            <a href="/conversion/hr-audit.html" class="btn-action-tool">Start HR Audit Free &rarr;</a>
+            <a href="/conversion/hr-audit.html" class="btn-action-tool">Start HR Audit Free</a>
           </div>
         </article>
 
@@ -1656,7 +1133,7 @@
             <div><strong>Output:</strong> Data fiduciary compliance gap report and statutory privacy notice framework.</div>
           </div>
           <div class="card-action-bar">
-            <a href="/conversion/dpdp-audit-request.html" class="btn-action-tool">Request Privacy Audit &rarr;</a>
+            <a href="/conversion/dpdp-audit-request.html" class="btn-action-tool">Request Privacy Audit</a>
           </div>
         </article>
       </div>
@@ -1693,7 +1170,7 @@
             <div><strong>Engagement:</strong> Comprehensive annual secretarial calendar, automated statutory alerts, and dedicated CS desk.</div>
           </div>
           <div class="card-action-bar">
-            <a href="/conversion/retainer-desk.html" class="btn-action-desk">Access Retainer Desk &rarr;</a>
+            <a href="/conversion/retainer-desk.html" class="btn-action-desk">Access Retainer Desk</a>
           </div>
         </article>
 
@@ -1717,7 +1194,7 @@
             <div><strong>Engagement:</strong> Step-by-step FEMA procedural roadmap, FIRMS filing schedule, and RBI compliance sign-off.</div>
           </div>
           <div class="card-action-bar">
-            <a href="/conversion/fema-consultation.html" class="btn-action-desk">Consult FDI Desk &rarr;</a>
+            <a href="/conversion/fema-consultation.html" class="btn-action-desk">Consult FDI Desk</a>
           </div>
         </article>
 
@@ -1741,7 +1218,7 @@
             <div><strong>Engagement:</strong> India-side NRI/FEMA coordination alongside independent PCS/CA &amp; Advocate referral boundaries.</div>
           </div>
           <div class="card-action-bar">
-            <a href="/conversion/cross-border-retainer.html" class="btn-action-desk">Open Kerala–NRI Desk &rarr;</a>
+            <a href="/conversion/cross-border-retainer.html" class="btn-action-desk">Open Kerala–NRI Desk</a>
           </div>
         </article>
 
@@ -1765,7 +1242,7 @@
             <div><strong>Boundary:</strong> Remote central filings nationwide; state/municipal clearances outside Kerala are scoped or partner-only.</div>
           </div>
           <div class="card-action-bar">
-            <a href="/conversion/pan-india-federal-desk.html" class="btn-action-desk">Open Pan-India Desk &rarr;</a>
+            <a href="/conversion/pan-india-federal-desk.html" class="btn-action-desk">Open Pan-India Desk</a>
           </div>
         </article>
 
@@ -1789,7 +1266,7 @@
             <div><strong>Engagement:</strong> Statutory cap table adjustment, valuation review, and RoC equity allotment filing schedule.</div>
           </div>
           <div class="card-action-bar">
-            <a href="/conversion/venture-deal-booking.html" class="btn-action-desk">Book Venture Session &rarr;</a>
+            <a href="/conversion/venture-deal-booking.html" class="btn-action-desk">Book Venture Session</a>
           </div>
         </article>
 
@@ -1813,7 +1290,7 @@
             <div><strong>Engagement:</strong> Secretarial options roadmap with strict non-litigation corporate governance boundaries.</div>
           </div>
           <div class="card-action-bar">
-            <a href="/conversion/dispute-consultation.html" class="btn-action-desk">Submit Dispute Triage &rarr;</a>
+            <a href="/conversion/dispute-consultation.html" class="btn-action-desk">Submit Dispute Triage</a>
           </div>
         </article>
 
@@ -1837,7 +1314,7 @@
             <div><strong>Engagement:</strong> Restructuring scheme blueprint, statutory timeline, and due diligence execution roadmap.</div>
           </div>
           <div class="card-action-bar">
-            <a href="/conversion/ma-advisory-enquiry.html" class="btn-action-desk">Initiate M&amp;A Enquiry &rarr;</a>
+            <a href="/conversion/ma-advisory-enquiry.html" class="btn-action-desk">Initiate M&amp;A Enquiry</a>
           </div>
         </article>
 
@@ -1861,11 +1338,18 @@
             <div><strong>Engagement:</strong> CA audit execution schedule, tax position review, and reconciliation workbook.</div>
           </div>
           <div class="card-action-bar">
-            <a href="/conversion/tax-intake.html" class="btn-action-desk">Upload Tax Files &rarr;</a>
+            <a href="/conversion/tax-intake.html" class="btn-action-desk">Upload Tax Files</a>
           </div>
         </article>
       </div>
     </section>
+
+    <!-- Statutory Notice Strip -->
+    <div class="conv-statutory-strip">
+      <div>
+        <strong>Statutory Scope Note:</strong> Client-side calculators reflect rules published under the <em>Companies Act, 2013</em>, <em>CGST Act, 2017</em>, and <em>MSMED Act, 2006</em>. Formal RoC filings, board minutes, and portal submissions are reviewed and executed after engagement scoping by CraftEgon LLP in coordination with qualified Company Secretaries and Chartered Accountants.
+      </div>
+    </div>
   </main>
 
   <div id="global-footer">
@@ -1915,7 +1399,7 @@
           <li><a href="/bundles/hospitality-resorts-kerala.html">Hospitality &amp; Resorts</a></li>
           <li><a href="/bundles/edtech-academies-kerala.html">EdTech &amp; Training Institutes</a></li>
           <li><a href="/conversion/calculator.html#readiness">Check Your Business Readiness</a></li>
-          <li class="if-footer-all-link"><a href="/services.html">Explore All Services (57) &rarr;</a></li>
+          <li class="if-footer-all-link"><a href="/services.html">Browse All Services (57)</a></li>
         </ul>
       </div>
 
@@ -1929,7 +1413,7 @@
           <li><a href="/verticals/12-data-privacy-tech-law.html">Data Privacy &amp; Tech Law</a></li>
           <li><a href="/verticals/10-litigation-dispute.html">Dispute Avoidance (Non-Litigation)</a></li>
           <li><a href="/categories/index.html">6 Core Service Categories</a></li>
-          <li class="if-footer-all-link"><a href="/verticals/index.html">All Practice Verticals &rarr;</a></li>
+          <li class="if-footer-all-link"><a href="/verticals/index.html">All Practice Verticals</a></li>
         </ul>
       </div>
 
@@ -1942,12 +1426,14 @@
           <li><a href="/conversion/retainer-desk.html">Retainer Scope Assessment</a></li>
           <li><a href="/conversion/pan-india-federal-desk.html">Pan-India Federal Desk</a></li>
           <li><a href="/conversion/cross-border-retainer.html">Kerala–NRI &amp; FEMA Desk</a></li>
-          <li><a href="/locations/kozhikode-corporate-services.html">Kozhikode Desk</a> &bull; <a href="/locations/malappuram-nri-business-desk.html" class="if-inline-link">Malappuram NRI Desk</a></li>
+          <li><a href="/locations/kozhikode-corporate-services.html">Kozhikode Desk</a></li>
+          <li><a href="/locations/malappuram-nri-business-desk.html">Malappuram NRI Desk</a></li>
           <li><a href="/search/">Trademark &amp; GSTIN Search</a></li>
           <li><a href="/search/index.html">CIN, LLPIN &amp; Entity Lookup</a></li>
           <li><a href="/knowledge/index.html">Knowledge Resources</a></li>
-          <li><a href="/conversion/partner-ecosystems.html">Ecosystem, Marketplace &amp; Resolution Kits</a></li>
-          <li><a href="/about.html">About CCS</a> &bull; <a href="/contact.html" class="if-inline-link">Contact</a></li>
+          <li><a href="/conversion/partner-ecosystems.html">Banking &amp; Ecosystem Kits</a></li>
+          <li><a href="/about.html">About CCS</a></li>
+          <li><a href="/contact.html">Contact Desk</a></li>
         </ul>
       </div>
     </div>
@@ -1970,10 +1456,10 @@
     <!-- Statutory Disclosure Summary & Copyright -->
     <div class="if-footer-bottom">
       <div class="if-footer-disclaimer">
-        <strong>Statutory Disclosure:</strong> CraftEgon Corporate Services (CCS), under <strong>CraftEgon LLP</strong> (LLPIN: ACO-0239), provides non-contentious corporate and compliance coordination; we are not a law firm or bank, and statutory approvals rest with authorities. <a href="/legal/disclaimer.html">Read full statutory disclosures &rarr;</a>
+        <strong>Statutory Disclosure:</strong> CraftEgon Corporate Services (CCS), under <strong>CraftEgon LLP</strong> (LLPIN: ACO-0239), provides non-contentious corporate and compliance coordination; we are not a law firm or bank, and statutory approvals rest with authorities. <a href="/legal/disclaimer.html">Read full statutory disclosures</a>
       </div>
       <p class="if-footer-copy">
-        &copy; 2026 CraftEgon LLP (LLPIN: ACO-0239 &bull; operating CraftEgon Corporate Services &mdash; CCS).
+        &copy; 2026 CraftEgon LLP (LLPIN: ACO-0239 &bull; operating CraftEgon Corporate Services, CCS).
       </p>
     </div>
   </div>
@@ -1982,25 +1468,29 @@
 <!-- Single Unobtrusive Mobile Action Bar (Screens < 768px) -->
 <nav class="if-mobile-bottom-bar" id="mobile-sticky-dock" aria-label="Mobile Quick Contacts">
   <a href="https://wa.me/918606918247?text=Hello%20CraftEgon%20CCS,%20I%20would%20like%20to%20discuss%20our%20business%20requirements." target="_blank" rel="noopener noreferrer" class="dock-btn dock-btn-whatsapp" aria-label="WhatsApp">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766 0-3.18-2.588-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.144.39-.086s1.011.477 1.184.564.289.13.332.202c.043.073.043.419-.101.824z"/></svg>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.39-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.196 8.196 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24m4.52 11.66c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.03-1.25-.75-.67-1.26-1.5-1.41-1.75-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.44.13-.14.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.34-.76-1.84-.2-.49-.4-.42-.56-.43h-.47c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.78 2.71 4.3 3.8.6.26 1.07.42 1.44.54.6.19 1.15.16 1.58.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.12-.23-.19-.48-.32z"/></svg>
     <span>WhatsApp</span>
   </a>
   <a href="tel:+918606918247" class="dock-btn dock-btn-call" aria-label="Call Desk">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-    <span>Call Desk</span>
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    <span>Call</span>
   </a>
+  <button type="button" class="dock-btn dock-btn-chat" aria-label="Open Jinu compliance guide">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <span>Jinu</span>
+  </button>
   <a href="/contact.html" class="dock-btn dock-btn-consult" aria-label="Scoped Quote">
-    <span>Scoped Quote</span>
+    <span>Quote</span>
   </a>
 </nav>
 
 </div>
 
   <!-- Client-side Scripts -->
-  <script src="/assets/js/config.js"></script>
-  <script src="/assets/js/attribution.js"></script>
-  <script src="/assets/js/navigation.js"></script>
-  <script src="/assets/js/chat-widget.js"></script>
+  <script src="/assets/js/config.js" defer></script>
+  <script src="/assets/js/attribution.js" defer></script>
+  <script src="/assets/js/navigation.js" defer></script>
+  <script src="/assets/js/chat-widget.js" defer></script>
   <script>
     let currentCategory = 'all';
 

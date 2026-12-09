@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="light">
   <title>Universal Corporate Services Directory | CraftEgon Corporate Services (CCS)</title>
-  <meta name="description" content="Discover, search, and access comprehensive corporate secretarial, tax, IPR, labour, and regulatory compliance services available through CraftEgon Corporate Services (CCS).">
+  <meta name="description" content="Browse and filter corporate secretarial, tax, IPR, labour, and regulatory compliance services coordinated through CraftEgon Corporate Services (CCS).">
   <link rel="canonical" href="https://ccs.craftegon.com/services.html">
 
     <!-- Favicon Architecture (Google Search & Mobile PWA compliant) -->
@@ -21,954 +21,18 @@
   <!-- OpenGraph Metadata -->
   <meta property="og:site_name" content="CraftEgon Corporate Services (CCS)">
   <meta property="og:title" content="Universal Corporate Services Directory | CraftEgon Corporate Services (CCS)">
-  <meta property="og:description" content="Search across comprehensive regulatory, RoC, GST, IPR, and corporate compliance services. Direct statutory filing solutions with zero ambiguity.">
+  <meta property="og:description" content="Browse corporate secretarial, RoC, GST, IPR, and regulatory compliance services with itemized scope and statutory fee separation.">
   <meta property="og:url" content="https://ccs.craftegon.com/services.html">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://ccs.craftegon.com/assets/images/craftegon-logo.jpg">
   <meta name="twitter:card" content="summary_large_image">
 
-
-  <!-- Google Fonts Preconnect & Optimized Loading -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap">
-
   <!-- Design System Tokens & Typography -->
   <link rel="stylesheet" href="/assets/css/tokens.css?v=4.0">
   <link rel="stylesheet" href="/assets/css/theme.css?v=4.0">
   <link rel="stylesheet" href="/assets/css/navbar.css?v=4.0">
-  <link rel="stylesheet" href="/assets/css/home-unique.css?v=4.0">
+  <link rel="stylesheet" href="/assets/css/directory.css?v=4.0">
 
-  <style>
-    /* CSS Variables mapped cleanly to Global Design Tokens */
-    :root {
-      --bg-canvas: var(--bg-primary, #FFFFFF);
-      --charcoal: var(--text-dark, #17251F);
-      --text-body-color: var(--text-main, #22342C);
-      --text-muted-color: var(--text-secondary, #64746B);
-      --accent-emerald: var(--accent-green-primary, #176B4A);
-      --accent-emerald-hover: var(--brand-gold-hover, #115238);
-      --accent-ocean: var(--accent-blue-secondary, #1E5C45);
-      --surface-tint-mint: var(--surface-mint-soft, #E8F2EC);
-      --border-soft: var(--border-color, #D8E3DC);
-      --border-hover-state: var(--border-hover, #B5CDC7);
-    }
-
-    body {
-      background-color: var(--bg-secondary, #F5F8F5);
-      color: var(--text-body-color);
-      font-family: var(--font-body, 'Inter', -apple-system, sans-serif);
-      margin: 0;
-      padding: 0;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      overflow-x: hidden;
-    }
-
-    .directory-hero {
-      padding: 2.25rem 1.5rem 2.5rem;
-      background: var(--mint-sky-hero, linear-gradient(135deg, #F5F8F5 0%, #E8F2EC 45%, #E8F2EC 100%));
-      border-bottom: 1px solid var(--border-soft);
-      text-align: center;
-      position: relative;
-      overflow-x: hidden;
-      box-sizing: border-box;
-    }
-
-    .directory-hero-inner {
-      max-width: 920px;
-      margin: 0 auto;
-      width: 100%;
-      box-sizing: border-box;
-    }
-
-    .directory-title {
-      font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
-      font-size: var(--type-display);
-      font-weight: 700;
-      color: var(--charcoal);
-      letter-spacing: -0.025em;
-      line-height: 1.2;
-      margin: 0.85rem auto 0.85rem;
-      max-width: 860px;
-      overflow-wrap: break-word;
-      word-break: normal;
-      hyphens: auto;
-    }
-
-    .directory-subtitle {
-      font-family: var(--font-body, 'Inter', sans-serif);
-      font-size: var(--type-lead);
-      color: var(--text-muted-color);
-      max-width: 720px;
-      margin: 0 auto 2rem;
-      line-height: 1.62;
-      overflow-wrap: break-word;
-      box-sizing: border-box;
-    }
-
-    /* Prominent Universal Hero Search */
-    .hero-search-wrapper {
-      max-width: 760px;
-      margin: 0 auto;
-      position: relative;
-      width: 100%;
-      box-sizing: border-box;
-    }
-
-    .hero-search-box {
-      display: flex;
-      align-items: center;
-      background: #FFFFFF;
-      border: 2px solid var(--border-soft);
-      border-radius: 9999px;
-      padding: 0.35rem 0.5rem 0.35rem 1.25rem;
-      box-shadow: 0 4px 16px rgba(25, 59, 70, 0.06);
-      transition: all 0.25s ease;
-      width: 100%;
-      box-sizing: border-box;
-    }
-
-    .hero-search-box:focus-within {
-      border-color: var(--accent-emerald);
-      box-shadow: 0 0 0 4px rgba(36, 122, 98, 0.18), 0 8px 24px rgba(25, 59, 70, 0.08);
-    }
-
-    .hero-search-input {
-      flex: 1;
-      min-width: 0;
-      border: none;
-      outline: 2px solid transparent;
-      font-family: var(--font-body, 'Inter', sans-serif);
-      font-size: 1rem;
-      color: var(--charcoal);
-      background: transparent;
-      padding: 0.4rem 0.5rem;
-    }
-
-    .hero-search-input::placeholder {
-      color: var(--text-light, #708A93);
-    }
-
-    .hero-search-clear {
-      background: none;
-      border: none;
-      color: var(--text-muted-color);
-      cursor: pointer;
-      font-size: 1.25rem;
-      padding: 0.2rem 0.6rem;
-      display: none;
-    }
-
-    .hero-search-clear:hover {
-      color: #DC2626;
-    }
-
-    .hero-search-btn {
-      background: var(--accent-emerald);
-      color: #FFFFFF !important;
-      border: none;
-      border-radius: 9999px;
-      padding: 0.7rem 1.5rem;
-      font-family: var(--font-body, 'Inter', sans-serif);
-      font-weight: 700;
-      font-size: 0.9rem;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-      flex-shrink: 0;
-      box-shadow: 0 2px 6px rgba(36, 122, 98, 0.2);
-      white-space: nowrap;
-    }
-
-    .hero-search-btn:hover {
-      background: var(--accent-emerald-hover);
-      transform: translateY(-1px);
-      box-shadow: 0 4px 12px rgba(36, 122, 98, 0.28);
-    }
-
-    /* Filter Toolbar Section */
-    .filter-toolbar-section {
-      background: #FFFFFF;
-      border-bottom: 1px solid var(--border-soft, #D8E3DC);
-      position: relative;
-      top: auto;
-      z-index: 15;
-      box-shadow: 0 2px 8px rgba(25, 59, 70, 0.03);
-      overflow-x: clip;
-      width: 100%;
-      box-sizing: border-box;
-    }
-
-    .filter-toolbar-inner {
-      max-width: 1400px;
-      margin: 0 auto;
-      padding: 0.65rem 1.5rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
-      min-width: 0;
-      width: 100%;
-      box-sizing: border-box;
-    }
-
-    .quick-needs-bar {
-      display: flex;
-      gap: 0.4rem;
-      width: 100%;
-      align-items: center;
-      padding-bottom: 0.5rem;
-      border-bottom: 1px solid var(--border-soft, #D8E3DC);
-      overflow-x: auto;
-      flex-wrap: nowrap;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
-    }
-
-    .quick-needs-bar::-webkit-scrollbar {
-      display: none;
-    }
-
-    .quick-needs-label {
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--accent-emerald, #176B4A);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-right: 0.25rem;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .quick-need-btn {
-      background: #FFFFFF;
-      border: 1px solid var(--border-soft, #D8E3DC);
-      border-radius: 9999px;
-      padding: 0.32rem 0.8rem;
-      font-family: var(--font-body, 'Inter', sans-serif);
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--text-body-color, #17251F);
-      cursor: pointer;
-      transition: all 0.2s ease;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .quick-need-btn:hover {
-      border-color: var(--accent-emerald, #176B4A);
-      color: var(--accent-emerald, #176B4A);
-      background: var(--surface-tint-mint, #F5F8F5);
-    }
-
-    .quick-need-btn.active {
-      background: var(--accent-emerald, #176B4A) !important;
-      border-color: var(--accent-emerald, #176B4A) !important;
-      color: #FFFFFF !important;
-      box-shadow: 0 2px 6px rgba(36, 122, 98, 0.22);
-    }
-
-    /* Filter Controls Row (Stages + Selects) */
-    .filter-controls-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      width: 100%;
-    }
-
-    /* Segmented Tab Bar for Stages */
-    .filter-chips-group {
-      display: flex;
-      flex-wrap: nowrap;
-      background: var(--surface-mint-white, #F5F8F5);
-      border: 1px solid var(--border-soft, #D8E3DC);
-      border-radius: 9999px;
-      padding: 3px;
-      gap: 3px;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
-      flex-shrink: 0;
-      box-sizing: border-box;
-    }
-
-    .filter-chips-group::-webkit-scrollbar {
-      display: none;
-    }
-
-    .filter-chip {
-      background: transparent;
-      border: none;
-      border-radius: 9999px;
-      padding: 0.35rem 0.85rem;
-      font-family: var(--font-body, 'Inter', sans-serif);
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--text-muted-color, #5A7178);
-      cursor: pointer;
-      transition: all 0.2s ease;
-      text-decoration: none;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .filter-chip:hover {
-      color: var(--charcoal, #17251F);
-      background: rgba(36, 122, 98, 0.08);
-    }
-
-    .filter-chip.active {
-      background: var(--accent-emerald, #176B4A) !important;
-      color: #FFFFFF !important;
-      box-shadow: 0 2px 6px rgba(36, 122, 98, 0.22);
-    }
-
-    /* Facet Dropdowns Group (Inline on Desktop, Never Giant 100% Bars!) */
-    .filter-selects-group {
-      display: flex !important;
-      gap: 0.45rem !important;
-      align-items: center !important;
-      flex-wrap: nowrap !important;
-    }
-
-    .filter-select {
-      width: auto !important;
-      min-width: 160px !important;
-      max-width: 240px !important;
-      height: 36px !important;
-      background: #FFFFFF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 0.65rem center / 12px auto !important;
-      border: 1px solid var(--border-soft, #D8E3DC) !important;
-      border-radius: 8px !important;
-      padding: 0 1.8rem 0 0.75rem !important;
-      font-size: 0.82rem !important;
-      font-family: var(--font-body, 'Inter', sans-serif) !important;
-      font-weight: 500 !important;
-      color: var(--charcoal, #17251F) !important;
-      outline: 2px solid transparent !important;
-      cursor: pointer !important;
-      box-shadow: 0 1px 3px rgba(25, 59, 70, 0.04) !important;
-      -webkit-appearance: none !important;
-      -moz-appearance: none !important;
-      appearance: none !important;
-      white-space: nowrap !important;
-      flex: 0 1 auto !important;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .filter-select:focus-visible {
-      outline: 2px solid var(--accent-emerald, #176B4A) !important;
-      outline-offset: 2px !important;
-    }
-
-    .filter-select:hover {
-      border-color: var(--accent-emerald, #176B4A) !important;
-    }
-
-    .filter-select:focus {
-      border-color: var(--accent-emerald, #176B4A) !important;
-      box-shadow: 0 0 0 3px rgba(36, 122, 98, 0.15) !important;
-    }
-
-    .reset-btn {
-      height: 36px !important;
-      background: #FFF5F5 !important;
-      border: 1px solid rgba(220, 38, 38, 0.25) !important;
-      color: #DC2626 !important;
-      border-radius: 8px !important;
-      padding: 0 0.85rem !important;
-      font-size: 0.82rem !important;
-      font-weight: 600 !important;
-      cursor: pointer !important;
-      transition: all 0.2s ease;
-      display: inline-flex !important;
-      align-items: center !important;
-      gap: 0.3rem !important;
-      font-family: var(--font-body, 'Inter', sans-serif) !important;
-      white-space: nowrap !important;
-      flex-shrink: 0 !important;
-    }
-
-    .reset-btn:hover {
-      background: #FEE2E2 !important;
-      border-color: #DC2626 !important;
-    }
-
-    /* Active Filter Pills Bar */
-    .active-filters-bar {
-      max-width: 1400px;
-      margin: 0 auto;
-      padding: 0.75rem 1.5rem 0.25rem;
-      display: none;
-      align-items: center;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
-
-    .active-filters-label {
-      font-family: var(--font-body, 'Inter', sans-serif);
-      font-size: 0.76rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-muted-color);
-    }
-
-    .active-filter-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      background: var(--surface-tint-mint);
-      border: 1px solid var(--accent-mint-vibrant, #2D8A65);
-      color: var(--charcoal);
-      font-family: var(--font-body, 'Inter', sans-serif);
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 0.25rem 0.65rem;
-      border-radius: 9999px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .active-filter-pill:hover {
-      background: #D5EFE3;
-      border-color: var(--accent-emerald);
-    }
-
-    .active-filter-pill-remove {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--text-muted-color);
-      display: inline-block;
-      line-height: 1;
-    }
-
-    .active-filter-pill:hover .active-filter-pill-remove {
-      color: #DC2626;
-    }
-
-    .clear-all-pill {
-      font-family: var(--font-body, 'Inter', sans-serif);
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: #DC2626;
-      background: none;
-      border: none;
-      cursor: pointer;
-      text-decoration: underline;
-      padding: 0.2rem 0.4rem;
-    }
-
-    .clear-all-pill:hover {
-      color: #B91C1C;
-    }
-
-    /* Results Header */
-    .results-meta-bar {
-      max-width: 1400px;
-      margin: 0 auto;
-      padding: 1.5rem 1.5rem 0.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-    }
-
-    .results-counter {
-      font-family: var(--font-body, 'Inter', sans-serif);
-      font-size: 0.92rem;
-      font-weight: 500;
-      color: var(--text-muted-color);
-    }
-
-    .results-counter strong {
-      color: var(--charcoal);
-      font-weight: 700;
-    }
-
-    /* Service Grid */
-    .directory-content-wrapper {
-      max-width: 1400px;
-      margin: 0 auto;
-      padding: 1rem 1.5rem 5rem;
-    }
-
-    .service-cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
-      gap: 1.5rem;
-    }
-
-    .service-card {
-      background: #FFFFFF;
-      border: 1px solid var(--border-soft);
-      border-radius: 12px;
-      padding: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: 0 1px 3px rgba(25, 59, 70, 0.04);
-      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-      position: relative;
-    }
-
-    .service-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 8px 24px rgba(25, 59, 70, 0.08);
-      border-color: var(--accent-mint-vibrant, #2D8A65);
-    }
-
-    .service-card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 0.85rem;
-      gap: 0.5rem;
-    }
-
-    .service-vertical-badge {
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--accent-emerald);
-      background: var(--surface-tint-mint);
-      border: 1px solid var(--accent-mint-vibrant, #2D8A65);
-      padding: 3px 8px;
-      border-radius: 4px;
-      display: inline-block;
-    }
-
-    .service-id-tag {
-      font-family: var(--font-mono, 'DM Mono', monospace);
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--text-muted-color);
-      background: var(--surface-mint-white, #F5F8F5);
-      border: 1px solid var(--border-soft);
-      padding: 2px 6px;
-      border-radius: 4px;
-      white-space: nowrap;
-    }
-
-    .service-card-title {
-      font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--charcoal);
-      margin: 0 0 0.5rem;
-      line-height: 1.35;
-    }
-
-    .service-card-title a {
-      color: inherit;
-      text-decoration: none;
-      transition: color 0.2s ease;
-    }
-
-    .service-card-title a:hover {
-      color: var(--accent-emerald);
-    }
-
-    .service-card-desc {
-      font-family: var(--font-body, 'Inter', sans-serif);
-      font-size: 0.88rem;
-      color: var(--text-muted-color);
-      line-height: 1.55;
-      margin: 0 0 1rem;
-      flex-grow: 1;
-    }
-
-    .service-card-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.35rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .service-card-tag {
-      font-family: var(--font-mono, 'DM Mono', monospace);
-      font-size: 0.75rem;
-      background: var(--surface-mint-white, #F5F8F5);
-      border: 1px solid var(--border-soft);
-      color: var(--charcoal);
-      padding: 2px 7px;
-      border-radius: 4px;
-    }
-
-    .service-card-footer {
-      border-top: 1px solid var(--border-soft);
-      padding-top: 1rem;
-      margin-top: auto !important;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .service-status-pill {
-      font-family: var(--font-body, 'Inter', sans-serif);
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      padding: 3px 8px;
-      border-radius: 9999px;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-    }
-
-    .status-direct {
-      background: #ECFDF5;
-      color: #065F46;
-      border: 1px solid rgba(16, 185, 129, 0.3);
-    }
-
-    .status-referral {
-      background: #FFFBEB;
-      color: #92400E;
-      border: 1px solid rgba(245, 158, 11, 0.3);
-    }
-
-    .service-card-btn {
-      font-family: var(--font-body, 'Inter', sans-serif);
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--accent-emerald);
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
-      transition: all 0.2s ease;
-    }
-
-    .service-card-btn:hover {
-      color: var(--accent-ocean);
-      transform: translateX(3px);
-    }
-
-    /* Referral Banner inside card */
-    .referral-disclaimer-card {
-      font-family: var(--font-body, 'Inter', sans-serif);
-      font-size: 0.75rem;
-      color: #92400E;
-      background: #FFFBEB;
-      border: 1px solid #FDE68A;
-      padding: 0.5rem 0.75rem;
-      border-radius: 6px;
-      margin-bottom: 0.85rem;
-      line-height: 1.4;
-    }
-
-    /* Empty State */
-    .directory-empty-state {
-      padding: 4rem 2rem;
-      text-align: center;
-      background: #FFFFFF;
-      border: 1.5px dashed var(--border-hover-state);
-      border-radius: 16px;
-      display: none;
-      max-width: 680px;
-      margin: 2rem auto;
-    }
-
-    .empty-icon {
-      font-size: 3rem;
-      margin-bottom: 1rem;
-    }
-
-    .empty-title {
-      font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: var(--charcoal);
-      margin: 0 0 0.5rem;
-    }
-
-    .empty-desc {
-      font-family: var(--font-body, 'Inter', sans-serif);
-      font-size: 0.95rem;
-      color: var(--text-muted-color);
-      margin: 0 0 1.5rem;
-      line-height: 1.6;
-    }
-
-    /* Featured Launch Services Shelf (Core 5) Styles */
-    .featured-shelf-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-      gap: 1.5rem;
-      margin-top: 1.25rem;
-    }
-
-    .featured-service-card {
-      background: #FFFFFF;
-      border: 1px solid var(--border-soft);
-      border-radius: 12px;
-      padding: 1.5rem;
-      box-shadow: 0 2px 8px rgba(25, 59, 70, 0.05);
-      transition: all 0.25s ease;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-    }
-
-    .featured-service-card:hover {
-      border-color: var(--accent-mint-vibrant, #2D8A65);
-      box-shadow: 0 8px 24px rgba(25, 59, 70, 0.09);
-      transform: translateY(-2px);
-    }
-
-    .featured-service-card.priority-card {
-      border-color: var(--accent-emerald);
-      box-shadow: 0 4px 16px rgba(36, 122, 98, 0.12);
-    }
-
-    .featured-card-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 0.85rem;
-      gap: 0.5rem;
-    }
-
-    .featured-card-badge {
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 0.25rem 0.65rem;
-      border-radius: 4px;
-      background: var(--surface-tint-mint);
-      color: var(--accent-emerald);
-      border: 1px solid var(--accent-mint-vibrant, #2D8A65);
-    }
-
-    .featured-card-timeline {
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--text-muted-color);
-      display: inline-flex;
-      align-items: center;
-      gap: 0.25rem;
-    }
-
-    .featured-card-title {
-      font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: var(--charcoal);
-      margin: 0 0 0.55rem;
-      line-height: 1.3;
-    }
-
-    .featured-card-title a {
-      color: inherit;
-      text-decoration: none;
-      transition: color 0.2s ease;
-    }
-
-    .featured-card-title a:hover {
-      color: var(--accent-emerald);
-    }
-
-    .featured-card-desc {
-      font-family: var(--font-body, 'Inter', sans-serif);
-      font-size: 0.88rem;
-      color: var(--text-muted-color);
-      line-height: 1.55;
-      margin: 0 0 1.25rem;
-      flex-grow: 1;
-    }
-
-    .featured-card-specs {
-      font-size: 0.78rem;
-      color: var(--text-body-color);
-      background: var(--surface-mint-white, #F5F8F5);
-      padding: 0.5rem 0.75rem;
-      border-radius: 6px;
-      margin-bottom: 1.25rem;
-      line-height: 1.45;
-      border: 1px solid var(--border-soft);
-    }
-
-    .featured-card-desc {
-      flex-grow: 1 !important;
-    }
-
-    .featured-card-pricing {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      padding-top: 1rem;
-      border-top: 1px solid var(--border-soft);
-      gap: 0.5rem;
-      margin-top: auto !important;
-    }
-
-    .featured-price-label {
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-muted-color);
-      display: block;
-      margin-bottom: 2px;
-      font-weight: 600;
-    }
-
-    .featured-price-val {
-      font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--charcoal);
-      display: block;
-      line-height: 1.2;
-    }
-
-    /* Responsive Media Queries */
-    @media (max-width: 1024px) {
-      .filter-toolbar-section {
-        position: relative;
-        top: auto;
-        box-shadow: none;
-      }
-      .filter-controls-row {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0.6rem;
-      }
-      .filter-chips-group {
-        width: 100%;
-        box-sizing: border-box;
-      }
-      .filter-selects-group {
-        width: 100%;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
-        padding-bottom: 2px;
-      }
-      .filter-selects-group::-webkit-scrollbar {
-        display: none;
-      }
-    }
-
-    @media (max-width: 768px) {
-      .directory-hero {
-        padding: 1.5rem 1rem 2rem;
-      }
-      .directory-title {
-        font-size: clamp(1.22rem, 4.4vw, 1.42rem);
-      }
-      .directory-subtitle {
-        font-size: 0.95rem;
-        margin-bottom: 1.5rem;
-      }
-      .service-cards-grid {
-        grid-template-columns: minmax(0, 1fr) !important;
-      }
-      .featured-shelf-grid {
-        grid-template-columns: minmax(0, 1fr) !important;
-      }
-      .service-card {
-        min-width: 0 !important;
-        width: 100% !important;
-        box-sizing: border-box !important;
-        padding: 1.25rem 1rem !important;
-      }
-      .filter-selects-group {
-        display: grid !important;
-        grid-template-columns: minmax(0, 1fr) !important;
-        gap: 0.5rem !important;
-        width: 100% !important;
-        overflow-x: visible !important;
-      }
-      .filter-select {
-        width: 100% !important;
-        min-width: 0 !important;
-        max-width: 100% !important;
-        height: 44px !important;
-        padding: 0.5rem 2rem 0.5rem 0.75rem !important;
-        font-size: 16px !important;
-      }
-      .reset-btn {
-        width: 100% !important;
-        height: 44px !important;
-        grid-column: auto !important;
-        justify-content: center !important;
-        padding: 0.5rem 0.85rem !important;
-        font-size: 0.88rem !important;
-      }
-      .hero-search-btn {
-        min-height: 44px !important;
-      }
-      .quick-need-btn {
-        min-height: 40px !important;
-        display: inline-flex !important;
-        align-items: center !important;
-      }
-    }
-
-    @media (max-width: 600px) {
-      .directory-hero {
-        padding: 1.25rem 0.75rem 1.75rem;
-      }
-      .directory-title {
-        font-size: clamp(1.18rem, 4.2vw, 1.38rem) !important;
-        line-height: 1.25;
-        margin: 0.5rem auto 0.6rem;
-        padding: 0 0.25rem;
-      }
-      .directory-subtitle {
-        font-size: 0.88rem;
-        line-height: 1.55;
-        margin-bottom: 1.25rem;
-        padding: 0 0.25rem;
-      }
-      .hero-search-box {
-        padding: 0.25rem 0.35rem 0.25rem 0.75rem;
-        gap: 0.35rem;
-      }
-      .hero-search-input {
-        font-size: 16px !important;
-        padding: 0.35rem 0.25rem;
-      }
-      .hero-search-btn {
-        padding: 0.55rem 0.95rem;
-        font-size: 0.84rem;
-      }
-      .hero-search-btn svg {
-        display: none;
-      }
-      .filter-toolbar-inner {
-        padding: 0.6rem 0.75rem;
-        gap: 0.6rem;
-      }
-      .filter-chips-group {
-        padding: 3px;
-        gap: 3px;
-        flex-wrap: nowrap !important;
-        overflow-x: auto !important;
-      }
-      .filter-chip {
-        padding: 0.35rem 0.75rem;
-        font-size: 0.76rem;
-        flex-shrink: 0 !important;
-      }
-      .directory-content-wrapper {
-        padding: 0.75rem 0.75rem 3.5rem;
-      }
-      .directory-meta-bar {
-        font-size: 0.8rem;
-        padding: 0 0.15rem;
-      }
-    }
-  </style>
 
   <!-- Structured Data (JSON-LD) -->
   <script type="application/ld+json">
@@ -1074,8 +138,7 @@
           </ul>
           <hr class="dropdown-divider">
           <a href="/conversion/calculator.html#readiness" class="megamenu-directory-btn" role="menuitem">
-            <span>Check Your Business Readiness</span>
-            <span class="btn-arrow">&rarr;</span>
+            <span>Check Business Readiness</span>
           </a>
         </div>
       </div>
@@ -1103,7 +166,7 @@
                   id="universal-search-input"
                   name="q"
                   class="universal-search-input"
-                  placeholder="Search incorporation, SARAL / K-SWIFT, AOC-4, GST..."
+                  placeholder="Search SPICe+, AOC-4, GST..."
                   autocomplete="off"
                   spellcheck="false"
                   aria-label="Universal Service Search"
@@ -1231,23 +294,20 @@
               <span class="heading-tag">4 Stages</span>
             </div>
             <ul class="dropdown-list" role="none">
-              <li role="none"><a href="/services.html?stage=launch" class="menu-item-link" role="menuitem"><span class="stage-dot stage-dot-formation"></span> Stage 1: Launch &amp; Risk Shield</a></li>
-              <li role="none"><a href="/services.html?stage=compliance" class="menu-item-link" role="menuitem"><span class="stage-dot stage-dot-compliance"></span> Stage 2: Steady-State Compliance</a></li>
-              <li role="none"><a href="/services.html?stage=scale" class="menu-item-link" role="menuitem"><span class="stage-dot stage-dot-governance"></span> Stage 3: Scale &amp; Capital Readiness</a></li>
-              <li role="none"><a href="/services.html?stage=protection" class="menu-item-link" role="menuitem"><span class="stage-dot stage-dot-dispute"></span> Stage 4: Protection &amp; Succession</a></li>
+              <li role="none"><a href="/services.html?stage=launch" class="menu-item-link" role="menuitem">Stage 1: Launch &amp; Risk Shield</a></li>
+              <li role="none"><a href="/services.html?stage=compliance" class="menu-item-link" role="menuitem">Stage 2: Steady-State Compliance</a></li>
+              <li role="none"><a href="/services.html?stage=scale" class="menu-item-link" role="menuitem">Stage 3: Scale &amp; Capital Readiness</a></li>
+              <li role="none"><a href="/services.html?stage=protection" class="menu-item-link" role="menuitem">Stage 4: Protection &amp; Succession</a></li>
             </ul>
             <div class="megamenu-directory-callout" style="display: flex; flex-direction: column; gap: 0.5rem;">
               <a href="/services.html" class="btn btn-primary megamenu-directory-btn" role="menuitem">
-                <span>Explore All Services (57)</span>
-                <span class="btn-arrow">&rarr;</span>
+                <span>Browse All Services (57)</span>
               </a>
               <a href="/categories/index.html" class="btn btn-secondary megamenu-directory-btn megamenu-directory-btn-dark" role="menuitem">
                 <span>6 Core Categories Hub</span>
-                <span class="btn-arrow">&rarr;</span>
               </a>
               <a href="/verticals/index.html" class="btn btn-secondary megamenu-directory-btn megamenu-directory-btn-dark" role="menuitem">
                 <span>All Practice Verticals Hub</span>
-                <span class="btn-arrow">&rarr;</span>
               </a>
             </div>
           </div>
@@ -1428,7 +488,7 @@
         <span class="if-mobile-search-icon">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
         </span>
-        <input type="text" name="q" class="if-mobile-search-input" placeholder="Search SPICe+, SARAL, ROC..." aria-label="Search services on mobile">
+        <input type="text" name="q" class="if-mobile-search-input" placeholder="Search SPICe+, AOC-4, GST..." aria-label="Search services on mobile">
       </form>
     </div>
 
@@ -1468,7 +528,7 @@
           <a href="/categories/legal-contracts-ip.html"><span>Contracts &amp; Documentation</span></a>
           <a href="/categories/workforce-operations.html"><span>Governance &amp; Business Support</span></a>
           <a href="/verticals/index.html"><span>All Practice Verticals</span></a>
-          <a href="/services.html" class="sublink-view-all"><span>Explore All Services (57) &rarr;</span></a>
+          <a href="/services.html" class="sublink-view-all"><span>Browse All Services (57)</span></a>
         </div>
       </details>
 
@@ -1487,7 +547,7 @@
           <a href="/conversion/calculator.html"><span>Statutory Calculators</span></a>
           <a href="/search/"><span>Trademark &amp; GSTIN Search</span></a>
           <a href="/search/index.html"><span>CIN &amp; LLPIN Lookup</span></a>
-          <a href="/conversion/index.html" class="sublink-view-all"><span>All Diagnostic Tools &rarr;</span></a>
+          <a href="/conversion/index.html" class="sublink-view-all"><span>All Calculators &amp; Desks</span></a>
         </div>
       </details>
 
@@ -1530,12 +590,9 @@
         <nav class="if-breadcrumb" aria-label="Breadcrumb" style="justify-content: center; margin-bottom: 1.25rem;">
           <a href="/index.html">Home</a> / <span aria-current="page">Services Directory</span>
         </nav>
-        <span class="noble-badge" style="background: var(--surface-mint-soft, #E8F2EC); color: var(--accent-green-primary, #176B4A); border: 1px solid var(--accent-mint-vibrant, #2D8A65); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; padding: 4px 12px; border-radius: 9999px;">
-          Canonical Service Catalog
-        </span>
         <h1 class="directory-title">Universal Corporate Services Directory</h1>
         <p class="directory-subtitle">
-          Building Business Infrastructure across India. Discover our priority launch portfolio, partner-certified secretarial filings, and specialist advisory services across the enterprise lifecycle.
+          Corporate setup, secretarial filings, commercial contracts, and statutory compliance across all four stages of business growth.
         </p>
 
         <!-- Prominent Universal Search Box -->
@@ -1546,14 +603,13 @@
               type="text"
               id="directory-search-input"
               class="hero-search-input"
-              placeholder="Search services, forms, or compliance mandates (e.g. SPICe+, AOC-4, Trademark)..."
+              placeholder="Search SPICe+, AOC-4, GST, Trademark..."
               autocomplete="off"
               aria-label="Filter corporate services"
             >
             <button type="button" id="directory-search-clear" class="hero-search-clear" aria-label="Clear Search">&times;</button>
             <button type="submit" class="hero-search-btn">
               <span>Search</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
             </button>
           </form>
         </div>
@@ -1576,7 +632,7 @@
         </div>
 
         <div class="filter-controls-row">
-          <!-- Stage Filter Chips (Segmented Tab Bar) -->
+          <!-- Stage Filter Chips (Segmented Tab Bar - 4-Stage Multi-Year Lifecycle) -->
           <div class="filter-chips-group" id="stage-filter-group" role="tablist" aria-label="Business Lifecycle Stage Filters">
             <button type="button" class="filter-chip active" data-stage="ALL" role="tab" aria-selected="true">All Stages (57)</button>
             <button type="button" class="filter-chip" data-stage="launch" role="tab" aria-selected="false">Stage 1: Launch &amp; Risk Shield (17)</button>
@@ -1589,7 +645,7 @@
           <div class="filter-selects-group">
             <!-- Practice Vertical Select -->
             <select id="vertical-filter-select" class="filter-select" aria-label="Filter by Practice Vertical">
-              <option value="ALL">All Practice Verticals (15)</option>
+              <option value="ALL">All Practice Verticals</option>
               <option value="V01">Business Formation &amp; Structuring</option>
               <option value="V02">Corporate Compliance &amp; Secretarial</option>
               <option value="V03">Tax &amp; Regulatory Registrations</option>
@@ -1617,7 +673,7 @@
             <!-- Status Select -->
             <select id="status-filter-select" class="filter-select" aria-label="Filter by Service Status">
               <option value="ALL">All Statuses</option>
-              <option value="DIRECT">Direct Compliance</option>
+              <option value="DIRECT">Direct Filings</option>
               <option value="REFERRAL">Referral Advisory</option>
             </select>
 
@@ -1642,16 +698,6 @@
     <div class="results-meta-bar">
       <div class="results-counter" id="directory-counter" aria-live="polite">
         Showing all available corporate services
-      </div>
-      <div style="font-size: 0.78rem; color: var(--text-muted); display: flex; align-items: center; gap: 0.75rem;">
-        <span style="display: flex; align-items: center; gap: 4px;">
-          <span style="width: 8px; height: 8px; border-radius: 50%; background: #10B981; display: inline-block;"></span>
-          Direct Filings
-        </span>
-        <span style="display: flex; align-items: center; gap: 4px;">
-          <span style="width: 8px; height: 8px; border-radius: 50%; background: #F59E0B; display: inline-block;"></span>
-          Referral Advisory
-        </span>
       </div>
     </div>
 
@@ -1684,16 +730,16 @@
               India's standard corporate structure for venture-backed startups and growing businesses. Full incorporation via MCA SPICe+ (INC-32).
             </p>
             <div class="featured-card-specs">
-              <strong>Includes:</strong> 2 DINs &bull; Name Approval &bull; e-MOA/e-AOA Drafting &bull; PAN/TAN &bull; Bank Account
+              <strong>Includes:</strong> 2 DINs &bull; Name Approval &bull; e-MOA/e-AOA Drafting &bull; PAN/TAN &amp; AGILE-PRO-S
             </div>
             <div class="featured-card-pricing">
               <div>
                 <span class="featured-price-label">Indicative Professional Fee</span>
-                <span class="featured-price-val">From ₹7,999</span>
-                <span style="font-size: 0.75rem; color: var(--text-muted);">+ Govt. Fees &amp; Stamp Duty</span>
+                <span class="featured-price-val">From ₹7,500</span>
+                <span style="font-size: 0.75rem; color: var(--text-muted);">+ Applicable GST, Govt. Fees &amp; Stamp Duty</span>
               </div>
               <a href="/services/pvt-ltd-registration.html" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.84rem;">
-                View Details &rarr;
+                View Details
               </a>
             </div>
           </article>
@@ -1716,11 +762,11 @@
             <div class="featured-card-pricing">
               <div>
                 <span class="featured-price-label">Indicative Professional Fee</span>
-                <span class="featured-price-val">From ₹5,999</span>
+                <span class="featured-price-val">From ₹6,000</span>
                 <span style="font-size: 0.75rem; color: var(--text-muted);">+ Govt. Fees &amp; Stamp Duty</span>
               </div>
               <a href="/services/llp-registration.html" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.84rem;">
-                View Details &rarr;
+                View Details
               </a>
             </div>
           </article>
@@ -1743,11 +789,11 @@
             <div class="featured-card-pricing">
               <div>
                 <span class="featured-price-label">Professional Assistance Fee</span>
-                <span class="featured-price-val">₹1,399</span>
+                <span class="featured-price-val">₹1,000</span>
                 <span style="font-size: 0.75rem; color: var(--accent-primary, #165B44); font-weight: 600;">(Zero Government Portal Fees)</span>
               </div>
               <a href="/services/msme-udyam.html" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.84rem;">
-                View Details &rarr;
+                View Details
               </a>
             </div>
           </article>
@@ -1762,7 +808,7 @@
               <a class="ccs-link-inherit" href="/services/dir3-kyc.html">Director DIR-3 KYC Verification (Rule 12A)</a>
             </h3>
             <p class="featured-card-desc">
-              Mandatory annual compliance for every Director Identification Number (DIN) holder. Prevents DIN deactivation and ₹5,000 statutory late penalties.
+              Triennial DIN KYC filing (due 30 June every 3rd FY) plus 30-day event updates under amended Rule 12A to keep DIN status active.
             </p>
             <div class="featured-card-specs">
               <strong>Includes:</strong> Mobile &amp; Email OTP Verification &bull; Professional Certification &bull; Instant SRN Receipt
@@ -1770,11 +816,11 @@
             <div class="featured-card-pricing">
               <div>
                 <span class="featured-price-label">Professional Filing Fee</span>
-                <span class="featured-price-val">₹1,099</span>
-                <span style="font-size: 0.75rem; color: var(--text-muted);">per DIN (Prior to statutory cutoff)</span>
+                <span class="featured-price-val">Quote on Scope</span>
+                <span style="font-size: 0.75rem; color: var(--text-muted);">+ Applicable GST per DIN</span>
               </div>
               <a href="/services/dir3-kyc.html" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.84rem;">
-                View Details &rarr;
+                View Details
               </a>
             </div>
           </article>
@@ -1789,7 +835,7 @@
               <a class="ccs-link-inherit" href="/services/trademark-registration.html">Brand Name, Logo &amp; Trademark (TM-A)</a>
             </h3>
             <p class="featured-card-desc">
-              Exclusive legal protection for brand names, logos, and slogans under the Trade Marks Act 1999. Immediate application number and TM symbol usage rights.
+              Exclusive legal protection for brand names, logos, and slogans under the Trade Marks Act 1999. Application receipt number issued on online Form TM-A filing.
             </p>
             <div class="featured-card-specs">
               <strong>Includes:</strong> Phonetic Clearance Search &bull; Nice Class Mapping &bull; Form TM-A Drafting &bull; Form 48
@@ -1797,11 +843,11 @@
             <div class="featured-card-pricing">
               <div>
                 <span class="featured-price-label">Indicative Professional Fee</span>
-                <span class="featured-price-val">From ₹4,999</span>
+                <span class="featured-price-val">From ₹5,000</span>
                 <span style="font-size: 0.75rem; color: var(--text-muted);">+ Govt. Fees (₹4,500 MSME / ₹9,000 std)</span>
               </div>
               <a href="/services/trademark-registration.html" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.84rem;">
-                View Details &rarr;
+                View Details
               </a>
             </div>
           </article>
@@ -1812,7 +858,7 @@
       <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border-color, #D8E3DC); flex-wrap: wrap; gap: 0.75rem;">
         <div>
           <h2 style="font-family: var(--font-heading); font-size: var(--type-h3); font-weight: 700; color: var(--charcoal); margin: 0 0 0.25rem;">
-            Universal Corporate Services Directory
+            All Corporate Services (57)
           </h2>
           <span style="font-size: 0.82rem; color: var(--text-muted);">
             Direct corporate secretarial filings, statutory retainers, and specialist advisory across all corporate practice areas
@@ -1903,7 +949,7 @@
           <li><a href="/bundles/hospitality-resorts-kerala.html">Hospitality &amp; Resorts</a></li>
           <li><a href="/bundles/edtech-academies-kerala.html">EdTech &amp; Training Institutes</a></li>
           <li><a href="/conversion/calculator.html#readiness">Check Your Business Readiness</a></li>
-          <li class="if-footer-all-link"><a href="/services.html">Explore All Services (57) &rarr;</a></li>
+          <li class="if-footer-all-link"><a href="/services.html">Browse All Services (57)</a></li>
         </ul>
       </div>
 
@@ -1917,7 +963,7 @@
           <li><a href="/verticals/12-data-privacy-tech-law.html">Data Privacy &amp; Tech Law</a></li>
           <li><a href="/verticals/10-litigation-dispute.html">Dispute Avoidance (Non-Litigation)</a></li>
           <li><a href="/categories/index.html">6 Core Service Categories</a></li>
-          <li class="if-footer-all-link"><a href="/verticals/index.html">All Practice Verticals &rarr;</a></li>
+          <li class="if-footer-all-link"><a href="/verticals/index.html">All Practice Verticals</a></li>
         </ul>
       </div>
 
@@ -1930,12 +976,14 @@
           <li><a href="/conversion/retainer-desk.html">Retainer Scope Assessment</a></li>
           <li><a href="/conversion/pan-india-federal-desk.html">Pan-India Federal Desk</a></li>
           <li><a href="/conversion/cross-border-retainer.html">Kerala–NRI &amp; FEMA Desk</a></li>
-          <li><a href="/locations/kozhikode-corporate-services.html">Kozhikode Desk</a> &bull; <a href="/locations/malappuram-nri-business-desk.html" class="if-inline-link">Malappuram NRI Desk</a></li>
+          <li><a href="/locations/kozhikode-corporate-services.html">Kozhikode Desk</a></li>
+          <li><a href="/locations/malappuram-nri-business-desk.html">Malappuram NRI Desk</a></li>
           <li><a href="/search/">Trademark &amp; GSTIN Search</a></li>
           <li><a href="/search/index.html">CIN, LLPIN &amp; Entity Lookup</a></li>
           <li><a href="/knowledge/index.html">Knowledge Resources</a></li>
-          <li><a href="/conversion/partner-ecosystems.html">Ecosystem, Marketplace &amp; Resolution Kits</a></li>
-          <li><a href="/about.html">About CCS</a> &bull; <a href="/contact.html" class="if-inline-link">Contact</a></li>
+          <li><a href="/conversion/partner-ecosystems.html">Banking &amp; Ecosystem Kits</a></li>
+          <li><a href="/about.html">About CCS</a></li>
+          <li><a href="/contact.html">Contact Desk</a></li>
         </ul>
       </div>
     </div>
@@ -1958,10 +1006,10 @@
     <!-- Statutory Disclosure Summary & Copyright -->
     <div class="if-footer-bottom">
       <div class="if-footer-disclaimer">
-        <strong>Statutory Disclosure:</strong> CraftEgon Corporate Services (CCS), under <strong>CraftEgon LLP</strong> (LLPIN: ACO-0239), provides non-contentious corporate and compliance coordination; we are not a law firm or bank, and statutory approvals rest with authorities. <a href="/legal/disclaimer.html">Read full statutory disclosures &rarr;</a>
+        <strong>Statutory Disclosure:</strong> CraftEgon Corporate Services (CCS), under <strong>CraftEgon LLP</strong> (LLPIN: ACO-0239), provides non-contentious corporate and compliance coordination; we are not a law firm or bank, and statutory approvals rest with authorities. <a href="/legal/disclaimer.html">Read full statutory disclosures</a>
       </div>
       <p class="if-footer-copy">
-        &copy; 2026 CraftEgon LLP (LLPIN: ACO-0239 &bull; operating CraftEgon Corporate Services &mdash; CCS).
+        &copy; 2026 CraftEgon LLP (LLPIN: ACO-0239 &bull; operating CraftEgon Corporate Services, CCS).
       </p>
     </div>
   </div>
@@ -1970,27 +1018,29 @@
 <!-- Single Unobtrusive Mobile Action Bar (Screens < 768px) -->
 <nav class="if-mobile-bottom-bar" id="mobile-sticky-dock" aria-label="Mobile Quick Contacts">
   <a href="https://wa.me/918606918247?text=Hello%20CraftEgon%20CCS,%20I%20would%20like%20to%20discuss%20our%20business%20requirements." target="_blank" rel="noopener noreferrer" class="dock-btn dock-btn-whatsapp" aria-label="WhatsApp">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766 0-3.18-2.588-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.144.39-.086s1.011.477 1.184.564.289.13.332.202c.043.073.043.419-.101.824z"/></svg>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.39-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.196 8.196 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24m4.52 11.66c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.03-1.25-.75-.67-1.26-1.5-1.41-1.75-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.44.13-.14.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.34-.76-1.84-.2-.49-.4-.42-.56-.43h-.47c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.78 2.71 4.3 3.8.6.26 1.07.42 1.44.54.6.19 1.15.16 1.58.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.12-.23-.19-.48-.32z"/></svg>
     <span>WhatsApp</span>
   </a>
   <a href="tel:+918606918247" class="dock-btn dock-btn-call" aria-label="Call Desk">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-    <span>Call Desk</span>
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    <span>Call</span>
   </a>
+  <button type="button" class="dock-btn dock-btn-chat" aria-label="Open Jinu compliance guide">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <span>Jinu</span>
+  </button>
   <a href="/contact.html" class="dock-btn dock-btn-consult" aria-label="Scoped Quote">
-    <span>Scoped Quote</span>
+    <span>Quote</span>
   </a>
 </nav>
 
 </div>
 
   <!-- JavaScript Modules -->
-  <script src="/assets/js/search-index.js"></script>
-  <script src="/assets/js/service-search.js"></script>
-  <script src="/assets/js/navigation.js"></script>
+  <script src="/assets/js/search-index.js" defer></script>
+  <script src="/assets/js/service-search.js" defer></script>
+  <script src="/assets/js/navigation.js" defer></script>
   <script src="/assets/js/chat-widget.js" defer></script>
-
-  <!-- Interactive Directory Logic (Externalized for CSP Compliance & High Performance) -->
-  <script src="/assets/js/services-directory.js"></script>
+  <script src="/assets/js/services-directory.js" defer></script>
 </body>
 </html>

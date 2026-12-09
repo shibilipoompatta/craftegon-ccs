@@ -411,7 +411,7 @@ function calculateCost() {
       else if (tier === 'tier-4') { baseProf = 10000; baseGovt = 1000; stampDuty += 1000; }
     } else if (entityType === 'section-8') {
       baseProf = 15000; // Harmonized with services/section-8-registration.html & pricing.json
-      baseGovt = 2000; // INC-12 central license fee
+      baseGovt = 2000; // Section 8 incorporation government filing estimate
       stampDuty = 1000;
     } else if (entityType === 'public-ltd') {
       baseProf = 20000;
@@ -1086,7 +1086,7 @@ function generateStatutoryMemo() {
     'pvt-ltd': 'Private Limited Company (SPICe+ Part A/B)',
     'llp': 'Limited Liability Partnership (LLP / FiLLiP)',
     'opc': 'One Person Company (OPC / SPICe+)',
-    'section-8': 'Section 8 Non-Profit Company (INC-12)',
+    'section-8': 'Section 8 Non-Profit Company (SPICe+)',
     'public-ltd': 'Public Limited Company (Unlisted)'
   };
 
@@ -1176,7 +1176,7 @@ function generateStatutoryMemo() {
       rows.push({ item: 'Trademark Clearance & Form TM-A Filing', basis: 'NICE Class clearance & filing under Trade Marks Act 1999', amt: '₹5,000' });
     }
     if (document.getElementById('f-addon-governance')?.checked) {
-      rows.push({ item: 'Corporate Banking Resolution & Share Certificates Kit', basis: 'Form SH-1 share certificates and banking minutes', amt: '₹1,499' });
+      rows.push({ item: 'Board Banking Resolution & Share Certificates Kit', basis: 'Form SH-1 share certificates and banking minutes', amt: '₹1,499' });
     }
 
     if (totalOutlayEl) totalOutlayEl.textContent = totalFee;

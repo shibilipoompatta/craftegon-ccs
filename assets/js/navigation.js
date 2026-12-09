@@ -276,12 +276,14 @@ document.addEventListener("DOMContentLoaded", async function () {
                   <li><a href="/conversion/retainer-desk.html">Retainer Scope Assessment</a></li>
                   <li><a href="/conversion/pan-india-federal-desk.html">Pan-India Federal Desk</a></li>
                   <li><a href="/conversion/cross-border-retainer.html">Kerala–NRI &amp; FEMA Desk</a></li>
-                  <li><a href="/locations/kozhikode-corporate-services.html">Kozhikode Desk</a> &bull; <a href="/locations/malappuram-nri-business-desk.html" class="if-inline-link">Malappuram NRI Desk</a></li>
+                  <li><a href="/locations/kozhikode-corporate-services.html">Kozhikode Desk</a></li>
+                  <li><a href="/locations/malappuram-nri-business-desk.html">Malappuram NRI Desk</a></li>
                   <li><a href="/search/">Trademark &amp; GSTIN Search</a></li>
                   <li><a href="/search/index.html">CIN, LLPIN &amp; Entity Lookup</a></li>
                   <li><a href="/knowledge/index.html">Knowledge Resources</a></li>
-                  <li><a href="/conversion/partner-ecosystems.html">Ecosystem, Marketplace &amp; Resolution Kits</a></li>
-                  <li><a href="/about.html">About CCS</a> &bull; <a href="/contact.html" class="if-inline-link">Contact</a></li>
+                  <li><a href="/conversion/partner-ecosystems.html">Banking &amp; Ecosystem Kits</a></li>
+                  <li><a href="/about.html">About CCS</a></li>
+                  <li><a href="/contact.html">Contact Desk</a></li>
                 </ul>
               </div>
             </div>
@@ -316,15 +318,19 @@ document.addEventListener("DOMContentLoaded", async function () {
         <!-- Single Unobtrusive Mobile Action Bar (Screens < 768px) -->
         <nav class="if-mobile-bottom-bar" id="mobile-sticky-dock" aria-label="Mobile Quick Contacts">
           <a href="https://wa.me/918606918247?text=Hello%20CraftEgon%20CCS,%20I%20would%20like%20to%20discuss%20our%20business%20requirements." target="_blank" rel="noopener noreferrer" class="dock-btn dock-btn-whatsapp" aria-label="WhatsApp">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766 0-3.18-2.588-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.144.39-.086s1.011.477 1.184.564.289.13.332.202c.043.073.043.419-.101.824z"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.39-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.196 8.196 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24m4.52 11.66c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.03-1.25-.75-.67-1.26-1.5-1.41-1.75-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.44.13-.14.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.34-.76-1.84-.2-.49-.4-.42-.56-.43h-.47c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.78 2.71 4.3 3.8.6.26 1.07.42 1.44.54.6.19 1.15.16 1.58.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.12-.23-.19-.48-.32z"/></svg>
             <span>WhatsApp</span>
           </a>
           <a href="tel:+918606918247" class="dock-btn dock-btn-call" aria-label="Call Desk">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            <span>Call Desk</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span>Call</span>
           </a>
+          <button type="button" class="dock-btn dock-btn-chat" aria-label="Open Jinu compliance guide">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span>Jinu</span>
+          </button>
           <a href="/contact.html" class="dock-btn dock-btn-consult" aria-label="Scoped Quote">
-            <span>Scoped Quote</span>
+            <span>Quote</span>
           </a>
         </nav>
       `;
@@ -685,11 +691,11 @@ function injectContextualReturnTrail() {
       '/search/index.html': 'Corporate Intelligence Search Dossier',
       '/knowledge/': 'Knowledge Centre',
       '/knowledge/index.html': 'Knowledge Centre',
-      '/conversion/': 'Diagnostic Tools & AI Suite',
-      '/conversion/index.html': 'Diagnostic Tools & AI Suite',
+      '/conversion/': 'Statutory Calculators & Intake Desks',
+      '/conversion/index.html': 'Statutory Calculators & Intake Desks',
       '/conversion/pan-india-federal-desk.html': 'Pan-India Federal Desk',
       '/conversion/cross-border-retainer.html': 'Kerala–NRI & FEMA Desk',
-      '/conversion/partner-ecosystems.html': 'Kerala Ecosystem & Partner Desk',
+      '/conversion/partner-ecosystems.html': 'Banking & Ecosystem Kits',
       '/locations/kozhikode-corporate-services.html': 'Kozhikode & Malabar Desk',
       '/locations/malappuram-nri-business-desk.html': 'Malappuram NRI Desk',
       '/verticals/01-entity-formation.html': 'Business Formation & Structuring',
@@ -815,8 +821,8 @@ function highlightActiveRoute() {
     if (!hrefPath || hrefPath === "/index.html" || hrefPath === "/") return;
     if (currentPath.includes(hrefPath) ||
         (link.id === 'bundles-nav-trigger' && currentPath.includes('/bundles/')) ||
-        (link.id === 'services-nav-trigger' && (currentPath.includes('/services') || currentPath.includes('/verticals') || currentPath.includes('/categories') || currentPath.includes('/search'))) ||
-        (link.id === 'calculators-nav-trigger' && currentPath.includes('/conversion/calculator'))) {
+        (link.id === 'services-nav-trigger' && (currentPath.includes('/services') || currentPath.includes('/verticals') || currentPath.includes('/categories'))) ||
+        (link.id === 'calculators-nav-trigger' && (currentPath.includes('/conversion/') || currentPath.includes('/search')))) {
       link.classList.add("active");
     }
   });
@@ -832,8 +838,8 @@ function injectServiceDiscoveryReciprocal() {
     const backLink = document.createElement("a");
     backLink.className = "service-dir-backlink";
     backLink.href = "/services.html";
-    backLink.style.cssText = "margin-left:auto; font-size:0.8rem; color:var(--accent-primary, #165B44); text-decoration:none; font-weight:600; display:inline-flex; align-items:center; gap:4px;";
-    backLink.innerHTML = "<span>← Services Directory</span>" /* sanitized */;
+    backLink.style.cssText = "margin-left:auto; font-size:0.84rem; color:var(--accent-primary, #165B44); text-decoration:none; font-weight:600; display:inline-flex; align-items:center; gap:4px; min-height:44px; padding:0.25rem 0.5rem;";
+    backLink.innerHTML = "<span>&larr; Services Directory</span>" /* sanitized */;
     breadcrumb.style.display = "flex";
     breadcrumb.style.alignItems = "center";
     breadcrumb.appendChild(backLink);
@@ -854,28 +860,28 @@ function injectServiceDiscoveryReciprocal() {
 
       const widget = document.createElement("section");
       widget.id = "reciprocal-service-discovery";
-      widget.style.cssText = "margin: 3.5rem auto 1.5rem; max-width: 800px; padding: 1.75rem; background: #FFFFFF; border: 1px solid var(--border-subtle, #DCE3DD); border-radius: 12px; box-shadow: 0 4px 16px rgba(15,31,36,0.04);";
+      widget.className = "ccs-reciprocal-widget";
 
       let relatedHtml = `
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; flex-wrap: wrap; gap: 0.5rem;">
+        <div class="ccs-reciprocal-header">
           <div>
-            <span style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent-primary, #165B44); font-weight: 700;">Adjacent Regulatory Filings</span>
-            <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--ink-primary, #0F1F24); margin: 0.2rem 0 0;">Related Services in ${currentService.vertical_name}</h3>
+            <span class="ccs-reciprocal-kicker">Adjacent Regulatory Filings</span>
+            <h3 class="ccs-reciprocal-title">Related Services in ${currentService.vertical_name}</h3>
           </div>
-          <a href="/services.html?vertical=${encodeURIComponent(currentService.vertical_id)}" style="font-size: 0.82rem; font-weight: 700; color: var(--accent-primary, #165B44); text-decoration: none;">View all in category &rarr;</a>
+          <a href="/services.html?vertical=${encodeURIComponent(currentService.vertical_id)}" class="ccs-reciprocal-all">View all in category</a>
         </div>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.85rem;">
+        <div class="ccs-reciprocal-grid">
       `;
 
       related.forEach(item => {
         const isRef = item.is_referral;
         relatedHtml += `
-          <a href="${item.route}" style="display: block; padding: 0.85rem; background: var(--bg-warm, #F7F8F5); border: 1px solid var(--border-subtle, #DCE3DD); border-radius: 8px; text-decoration: none; color: inherit; transition: all 0.2s ease;">
-            <div style="font-family: var(--font-mono, monospace); font-size: 0.68rem; color: var(--accent-primary, #165B44); margin-bottom: 0.3rem;">${item.id}</div>
-            <div style="font-weight: 600; font-size: 0.85rem; color: var(--ink-primary, #0F1F24); line-height: 1.35; margin-bottom: 0.4rem;">${item.name}</div>
-            <div style="font-size: 0.74rem; color: var(--ink-muted, #526468); display: flex; align-items: center; justify-content: space-between;">
+          <a href="${item.route}" class="ccs-reciprocal-card">
+            <div style="font-family: var(--font-mono, monospace); font-size: 0.72rem; color: var(--accent-primary, #165B44); margin-bottom: 0.3rem;">${item.id}</div>
+            <div style="font-weight: 700; font-size: 0.9rem; color: var(--ink-primary, #0F1F24); line-height: 1.35; margin-bottom: 0.35rem;">${item.name}</div>
+            <div style="font-size: 0.78rem; color: var(--ink-muted, #526468); display: flex; align-items: center; justify-content: space-between;">
               <span>${isRef ? 'Referral Service' : 'Direct Service'}</span>
-              <span style="color: var(--accent-primary, #165B44);">&rarr;</span>
+              <span style="color: var(--accent-primary, #165B44); font-weight: 600;">Open</span>
             </div>
           </a>
         `;
@@ -883,9 +889,9 @@ function injectServiceDiscoveryReciprocal() {
 
       relatedHtml += `
         </div>
-        <div style="margin-top: 1.25rem; text-align: center; border-top: 1px solid #D8E3DC; padding-top: 1rem;">
-          <a href="/services.html" style="font-size: 0.825rem; font-weight: 700; color: var(--text-dark); text-decoration: none;">
-            Looking for another filing or business service? Explore our full services directory &rarr;
+        <div style="margin-top: 1.25rem; text-align: center; border-top: 1px solid var(--border-subtle, #DCE3DD); padding-top: 0.85rem;">
+          <a href="/services.html" class="ccs-reciprocal-all" style="justify-content: center;">
+            Browse All 57 Corporate Services
           </a>
         </div>
       `;
@@ -910,22 +916,22 @@ function injectServiceBundleStrip(currentPath, mainContainer) {
       const info = dir[bid];
       if (!info) return "";
       const label = bid === "GENERAL_CATALOG" ? "General & Specialist Catalog" : info.title;
-      return `<a href="${info.route}" style="display:inline-flex;align-items:center;padding:0.3rem 0.72rem;background:#FFFFFF;border:1px solid #D8E3DC;border-radius:9999px;font-size:0.78rem;font-weight:600;color:#17251F;text-decoration:none;">${label}</a>`;
+      return `<a href="${info.route}" class="ccs-bundle-tag">${label}</a>`;
     }).filter(Boolean).join("");
 
     const strip = document.createElement("aside");
     strip.id = "ccs-service-bundle-strip";
+    strip.className = "ccs-bundle-strip";
     strip.setAttribute("aria-label", "Industry Solution and Delivery Phase Mapping");
-    strip.style.cssText = "max-width:1180px;margin:1.5rem auto 0;padding:1.1rem 1.35rem;background:#F5F8F5;border:1px solid #D8E3DC;border-left:4px solid #176B4A;border-radius:10px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;";
     strip.innerHTML = `
       <div style="display:flex;flex-direction:column;gap:0.35rem;">
-        <span style="font-family:var(--font-mono,monospace);font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#176B4A;">${mapping.p} &bull; Scoped Proposal Available</span>
-        <div style="font-size:0.9rem;font-weight:700;color:#17251F;">Included Across These Sector Solutions:</div>
+        <span style="font-family:var(--font-mono,monospace);font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#165B44;">${mapping.p} &bull; Scoped Proposal Available</span>
+        <div style="font-size:0.95rem;font-weight:700;color:#0F1F24;">Included Across These Sector Solutions:</div>
         <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-top:0.15rem;">${pills}</div>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
-        <a href="${mapping.tool}" style="display:inline-flex;align-items:center;padding:0.55rem 0.9rem;background:#FFFFFF;border:1.5px solid #17251F;border-radius:6px;font-size:0.8rem;font-weight:700;color:#17251F;text-decoration:none;">Check Business Readiness</a>
-        <a href="${mapping.cta}" style="display:inline-flex;align-items:center;padding:0.55rem 0.95rem;background:#176B4A;border:1.5px solid #176B4A;border-radius:6px;font-size:0.8rem;font-weight:700;color:#FFFFFF;text-decoration:none;">Request a Scoped Quote &rarr;</a>
+        <a href="${mapping.tool}" class="btn btn-secondary" style="min-height:44px;">Check Business Readiness</a>
+        <a href="${mapping.cta}" class="btn btn-primary" style="min-height:44px;">Request a Scoped Quote</a>
       </div>
     ` /* sanitized */;
 

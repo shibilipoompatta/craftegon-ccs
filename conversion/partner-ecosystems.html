@@ -6,9 +6,6 @@
   <meta name="color-scheme" content="light">
   <title>Channel, Marketplace &amp; Resolution Prep Desk | CraftEgon CCS</title>
   <meta name="description" content="Explore corporate banking options, marketplace onboarding checklists, and a local board-resolution draft template for professional review.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap">
   <link rel="stylesheet" href="/assets/css/tokens.css?v=4.0">
   <link rel="stylesheet" href="/assets/css/theme.css?v=4.0">
   <link rel="stylesheet" href="/assets/css/navbar.css?v=4.0">
@@ -36,57 +33,60 @@
   {
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "BreadcrumbList", "@id": "https://ccs.craftegon.com/conversion/partner-ecosystems.html#breadcrumb", "itemListElement": [ { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://ccs.craftegon.com/" }, { "@type": "ListItem", "position": 2, "name": "Diagnostic Tools & AI", "item": "https://ccs.craftegon.com/conversion/index.html" }, { "@type": "ListItem", "position": 3, "name": "Corporate Banking & Marketplace Desk", "item": "https://ccs.craftegon.com/conversion/partner-ecosystems.html" } ] },
+      { "@type": "BreadcrumbList", "@id": "https://ccs.craftegon.com/conversion/partner-ecosystems.html#breadcrumb", "itemListElement": [ { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://ccs.craftegon.com/" }, { "@type": "ListItem", "position": 2, "name": "Calculators & Intake Desks", "item": "https://ccs.craftegon.com/conversion/index.html" }, { "@type": "ListItem", "position": 3, "name": "Corporate Banking & Marketplace Desk", "item": "https://ccs.craftegon.com/conversion/partner-ecosystems.html" } ] },
       { "@type": "WebPage", "@id": "https://ccs.craftegon.com/conversion/partner-ecosystems.html#webpage", "url": "https://ccs.craftegon.com/conversion/partner-ecosystems.html", "name": "Corporate Banking Options & Marketplace Compliance Desk", "description": "Provider options, marketplace onboarding checklists, and a local board-resolution draft template requiring professional review.", "isPartOf": { "@type": "WebSite", "@id": "https://ccs.craftegon.com/#website", "name": "Craftegon Corporate Services (CCS)", "url": "https://ccs.craftegon.com" }, "publisher": { "@type": "Organization", "@id": "https://ccs.craftegon.com/#organization", "name": "Craftegon Corporate Services (CCS)", "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg" } }
     ]
   }
   </script>
   <style>
-    .partner-hero { background: radial-gradient(circle at 50% 20%, rgba(197, 155, 39, 0.08) 0%, transparent 60%), radial-gradient(circle at 80% 80%, rgba(241, 245, 249, 0.7) 0%, transparent 50%), var(--royal-gradient); color: var(--text-dark); padding: 2.25rem 1.5rem 2.75rem; border-bottom: 1px solid var(--border-color); text-align: center; }
+    .partner-hero { background: var(--bg-warm, #F7F8F5); color: var(--ink-primary, #0F1F24); padding: 1.75rem 1.5rem 2.25rem; border-bottom: 1px solid var(--border-subtle, #DCE3DD); text-align: center; }
     .partner-tabs { display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; margin-bottom: 2rem; }
     .partner-tab-btn { background: #FFFFFF; border: 1.5px solid var(--border-color); color: var(--text-main); padding: 0.65rem 1rem; min-height: 44px; border-radius: var(--radius-md); font-size: 0.83rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 0.5rem; transition: all 0.2s ease; font-family: var(--font-body); }
-    .partner-tab-btn:hover, .partner-tab-btn.active { background: var(--cta-gradient); color: #FFFFFF; border-color: var(--brand-gold); box-shadow: var(--shadow-gold); }
+    .partner-tab-btn:hover { border-color: var(--accent-primary, #165B44); background: var(--bg-tint, #EBF1ED); }
+    .partner-tab-btn.active { background: var(--accent-primary, #165B44); color: #FFFFFF; border-color: var(--accent-primary, #165B44); }
+    .partner-tab-tag { font-size: 0.75rem; font-weight: 700; padding: 2px 7px; border-radius: 4px; background: var(--bg-warm, #F7F8F5); color: var(--accent-primary, #165B44); border: 1px solid var(--border-subtle, #DCE3DD); }
+    .partner-tab-btn.active .partner-tab-tag { background: rgba(255,255,255,0.16); color: #FFFFFF; border-color: rgba(255,255,255,0.35); }
     .partner-tab-panel { display: none; }
     .partner-tab-panel.active { display: block; animation: fadeIn 0.3s ease; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
     .bank-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
     .bank-card { background: #FFFFFF; border: 1px solid var(--border-color); border-radius: 12px; padding: 1.75rem; box-shadow: var(--shadow-standard); transition: all 0.3s ease; position: relative; }
-    .bank-card:hover { transform: translateY(-3px); border-color: var(--brand-gold); box-shadow: var(--shadow-gold); }
-    .bank-card.featured { border: 1.5px solid var(--brand-gold); background: #FFFAF0; }
+    .bank-card:hover { border-color: var(--accent-primary, #165B44); }
+    .bank-card.featured { border: 1px solid var(--border-strong, #BAC6BE); background: #FFFFFF; }
     .bank-logo { width: 56px; height: 56px; border-radius: 10px; object-fit: contain; background: var(--bg-warm); padding: 0.5rem; border: 1px solid var(--border-color); margin-bottom: 1rem; }
-    .bank-logo-badge { width: 56px; height: 56px; border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #0B111E; border: 1px solid rgba(197, 155, 39, 0.4); margin-bottom: 1rem; color: var(--brand-gold); font-family: var(--font-heading, var(--font-heading, 'Plus Jakarta Sans', sans-serif)); font-weight: 700; font-size: 0.75rem; letter-spacing: 0.05em; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); }
-    .bank-logo-badge svg { width: 22px; height: 22px; stroke: var(--brand-gold); stroke-width: 1.75; margin-bottom: 2px; }
+    .bank-logo-badge { width: 56px; height: 56px; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #14362B; border: 1px solid rgba(245, 230, 196, 0.35); margin-bottom: 1rem; color: #F5E6C4; font-family: var(--font-heading, "Plus Jakarta Sans", sans-serif); font-weight: 700; font-size: 0.75rem; letter-spacing: 0.05em; }
+    .bank-logo-badge svg { width: 22px; height: 22px; stroke: #F5E6C4; stroke-width: 1.75; margin-bottom: 2px; }
     .bank-name { font-family: var(--font-heading); font-size: 1.02rem; font-weight: 700; color: var(--charcoal); margin: 0 0 0.5rem; }
     .bank-tagline { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem; line-height: 1.5; }
     .bank-features { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 1.25rem; }
     .bank-feature { background: var(--bg-ivory); border: 1px solid var(--border-color); border-radius: 4px; padding: 0.25rem 0.5rem; font-size: 0.75rem; font-weight: 600; color: var(--text-main); font-family: var(--font-mono); }
     .bank-feature.highlight { background: var(--surface-mint-white); border-color: var(--border-color); color: var(--brand-gold); }
-    .bank-btn { background: var(--cta-gradient); color: #FFFFFF; border: none; border-radius: 8px; padding: 0.75rem 1.5rem; min-height: 44px; font-size: 0.85rem; font-weight: 600; cursor: pointer; width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; transition: all 0.2s ease; text-decoration: none; }
+    .bank-btn { background: var(--accent-primary, #165B44); color: #FFFFFF; border: none; border-radius: 8px; padding: 0.75rem 1.5rem; min-height: 44px; font-size: 0.85rem; font-weight: 600; cursor: pointer; width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; transition: all 0.2s ease; text-decoration: none; }
     .bank-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(15, 23, 42, 0.2); }
     .bank-btn.outline { background: #FFFFFF; color: var(--charcoal); border: 1px solid var(--border-color); }
     .bank-btn.outline:hover { border-color: var(--brand-gold); color: var(--brand-gold); }
     .marketplace-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; }
     .marketplace-card { background: #FFFFFF; border: 1px solid var(--border-color); border-radius: 12px; padding: 1.75rem; box-shadow: var(--shadow-standard); transition: all 0.3s ease; }
-    .marketplace-card:hover { transform: translateY(-3px); border-color: var(--brand-gold); box-shadow: var(--shadow-gold); }
+    .marketplace-card:hover { border-color: var(--accent-primary, #165B44); }
     .marketplace-logo { width: 48px; height: 48px; border-radius: 10px; object-fit: contain; background: var(--bg-warm); padding: 0.5rem; border: 1px solid var(--border-color); margin-bottom: 0.75rem; }
     .marketplace-name { font-family: var(--font-heading); font-size: 1rem; font-weight: 700; color: var(--charcoal); margin: 0 0 0.5rem; }
     .marketplace-desc { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem; line-height: 1.5; }
     .compliance-pack { background: var(--bg-ivory); border: 1px solid var(--border-color); border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
     .compliance-pack h3, .compliance-pack h4 { font-size: 0.85rem; font-weight: 700; color: var(--charcoal); margin: 0 0 0.5rem; display: flex; align-items: center; gap: 0.35rem; }
     .compliance-pack ul { margin: 0; padding-left: 1.25rem; font-size: 0.78rem; color: var(--text-main); line-height: 1.8; }
-    .resolution-generator { background: #0B111E; border: 1px solid rgba(197, 155, 39, 0.35); border-radius: 12px; padding: 2rem; margin-top: 2rem; color: #FFFFFF; }
+    .resolution-generator { background: #0F231C; border: 1px solid #264B3F; border-radius: 12px; padding: 2rem; margin-top: 2rem; color: #FFFFFF; }
     .resolution-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.1); }
     .resolution-header h2, .resolution-header h3 { font-family: var(--font-heading); font-size: 1.15rem; margin: 0; display: flex; align-items: center; gap: 0.5rem; }
     .resolution-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
     .resolution-form .form-group { margin-bottom: 0; }
-    .resolution-form label { display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-light); margin-bottom: 0.35rem; font-weight: 600; }
+    .resolution-form label { display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: #E8EFEA; margin-bottom: 0.35rem; font-weight: 600; }
     .resolution-form input, .resolution-form select { width: 100%; padding: 0.75rem; border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; background: rgba(255,255,255,0.04); color: #FFFFFF; font-family: var(--font-body); font-size: 0.9rem; outline: 2px solid transparent; transition: border-color 0.2s ease; }
     .resolution-form input:focus, .resolution-form select:focus { border-color: var(--brand-gold); outline: 2px solid var(--brand-gold); outline-offset: 2px; }
-    .resolution-btn { background: linear-gradient(135deg, var(--brand-gold) 0%, #966F12 100%); color: #060911 !important; font-weight: 700; font-size: 0.85rem; padding: 0.75rem 1.5rem; border-radius: 8px; border: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; box-shadow: 0 2px 10px rgba(197, 155, 39, 0.3); transition: all 0.2s ease; }
+    .resolution-btn { background: #EBF1ED; color: #0F1F24 !important; font-weight: 700; font-size: 0.875rem; min-height: 44px; padding: 0.75rem 1.5rem; border-radius: 8px; border: 1px solid #C6D6CE; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; transition: background-color 0.18s ease; }
     .resolution-btn:hover { box-shadow: 0 4px 16px rgba(197, 155, 39, 0.5); transform: translateY(-1px); }
-    .generated-resolution { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 1.25rem; margin-top: 1.5rem; white-space: pre-wrap; font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.6; display: none; }
+    .generated-resolution { background: rgba(255,255,255,0.08); color: #F4F7F5; border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 1.25rem; margin-top: 1.5rem; white-space: pre-wrap; font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.6; display: none; }
     .benefit-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
-    .benefit-item { background: rgba(197, 155, 39, 0.1); border: 1px solid rgba(197, 155, 39, 0.2); border-radius: 6px; padding: 0.5rem 0.75rem; font-size: 0.75rem; color: var(--brand-gold); display: flex; align-items: center; gap: 0.35rem; }
+    .benefit-item { background: rgba(235, 241, 237, 0.12); border: 1px solid rgba(235, 241, 237, 0.28); border-radius: 6px; padding: 0.5rem 0.75rem; font-size: 0.75rem; color: #F5E6C4; display: flex; align-items: center; gap: 0.35rem; }
   </style>
 </head>
 <body>
@@ -175,8 +175,7 @@
           </ul>
           <hr class="dropdown-divider">
           <a href="/conversion/calculator.html#readiness" class="megamenu-directory-btn" role="menuitem">
-            <span>Check Your Business Readiness</span>
-            <span class="btn-arrow">&rarr;</span>
+            <span>Check Business Readiness</span>
           </a>
         </div>
       </div>
@@ -204,7 +203,7 @@
                   id="universal-search-input"
                   name="q"
                   class="universal-search-input"
-                  placeholder="Search incorporation, SARAL / K-SWIFT, AOC-4, GST..."
+                  placeholder="Search SPICe+, AOC-4, GST..."
                   autocomplete="off"
                   spellcheck="false"
                   aria-label="Universal Service Search"
@@ -332,23 +331,20 @@
               <span class="heading-tag">4 Stages</span>
             </div>
             <ul class="dropdown-list" role="none">
-              <li role="none"><a href="/services.html?stage=launch" class="menu-item-link" role="menuitem"><span class="stage-dot stage-dot-formation"></span> Stage 1: Launch &amp; Risk Shield</a></li>
-              <li role="none"><a href="/services.html?stage=compliance" class="menu-item-link" role="menuitem"><span class="stage-dot stage-dot-compliance"></span> Stage 2: Steady-State Compliance</a></li>
-              <li role="none"><a href="/services.html?stage=scale" class="menu-item-link" role="menuitem"><span class="stage-dot stage-dot-governance"></span> Stage 3: Scale &amp; Capital Readiness</a></li>
-              <li role="none"><a href="/services.html?stage=protection" class="menu-item-link" role="menuitem"><span class="stage-dot stage-dot-dispute"></span> Stage 4: Protection &amp; Succession</a></li>
+              <li role="none"><a href="/services.html?stage=launch" class="menu-item-link" role="menuitem">Stage 1: Launch &amp; Risk Shield</a></li>
+              <li role="none"><a href="/services.html?stage=compliance" class="menu-item-link" role="menuitem">Stage 2: Steady-State Compliance</a></li>
+              <li role="none"><a href="/services.html?stage=scale" class="menu-item-link" role="menuitem">Stage 3: Scale &amp; Capital Readiness</a></li>
+              <li role="none"><a href="/services.html?stage=protection" class="menu-item-link" role="menuitem">Stage 4: Protection &amp; Succession</a></li>
             </ul>
             <div class="megamenu-directory-callout" style="display: flex; flex-direction: column; gap: 0.5rem;">
               <a href="/services.html" class="btn btn-primary megamenu-directory-btn" role="menuitem">
-                <span>Explore All Services (57)</span>
-                <span class="btn-arrow">&rarr;</span>
+                <span>Browse All Services (57)</span>
               </a>
               <a href="/categories/index.html" class="btn btn-secondary megamenu-directory-btn megamenu-directory-btn-dark" role="menuitem">
                 <span>6 Core Categories Hub</span>
-                <span class="btn-arrow">&rarr;</span>
               </a>
               <a href="/verticals/index.html" class="btn btn-secondary megamenu-directory-btn megamenu-directory-btn-dark" role="menuitem">
                 <span>All Practice Verticals Hub</span>
-                <span class="btn-arrow">&rarr;</span>
               </a>
             </div>
           </div>
@@ -529,7 +525,7 @@
         <span class="if-mobile-search-icon">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
         </span>
-        <input type="text" name="q" class="if-mobile-search-input" placeholder="Search SPICe+, SARAL, ROC..." aria-label="Search services on mobile">
+        <input type="text" name="q" class="if-mobile-search-input" placeholder="Search SPICe+, AOC-4, GST..." aria-label="Search services on mobile">
       </form>
     </div>
 
@@ -569,7 +565,7 @@
           <a href="/categories/legal-contracts-ip.html"><span>Contracts &amp; Documentation</span></a>
           <a href="/categories/workforce-operations.html"><span>Governance &amp; Business Support</span></a>
           <a href="/verticals/index.html"><span>All Practice Verticals</span></a>
-          <a href="/services.html" class="sublink-view-all"><span>Explore All Services (57) &rarr;</span></a>
+          <a href="/services.html" class="sublink-view-all"><span>Browse All Services (57)</span></a>
         </div>
       </details>
 
@@ -588,7 +584,7 @@
           <a href="/conversion/calculator.html"><span>Statutory Calculators</span></a>
           <a href="/search/"><span>Trademark &amp; GSTIN Search</span></a>
           <a href="/search/index.html"><span>CIN &amp; LLPIN Lookup</span></a>
-          <a href="/conversion/index.html" class="sublink-view-all"><span>All Diagnostic Tools &rarr;</span></a>
+          <a href="/conversion/index.html" class="sublink-view-all"><span>All Calculators &amp; Desks</span></a>
         </div>
       </details>
 
@@ -624,7 +620,6 @@
 
   <header class="partner-hero">
     <div style="width: 100%; max-width: 1000px; margin: 0 auto; box-sizing: border-box;">
-      <span class="noble-badge">Provider Options &amp; Checklists</span>
       <h1 style="font-size: var(--type-display); font-weight: 700; line-height: 1.2; margin-bottom: 1rem;">Marketplace Onboarding &amp; Bank-Ready Resolution Desk</h1>
       <p style="width: 100%; font-size: var(--type-lead); color: var(--text-muted); max-width: 720px; margin: 0 auto; line-height: 1.6; box-sizing: border-box;">Prepare marketplace seller compliance dossiers and local board-resolution templates for whichever independent bank your board selects. CraftEgon LLP has zero banking collaborations or commissions.</p>
     </div>
@@ -632,7 +627,7 @@
 
   <main id="main-content" class="container" style="width: 100%; max-width: 1200px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; box-sizing: border-box;">
     <nav class="if-breadcrumb ccs-mb-4" aria-label="Breadcrumb">
-      <a href="/index.html">Home</a> / <a href="/conversion/index.html">Diagnostic Tools</a> / <span>Marketplace &amp; Resolution Desk</span>
+      <a href="/index.html">Home</a> / <a href="/conversion/index.html">Calculators &amp; Desks</a> / <span>Marketplace &amp; Resolution Desk</span>
     </nav>
     <div class="if-contextual-return-bar" id="if-contextual-return-bar">
       <a href="/services.html" class="if-return-trail-link" id="contextual-return-link" aria-label="Return to Services Directory">
@@ -648,22 +643,22 @@
       <button type="button" class="partner-tab-btn active" id="tab-banking" data-partner-tab="banking" role="tab" aria-selected="true" aria-controls="panel-banking">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8"></path><path d="M12 17v4"></path></svg>
         <span>Bank Resolution Templates</span>
-        <span style="font-size: 0.75rem; background: rgba(197,155,39,0.15); color: var(--brand-gold); padding: 2px 6px; border-radius: 999px;">No Bank Ties</span>
+        <span class="partner-tab-tag">No Bank Ties</span>
       </button>
       <button type="button" class="partner-tab-btn" id="tab-marketplace" data-partner-tab="marketplace" role="tab" aria-selected="false" aria-controls="panel-marketplace">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
         <span>Marketplace Authorizations</span>
-        <span style="font-size: 0.75rem; background: rgba(197,155,39,0.15); color: var(--brand-gold); padding: 2px 6px; border-radius: 999px;">6 Templates</span>
+        <span class="partner-tab-tag">6 Templates</span>
       </button>
       <button type="button" class="partner-tab-btn" id="tab-resolutions" data-partner-tab="resolutions" role="tab" aria-selected="false" aria-controls="panel-resolutions">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
         <span>Board Resolution Generator</span>
-        <span style="font-size: 0.75rem; background: rgba(197,155,39,0.15); color: var(--brand-gold); padding: 2px 6px; border-radius: 999px;">Draft Utility</span>
+        <span class="partner-tab-tag">Draft Utility</span>
       </button>
       <button type="button" class="partner-tab-btn" id="tab-ecosystem" data-partner-tab="ecosystem" role="tab" aria-selected="false" aria-controls="panel-ecosystem">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
         <span>Kerala Ecosystem &amp; Referrals</span>
-        <span style="font-size: 0.75rem; background: rgba(197,155,39,0.15); color: var(--brand-gold); padding: 2px 6px; border-radius: 999px;">B2B &amp; Boundaries</span>
+        <span class="partner-tab-tag">B2B &amp; Boundaries</span>
       </button>
     </div>
 
@@ -683,7 +678,7 @@
             <span class="bank-feature">COI / MOA Enclosures</span>
             <span class="bank-feature">KYC Checklist</span>
           </div>
-          <button type="button" class="bank-btn" data-bank-onboard="hdfc" data-bank-name="HDFC Bank">Draft Bank Resolution &rarr;</button>
+          <button type="button" class="bank-btn" data-bank-onboard="hdfc" data-bank-name="HDFC Bank">Draft Bank Resolution</button>
         </article>
 
         <article class="bank-card featured">
@@ -699,7 +694,7 @@
             <span class="bank-feature">COI / MOA Enclosures</span>
             <span class="bank-feature">KYC Checklist</span>
           </div>
-          <button type="button" class="bank-btn" data-bank-onboard="icici" data-bank-name="ICICI Bank">Draft Bank Resolution &rarr;</button>
+          <button type="button" class="bank-btn" data-bank-onboard="icici" data-bank-name="ICICI Bank">Draft Bank Resolution</button>
         </article>
 
         <article class="bank-card">
@@ -715,7 +710,7 @@
             <span class="bank-feature">COI / MOA Enclosures</span>
             <span class="bank-feature">KYC Checklist</span>
           </div>
-          <button type="button" class="bank-btn" data-bank-onboard="axis" data-bank-name="Axis Bank">Draft Bank Resolution &rarr;</button>
+          <button type="button" class="bank-btn" data-bank-onboard="axis" data-bank-name="Axis Bank">Draft Bank Resolution</button>
         </article>
 
         <article class="bank-card">
@@ -731,7 +726,7 @@
             <span class="bank-feature">COI / MOA Enclosures</span>
             <span class="bank-feature">KYC Checklist</span>
           </div>
-          <button type="button" class="bank-btn" data-bank-onboard="kotak" data-bank-name="Kotak Mahindra Bank">Draft Bank Resolution &rarr;</button>
+          <button type="button" class="bank-btn" data-bank-onboard="kotak" data-bank-name="Kotak Mahindra Bank">Draft Bank Resolution</button>
         </article>
 
         <article class="bank-card">
@@ -747,7 +742,7 @@
             <span class="bank-feature">COI / MOA Enclosures</span>
             <span class="bank-feature">KYC Checklist</span>
           </div>
-          <button type="button" class="bank-btn" data-bank-onboard="yes" data-bank-name="Yes Bank">Draft Bank Resolution &rarr;</button>
+          <button type="button" class="bank-btn" data-bank-onboard="yes" data-bank-name="Yes Bank">Draft Bank Resolution</button>
         </article>
 
         <article class="bank-card">
@@ -763,7 +758,7 @@
             <span class="bank-feature">COI / MOA Enclosures</span>
             <span class="bank-feature">KYC Checklist</span>
           </div>
-          <button type="button" class="bank-btn" data-bank-onboard="indusind" data-bank-name="IndusInd Bank">Draft Bank Resolution &rarr;</button>
+          <button type="button" class="bank-btn" data-bank-onboard="indusind" data-bank-name="IndusInd Bank">Draft Bank Resolution</button>
         </article>
 
         <article class="bank-card">
@@ -779,7 +774,7 @@
             <span class="bank-feature">COI / MOA Enclosures</span>
             <span class="bank-feature">KYC Checklist</span>
           </div>
-          <button type="button" class="bank-btn" data-bank-onboard="au" data-bank-name="AU Small Finance Bank">Draft Bank Resolution &rarr;</button>
+          <button type="button" class="bank-btn" data-bank-onboard="au" data-bank-name="AU Small Finance Bank">Draft Bank Resolution</button>
         </article>
 
         <article class="bank-card">
@@ -795,7 +790,7 @@
             <span class="bank-feature">Kerala KYC Proof</span>
             <span class="bank-feature">COI / MOA Enclosures</span>
           </div>
-          <button type="button" class="bank-btn" data-bank-onboard="sib" data-bank-name="South Indian Bank">Draft Bank Resolution &rarr;</button>
+          <button type="button" class="bank-btn" data-bank-onboard="sib" data-bank-name="South Indian Bank">Draft Bank Resolution</button>
         </article>
 
         <article class="bank-card featured">
@@ -811,7 +806,7 @@
             <span class="bank-feature">Signatory Specimen</span>
             <span class="bank-feature">KYC Checklist</span>
           </div>
-          <button type="button" class="bank-btn" data-bank-onboard="dbs" data-bank-name="DBS Bank">Draft Bank Resolution &rarr;</button>
+          <button type="button" class="bank-btn" data-bank-onboard="dbs" data-bank-name="DBS Bank">Draft Bank Resolution</button>
         </article>
       </div>
 
@@ -837,7 +832,7 @@
               <li>Invoice &amp; credit note format templates</li>
             </ul>
           </div>
-          <button type="button" class="bank-btn" data-marketplace-onboard="amazon" data-marketplace-name="Amazon India">Prepare Seller Resolution &rarr;</button>
+          <button type="button" class="bank-btn" data-marketplace-onboard="amazon" data-marketplace-name="Amazon India">Prepare Seller Resolution</button>
         </article>
 
         <article class="marketplace-card">
@@ -852,7 +847,7 @@
               <li>Signatory authorization resolution</li>
             </ul>
           </div>
-          <button type="button" class="bank-btn" data-marketplace-onboard="flipkart" data-marketplace-name="Flipkart">Prepare Seller Resolution &rarr;</button>
+          <button type="button" class="bank-btn" data-marketplace-onboard="flipkart" data-marketplace-name="Flipkart">Prepare Seller Resolution</button>
         </article>
 
         <article class="marketplace-card">
@@ -867,7 +862,7 @@
               <li>Authorized signatory resolution draft</li>
             </ul>
           </div>
-          <button type="button" class="bank-btn" data-marketplace-onboard="swiggy" data-marketplace-name="Swiggy">Prepare Partner Resolution &rarr;</button>
+          <button type="button" class="bank-btn" data-marketplace-onboard="swiggy" data-marketplace-name="Swiggy">Prepare Partner Resolution</button>
         </article>
 
         <article class="marketplace-card">
@@ -882,7 +877,7 @@
               <li>Authorized signatory resolution draft</li>
             </ul>
           </div>
-          <button type="button" class="bank-btn" data-marketplace-onboard="blinkit" data-marketplace-name="Blinkit">Prepare Partner Resolution &rarr;</button>
+          <button type="button" class="bank-btn" data-marketplace-onboard="blinkit" data-marketplace-name="Blinkit">Prepare Partner Resolution</button>
         </article>
 
         <article class="marketplace-card">
@@ -897,7 +892,7 @@
               <li>Signatory authorization resolution</li>
             </ul>
           </div>
-          <button type="button" class="bank-btn" data-marketplace-onboard="zepto" data-marketplace-name="Zepto">Prepare Seller Resolution &rarr;</button>
+          <button type="button" class="bank-btn" data-marketplace-onboard="zepto" data-marketplace-name="Zepto">Prepare Seller Resolution</button>
         </article>
 
         <article class="marketplace-card">
@@ -912,7 +907,7 @@
               <li>Vendor authorization resolution</li>
             </ul>
           </div>
-          <button type="button" class="bank-btn" data-marketplace-onboard="bigbasket" data-marketplace-name="BigBasket">Prepare Seller Resolution &rarr;</button>
+          <button type="button" class="bank-btn" data-marketplace-onboard="bigbasket" data-marketplace-name="BigBasket">Prepare Seller Resolution</button>
         </article>
       </div>
     </div>
@@ -964,7 +959,7 @@
             </div>
             <div class="form-group">
               <label for="bank-name">Bank / Platform Name</label>
-              <input type="text" id="bank-name" autocomplete="organization" placeholder="HDFC Bank / Amazon India" required>
+              <input type="text" id="bank-name" autocomplete="organization" placeholder="Selected Scheduled Bank or Marketplace" required>
             </div>
             <div class="form-group">
               <label for="account-purpose">Purpose / Account Type</label>
@@ -987,7 +982,7 @@
         <div style="margin-top: 2rem; text-align: center;">
           <a href="/conversion/ai-document-generator.html" class="if-btn-secondary" style="display: inline-flex; align-items: center; gap: 0.5rem;">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
-            Commercial Contract &amp; Notice Drafter (SHA, MSA, NDA &rarr;)
+            Commercial Contract &amp; Notice Drafter (SHA, MSA, NDA)
           </a>
         </div>
       </div>
@@ -1014,7 +1009,7 @@
               <li>K-SWIFT / SARAL Keralam Act, 2026 &amp; Clinical Establishments order</li>
             </ul>
           </div>
-          <a href="/contact.html?jurisdiction=Kerala+Ground+Ops&lifecycle_stage=Stage+1%3A+Launch+%26+Risk+Shield&bundle=KL-BND-CLINIC" class="bank-btn">Coordinate Clinic Launch &rarr;</a>
+          <a href="/contact.html?jurisdiction=Kerala+Ground+Ops&lifecycle_stage=Stage+1%3A+Launch+%26+Risk+Shield&bundle=KL-BND-CLINIC" class="bank-btn">Coordinate Clinic Launch</a>
         </article>
 
         <article class="marketplace-card">
@@ -1028,7 +1023,7 @@
               <li>Turnkey equipment warranty &amp; SLA terms</li>
             </ul>
           </div>
-          <a href="/contact.html?jurisdiction=Kerala+Ground+Ops&lifecycle_stage=Stage+1%3A+Launch+%26+Risk+Shield&bundle=KL-BND-EXIM" class="bank-btn">Coordinate EXIM / Plant Setup &rarr;</a>
+          <a href="/contact.html?jurisdiction=Kerala+Ground+Ops&lifecycle_stage=Stage+1%3A+Launch+%26+Risk+Shield&bundle=KL-BND-EXIM" class="bank-btn">Coordinate EXIM / Plant Setup</a>
         </article>
 
         <article class="marketplace-card">
@@ -1042,7 +1037,7 @@
               <li>Annual RoC &amp; statutory register continuity</li>
             </ul>
           </div>
-          <a href="/contact.html?jurisdiction=Kerala+Ground+Ops&lifecycle_stage=Stage+1%3A+Launch+%26+Risk+Shield" class="bank-btn">Scope Industrial Cluster Setup &rarr;</a>
+          <a href="/contact.html?jurisdiction=Kerala+Ground+Ops&lifecycle_stage=Stage+1%3A+Launch+%26+Risk+Shield" class="bank-btn">Scope Industrial Cluster Setup</a>
         </article>
 
         <article class="marketplace-card">
@@ -1056,7 +1051,7 @@
               <li>Fit-out rent-free triggers &amp; GST ITC alignment</li>
             </ul>
           </div>
-          <a href="/conversion/calculator.html#readiness" class="bank-btn outline">Run Premises Readiness Check &rarr;</a>
+          <a href="/conversion/calculator.html#readiness" class="bank-btn outline">Run Premises Readiness Check</a>
         </article>
 
         <article class="marketplace-card">
@@ -1070,7 +1065,7 @@
               <li>PAS-3 / CHG-1 statutory RoC filing support</li>
             </ul>
           </div>
-          <a href="/conversion/retainer-desk.html" class="bank-btn outline">Open Corporate Retainer Desk &rarr;</a>
+          <a href="/conversion/retainer-desk.html" class="bank-btn outline">Open Corporate Retainer Desk</a>
         </article>
       </div>
 
@@ -1144,7 +1139,7 @@
           <li><a href="/bundles/hospitality-resorts-kerala.html">Hospitality &amp; Resorts</a></li>
           <li><a href="/bundles/edtech-academies-kerala.html">EdTech &amp; Training Institutes</a></li>
           <li><a href="/conversion/calculator.html#readiness">Check Your Business Readiness</a></li>
-          <li class="if-footer-all-link"><a href="/services.html">Explore All Services (57) &rarr;</a></li>
+          <li class="if-footer-all-link"><a href="/services.html">Browse All Services (57)</a></li>
         </ul>
       </div>
 
@@ -1158,7 +1153,7 @@
           <li><a href="/verticals/12-data-privacy-tech-law.html">Data Privacy &amp; Tech Law</a></li>
           <li><a href="/verticals/10-litigation-dispute.html">Dispute Avoidance (Non-Litigation)</a></li>
           <li><a href="/categories/index.html">6 Core Service Categories</a></li>
-          <li class="if-footer-all-link"><a href="/verticals/index.html">All Practice Verticals &rarr;</a></li>
+          <li class="if-footer-all-link"><a href="/verticals/index.html">All Practice Verticals</a></li>
         </ul>
       </div>
 
@@ -1171,12 +1166,14 @@
           <li><a href="/conversion/retainer-desk.html">Retainer Scope Assessment</a></li>
           <li><a href="/conversion/pan-india-federal-desk.html">Pan-India Federal Desk</a></li>
           <li><a href="/conversion/cross-border-retainer.html">Kerala–NRI &amp; FEMA Desk</a></li>
-          <li><a href="/locations/kozhikode-corporate-services.html">Kozhikode Desk</a> &bull; <a href="/locations/malappuram-nri-business-desk.html" class="if-inline-link">Malappuram NRI Desk</a></li>
+          <li><a href="/locations/kozhikode-corporate-services.html">Kozhikode Desk</a></li>
+          <li><a href="/locations/malappuram-nri-business-desk.html">Malappuram NRI Desk</a></li>
           <li><a href="/search/">Trademark &amp; GSTIN Search</a></li>
           <li><a href="/search/index.html">CIN, LLPIN &amp; Entity Lookup</a></li>
           <li><a href="/knowledge/index.html">Knowledge Resources</a></li>
-          <li><a href="/conversion/partner-ecosystems.html">Ecosystem, Marketplace &amp; Resolution Kits</a></li>
-          <li><a href="/about.html">About CCS</a> &bull; <a href="/contact.html" class="if-inline-link">Contact</a></li>
+          <li><a href="/conversion/partner-ecosystems.html">Banking &amp; Ecosystem Kits</a></li>
+          <li><a href="/about.html">About CCS</a></li>
+          <li><a href="/contact.html">Contact Desk</a></li>
         </ul>
       </div>
     </div>
@@ -1199,10 +1196,10 @@
     <!-- Statutory Disclosure Summary & Copyright -->
     <div class="if-footer-bottom">
       <div class="if-footer-disclaimer">
-        <strong>Statutory Disclosure:</strong> CraftEgon Corporate Services (CCS), under <strong>CraftEgon LLP</strong> (LLPIN: ACO-0239), provides non-contentious corporate and compliance coordination; we are not a law firm or bank, and statutory approvals rest with authorities. <a href="/legal/disclaimer.html">Read full statutory disclosures &rarr;</a>
+        <strong>Statutory Disclosure:</strong> CraftEgon Corporate Services (CCS), under <strong>CraftEgon LLP</strong> (LLPIN: ACO-0239), provides non-contentious corporate and compliance coordination; we are not a law firm or bank, and statutory approvals rest with authorities. <a href="/legal/disclaimer.html">Read full statutory disclosures</a>
       </div>
       <p class="if-footer-copy">
-        &copy; 2026 CraftEgon LLP (LLPIN: ACO-0239 &bull; operating CraftEgon Corporate Services &mdash; CCS).
+        &copy; 2026 CraftEgon LLP (LLPIN: ACO-0239 &bull; operating CraftEgon Corporate Services, CCS).
       </p>
     </div>
   </div>
@@ -1211,20 +1208,24 @@
 <!-- Single Unobtrusive Mobile Action Bar (Screens < 768px) -->
 <nav class="if-mobile-bottom-bar" id="mobile-sticky-dock" aria-label="Mobile Quick Contacts">
   <a href="https://wa.me/918606918247?text=Hello%20CraftEgon%20CCS,%20I%20would%20like%20to%20discuss%20our%20business%20requirements." target="_blank" rel="noopener noreferrer" class="dock-btn dock-btn-whatsapp" aria-label="WhatsApp">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766 0-3.18-2.588-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.144.39-.086s1.011.477 1.184.564.289.13.332.202c.043.073.043.419-.101.824z"/></svg>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.39-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.196 8.196 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24m4.52 11.66c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.03-1.25-.75-.67-1.26-1.5-1.41-1.75-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.44.13-.14.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.34-.76-1.84-.2-.49-.4-.42-.56-.43h-.47c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.78 2.71 4.3 3.8.6.26 1.07.42 1.44.54.6.19 1.15.16 1.58.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.12-.23-.19-.48-.32z"/></svg>
     <span>WhatsApp</span>
   </a>
   <a href="tel:+918606918247" class="dock-btn dock-btn-call" aria-label="Call Desk">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-    <span>Call Desk</span>
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    <span>Call</span>
   </a>
+  <button type="button" class="dock-btn dock-btn-chat" aria-label="Open Jinu compliance guide">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <span>Jinu</span>
+  </button>
   <a href="/contact.html" class="dock-btn dock-btn-consult" aria-label="Scoped Quote">
-    <span>Scoped Quote</span>
+    <span>Quote</span>
   </a>
 </nav>
 
 </div>
-  <script src="/assets/js/navigation.js"></script>
+  <script src="/assets/js/navigation.js" defer></script>
   <script src="/assets/js/forms.js"></script>
   <script>
     function switchPartnerTab(tab) {

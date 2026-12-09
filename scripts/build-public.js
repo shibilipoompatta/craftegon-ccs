@@ -59,6 +59,9 @@ const EXCLUDED_DIRS = new Set([
   'scripts',
   'scratch',
   'review-output',
+  'audit-reports',
+  'anti-slop',
+  'schema',
   'dist-public'
 ]);
 
@@ -66,8 +69,14 @@ const EXCLUDED_FILES = new Set([
   'package.json',
   'package-lock.json',
   'data/pricing.json', // Internal source data; publish only after explicit commercial approval.
+  'assets/images/favicon.png',
+  'assets/images/favicon.ico',
+  'assets/images/favicon-16x16.png',
+  'assets/images/favicon-32x32.png',
   'MERGE_BLUEPRINT.md',
+  'DESIGN.md',
   'README.md',
+  '.commit-msg.txt',
   '.gitignore',
   'screenshot.png',
   '_redirects',
@@ -330,18 +339,23 @@ function copyAndSanitize(srcDir, destDir, currentRel = '') {
             });
 
           // Upgrade editorial JPG illustrations to <picture> with sibling WebP source when available
-          if (!/<picture\b[^>]*>[\s\S]*?\/assets\/images\/(?:kerala-advisory-workspace|bundles\/|desks\/)/i.test(text)) {
-            text = text.replace(
-              /<img\b([^>]*)\bsrc=(["'])(\/assets\/images\/(?:kerala-advisory-workspace|bundles\/[^"']+|desks\/[^"']+)\.jpg)\2([^>]*)>/gi,
-              (fullImg, pre, quote, jpgSrc, post) => {
-                const webpSrc = jpgSrc.replace(/\.jpg$/i, '.webp');
-                const webpDiskPath = path.join(ROOT, webpSrc.replace(/^\/+/, ''));
-                if (!fs.existsSync(webpDiskPath)) return fullImg;
-                const normalizedImg = `<img${pre}src=${quote}${jpgSrc}${quote}${post}>`
-                  .replace(/\bwidth=["']1600["']\s+height=["']900["']/i, 'width="1024" height="576"');
-                return `<picture><source srcset="${webpSrc}" type="image/webp">${normalizedImg}</picture>`;
-              }
-            );
+          // Skip segments already wrapped inside an existing <picture>...</picture> block safely per image
+          {
+            const parts = text.split(/(<picture\b[\s\S]*?<\/picture>)/gi);
+            text = parts.map((segment) => {
+              if (/^<picture\b/i.test(segment)) return segment;
+              return segment.replace(
+                /<img\b([^>]*)\bsrc=(["'])(\/assets\/images\/(?:kerala-advisory-workspace|bundles\/[^"']+|desks\/[^"']+)\.jpg)\2([^>]*)>/gi,
+                (fullImg, pre, quote, jpgSrc, post) => {
+                  const webpSrc = jpgSrc.replace(/\.jpg$/i, '.webp');
+                  const webpDiskPath = path.join(ROOT, webpSrc.replace(/^\/+/, ''));
+                  if (!fs.existsSync(webpDiskPath)) return fullImg;
+                  const normalizedImg = `<img${pre}src=${quote}${jpgSrc}${quote}${post}>`
+                    .replace(/\bwidth=["']1600["']\s+height=["']900["']/i, 'width="1024" height="576"');
+                  return `<picture><source srcset="${webpSrc}" type="image/webp">${normalizedImg}</picture>`;
+                }
+              );
+            }).join('');
           }
 
           // Defer local /assets/js/* scripts safely on pages where no synchronous inline script depends on them before DOMContentLoaded
@@ -441,10 +455,9 @@ function optimizeHomepageStylesheets(html, bundledCss) {
   for (const jsRel of [
     'assets/js/navigation.js',
     'assets/js/entity-wizard.js',
-    'assets/js/home-3d.js',
+    'assets/js/home-controls.js',
     'assets/js/forms.js',
-    'assets/js/service-search.js',
-    'assets/js/home-animations.js'
+    'assets/js/service-search.js'
   ]) {
     const jsPath = path.join(ROOT, jsRel);
     if (fs.existsSync(jsPath)) {

@@ -916,10 +916,6 @@ function createWidget() {
   t.setAttribute('title', 'Ask Jinu: Corporate Compliance Assistant');
   t.innerHTML = `<svg class="trigger-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg><svg class="close-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`;
 
-  const b = document.createElement('div');
-  b.id = 'craftegon-chat-badge';
-  b.innerHTML = `<span class="badge-dot"></span> Ask Jinu &bull; Compliance Guide`;
-
   const w = document.createElement('div');
   w.id = 'craftegon-chat-window';
   w.setAttribute('role', 'dialog');
@@ -959,7 +955,6 @@ function createWidget() {
   </div>`;
 
   document.body.appendChild(t);
-  document.body.appendChild(b);
   document.body.appendChild(w);
   updateAssistantBadge();
   updateModeToggleUi();
@@ -1227,7 +1222,6 @@ function initGreetingOrRestore() {
 
 function bind() {
   const trigger = document.getElementById('craftegon-chat-trigger');
-  const badge = document.getElementById('craftegon-chat-badge');
   const win = document.getElementById('craftegon-chat-window');
   const closeBtn = document.getElementById('cchat-close-btn');
   const clearBtn = document.getElementById('cchat-clear-btn');
@@ -1269,7 +1263,6 @@ function bind() {
         trigger.classList.add('active');
         trigger.style.display = 'none';
       }
-      if (badge) badge.style.opacity = '0';
       initGreetingOrRestore();
       syncViewportForMobileKeyboard();
       setTimeout(() => input && input.focus(), 120);
@@ -1284,11 +1277,17 @@ function bind() {
         trigger.setAttribute('aria-expanded', 'false');
         try { trigger.focus(); } catch (e) {}
       }
-      if (badge) badge.style.opacity = '1';
     }
   }
 
   if (trigger) trigger.addEventListener('click', () => toggle(true));
+  document.addEventListener('click', (e) => {
+    const dockChatBtn = e.target && e.target.closest ? e.target.closest('.dock-btn-chat') : null;
+    if (dockChatBtn) {
+      e.preventDefault();
+      toggle(true);
+    }
+  });
   if (closeBtn) closeBtn.addEventListener('click', () => toggle(false));
   if (brakesBtn) brakesBtn.addEventListener('click', openBrakesModal);
 
@@ -1376,13 +1375,6 @@ function bind() {
   if (typeof window !== 'undefined' && window.visualViewport) {
     window.visualViewport.addEventListener('resize', syncViewportForMobileKeyboard);
   }
-
-  setTimeout(() => {
-    if (badge && !win.classList.contains('open')) {
-      badge.style.opacity = '0';
-      setTimeout(() => { if (badge.parentNode) badge.remove(); }, 400);
-    }
-  }, 8000);
 }
 
 function start() {

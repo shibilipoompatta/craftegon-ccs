@@ -218,7 +218,7 @@
     "included_charges": [
       "MSME Udyam Registration",
       "GST Registration Certificate",
-      "Current Bank Account Opening Support"
+      "RBI Two-Document Bank KYC Assembly"
     ],
     "excluded_charges": [
       "Applicable GST (payable over professional fee)"
@@ -308,7 +308,7 @@
     "package_title": "Section 8 Incorporation",
     "website_price_type": "STARTING_PRICE_PLUS_DISBURSEMENTS",
     "included_charges": [
-      "Central Govt. License (INC-12)",
+      "Central Govt. Section 8 Licence (SPICe+)",
       "Charitable Objects Drafting",
       "80G & 12A Guidance Package"
     ],
@@ -389,7 +389,7 @@
     "included_charges": [
       "Custom Trust Deed Drafting",
       "Sub-Registrar Office Coordination",
-      "PAN & Trust Bank Account Assistance"
+      "PAN & Trust Bank Resolution Assembly"
     ],
     "excluded_charges": [
       "Applicable GST (payable over professional fee)",
@@ -1108,7 +1108,7 @@
         "monetary_expression": "₹10 Lakhs",
         "amount_inr": 1000000,
         "description": "Standard Startup Retainer package eligibility cap for private limited companies with authorized share capital up to ₹10 Lakhs.",
-        "commercial_context": "Commercial scope limitation set by CraftEgon for the ₹14,999/year package tier. Companies with authorized capital exceeding ₹10 Lakhs are directed to the Enterprise Annual Retainer."
+        "commercial_context": "Commercial scope limitation set by CraftEgon for the ₹15,000/year package tier. Companies with authorized capital exceeding ₹10 Lakhs are directed to the Enterprise Annual Retainer."
       }
     ]
   },
@@ -1288,7 +1288,7 @@
   {
     "pricing_id": "PRC-V03-SVC-004",
     "service_id": "V03-SVC-004",
-    "service_name": "ITR-7 Filing for Companies, Trusts & Institutions",
+    "service_name": "ITR-7 Filing for Section 8 Companies, Trusts & Exempt Institutions",
     "canonical_route": "/services/itr7.html",
     "primary_vertical_id": "V03",
     "currency": "INR",

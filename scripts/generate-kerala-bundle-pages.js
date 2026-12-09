@@ -308,7 +308,7 @@ function renderBundlePage(bundle) {
             <div class="kl-check-item">
               <div class="kl-check-top">
                 <span class="kl-check-code">${esc(opt.serviceId)}</span>
-                <a href="${esc(svcUrl)}" class="kl-view-link">View Service Details &rarr;</a>
+                <a href="${esc(svcUrl)}" class="kl-view-link">View Service Details</a>
               </div>
               <h4>${esc(opt.entityType)}</h4>
               <p>${esc(opt.fitRationale)}</p>
@@ -396,7 +396,7 @@ function renderBundlePage(bundle) {
 
             <div class="kl-mt-lg">
               <a href="/contact.html?bundle=${encodeURIComponent(bundle.id)}&tier=${encodeURIComponent(tier.tierId)}" class="${idx === 1 ? 'kl-btn-primary' : 'kl-btn-secondary'} kl-btn-full">
-                Request a Scoped Quote &rarr;
+                Request a Scoped Quote
               </a>
             </div>
           </article>`).join('\n');
@@ -409,7 +409,7 @@ function renderBundlePage(bundle) {
 
   const calcCardsHtml = bundle.catalogCrossReferences.calculatorTabs.map(c => `
           <a href="/conversion/calculator.html#${esc(c.tabId)}" class="kl-tool-link-card">
-            <strong>${esc(c.label)} &rarr;</strong>
+            <strong>${esc(c.label)}</strong>
             <span>Interactive outlay, stamp duty, or compliance estimation</span>
           </a>`).join('');
 
@@ -457,10 +457,6 @@ function renderBundlePage(bundle) {
   <meta property="og:image" content="https://ccs.craftegon.com/assets/images/craftegon-logo.jpg">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap">
-
   <link rel="stylesheet" href="/assets/css/tokens.css?v=4.0">
   <link rel="stylesheet" href="/assets/css/theme.css?v=4.0">
   <link rel="stylesheet" href="/assets/css/navbar.css?v=4.0">
@@ -497,7 +493,6 @@ ${ssgNavbar}
             <div class="kl-hero-actions">
               <a href="/conversion/calculator.html?bundle=${encodeURIComponent(bundle.id)}#readiness" class="kl-btn-primary">
                 <span>Check Your Business Readiness</span>
-                <span>&rarr;</span>
               </a>
               <a href="#bundle-consultation" class="kl-btn-secondary">
                 <span>Request a Scoped Quote</span>
@@ -518,7 +513,7 @@ ${ssgNavbar}
               </li>
               <li>
                 <strong>Delivery Structure</strong>
-                4-Stage Lifecycle: Launch &rarr; Steady-State Compliance &rarr; Scale &amp; Capital &rarr; Protection &amp; Succession
+                4-Stage Lifecycle: Launch &bull; Steady-State Compliance &bull; Scale &amp; Capital &bull; Protection &amp; Succession
               </li>
               <li>
                 <strong>Tracked Compliance Milestones</strong>
@@ -530,7 +525,7 @@ ${ssgNavbar}
         </div>
 
         <figure class="kl-sector-visual-figure">
-          <img src="${esc(sector.image)}" alt="${esc(sector.imageAlt)}" width="1600" height="900" loading="eager">
+          <img src="${esc(sector.image)}" alt="${esc(sector.imageAlt)}" width="1024" height="576" loading="eager" fetchpriority="high">
           <figcaption>
             <span><strong>Sector Visual Overview</strong> &bull; ${esc(bundle.title)}</span>
             <span>Editorial Illustration &bull; CraftEgon LLP (ACO-0239)</span>
@@ -769,13 +764,13 @@ ${ssgNavbar}
 
         <div class="kl-tools-grid">
           <a href="/conversion/calculator.html?bundle=${encodeURIComponent(bundle.id)}#readiness" class="kl-tool-link-card kl-tool-featured">
-            <strong>Kerala Readiness Estimator &rarr;</strong>
+            <strong>Kerala Readiness Estimator</strong>
             <span>Check indicative licensing, contract &amp; compliance requirements for ${esc(bundle.title)}</span>
           </a>
           ${calcCardsHtml}
           ${diagCardsHtml}
           <a href="/search/" class="kl-tool-link-card">
-            <strong>Corporate &amp; IP Master Search &rarr;</strong>
+            <strong>Corporate &amp; IP Master Search</strong>
             <span>Look up company names, CIN/LLPIN patterns &amp; trademark formats</span>
           </a>
         </div>
@@ -786,7 +781,7 @@ ${ssgNavbar}
             ${linkedServicesHtml}
           </div>
           <div class="kl-mt-md">
-            <a href="/services.html" class="kl-view-link">Explore All 57 Individual Services &rarr;</a>
+            <a href="/services.html" class="kl-view-link">Browse All 57 Individual Services</a>
           </div>
         </div>
       </div>
@@ -885,7 +880,11 @@ ${ssgNavbar}
                   <label for="bundle-lead-notes">District, Premises &amp; Requirement Notes</label>
                   <textarea id="bundle-lead-notes" name="message" rows="3" placeholder="Share your district in Kerala, entity status, premises type, and timeline..."></textarea>
                 </div>
-                <button type="submit" class="intake-submit-btn">Request a Scoped Quote &rarr;</button>
+                <div class="intake-field" style="flex-direction: row; align-items: flex-start; gap: 0.55rem; margin-bottom: 0.85rem;">
+                  <input type="checkbox" id="bundle-dpdp-consent" name="dpdp_consent" value="yes" required style="width: 18px; height: 18px; min-width: 18px; margin-top: 2px; flex-shrink: 0;">
+                  <label for="bundle-dpdp-consent" style="font-size: 0.8125rem; font-weight: 400; color: var(--ink-body, #24353A); line-height: 1.45;">I consent to CraftEgon LLP processing my scoping details in accordance with the <a href="/legal/privacy.html" style="text-decoration: underline;">Privacy Policy</a>.</label>
+                </div>
+                <button type="submit" class="intake-submit-btn">Request a Scoped Quote</button>
                 <p class="intake-confidentiality-note">DPDP-compliant intake. Government fees and third-party costs are itemized separately in your written quotation.</p>
               </form>
             </div>
