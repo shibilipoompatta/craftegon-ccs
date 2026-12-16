@@ -228,29 +228,29 @@ function renderBundlePage(bundle) {
   const canonicalUrl = `https://ccs.craftegon.com/bundles/${bundle.slug}.html`;
   const SEO_META = {
     'KL-BND-CLINIC': {
-      title: 'Clinic Launch & Risk Shield — Kerala | CraftEgon CCS',
+      title: 'Clinic Launch & Risk Shield | Kerala | CraftEgon CCS',
       desc: 'Launch Kerala clinics & diagnostic centres with Clinical Establishments Act dossiers, BMW authorization, doctor SLAs & ongoing compliance under CraftEgon LLP.'
     },
     'KL-BND-EXIM': {
-      title: 'EXIM & Cold-Chain Compliance — Kerala | CraftEgon CCS',
+      title: 'EXIM & Cold-Chain Compliance | Kerala | CraftEgon CCS',
       desc: 'Launch Kerala EXIM & cold-chain operations with IEC, ICEGATE AD Code mapping, export LUTs, warehouse consents, CHA SLAs & FEMA/EDPMS reconciliation.'
     },
     'KL-BND-FOOD': {
-      title: 'Food & Spice Plant Launch — Kerala | CraftEgon CCS',
+      title: 'Food & Spice Plant Launch | Kerala | CraftEgon CCS',
       desc: 'Set up Kerala food & spice units with MSME Udyam, SARAL Keralam / K-SWIFT & KSPCB CTE/CTO dossiers, FSSAI licensing, co-packing contracts & GST tracking.'
     },
     'KL-BND-HOSPITALITY': {
-      title: 'Hospitality & Resort Launch — Kerala | CraftEgon CCS',
+      title: 'Hospitality & Resort Launch | Kerala | CraftEgon CCS',
       desc: 'Launch Kerala resorts & boutique stays with hospitality SPVs, LSGD occupancy checks, KSPCB & Fire checklists, property leases, OTA terms & compliance.'
     },
     'KL-BND-EDTECH': {
-      title: 'Academy & EdTech Foundation — Kerala | CraftEgon CCS',
+      title: 'Academy & EdTech Foundation | Kerala | CraftEgon CCS',
       desc: 'Launch Kerala coaching academies & EdTech platforms with entity setup, DPIIT/KSUM readiness, faculty IP contracts, DPDP consent & payment reconciliation.'
     }
   }[bundle.id] || {};
   const pageTitle = SEO_META.title || `${bundle.bundleName} | CraftEgon CCS`;
   const metaDesc = SEO_META.desc || sector.lead;
-  const schemaDesc = `${sector.lead} Coordinated by CraftEgon LLP (LLPIN: ACO-0239) — Alappuzha Commercial Desk & Malappuram MCA Registered Office.`;
+  const schemaDesc = `${sector.lead} Coordinated by CraftEgon LLP (LLPIN: ACO-0239), Alappuzha Commercial Desk & Malappuram MCA Registered Office.`;
   const faqs = buildBundleFaqs(bundle);
 
   const jsonLd = {
@@ -273,7 +273,7 @@ function renderBundlePage(bundle) {
         "description": schemaDesc,
         "provider": {
           "@type": "Organization",
-          "name": "CraftEgon Corporate Services (CCS) — CraftEgon LLP",
+          "name": "CraftEgon Corporate Services (CCS), CraftEgon LLP",
           "url": "https://ccs.craftegon.com/"
         },
         "areaServed": {
@@ -308,7 +308,7 @@ function renderBundlePage(bundle) {
             <div class="kl-check-item">
               <div class="kl-check-top">
                 <span class="kl-check-code">${esc(opt.serviceId)}</span>
-                <a href="${esc(svcUrl)}" class="kl-view-link">View Service Details &rarr;</a>
+                <a href="${esc(svcUrl)}" class="kl-view-link">View Service Details</a>
               </div>
               <h4>${esc(opt.entityType)}</h4>
               <p>${esc(opt.fitRationale)}</p>
@@ -396,7 +396,7 @@ function renderBundlePage(bundle) {
 
             <div class="kl-mt-lg">
               <a href="/contact.html?bundle=${encodeURIComponent(bundle.id)}&tier=${encodeURIComponent(tier.tierId)}" class="${idx === 1 ? 'kl-btn-primary' : 'kl-btn-secondary'} kl-btn-full">
-                Request a Scoped Quote &rarr;
+                Request a Scoped Quote
               </a>
             </div>
           </article>`).join('\n');
@@ -407,16 +407,65 @@ function renderBundlePage(bundle) {
     return `<a href="${esc(m.canonicalRoute)}" class="kl-service-chip"><span>${esc(m.serviceId)}</span> &middot; ${esc(m.serviceName)} <small class="kl-chip-phase">(${esc(shortPhase)})</small></a>`;
   }).join('\n            ');
 
+  const routeTitleMap = {
+    '/conversion/calculator.html': 'Statutory Cost & Stamp Duty Calculator',
+    '/conversion/calculator.html#calc-tab-1': 'Incorporation & Stamp Duty Estimator',
+    '/conversion/calculator.html#calc-tab-2': 'GST Compliance & ITC Liability Estimator',
+    '/conversion/calculator.html#calc-tab-3': 'Tax Regime & MSMED 43B(h) Calculator',
+    '/conversion/calculator.html#calc-tab-4': 'Cap-Table Dilution & Runway Planner',
+    '/conversion/fema-consultation.html': 'FEMA & Cross-Border Advisory Desk',
+    '/conversion/trademark-search.html': 'Trademark Class & Objection Desk',
+    '/services/msme-udyam.html': 'MSME Udyam Registration',
+    '/services/dpiit-startup-india.html': 'DPIIT Startup India Recognition'
+  };
+  const routeSubtextMap = {
+    '/conversion/calculator.html': 'Outlay, stamp duty & Section 403 estimator',
+    '/conversion/calculator.html#calc-tab-1': 'Entity setup fees & state stamp duty calculator',
+    '/conversion/calculator.html#calc-tab-2': 'Export LUT, ITC offset & CGST interest calculator',
+    '/conversion/calculator.html#calc-tab-3': 'Income tax slabs, 44ADA & MSMED 45-day tracker',
+    '/conversion/calculator.html#calc-tab-4': 'Seed/angel dilution math & burn runway simulator',
+    '/conversion/dpdp-audit-request.html': 'Patient, guest & student privacy gap intake',
+    '/conversion/retainer-desk.html': 'Annual RoC & statutory calendar scope review',
+    '/conversion/fema-consultation.html': 'RBI FLA, FC-GPR, ODI & EDPMS compliance intake',
+    '/conversion/trademark-search.html': 'Nice class clearance & Section 9/11 reply triage',
+    '/services/trademark-registration.html': 'NICE class clearance & Form TM-A filing guide',
+    '/services/msme-udyam.html': 'Zero govt-fee Udyam portal registration & classification',
+    '/services/dpiit-startup-india.html': 'NSWS portal recognition & Section 80-IAC dossier prep',
+    '/conversion/license-qualification.html': 'Sectoral K-SWIFT / SARAL, LSGD & board permit screener',
+    '/conversion/tax-intake.html': 'GST return, TDS & income-tax scope intake',
+    '/conversion/contract-intake.html': 'Vendor, SLA & commercial agreement scoping',
+    '/conversion/cross-border-retainer.html': 'FEMA FDI, FLA return & NRI desk intake',
+    '/locations/kozhikode-corporate-services.html': 'North Kerala regional corporate coordination desk',
+    '/locations/malappuram-nri-business-desk.html': 'NRI & Gulf promoter structuring desk'
+  };
+  const routeTitle = route => {
+    if (routeTitleMap[route]) return routeTitleMap[route];
+    return route
+      .split('#')[0]
+      .replace('/conversion/', '')
+      .replace('/services/', '')
+      .replace('/locations/', '')
+      .replace('.html', '')
+      .replace(/-/g, ' ')
+      .replace(/\b\w/g, ch => ch.toUpperCase())
+      .replace(/\bDpiit\b/g, 'DPIIT')
+      .replace(/\bDpdp\b/g, 'DPDP')
+      .replace(/\bNri\b/g, 'NRI')
+      .replace(/\bFema\b/g, 'FEMA')
+      .replace(/\bGst\b/g, 'GST')
+      .replace(/\bMsme\b/g, 'MSME');
+  };
+
   const calcCardsHtml = bundle.catalogCrossReferences.calculatorTabs.map(c => `
           <a href="/conversion/calculator.html#${esc(c.tabId)}" class="kl-tool-link-card">
-            <strong>${esc(c.label)} &rarr;</strong>
-            <span>Interactive outlay, stamp duty, or compliance estimation</span>
+            <strong>${esc(c.label)}</strong>
+            <span>Interactive breakdown &amp; statutory thresholds</span>
           </a>`).join('');
 
   const diagCardsHtml = bundle.catalogCrossReferences.relatedDiagnosticRoutes.map(route => `
           <a href="${esc(route)}" class="kl-tool-link-card">
-            <strong>${esc(route.replace('/conversion/', '').replace('/services/', '').replace('/locations/', '').replace('.html', '').replace(/-/g, ' ').replace(/\b\w/g, ch => ch.toUpperCase()))} &rarr;</strong>
-            <span>Diagnostic intake &amp; requirement review</span>
+            <strong>${esc(routeTitle(route))}</strong>
+            <span>${esc(routeSubtextMap[route] || 'Structured compliance & documentation intake')}</span>
           </a>`).join('');
 
   const milestoneBadgesHtml = bundle.catalogCrossReferences.dashboardMilestoneRules
@@ -457,10 +506,6 @@ function renderBundlePage(bundle) {
   <meta property="og:image" content="https://ccs.craftegon.com/assets/images/craftegon-logo.jpg">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap">
-
   <link rel="stylesheet" href="/assets/css/tokens.css?v=4.0">
   <link rel="stylesheet" href="/assets/css/theme.css?v=4.0">
   <link rel="stylesheet" href="/assets/css/navbar.css?v=4.0">
@@ -482,8 +527,8 @@ ${ssgNavbar}
     <section class="kl-page-hero" aria-labelledby="bundle-hero-title">
       <div class="kl-container">
         <nav class="if-breadcrumb kl-mb-md" aria-label="Breadcrumb">
-          <a href="/index.html">Home</a> &gt;
-          <a href="/index.html#kerala-bundles">Industry Solutions</a> &gt;
+          <a href="/index.html">Home</a> /
+          <a href="/index.html#kerala-bundles">Industry Solutions</a> /
           <span aria-current="page">${esc(bundle.title)}</span>
         </nav>
 
@@ -497,7 +542,6 @@ ${ssgNavbar}
             <div class="kl-hero-actions">
               <a href="/conversion/calculator.html?bundle=${encodeURIComponent(bundle.id)}#readiness" class="kl-btn-primary">
                 <span>Check Your Business Readiness</span>
-                <span>&rarr;</span>
               </a>
               <a href="#bundle-consultation" class="kl-btn-secondary">
                 <span>Request a Scoped Quote</span>
@@ -518,19 +562,19 @@ ${ssgNavbar}
               </li>
               <li>
                 <strong>Delivery Structure</strong>
-                4-Stage Lifecycle: Launch &rarr; Steady-State Compliance &rarr; Scale &amp; Capital &rarr; Protection &amp; Succession
+                4-Stage Lifecycle: Launch &bull; Steady-State Compliance &bull; Scale &amp; Capital &bull; Protection &amp; Succession
               </li>
               <li>
                 <strong>Tracked Compliance Milestones</strong>
                 ${milestoneBadgesHtml}
               </li>
             </ul>
-            <a href="#package-tiers" class="kl-card-compare-link">Compare 3 Engagement Tiers &darr;</a>
+            <a href="#package-tiers" class="kl-card-compare-link">Compare 3 Engagement Tiers</a>
           </aside>
         </div>
 
         <figure class="kl-sector-visual-figure">
-          <img src="${esc(sector.image)}" alt="${esc(sector.imageAlt)}" width="1600" height="900" loading="eager">
+          <img src="${esc(sector.image)}" alt="${esc(sector.imageAlt)}" width="1024" height="576" loading="eager" fetchpriority="high">
           <figcaption>
             <span><strong>Sector Visual Overview</strong> &bull; ${esc(bundle.title)}</span>
             <span>Editorial Illustration &bull; CraftEgon LLP (ACO-0239)</span>
@@ -769,13 +813,13 @@ ${ssgNavbar}
 
         <div class="kl-tools-grid">
           <a href="/conversion/calculator.html?bundle=${encodeURIComponent(bundle.id)}#readiness" class="kl-tool-link-card kl-tool-featured">
-            <strong>Kerala Readiness Estimator &rarr;</strong>
+            <strong>Kerala Readiness Estimator</strong>
             <span>Check indicative licensing, contract &amp; compliance requirements for ${esc(bundle.title)}</span>
           </a>
           ${calcCardsHtml}
           ${diagCardsHtml}
           <a href="/search/" class="kl-tool-link-card">
-            <strong>Corporate &amp; IP Master Search &rarr;</strong>
+            <strong>Corporate &amp; IP Master Search</strong>
             <span>Look up company names, CIN/LLPIN patterns &amp; trademark formats</span>
           </a>
         </div>
@@ -786,7 +830,7 @@ ${ssgNavbar}
             ${linkedServicesHtml}
           </div>
           <div class="kl-mt-md">
-            <a href="/services.html" class="kl-view-link">Explore All 57 Individual Services &rarr;</a>
+            <a href="/services.html" class="kl-view-link">Browse All 57 Individual Services</a>
           </div>
         </div>
       </div>
@@ -885,7 +929,11 @@ ${ssgNavbar}
                   <label for="bundle-lead-notes">District, Premises &amp; Requirement Notes</label>
                   <textarea id="bundle-lead-notes" name="message" rows="3" placeholder="Share your district in Kerala, entity status, premises type, and timeline..."></textarea>
                 </div>
-                <button type="submit" class="intake-submit-btn">Request a Scoped Quote &rarr;</button>
+                <div class="intake-field" style="flex-direction: row; align-items: flex-start; gap: 0.55rem; margin-bottom: 0.85rem;">
+                  <input type="checkbox" id="bundle-dpdp-consent" name="dpdp_consent" value="yes" required>
+                  <label for="bundle-dpdp-consent" style="font-size: 0.8125rem; font-weight: 400; color: var(--ink-body, #24353A); line-height: 1.45;">I consent to CraftEgon LLP processing my scoping details in accordance with the <a href="/legal/privacy.html" style="text-decoration: underline;">Privacy Policy</a>.</label>
+                </div>
+                <button type="submit" class="intake-submit-btn">Request a Scoped Quote</button>
                 <p class="intake-confidentiality-note">DPDP-compliant intake. Government fees and third-party costs are itemized separately in your written quotation.</p>
               </form>
             </div>

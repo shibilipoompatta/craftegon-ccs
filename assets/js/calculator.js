@@ -124,9 +124,9 @@ function decryptCin(rawInput) {
       entityType: 'llp',
       entityLabel: 'Limited Liability Partnership (LLP)',
       chips: [
-        { label: 'LLP Structure', icon: '🏛️' },
-        { label: 'LLPIN: ' + cleaned, icon: '📋' },
-        { label: 'RoC FiLLiP Schedule', icon: '⚖️' }
+        { label: 'LLP Structure', icon: '' },
+        { label: 'LLPIN: ' + cleaned, icon: '' },
+        { label: 'RoC FiLLiP Schedule', icon: '' }
       ]
     };
   }
@@ -165,11 +165,11 @@ function decryptCin(rawInput) {
     entityLabel: typeInfo.label,
     regNo,
     chips: [
-      { label: isListed ? 'Listed Public' : 'Unlisted Corporate', icon: isListed ? '📈' : '🏢' },
-      { label: stateInfo.isUnrecognized ? 'Non-Standard RoC (' + stateCode + ')' : stateInfo.name + ' (' + stateInfo.roc + ')', icon: stateInfo.isUnrecognized ? '⚠️' : '📍' },
-      { label: 'Inc. ' + year, icon: '📅' },
-      { label: typeInfo.label, icon: '⚖️' },
-      { label: 'Reg #' + regNo, icon: '🔢' }
+      { label: isListed ? 'Listed Public' : 'Unlisted Corporate', icon: '' },
+      { label: stateInfo.isUnrecognized ? 'Non-Standard RoC (' + stateCode + ')' : stateInfo.name + ' (' + stateInfo.roc + ')', icon: '' },
+      { label: 'Inc. ' + year, icon: '' },
+      { label: typeInfo.label, icon: '' },
+      { label: 'Reg #' + regNo, icon: '' }
     ]
   };
 }
@@ -215,7 +215,7 @@ function handleCinInput(val) {
     statusEl.style.background = '#ECFDF5';
     statusEl.style.border = '1px solid #A7F3D0';
     statusEl.style.color = '#065F46';
-    const chipsHtml = res.chips.map(c => '<span class="readout-pill" style="font-size: 0.72rem; background: #FFFFFF; border: 1px solid #A7F3D0; color: #065F46; margin: 0.15rem 0.25rem 0.15rem 0; display: inline-flex; align-items: center; gap: 0.25rem;">' + c.icon + ' ' + c.label + '</span>').join('');
+    const chipsHtml = res.chips.map(c => '<span class="readout-pill" style="font-size: 0.72rem; background: #FFFFFF; border: 1px solid #A7F3D0; color: #065F46; margin: 0.15rem 0.25rem 0.15rem 0; display: inline-flex; align-items: center; gap: 0.25rem;">' + (c.icon ? c.icon + ' ' : '') + c.label + '</span>').join('');
     statusEl.innerHTML = '<div style="font-weight: 700; margin-bottom: 0.35rem; display: flex; align-items: center; gap: 0.4rem;">' + /* sanitized */
       '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' +
       '<span>Statutory Registry Verified (' + res.kind + ' Decrypted)</span>' +
@@ -299,7 +299,7 @@ function setTab1Mode(mode) {
       cardBadge.style.color = '#065F46';
       cardBadge.style.background = '#D1FAE5';
     }
-    if (summaryTitle) summaryTitle.textContent = 'All-Inclusive Statutory Outlay';
+    if (summaryTitle) summaryTitle.textContent = 'Estimated Fee & Statutory Outlay';
     if (summaryBadge) {
       summaryBadge.textContent = 'Formation Ledger';
       summaryBadge.style.color = '#065F46';
@@ -308,7 +308,7 @@ function setTab1Mode(mode) {
     if (profFeeLabel) profFeeLabel.textContent = 'Professional Retainer:';
     if (govtFeeLabel) govtFeeLabel.textContent = 'MCA Filing Fee:';
     if (bannerLabel) bannerLabel.textContent = 'Total Estimated Statutory Outlay';
-    if (turnaroundLabel) turnaroundLabel.textContent = 'Turnaround SLA: 3-5 Working Days';
+    if (turnaroundLabel) turnaroundLabel.textContent = 'Turnaround SLA: 4-7 Business Days';
     if (noteEl) {
       noteEl.innerHTML = '<strong>STATUTORY TRANSPARENCY:</strong> MCA Government filing fee is ₹0 under Rule 38 for companies with nominal capital up to ₹15 Lakhs. State stamp duty varies slightly by registered office location. All filings supervised directly by practicing CS & CA.' /* sanitized */;
     }
@@ -411,7 +411,7 @@ function calculateCost() {
       else if (tier === 'tier-4') { baseProf = 10000; baseGovt = 1000; stampDuty += 1000; }
     } else if (entityType === 'section-8') {
       baseProf = 15000; // Harmonized with services/section-8-registration.html & pricing.json
-      baseGovt = 2000; // INC-12 central license fee
+      baseGovt = 2000; // Section 8 incorporation government filing estimate
       stampDuty = 1000;
     } else if (entityType === 'public-ltd') {
       baseProf = 20000;
@@ -440,20 +440,20 @@ function calculateCost() {
     const entityLabel = entityLabels[entityType] || 'Company';
 
     let targetCheckoutUrl = `/conversion/ppc-company-registration.html?service=pvt-ltd&capital=${tier}&state=${state}&total=${total}`;
-    let targetButtonText = 'Proceed to Incorporation Desk →';
+    let targetButtonText = 'Proceed to Incorporation Desk';
 
     if (entityType === 'llp') {
       targetCheckoutUrl = `/services/llp-registration.html?capital=${tier}&state=${state}&total=${total}`;
-      targetButtonText = 'Incorporate LLP (FiLLiP) →';
+      targetButtonText = 'Incorporate LLP (FiLLiP)';
     } else if (entityType === 'opc') {
       targetCheckoutUrl = `/services/opc-registration.html?capital=${tier}&state=${state}&total=${total}`;
-      targetButtonText = 'Incorporate OPC (SPICe+) →';
+      targetButtonText = 'Incorporate OPC (SPICe+)';
     } else if (entityType === 'section-8') {
       targetCheckoutUrl = `/services/section-8-registration.html?capital=${tier}&state=${state}&total=${total}`;
-      targetButtonText = 'Incorporate Section 8 Non-Profit →';
+      targetButtonText = 'Incorporate Section 8 Non-Profit';
     } else if (entityType === 'public-ltd') {
       targetCheckoutUrl = `/services.html?q=public-limited`;
-      targetButtonText = 'Inquire Public Limited Desk →';
+      targetButtonText = 'Inquire Public Limited Desk';
     }
 
     if (primaryCta) {
@@ -532,7 +532,7 @@ function calculateCost() {
     const primaryCta = document.getElementById('tab1-primary-cta');
     const whatsappCta = document.getElementById('tab1-whatsapp-cta');
     if (primaryCta) {
-      primaryCta.textContent = 'Engage RoC Compliance Desk →';
+      primaryCta.textContent = 'Engage RoC Compliance Desk';
       primaryCta.href = appendAttribution(`/conversion/retainer-desk.html?service=${service}&delay=${delayDays}&exposure=${total}`);
     }
     if (whatsappCta) {
@@ -849,7 +849,7 @@ function buildMsmVendorForm() {
   const exportBtn = document.createElement('button');
   exportBtn.type = 'button';
   exportBtn.className = 'if-btn-secondary';
-  exportBtn.textContent = '📥 Export CSV';
+  exportBtn.textContent = 'Export CSV';
   exportBtn.onclick = exportMsmVendorsCsv;
   actions.appendChild(exportBtn);
 
@@ -1086,7 +1086,7 @@ function generateStatutoryMemo() {
     'pvt-ltd': 'Private Limited Company (SPICe+ Part A/B)',
     'llp': 'Limited Liability Partnership (LLP / FiLLiP)',
     'opc': 'One Person Company (OPC / SPICe+)',
-    'section-8': 'Section 8 Non-Profit Company (INC-12)',
+    'section-8': 'Section 8 Non-Profit Company (SPICe+)',
     'public-ltd': 'Public Limited Company (Unlisted)'
   };
 
@@ -1176,7 +1176,7 @@ function generateStatutoryMemo() {
       rows.push({ item: 'Trademark Clearance & Form TM-A Filing', basis: 'NICE Class clearance & filing under Trade Marks Act 1999', amt: '₹5,000' });
     }
     if (document.getElementById('f-addon-governance')?.checked) {
-      rows.push({ item: 'Corporate Banking Resolution & Share Certificates Kit', basis: 'Form SH-1 share certificates and banking minutes', amt: '₹1,499' });
+      rows.push({ item: 'Board Banking Resolution & Share Certificates Kit', basis: 'Form SH-1 share certificates and banking minutes', amt: '₹1,499' });
     }
 
     if (totalOutlayEl) totalOutlayEl.textContent = totalFee;
@@ -1226,7 +1226,7 @@ function generateStatutoryMemo() {
     if (govNotesEl) {
       govNotesEl.innerHTML = '<ul style="margin: 0; padding-left: 1.25rem; line-height: 1.65;">' + /* sanitized */
         '<li><strong>Section 403 Daily Late Fee Exposure:</strong> Statutory late filing fees compound daily at ₹100/day for each overdue form (AOC-4 and MGT-7). Immediate e-filing halts further financial leakage.</li>' +
-        '<li><strong>DIR-3 KYC (Amended Rule 12A):</strong> Tracked separately from Section 403—triennial cycle due by <strong>30 June</strong> following every third consecutive financial year, with mobile/email/address changes reported within 30 days.</li>' +
+        '<li><strong>DIR-3 KYC (Amended Rule 12A):</strong> Tracked separately from Section 403; triennial cycle due by <strong>30 June</strong> following every third consecutive financial year, with mobile/email/address changes reported within 30 days.</li>' +
         '<li><strong>FEMA / RBI FLA (if Foreign Equity/ODI Exists):</strong> Annual FLA return due on FLAIR by <strong>15 July</strong> (revised by <strong>30 September</strong> if filed on unaudited provisional accounts).</li>' +
         '<li><strong>Section 164(2) Director Disqualification:</strong> Non-filing of annual financial statements or annual returns for three consecutive financial years may trigger director disqualification consequences under Section 164(2), subject to statutory conditions and exceptions.</li>' +
         '<li><strong>Section 454 Adjudication Risk:</strong> RoC issues Section 454 show-cause notices for defaults exceeding 90 days, exposing company and officers to direct monetary penalties up to ₹5,00,000.</li>' +
@@ -1249,14 +1249,23 @@ function generateStatutoryMemo() {
     waBtn.href = 'https://wa.me/918606918247?text=' + encodeURIComponent(waText);
   }
 
+  previousMemoTrigger = document.activeElement;
   modal.style.display = 'flex';
   document.body.style.overflow = 'hidden';
+  const focusTarget = modal.querySelector('[data-close-statutory-memo]');
+  if (focusTarget) focusTarget.focus();
 }
+
+let previousMemoTrigger = null;
 
 function closeStatutoryMemo() {
   const modal = document.getElementById('statutory-memo-modal');
   if (modal) modal.style.display = 'none';
   document.body.style.overflow = '';
+  if (previousMemoTrigger && typeof previousMemoTrigger.focus === 'function') {
+    previousMemoTrigger.focus();
+    previousMemoTrigger = null;
+  }
 }
 
 function updateMobileDockForTab(tabIndex) {
@@ -1269,11 +1278,11 @@ function updateMobileDockForTab(tabIndex) {
 
   const configs = {
     1: {
-      label: 'Estimated Outlay',
+      label: 'Outlay',
       showOutlay: true,
       context: '',
       target: '#calc-summary-anchor',
-      btnText: 'View Breakdown'
+      btnText: 'Breakdown'
     },
     2: {
       label: 'GST & ITC Summary',
@@ -1353,7 +1362,7 @@ const KERALA_ESTIMATOR_SPECS = {
     bundleName: 'Clinic Launch & Year-1 Risk Shield',
     title: 'Clinics, Diagnostics & Care/Research Centers',
     phase1: [
-      'Kerala single-window routing (K-SWIFT under 1999 Act / MSME Facilitation Act → SARAL Keralam Act, 2026) & facility dossier',
+      'Kerala single-window routing (K-SWIFT under 1999 Act / MSME Facilitation Act to SARAL Keralam Act, 2026) & facility dossier',
       'Kerala Clinical Establishments registration standards & display checklist',
       'KSPCB Bio-Medical Waste (BMW) consent + CBMWTF (e.g., IMAGE) linkage',
       'LSGD commercial occupancy / trade license & conditional AERB / Pharmacy scope'
@@ -1563,7 +1572,7 @@ function renderKeralaReadinessScope() {
   if (codeEl) codeEl.textContent = `${spec.id} • ${tier.tierId} • Scoped Mandate`;
   if (titleEl) titleEl.textContent = tier.name;
   if (subEl) subEl.textContent = `${spec.bundleName} (${spec.title})`;
-  if (quoteEl) quoteEl.textContent = `${tier.quoteMode} — Scoped Proposal Required`;
+  if (quoteEl) quoteEl.textContent = `${tier.quoteMode}: Scoped Proposal Required`;
 
   const fillList = (el, items) => {
     if (!el) return;
@@ -1655,7 +1664,7 @@ function renderKeralaReadinessScope() {
       ? 'Stage 3: Scale & Capital Readiness'
       : 'Stage 2: Steady-State Compliance';
 
-  const scopeBrief = `Kerala Readiness Estimate — Solution: ${spec.bundleName} (${spec.id}) | Tier: ${tier.name} (${tier.tierId}) | Jurisdiction: ${corridorJurisdiction} | Lifecycle Stage: ${corridorStage} | Path: ${stageLabelMap[stage] || stage} | LSGD: ${lsgd} | Premises: ${premises} | Team: ${staff} | Activity: ${activity} | Scale: ${scale} | Focus: ${focusFlags || 'Baseline Setup'}. Requesting separated CCS coordination and statutory outlay quotation.`;
+  const scopeBrief = `Kerala Readiness Estimate | Solution: ${spec.bundleName} (${spec.id}) | Tier: ${tier.name} (${tier.tierId}) | Jurisdiction: ${corridorJurisdiction} | Lifecycle Stage: ${corridorStage} | Path: ${stageLabelMap[stage] || stage} | LSGD: ${lsgd} | Premises: ${premises} | Team: ${staff} | Activity: ${activity} | Scale: ${scale} | Focus: ${focusFlags || 'Baseline Setup'}. Requesting separated CCS coordination and statutory outlay quotation.`;
 
   if (intakeCta) {
     const intakeUrl = `/contact.html?bundle=${encodeURIComponent(spec.id)}&tier=${encodeURIComponent(tier.tierId)}&entity=${encodeURIComponent(entityParamMap[stage] || 'pvt_ltd')}&jurisdiction=${encodeURIComponent(corridorJurisdiction)}&lifecycle_stage=${encodeURIComponent(corridorStage)}&scope=${encodeURIComponent(scopeBrief)}`;
@@ -1663,7 +1672,7 @@ function renderKeralaReadinessScope() {
   }
   if (bundleCta) {
     bundleCta.href = `/bundles/${spec.slug}.html`;
-    bundleCta.textContent = `View ${spec.bundleName} Roadmap →`;
+    bundleCta.textContent = `View ${spec.bundleName} Roadmap`;
   }
   if (waCta) {
     const waText = `Hello CraftEgon Kerala Desk, ${scopeBrief}`;
@@ -1733,6 +1742,39 @@ function bindCalculatorInteractions() {
 
   const exportMemoBtn = document.getElementById('btn-export-statutory-memo');
   if (exportMemoBtn) exportMemoBtn.addEventListener('click', generateStatutoryMemo);
+
+  const memoModal = document.getElementById('statutory-memo-modal');
+  if (memoModal) {
+    memoModal.addEventListener('click', (e) => {
+      if (e.target === memoModal) closeStatutoryMemo();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && memoModal.style.display === 'flex') {
+        e.preventDefault();
+        closeStatutoryMemo();
+      }
+    });
+    memoModal.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeStatutoryMemo();
+        return;
+      }
+      if (e.key === 'Tab') {
+        const focusables = Array.from(memoModal.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')).filter(el => el.offsetParent !== null);
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
+  }
 
   document.querySelectorAll('[data-close-statutory-memo]').forEach(btn => {
     btn.addEventListener('click', closeStatutoryMemo);

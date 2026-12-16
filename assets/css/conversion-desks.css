@@ -19,14 +19,13 @@
 
 .desk-hero-card {
   position: relative;
-  background: radial-gradient(130% 130% at 50% 0%, #FFFFFF 0%, #F5F8F5 55%, #E8F2EC 100%);
-  border: 1px solid #D8E3DC;
-  border-radius: 20px;
-  padding: 3rem 2rem 2.5rem;
+  background: var(--bg-warm, #F7F8F5);
+  border: 1px solid var(--border-subtle, #DCE3DD);
+  border-radius: 12px;
+  padding: 2.25rem 1.75rem 2rem;
   text-align: center;
-  margin-top: 1.5rem;
-  margin-bottom: 2rem;
-  box-shadow: 0 10px 30px rgba(23, 37, 31, 0.05);
+  margin-top: 1.25rem;
+  margin-bottom: 1.75rem;
   overflow: hidden;
 }
 
@@ -34,18 +33,17 @@
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  padding: 0.35rem 0.95rem;
+  padding: 0.25rem 0.65rem;
   background: #FFFFFF;
-  border: 1.5px solid rgba(23, 107, 74, 0.25);
-  border-radius: 9999px;
-  font-family: var(--font-body, 'Inter', sans-serif);
-  font-size: 0.78rem;
+  border: 1px solid var(--border-subtle, #DCE3DD);
+  border-radius: 6px;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.75rem;
   font-weight: 700;
-  color: var(--desk-mint-primary);
+  color: var(--accent-primary, #165B44);
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  margin-bottom: 1.15rem;
-  box-shadow: 0 2px 8px rgba(23, 107, 74, 0.08);
+  letter-spacing: 0.05em;
+  margin-bottom: 0.9rem;
 }
 
 .desk-hero-title {
@@ -90,12 +88,11 @@
 
 .desk-form-card {
   background: #FFFFFF;
-  border: 1.5px solid var(--desk-border);
-  border-radius: 18px;
-  padding: 2.5rem;
-  box-shadow: 0 12px 36px rgba(23, 37, 31, 0.07);
+  border: 1px solid var(--border-subtle, #DCE3DD);
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: var(--shadow-hairline, 0 1px 2px rgba(15, 31, 36, 0.04));
   position: relative;
-  transition: box-shadow 0.25s ease;
 }
 
 .desk-form-card:hover {

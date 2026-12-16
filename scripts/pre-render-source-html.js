@@ -64,20 +64,24 @@ for (const filePath of files) {
   let content = fs.readFileSync(filePath, 'utf8');
   let modified = false;
 
-  // Replace empty navbar container
-  if (/<div\s+id=["'](?:global-navbar|global-header)["']\s*>\s*<\/div>/i.test(content)) {
-    content = content.replace(/<div\s+id=["'](?:global-navbar|global-header)["']\s*>\s*<\/div>/gi, () => {
-      return `<div id="global-navbar">\n${ssgNavbar}\n</div>`;
-    });
-    modified = true;
+  // Sync canonical Navbar container (both empty placeholders and previously pre-rendered containers)
+  const navBlockRe = /<div\s+id=["'](?:global-navbar|global-header)["']\s*>\s*(?:<header\b[\s\S]*?<\/header>\s*)?<\/div>/i;
+  if (navBlockRe.test(content)) {
+    const updatedNav = content.replace(navBlockRe, () => `<div id="global-navbar">\n${ssgNavbar}\n</div>`);
+    if (updatedNav !== content) {
+      content = updatedNav;
+      modified = true;
+    }
   }
 
-  // Replace empty footer container
-  if (/<div\s+id=["']global-footer["']\s*>\s*<\/div>/i.test(content)) {
-    content = content.replace(/<div\s+id=["']global-footer["']\s*>\s*<\/div>/gi, () => {
-      return `<div id="global-footer">\n${ssgFooter}\n</div>`;
-    });
-    modified = true;
+  // Sync canonical Footer container (match past </footer> and mobile-sticky-dock </nav> before outer </div>)
+  const footBlockRe = /<div\s+id=["']global-footer["']\s*>\s*(?:<footer\b[\s\S]*?<\/footer>[\s\S]*?<nav\b[^>]*id=["']mobile-sticky-dock["'][\s\S]*?<\/nav>\s*)?<\/div>/i;
+  if (footBlockRe.test(content)) {
+    const updatedFoot = content.replace(footBlockRe, () => `<div id="global-footer">\n${ssgFooter}\n</div>`);
+    if (updatedFoot !== content) {
+      content = updatedFoot;
+      modified = true;
+    }
   }
 
   // Ensure <main> has id="main-content" for a11y skip-link

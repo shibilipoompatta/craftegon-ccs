@@ -20,7 +20,7 @@
 #reading-progress-bar {
   height: 100%;
   width: 0%;
-  background: linear-gradient(90deg, var(--accent-mint-vibrant, #2D8A65) 0%, var(--accent-green-primary, #176B4A) 100%);
+  background: var(--accent-primary, #165B44);
   transition: width 0.1s ease-out;
 }
 
@@ -68,8 +68,8 @@
 }
 
 .toc-item-sub .toc-link {
-  font-size: 0.78rem;
-  color: var(--text-muted, #728F99);
+  font-size: 0.8rem;
+  color: var(--ink-muted, #526468);
 }
 
 .sticky-toc-container {
@@ -116,10 +116,10 @@
 .toc-badge {
   font-size: 0.75rem;
   font-weight: 700;
-  color: var(--accent-green-primary, #176B4A);
-  background: var(--surface-mint-soft, #E8F2EC);
-  padding: 2px 7px;
-  border-radius: 999px;
+  color: var(--accent-primary, #165B44);
+  background: var(--bg-tint, #EBF1ED);
+  padding: 3px 8px;
+  border-radius: 6px;
 }
 
 .toc-list {
@@ -128,7 +128,7 @@
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
+  gap: 0.25rem;
 }
 
 .toc-item {
@@ -136,16 +136,18 @@
 }
 
 .toc-link {
-  display: block;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
   font-family: var(--font-body, 'Inter', sans-serif);
-  font-size: 0.82rem;
-  line-height: 1.45;
-  color: var(--text-secondary, #64746B);
+  font-size: 0.84rem;
+  line-height: 1.4;
+  color: var(--ink-muted, #526468);
   text-decoration: none;
-  padding: 0.35rem 0.6rem;
+  padding: 0.45rem 0.65rem;
   border-radius: 6px;
   border-left: 2px solid transparent;
-  transition: all 0.2s ease;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
 }
 
 .toc-link:hover {
@@ -163,23 +165,23 @@
 /* Floating Back-to-Top Button */
 #back-to-top {
   position: fixed;
-  bottom: 2rem;
-  right: 5.5rem; /* Sits next to chat widget */
+  bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+  right: calc(20px + env(safe-area-inset-right, 0px));
   width: 44px;
   height: 44px;
   border-radius: 50%;
   background: #FFFFFF;
-  border: 1.5px solid var(--accent-mint-vibrant, #2D8A65);
-  color: var(--accent-green-primary, #176B4A);
-  box-shadow: 0 4px 16px rgba(23, 37, 31, 0.12);
+  border: 1.5px solid var(--accent-primary, #165B44);
+  color: var(--accent-primary, #165B44);
+  box-shadow: var(--shadow-elevated, 0 8px 20px -8px rgba(15, 31, 36, 0.16));
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   opacity: 0;
   visibility: hidden;
-  transform: translateY(12px);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease, background-color 0.2s ease;
   z-index: 990;
 }
 
@@ -189,12 +191,11 @@
   transform: translateY(0);
 }
 
-#back-to-top:hover {
-  background: var(--accent-green-primary, #176B4A);
+#back-to-top:hover,
+#back-to-top:focus-visible {
+  background: var(--accent-primary, #165B44);
   color: #FFFFFF;
-  border-color: var(--accent-green-primary, #176B4A);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(23, 107, 74, 0.3);
+  border-color: var(--accent-primary, #165B44);
 }
 
 #back-to-top svg {
@@ -206,8 +207,8 @@
 
 @media (max-width: 768px) {
   #back-to-top {
-    bottom: calc(126px + env(safe-area-inset-bottom, 0px));
-    right: calc(16px + env(safe-area-inset-right, 0px));
+    bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+    right: calc(14px + env(safe-area-inset-right, 0px));
     width: 44px;
     height: 44px;
   }
@@ -262,27 +263,6 @@ article p,
   color: var(--navy-800, #17251F);
   margin-top: 1.6rem !important;
   margin-bottom: 0.65rem !important;
-}
-
-@media (max-width: 640px) {
-  .article-main-col h1,
-  article h1 {
-    font-size: clamp(1.22rem, 4.4vw, 1.4rem) !important;
-  }
-  .article-main-col h2,
-  .article-content h2 {
-    font-size: clamp(1.03rem, 3.5vw, 1.16rem) !important;
-  }
-  .article-main-col h3,
-  .article-content h3 {
-    font-size: clamp(0.92rem, 3vw, 1.02rem) !important;
-  }
-  .article-main-col p,
-  .article-content p,
-  .article-main-col li,
-  .article-content li {
-    font-size: 0.865rem !important;
-  }
 }
 
 .statutory-callout {

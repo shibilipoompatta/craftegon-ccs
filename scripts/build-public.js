@@ -59,6 +59,9 @@ const EXCLUDED_DIRS = new Set([
   'scripts',
   'scratch',
   'review-output',
+  'audit-reports',
+  'anti-slop',
+  'schema',
   'dist-public'
 ]);
 
@@ -66,8 +69,14 @@ const EXCLUDED_FILES = new Set([
   'package.json',
   'package-lock.json',
   'data/pricing.json', // Internal source data; publish only after explicit commercial approval.
+  'assets/images/favicon.png',
+  'assets/images/favicon.ico',
+  'assets/images/favicon-16x16.png',
+  'assets/images/favicon-32x32.png',
   'MERGE_BLUEPRINT.md',
+  'DESIGN.md',
   'README.md',
+  '.commit-msg.txt',
   '.gitignore',
   'screenshot.png',
   '_redirects',
@@ -220,6 +229,11 @@ function minifyJS(js) {
     out.push(trimmed);
   }
   const minified = out.join('\n');
+  // ES modules (e.g. Cloudflare Pages Functions) intentionally use top-level import/export
+  // and cannot be validated via new Function(); keep original source cleanly.
+  if (/^\s*(?:export|import)\b/m.test(minified)) {
+    return js;
+  }
   // Syntax safety check
   try {
     new Function(minified);
@@ -330,18 +344,23 @@ function copyAndSanitize(srcDir, destDir, currentRel = '') {
             });
 
           // Upgrade editorial JPG illustrations to <picture> with sibling WebP source when available
-          if (!/<picture\b[^>]*>[\s\S]*?\/assets\/images\/(?:kerala-advisory-workspace|bundles\/|desks\/)/i.test(text)) {
-            text = text.replace(
-              /<img\b([^>]*)\bsrc=(["'])(\/assets\/images\/(?:kerala-advisory-workspace|bundles\/[^"']+|desks\/[^"']+)\.jpg)\2([^>]*)>/gi,
-              (fullImg, pre, quote, jpgSrc, post) => {
-                const webpSrc = jpgSrc.replace(/\.jpg$/i, '.webp');
-                const webpDiskPath = path.join(ROOT, webpSrc.replace(/^\/+/, ''));
-                if (!fs.existsSync(webpDiskPath)) return fullImg;
-                const normalizedImg = `<img${pre}src=${quote}${jpgSrc}${quote}${post}>`
-                  .replace(/\bwidth=["']1600["']\s+height=["']900["']/i, 'width="1024" height="576"');
-                return `<picture><source srcset="${webpSrc}" type="image/webp">${normalizedImg}</picture>`;
-              }
-            );
+          // Skip segments already wrapped inside an existing <picture>...</picture> block safely per image
+          {
+            const parts = text.split(/(<picture\b[\s\S]*?<\/picture>)/gi);
+            text = parts.map((segment) => {
+              if (/^<picture\b/i.test(segment)) return segment;
+              return segment.replace(
+                /<img\b([^>]*)\bsrc=(["'])(\/assets\/images\/(?:kerala-advisory-workspace|bundles\/[^"']+|desks\/[^"']+)\.jpg)\2([^>]*)>/gi,
+                (fullImg, pre, quote, jpgSrc, post) => {
+                  const webpSrc = jpgSrc.replace(/\.jpg$/i, '.webp');
+                  const webpDiskPath = path.join(ROOT, webpSrc.replace(/^\/+/, ''));
+                  if (!fs.existsSync(webpDiskPath)) return fullImg;
+                  const normalizedImg = `<img${pre}src=${quote}${jpgSrc}${quote}${post}>`
+                    .replace(/\bwidth=["']1600["']\s+height=["']900["']/i, 'width="1024" height="576"');
+                  return `<picture><source srcset="${webpSrc}" type="image/webp">${normalizedImg}</picture>`;
+                }
+              );
+            }).join('');
           }
 
           // Defer local /assets/js/* scripts safely on pages where no synchronous inline script depends on them before DOMContentLoaded
@@ -441,10 +460,9 @@ function optimizeHomepageStylesheets(html, bundledCss) {
   for (const jsRel of [
     'assets/js/navigation.js',
     'assets/js/entity-wizard.js',
-    'assets/js/home-3d.js',
+    'assets/js/home-controls.js',
     'assets/js/forms.js',
-    'assets/js/service-search.js',
-    'assets/js/home-animations.js'
+    'assets/js/service-search.js'
   ]) {
     const jsPath = path.join(ROOT, jsRel);
     if (fs.existsSync(jsPath)) {
@@ -587,7 +605,7 @@ function optimizeHomepageStylesheets(html, bundledCss) {
   }
 
   const res = splitCritAndRest(bundledCss);
-  const preHideCrit = '.if-dropdown-content,.if-mobile-drawer,.if-mobile-backdrop{display:none}#kerala-bundles,#four-stage-lifecycle,#fee-estimator,#entity-selector,#practice-areas,#consultation-cta{contain:layout style}#four-stage-lifecycle,#fee-estimator,#entity-selector,#practice-areas,#founder-faqs,.if-footer{content-visibility:auto;contain-intrinsic-size:auto 520px}';
+  const preHideCrit = '.if-dropdown-content,.if-mobile-drawer,.if-mobile-backdrop{display:none}#kerala-bundles,#four-stage-lifecycle,#fee-estimator,#entity-selector,#practice-areas,#consultation-cta{contain:layout style}#kerala-bundles,#four-stage-lifecycle,#fee-estimator,#entity-selector,#practice-areas,#founder-faqs,.if-footer{content-visibility:auto;contain-intrinsic-size:auto 560px}';
   return { critCss: minifyCSS(res.crit) + preHideCrit, restCss: minifyCSS(res.rest) };
 }
 
@@ -634,9 +652,10 @@ function optimizeHomepageStylesheets(html, bundledCss) {
 
             let newHead = head;
             let inserted = false;
+            const fontPreloads = '<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/plus-jakarta-sans-latin.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin.woff2" crossorigin>';
             for (const m of matches) {
               if (!inserted) {
-                const nonBlockingTag = `<style id="ccs-critical-css">${critCss}</style><link rel="stylesheet" media="print" id="ccs-main-pack" href="/${restRel}"><script>(function(){var l=document.getElementById('ccs-main-pack');if(!l)return;var s=function(){l.media='all';};if(l.sheet)s();else l.addEventListener('load',s,{once:true});setTimeout(s,900);})();</script><noscript><link rel="stylesheet" href="/${restRel}"></noscript>`;
+                const nonBlockingTag = `${fontPreloads}<style id="ccs-critical-css">${critCss}</style><link rel="stylesheet" media="print" id="ccs-main-pack" href="/${restRel}"><script>(function(){var l=document.getElementById('ccs-main-pack');if(!l)return;var s=function(){l.media='all';};if(l.sheet)s();else l.addEventListener('load',s,{once:true});setTimeout(s,900);})();</script><noscript><link rel="stylesheet" href="/${restRel}"></noscript>`;
                 newHead = newHead.replace(m[0], nonBlockingTag);
                 inserted = true;
               } else {
@@ -668,6 +687,21 @@ function optimizeHomepageStylesheets(html, bundledCss) {
             html = newHead + html.slice(headEnd);
             changed = true;
           }
+        }
+      }
+      // Non-blocking chat-widget.css load on pages declaring it statically (e.g. bundles)
+      const curHeadEnd = html.search(/<\/head>/i);
+      if (curHeadEnd !== -1) {
+        const curHead = html.slice(0, curHeadEnd);
+        const nextHead = curHead.replace(
+          /<link\b[^>]*rel=["']stylesheet["'][^>]*href=["'](\/assets\/css\/chat-widget\.css(?:\?[^"']*)?)["'][^>]*>/i,
+          (full, href) => /\bmedia\s*=/i.test(full)
+            ? full
+            : `<link rel="stylesheet" media="print" id="ccs-chat-css" href="${href}"><script>(function(){var l=document.getElementById('ccs-chat-css');if(!l)return;var s=function(){l.media='all';};if(l.sheet)s();else l.addEventListener('load',s,{once:true});setTimeout(s,1200);})();</script><noscript><link rel="stylesheet" href="${href}"></noscript>`
+        );
+        if (nextHead !== curHead) {
+          html = nextHead + html.slice(curHeadEnd);
+          changed = true;
         }
       }
     }

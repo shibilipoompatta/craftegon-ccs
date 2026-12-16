@@ -8,7 +8,6 @@
 
 /* --- 1. FLOATING LAUNCHER TRIGGER --- */
 body.mobile-nav-open #craftegon-chat-trigger,
-body.mobile-nav-open #craftegon-chat-badge,
 body.mobile-nav-open #craftegon-chat-window {
   opacity: 0 !important;
   pointer-events: none !important;
@@ -19,14 +18,14 @@ body.mobile-nav-open #craftegon-chat-window {
 
 #craftegon-chat-trigger {
   position: fixed;
-  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
-  right: calc(24px + env(safe-area-inset-right, 0px));
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  right: calc(20px + env(safe-area-inset-right, 0px));
   width: 48px;
   height: 48px;
   border-radius: 50%;
   background: var(--accent-primary, #165B44);
   border: 1px solid rgba(255, 255, 255, 0.2);
-  box-shadow: var(--shadow-elevated, 0 12px 28px -12px rgba(15, 31, 36, 0.16));
+  box-shadow: var(--shadow-elevated, 0 8px 20px -8px rgba(15, 31, 36, 0.18));
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -39,10 +38,6 @@ body.mobile-nav-open #craftegon-chat-window {
 #craftegon-chat-trigger:hover {
   transform: translateY(-2px);
   background: var(--accent-primary-hover, #104533);
-}
-
-#craftegon-chat-trigger .chat-pulse {
-  display: none;
 }
 
 #craftegon-chat-trigger .trigger-icon {
@@ -73,42 +68,13 @@ body.mobile-nav-open #craftegon-chat-window {
   visibility: hidden !important;
 }
 
-/* Tooltip Badge */
-#craftegon-chat-badge {
-  position: fixed;
-  bottom: 28px;
-  right: 88px;
-  background: #FFFFFF;
-  border: 1px solid var(--border-color, #D8E3DC);
-  padding: 0.4rem 0.85rem;
-  border-radius: 9999px;
-  color: var(--navy-900, #17251F);
-  font-family: var(--font-body, 'Inter', sans-serif);
-  font-size: 0.75rem;
-  font-weight: 600;
-  box-shadow: 0 4px 14px rgba(23, 37, 31, 0.08);
-  pointer-events: none;
-  z-index: 139;
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  transition: opacity 0.3s ease, transform 0.3s ease;
-}
-
-#craftegon-chat-badge .badge-dot {
-  width: 7px;
-  height: 7px;
-  background: var(--success, #165B44);
-  border-radius: 50%;
-  box-shadow: 0 0 8px rgba(5, 150, 105, 0.6);
-}
-
 /* --- 2. CHAT WINDOW CONTAINER --- */
 #craftegon-chat-window {
   position: fixed;
   bottom: 88px;
   right: 24px;
-  width: 384px;
+  width: 408px;
+  max-width: calc(100vw - 32px);
   height: 580px;
   max-height: calc(100vh - 110px);
   background: #FFFFFF;
@@ -308,7 +274,8 @@ body.mobile-nav-open #craftegon-chat-window {
 
 /* --- 4. MESSAGES STREAM --- */
 .cchat-body {
-  flex: 1;
+  flex: 1 1 auto;
+  min-height: 0;
   overflow-y: auto;
   padding: 1rem 1.15rem;
   display: flex;
@@ -483,6 +450,7 @@ body.mobile-nav-open #craftegon-chat-window {
   align-self: flex-start;
 }
 
+/* Static typing indicator (respects MOTION 1 calm institutional baseline) */
 .cchat-typing-dots {
   display: flex;
   gap: 3px;
@@ -493,16 +461,10 @@ body.mobile-nav-open #craftegon-chat-window {
   height: 4px;
   background: var(--accent-green-primary, #176B4A);
   border-radius: 50%;
-  animation: typingBounce 1.4s infinite ease-in-out both;
 }
 
-.cchat-typing-dots span:nth-child(1) { animation-delay: -0.32s; }
-.cchat-typing-dots span:nth-child(2) { animation-delay: -0.16s; }
-
-@keyframes typingBounce {
-  0%, 80%, 100% { transform: scale(0); }
-  40% { transform: scale(1); }
-}
+.cchat-typing-dots span:nth-child(2) { opacity: 0.7; }
+.cchat-typing-dots span:nth-child(3) { opacity: 0.45; }
 
 /* --- 5. SUGGESTION PILLS --- */
 .cchat-pills-bar {
@@ -521,16 +483,19 @@ body.mobile-nav-open #craftegon-chat-window {
   display: none;
 }
 
-.cchat-pill {
+#craftegon-chat-window .cchat-pill {
   background: #FFFFFF;
   border: 1px solid #D8E3DC;
   color: var(--navy-800, #17251F);
-  padding: 0.32rem 0.75rem;
+  min-height: 36px;
+  padding: 0.4rem 0.8rem;
   border-radius: 9999px;
-  font-size: 0.75rem;
+  font-size: 0.76rem;
   font-weight: 600;
   cursor: pointer;
   flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
   transition: all 0.15s ease;
   outline: 2px solid transparent; /* WCAG 2.4.7 :focus-visible supported */
 }
@@ -549,51 +514,146 @@ body.mobile-nav-open #craftegon-chat-window {
   flex-shrink: 0;
 }
 
-.cchat-input-row {
+#craftegon-chat-window .cchat-input-row {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
+  gap: 0.45rem;
   background: #F6FAF8;
   border: 1.5px solid #D8E3DC;
   border-radius: 12px;
-  padding: 0.25rem 0.35rem 0.25rem 0.85rem;
+  padding: 0.35rem 0.4rem 0.35rem 0.8rem;
   transition: all 0.15s ease;
 }
 
-.cchat-input-row:focus-within {
+#craftegon-chat-window .cchat-input-row:focus-within {
   background: #FFFFFF;
   border-color: var(--accent-green-primary, #176B4A);
-  box-shadow: 0 0 0 3px rgba(23, 107, 74, 0.12);
+  outline: 2px solid var(--accent-green-primary, #176B4A);
+  outline-offset: -1px;
 }
 
-.cchat-input {
-  flex: 1;
-  background: transparent;
-  border: none;
-  outline: 2px solid transparent; /* WCAG 2.4.7 :focus-visible supported */
-  font-family: var(--font-body, 'Inter', sans-serif);
-  font-size: 0.85rem;
-  color: var(--navy-900, #17251F);
+#craftegon-chat-window .cchat-input,
+#craftegon-chat-window textarea.cchat-input,
+#craftegon-chat-window input.cchat-input {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  outline: 2px solid transparent !important; /* Preserves forced-colors focus visibility */
+  padding: 0.38rem 0 !important;
+  margin: 0 !important;
+  min-height: 28px !important;
+  max-height: 112px !important;
+  font-family: var(--font-body, 'Inter', sans-serif) !important;
+  font-size: 0.875rem !important;
+  line-height: 1.4 !important;
+  color: var(--navy-900, #17251F) !important;
+  resize: none !important;
+  overflow-y: auto !important;
 }
 
-.cchat-input::placeholder {
+#craftegon-chat-window .cchat-input::placeholder {
   color: var(--text-secondary, #64746B);
   font-size: 0.82rem;
 }
 
-.cchat-send-btn {
-  width: 36px;
-  height: 36px;
-  background: var(--accent-green-primary, #176B4A);
-  border: none;
-  border-radius: 8px;
-  color: #FFFFFF;
+#craftegon-chat-window .cchat-send-btn,
+#craftegon-chat-window #cchat-send-btn {
+  width: 38px !important;
+  min-width: 38px !important;
+  height: 38px !important;
+  min-height: 38px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: var(--accent-green-primary, #176B4A) !important;
+  border: none !important;
+  border-radius: 9px !important;
+  color: #FFFFFF !important;
   cursor: pointer;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+  flex-shrink: 0 !important;
+  position: relative;
+}
+
+#craftegon-chat-window .cchat-send-btn svg {
+  width: 16px !important;
+  height: 16px !important;
+  flex-shrink: 0;
+  display: block;
+}
+
+#craftegon-chat-window .cchat-send-btn:disabled {
+  opacity: 0.55 !important;
+  cursor: not-allowed !important;
+}
+
+.cchat-copy-row {
   display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.cchat-copy-btn {
+  background: transparent;
+  border: 1px solid #D8E3DC;
+  border-radius: 6px;
+  color: var(--text-secondary, #526468);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.2rem 0.55rem;
+  min-height: 28px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  transition: all 0.15s ease;
+}
+
+.cchat-copy-btn:hover,
+.cchat-copy-btn:focus-visible {
+  background: #ECF5F0;
+  border-color: var(--accent-green-primary, #176B4A);
+  color: var(--accent-green-primary, #176B4A);
+}
+
+.cchat-escalation-bar {
+  display: flex;
+  gap: 0.45rem;
+  margin-top: 0.55rem;
+  padding-top: 0.55rem;
+  border-top: 1px dashed #D8E3DC;
+  flex-wrap: wrap;
+}
+
+.cchat-escalate-wa {
+  flex: 1 1 130px;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.15s ease;
-  flex-shrink: 0;
-  position: relative;
+  gap: 0.35rem;
+  min-height: 36px;
+  padding: 0.38rem 0.65rem;
+  border-radius: 8px;
+  background: #EBF5EF;
+  border: 1px solid #2D8A65;
+  color: #104533;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.cchat-escalate-wa:hover {
+  background: #176B4A;
+  color: #FFFFFF;
 }
 
 .cchat-send-btn::after {
@@ -612,7 +672,7 @@ body.mobile-nav-open #craftegon-chat-window {
 
 .cchat-disclaimer {
   font-size: 0.75rem;
-  color: var(--text-light, #708A93);
+  color: var(--ink-muted, #526468);
   text-align: center;
   margin-top: 0.45rem;
   line-height: 1.45;
@@ -644,9 +704,7 @@ body.mobile-nav-open #craftegon-chat-window {
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(23, 37, 31, 0.45);
-  -webkit-backdrop-filter: blur(4px);
-  backdrop-filter: blur(4px);
+  background: rgba(15, 31, 36, 0.56);
   z-index: 9999;
   display: flex;
   align-items: center;
@@ -726,21 +784,65 @@ body.mobile-nav-open #craftegon-chat-window {
     right: 0;
     left: 0;
     width: 100%;
-    height: 85vh;
-    height: 85dvh;
-    max-height: 85dvh;
+    max-width: 100%;
+    height: min(85dvh, calc(100dvh - 12px));
+    max-height: calc(100dvh - 12px);
     border-radius: 20px 20px 0 0;
     border-bottom: none;
     z-index: 950 !important; /* Elevated safely above sticky mobile dock (z-index: 850) */
   }
-  .cchat-input {
+  #craftegon-chat-window .cchat-input,
+  #craftegon-chat-window textarea.cchat-input,
+  #craftegon-chat-window input.cchat-input {
     font-size: 16px !important; /* Prevents iOS Safari auto-zoom */
+    line-height: 1.35 !important;
+    min-height: 44px !important;
+    padding: 0.28rem 0 !important;
+  }
+  #craftegon-chat-window .cchat-send-btn,
+  #craftegon-chat-window #cchat-send-btn {
+    width: 44px !important;
+    min-width: 44px !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    padding: 0 !important;
+  }
+  #craftegon-chat-window .cchat-pill {
+    min-height: 44px !important;
+    padding: 0.45rem 0.9rem !important;
+    font-size: 0.8rem !important;
+  }
+  #craftegon-chat-window .cchat-disclaimer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.1rem 0.35rem;
+    margin-top: 0.3rem;
+    line-height: 1.3;
+  }
+  #craftegon-chat-window .cchat-disclaimer-btn {
+    min-height: 44px !important;
+    padding: 0 0.25rem !important;
+    display: inline-flex !important;
+    align-items: center !important;
+  }
+  #craftegon-chat-window .cchat-mode-btn {
+    min-height: 36px;
+    padding: 4px 9px;
+    font-size: 0.74rem;
+  }
+  #craftegon-chat-window .cchat-btn-icon {
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px !important;
+    min-height: 38px !important;
   }
   #craftegon-chat-trigger {
     bottom: calc(68px + env(safe-area-inset-bottom, 0px)) !important;
     right: calc(16px + env(safe-area-inset-right, 0px)) !important;
-    width: 48px;
-    height: 48px;
+    width: 48px !important;
+    height: 48px !important;
     z-index: 860 !important;
   }
   #craftegon-chat-badge {
@@ -750,9 +852,70 @@ body.mobile-nav-open #craftegon-chat-window {
   }
 }
 
-@media (max-width: 640px) {
-  #craftegon-chat-badge {
-    display: none;
+@media (max-width: 420px) {
+  .cchat-header {
+    padding: 0.65rem 0.75rem;
+    gap: 0.35rem;
+  }
+  .cchat-brand-wrap {
+    gap: 0.45rem;
+    min-width: 82px;
+  }
+  .cchat-avatar-wrap {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+  }
+  .cchat-brand-info {
+    min-width: 58px;
+  }
+  .cchat-brand-info .cchat-brand-title {
+    font-size: 0.88rem;
+  }
+  .cchat-brand-info span {
+    font-size: 0.68rem;
+  }
+  .cchat-header-actions {
+    gap: 0.2rem;
+  }
+  #craftegon-chat-window .cchat-mode-btn {
+    padding: 4px 7px;
+    font-size: 0.7rem;
+  }
+  #craftegon-chat-window .cchat-btn-icon {
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    min-height: 34px !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .cchat-header {
+    padding: 0.55rem 0.6rem;
+    gap: 0.25rem;
+  }
+  .cchat-avatar-wrap {
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+  }
+  .cchat-brand-wrap {
+    gap: 0.35rem;
+    min-width: 96px;
+  }
+  .cchat-brand-info {
+    min-width: 66px;
+  }
+  .cchat-brand-info span {
+    font-size: 0.63rem;
+  }
+  .cchat-header-actions {
+    gap: 0.15rem;
+  }
+  #craftegon-chat-window .cchat-mode-btn {
+    padding: 3px 6px;
+    font-size: 0.67rem;
   }
 }
 
@@ -765,13 +928,6 @@ body.mobile-nav-open #craftegon-chat-window {
     opacity: 1;
     transform: translateY(0);
   }
-}
-
-
-/* Mobile touch ergonomics for chat header actions */
-@media (max-width: 768px) {
-  .cchat-btn-icon { width: 44px; height: 44px; }
-  .cchat-mode-btn { min-height: 40px; padding: 6px 12px; }
 }
 
 

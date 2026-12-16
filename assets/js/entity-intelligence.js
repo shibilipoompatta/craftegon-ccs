@@ -63,10 +63,10 @@
     officialBtn.style.cssText = 'display: inline-flex; align-items: center; gap: 0.4rem; background: var(--accent-green-primary, #247A62); color: #ffffff; padding: 0.6rem 1rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600; text-decoration: none;';
     if (isTrademark) {
       officialBtn.href = 'https://ipindiaservices.gov.in/tmrpublicsearch/frmathena.aspx';
-      officialBtn.textContent = '🏛️ Open IP India Public Search →';
+      officialBtn.textContent = 'Open IP India Public Search →';
     } else {
       officialBtn.href = 'https://www.mca.gov.in/content/mca/global/en/mca/fo-llp-services/company-llp-name-search.html';
-      officialBtn.textContent = '🏛️ Open MCA V3 Company Search →';
+      officialBtn.textContent = 'Open MCA V3 Company Search →';
     }
     btnRow.appendChild(officialBtn);
 
@@ -83,12 +83,12 @@
     const copyBtn = document.createElement('button');
     copyBtn.type = 'button';
     copyBtn.style.cssText = 'display: inline-flex; align-items: center; gap: 0.4rem; background: #ffffff; color: #334155; border: 1.5px solid #cbd5e1; padding: 0.6rem 0.9rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600; cursor: pointer;';
-    copyBtn.textContent = '📋 Copy Query';
+    copyBtn.textContent = 'Copy Query';
     copyBtn.onclick = () => {
       if (typeof navigator !== 'undefined' && navigator.clipboard) {
         navigator.clipboard.writeText(query).then(() => {
-          copyBtn.textContent = '✅ Copied!';
-          setTimeout(() => { copyBtn.textContent = '📋 Copy Query'; }, 2500);
+          copyBtn.textContent = 'Copied ✓';
+          setTimeout(() => { copyBtn.textContent = 'Copy Query'; }, 2500);
         });
       }
     };
@@ -102,7 +102,7 @@
       : `Hello CraftEgon Compliance Desk, I would like to request official MCA master data & compliance verification for: "${query}".`;
     deskBtn.href = `https://wa.me/918606918247?text=${encodeURIComponent(waText)}`;
     deskBtn.style.cssText = 'display: inline-flex; align-items: center; gap: 0.4rem; background: #f0fdf4; color: #15803d; border: 1.5px solid #86efac; padding: 0.6rem 1rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600; text-decoration: none;';
-    deskBtn.textContent = '💬 Request Legal Desk Search (+91 86069 18247) →';
+    deskBtn.textContent = 'Request Legal Desk Search (+91 86069 18247) →';
     btnRow.appendChild(deskBtn);
 
     card.appendChild(btnRow);

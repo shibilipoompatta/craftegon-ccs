@@ -1,7 +1,7 @@
 /**
  * CRAFTEGON CORPORATE SERVICES (CCS) - UNIVERSAL CANONICAL SERVICES DIRECTORY LOGIC
  * Externalized for full CSP compliance (avoids inline script blocking)
- * and seamless cross-page synchronization.
+ * and consistent cross-page synchronization.
  */
 
 (function (window, document) {
@@ -390,11 +390,10 @@
               </div>
               <div class="service-card-footer">
                 <span class="service-status-pill ${statusClass}">
-                  <span style="font-size: 0.9em;">●</span> ${escapeHtml(statusText)}
+                  ${escapeHtml(statusText)}
                 </span>
                 <a href="${escapeHtml(item.route)}" class="service-card-btn">
-                  <span>${isReferral ? 'View Advisory Guide' : 'Access Filing'}</span>
-                  <span>&rarr;</span>
+                  <span>${isReferral ? 'View Advisory Guide' : 'Open Filing'}</span>
                 </a>
               </div>
             </article>
