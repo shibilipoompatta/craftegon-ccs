@@ -43,7 +43,7 @@ REGULATORY GROUNDING:
 // Core knowledge topics mapped cleanly to approved copy and statutory citations
 const KB_TOPICS = {
   greeting: {
-    r: `Hello! I am <b>Jinu</b>, your Corporate Compliance Assistant at <b>CraftEgon LLP</b> (LLPIN: ACO-0239; Commercial Desk: Alappuzha, Regd. Office: Malappuram, Kerala).<br><br>I can help you with:<ul><li><b>Business Setup &amp; Fees:</b> Pvt Ltd, LLP, OPC, Section 8, Partnership, Proprietorship</li><li><b>Kerala Pre-Launch Clearances:</b> Clinics, EXIM, Food/Spice, Hospitality &amp; EdTech bundles</li><li><b>MCA V3 &amp; RoC Compliance:</b> AOC-4, MGT-7, Rule 12A DIR-3 KYC, Section 403 fees</li><li><b>Tax, GST &amp; FEMA:</b> GST registration/penalties, MSME S.O. 1364(E), RBI FLA</li></ul>What compliance or registration question can I help with today?`,
+    r: `Hello! I am <b>Jinu</b>, CraftEgon's Corporate Compliance Assistant. I can help you with business setup, statutory filings, licenses, or compliance today.`,
     a: [
       ['Kerala Readiness Estimator', '/conversion/calculator.html#readiness'],
       ['Explore Services Directory', '/services.html'],
@@ -52,7 +52,7 @@ const KB_TOPICS = {
   },
 
   status_check: {
-    r: `Yes, the assistant is active and ready!<br><br>I am <b>Jinu</b>, representing <b>CraftEgon Corporate Services (CCS)</b> under <b>CraftEgon LLP</b>. You can ask about:<ul><li><b>Company &amp; Entity Formation:</b> Pvt Ltd, LLP, OPC, Section 8, Trust, Society</li><li><b>Annual Governance &amp; Deadlines:</b> AOC-4, MGT-7, Rule 12A DIR-3 KYC, DPT-3</li><li><b>Calculators &amp; Penalties:</b> Section 403 RoC fees, GST penalties, MSME 43B(h) / 37(2)(g)</li></ul>How can I assist your business today?`,
+    r: `Yes, the assistant is active and ready. Ask about company or LLP setup, MCA V3 filings, GST, MSME, or statutory deadlines.`,
     a: [
       ['Explore Services Directory', '/services.html'],
       ['Calculate Filing Fees', '/conversion/calculator.html'],
@@ -870,9 +870,18 @@ function ensureStyles(onReady) {
 }
 
 function openBrakesModal() {
+  const opener = document.activeElement;
   const existing = document.getElementById('cchat-brakes-modal');
+  const closeModal = (m) => {
+    m.style.display = 'none';
+    if (opener && typeof opener.focus === 'function') {
+      try { opener.focus(); } catch (e) {}
+    }
+  };
   if (existing) {
     existing.style.display = 'flex';
+    const cBtn = document.getElementById('cchat-brakes-close');
+    if (cBtn) setTimeout(() => cBtn.focus(), 30);
     return;
   }
   const modal = document.createElement('div');
@@ -888,21 +897,32 @@ function openBrakesModal() {
         <button type="button" class="cchat-modal-close" id="cchat-brakes-close" aria-label="Close Statutory Limits">&times;</button>
       </div>
       <div class="cchat-modal-body" style="font-size: 0.8rem; line-height: 1.6; color: var(--navy-900, #10262E);">
-        <p style="margin-bottom: 0.75rem;"><strong>1. Information Only &bull; Non-Binding:</strong><br>Responses and references provided by Jinu are strictly for informational orientation under Indian corporate and tax laws.</p>
-        <p style="margin-bottom: 0.75rem;"><strong>2. No Offer &bull; No Statutory Guarantee:</strong><br>Assistant outputs do not create a formal engagement or guarantee authority approval; formal filings proceed solely under signed client engagement with separated govt fees.</p>
-        <p style="margin-bottom: 0.75rem;"><strong>3. Advocates Act, 1961 Boundary:</strong><br>CCS provides corporate secretarial and commercial documentation support only; NCLT/court appearances require independent practicing Advocates on separate Vakalatnama.</p>
-        <p style="margin-bottom: 1.15rem;"><strong>4. Practicing Professional Oversight:</strong><br>Statutory e-forms requiring certification are verified and digitally signed by Empanelled Practicing CS / CA professionals.</p>
+        <p style="margin-bottom: 0.7rem;"><strong>1. Entity Identity &amp; Jurisdiction:</strong><br>CraftEgon Corporate Services (CCS) is a service division of <strong>CraftEgon LLP</strong> (LLPIN: ACO-0239; Commercial Desk: Alappuzha, Kerala 690501; MCA Regd. Office: Chettipadi, Tirurangadi, Malappuram, Kerala 676319).</p>
+        <p style="margin-bottom: 0.7rem;"><strong>2. Information Only &bull; Assistant Scope:</strong><br>Responses provided by Jinu (including Kerala Industry Solutions, Readiness checks, MCA V3 / RoC filings, GST, MSME S.O. 1364(E), and FEMA summaries) are strictly for informational orientation under Indian corporate and tax laws.</p>
+        <p style="margin-bottom: 0.7rem;"><strong>3. No Offer &bull; Separated Statutory Fees:</strong><br>Assistant outputs do not create a formal engagement or guarantee authority approval; formal filings proceed solely under signed client engagement with GST, statutory portal fees, and stamp duty separated at actuals.</p>
+        <p style="margin-bottom: 0.7rem;"><strong>4. Advocates Act, 1961 Boundary:</strong><br>CCS provides corporate secretarial, registration coordination, and non-contentious commercial documentation support only; NCLT/court appearances require independent practicing Advocates on separate Vakalatnama.</p>
+        <p style="margin-bottom: 1.1rem;"><strong>5. Practicing Professional Oversight:</strong><br>Statutory e-forms requiring certification are verified and digitally signed by Empanelled Practicing CS / CA professionals.</p>
         <div style="display:flex; justify-content: space-between; align-items: center; border-top: 1px solid #E2E8F0; padding-top: 0.85rem;">
-          <a href="/legal/disclaimer.html" target="_blank" rel="noopener noreferrer" style="font-size: 0.78rem; color: var(--accent-primary, #165B44); font-weight: 700; text-decoration: underline;">Read Full Disclaimer &rarr;</a>
-          <button type="button" class="btn btn-primary" id="cchat-brakes-ack-btn" style="padding:0.45rem 0.9rem; font-size:0.8rem; background: var(--accent-green-primary, #176B4A); color:#fff; border:none; border-radius:6px; cursor:pointer; min-height: 40px;">I Acknowledge</button>
+          <a href="/legal/disclaimer.html" target="_blank" rel="noopener noreferrer" style="font-size: 0.78rem; color: var(--accent-primary, #165B44); font-weight: 700; text-decoration: underline;">Read Full Disclaimer</a>
+          <button type="button" class="btn btn-primary" id="cchat-brakes-ack-btn" style="padding:0.45rem 0.9rem; font-size:0.8rem; background: var(--accent-green-primary, #176B4A); color:#fff; border:none; border-radius:6px; cursor:pointer; min-height: 44px;">I Acknowledge</button>
         </div>
       </div>
     </div>
   `;
   document.body.appendChild(modal);
-  document.getElementById('cchat-brakes-close').addEventListener('click', () => { modal.style.display = 'none'; });
-  document.getElementById('cchat-brakes-ack-btn').addEventListener('click', () => { modal.style.display = 'none'; });
-  modal.addEventListener('click', (e) => { if (e.target === modal) modal.style.display = 'none'; });
+  const closeBtn = document.getElementById('cchat-brakes-close');
+  const ackBtn = document.getElementById('cchat-brakes-ack-btn');
+  closeBtn.addEventListener('click', () => closeModal(modal));
+  ackBtn.addEventListener('click', () => closeModal(modal));
+  modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(modal); });
+  modal.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      e.stopPropagation();
+      closeModal(modal);
+    }
+  });
+  setTimeout(() => closeBtn.focus(), 30);
 }
 
 function createWidget() {
@@ -948,7 +968,7 @@ function createWidget() {
   </div>
   <div class="cchat-footer">
   <form id="cchat-form" class="cchat-input-row">
-    <textarea id="cchat-input-field" class="cchat-input" rows="1" placeholder="Ask about Pvt Ltd, Section 8, GST, MCA V3..." aria-label="Ask compliance question"></textarea>
+    <textarea id="cchat-input-field" class="cchat-input" rows="1" placeholder="Ask about filings, fees, GST, MCA..." aria-label="Ask compliance question"></textarea>
     <button type="submit" id="cchat-send-btn" class="cchat-send-btn" aria-label="Send message"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/></svg></button>
   </form>
   <div class="cchat-disclaimer"><span>Informational reference only &bull; Not company consent or offer</span> &bull; <button type="button" id="cchat-brakes-btn" class="cchat-disclaimer-btn">Statutory Brakes &amp; Limits</button></div>
@@ -1185,7 +1205,7 @@ async function handleQuery(q) {
   }
 
   setSendDisabled(true);
-  showTyping('Consulting CraftEgon Compliance Co-Pilot...');
+  showTyping('Checking CraftEgon Compliance Assistant...');
   try {
     const aiResponse = await callCoPilotEngine(userText);
     hideTyping();
@@ -1215,7 +1235,7 @@ function initGreetingOrRestore() {
     return;
   }
   appendBotMsg(
-    `Hello! I am <b>Jinu</b>, your Corporate Compliance Assistant at <b>CraftEgon Corporate Services (CCS)</b> under <b>CraftEgon LLP</b> (LLPIN: ACO-0239).<br><br>Ask about <b>entity incorporation &amp; pricing</b> (Pvt Ltd, LLP, Section 8, OPC), <b>Kerala pre-launch clearances</b>, <b>GST late fees</b>, or <b>MCA V3 / FEMA</b> deadlines.`,
+    `Hello! I am <b>Jinu</b>, CraftEgon's Corporate Compliance Assistant. Ask about entity setup, filings, licenses, or fees.`,
     [], [], '', { skipSave: true }
   );
 }

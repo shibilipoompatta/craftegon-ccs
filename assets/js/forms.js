@@ -743,7 +743,7 @@ function showFormFallbackNotice(form, data, options = {}) {
     ? `<strong>Submission Status:</strong> Online transmission could not be confirmed by the server (${escapeHtml(options.detail || "Connection disrupted")}). To prevent delayed compliance or duplicate submissions, please connect directly with our compliance desk:`
     : `<strong>Submission Notice:</strong> Online form transmission to a backend server is not active in this static environment. Details entered in this form are not stored or transmitted to CraftEgon Corporate Services (CCS).`;
 
-  alertBox.innerHTML = ` /* sanitized */
+  alertBox.innerHTML = `
     <div style="font-weight: 700; color: var(--text-dark); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem; font-family: var(--font-cinzel, var(--font-heading, 'Manrope', sans-serif));">
       <span style="color: var(--text-dark-gold, #785B0D);">${noticeTitle}</span>
     </div>
