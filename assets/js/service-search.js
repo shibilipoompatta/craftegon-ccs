@@ -416,7 +416,7 @@
       currentResults = results;
 
       if (results.length === 0) {
-        resultsContainer.innerHTML = ` /* sanitized */
+        resultsContainer.innerHTML = `
           <div class="search-no-results">
             <div aria-hidden="true" style="margin-bottom: 0.5rem; color: var(--text-muted);"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
             <div style="font-weight: 700; color: var(--charcoal, var(--text-dark)); margin-bottom: 0.35rem;">Zero services found for "${escapeHtml(query)}"</div>

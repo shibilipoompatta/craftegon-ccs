@@ -124,7 +124,7 @@ function initCommandSearch() {
     }
 
     if (items.length === 0) {
-      resultsContainer.innerHTML = ` /* sanitized */
+      resultsContainer.innerHTML = `
         <div style="padding: 1.25rem; color: var(--text-light); font-size: 0.88rem; text-align: center;">
           <p style="margin: 0 0 0.5rem; color: #E2E8F0;">Zero matches found for "${String(q).replace(/[&<>"']/g, '')}".</p>
           <a href="/services.html" style="color: var(--brand-gold); font-weight: 700; text-decoration: none;">Browse Services Directory &rarr;</a>
@@ -336,7 +336,7 @@ function initTrademarkScreener() {
     );
 
     if (filtered.length === 0) {
-      container.innerHTML = ` /* sanitized */
+      container.innerHTML = `
         <div style="grid-column: 1 / -1; padding: 2rem; text-align: center; color: var(--text-secondary);">
           No matching Nice classes found. Check spelling or consult our <a href="/services/trademark-registration.html#tm-compliance-suite" style="color: var(--brand-gold);">Comprehensive IP Screener</a>.
         </div>
@@ -344,7 +344,7 @@ function initTrademarkScreener() {
       return;
     }
 
-    container.innerHTML = filtered.map(c => ` /* sanitized */
+    container.innerHTML = filtered.map(c => `
       <div class="tm-class-pill">
         <div class="tm-class-head">
           <span class="tm-class-num">Class ${c.num}</span>

@@ -132,7 +132,7 @@ document.addEventListener("DOMContentLoaded", async function () {
           throw new Error("Navbar component not found");
         }
       } catch (error) {
-        navContainer.innerHTML = ` /* sanitized */
+        navContainer.innerHTML = `
         <header class="if-header">
           <div class="if-header-inner">
             <a href="/index.html" class="if-brand-logo" aria-label="CraftEgon Corporate Services Home">
@@ -202,7 +202,7 @@ document.addEventListener("DOMContentLoaded", async function () {
         throw new Error("Footer component not found");
       }
     } catch (error) {
-      footerContainer.innerHTML = ` /* sanitized */
+      footerContainer.innerHTML = `
         <footer class="if-footer">
           <div class="if-footer-inner">
             <div class="if-footer-grid">
@@ -755,7 +755,7 @@ function injectContextualReturnTrail() {
       if (link) {
         link.href = sourcePath;
         link.setAttribute('aria-label', `Return to ${sourceTitle}`);
-        link.innerHTML = ` /* sanitized */
+        link.innerHTML = `
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <path d="M19 12H5M12 19l-7-7 7-7"/>
           </svg>
@@ -770,7 +770,7 @@ function injectContextualReturnTrail() {
       returnBar = document.createElement('div');
       returnBar.id = 'if-contextual-return-bar';
       returnBar.className = 'if-contextual-return-bar';
-      returnBar.innerHTML = ` /* sanitized */
+      returnBar.innerHTML = `
         <a href="${sourcePath}" class="if-return-trail-link" id="contextual-return-link" aria-label="Return to ${sourceTitle}">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <path d="M19 12H5M12 19l-7-7 7-7"/>
