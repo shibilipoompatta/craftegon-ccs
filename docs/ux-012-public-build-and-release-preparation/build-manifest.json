@@ -1,7 +1,7 @@
 {
   "projectName": "CraftEgon Corporate Services (CCS)",
   "buildTarget": "Cloudflare Pages Static Production Distribution",
-  "buildTimestamp": "2026-12-16T07:09:44.258Z",
+  "buildTimestamp": "2026-12-16T07:37:31.910Z",
   "buildStatus": "SUCCESS",
   "environment": {
     "nodeVersion": "v24.20.0",
@@ -11,8 +11,8 @@
   },
   "metrics": {
     "totalFilesIncluded": 258,
-    "totalOutputSizeBytes": 15743415,
-    "totalOutputSizeFormatted": "15.01 MB",
+    "totalOutputSizeBytes": 15649470,
+    "totalOutputSizeFormatted": "14.92 MB",
     "sanitizedResidualLinksCount": 0,
     "preRenderedSSGPagesCount": 0,
     "filesByExtension": {
@@ -81,7 +81,7 @@
     },
     {
       "path": "apple-touch-icon.png",
-      "bytes": 35203
+      "bytes": 10275
     },
     {
       "path": "assets/css/article-navigation.css",
@@ -157,7 +157,7 @@
     },
     {
       "path": "assets/images/apple-touch-icon.png",
-      "bytes": 35203
+      "bytes": 10275
     },
     {
       "path": "assets/images/bundles/clinics-diagnostics.jpg",
@@ -205,7 +205,7 @@
     },
     {
       "path": "assets/images/craftegon-symbol-icon.png",
-      "bytes": 2212
+      "bytes": 16222
     },
     {
       "path": "assets/images/desks/about-governance-charter.jpg",
@@ -233,31 +233,31 @@
     },
     {
       "path": "assets/images/favicon-16x16.png",
-      "bytes": 577
+      "bytes": 560
     },
     {
       "path": "assets/images/favicon-192x192.png",
-      "bytes": 39561
+      "bytes": 11132
     },
     {
       "path": "assets/images/favicon-32x32.png",
-      "bytes": 1502
+      "bytes": 1566
     },
     {
       "path": "assets/images/favicon-48x48.png",
-      "bytes": 3064
+      "bytes": 2416
     },
     {
       "path": "assets/images/favicon-96x96.png",
-      "bytes": 11151
+      "bytes": 5194
     },
     {
       "path": "assets/images/favicon.ico",
-      "bytes": 5197
+      "bytes": 4596
     },
     {
       "path": "assets/images/favicon.png",
-      "bytes": 17791
+      "bytes": 6836
     },
     {
       "path": "assets/images/kerala-advisory-workspace.jpg",
@@ -545,11 +545,11 @@
     },
     {
       "path": "favicon.ico",
-      "bytes": 5197
+      "bytes": 4596
     },
     {
       "path": "favicon.png",
-      "bytes": 17791
+      "bytes": 6836
     },
     {
       "path": "functions/api/v1/enquiries.js",
