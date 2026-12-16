@@ -396,7 +396,7 @@
         "connectedBankingScope": "Structured export ledger reconciliation matching Shipping Bills, e-BRC/EDPMS realization deadlines (9-month RBI window), IDPMS import bills, and GST ITC refund ledgers.",
         "statutoryCadence": [
           "Monthly GSTR-1 / GSTR-3B zero-rated export filings, e-invoicing controls, and Annual GSTR-9 / 9C reconciliation (V03-SVC-003).",
-          "Annual RBI Foreign Liabilities & Assets (FLA) Return (V13-SVC-003 — due 15 July, or revised by 30 September if filed on provisional accounts) and Form 3CEB Transfer Pricing Report (V03-SVC-002).",
+          "Annual RBI Foreign Liabilities & Assets (FLA) Return (V13-SVC-003: due 15 July, or revised by 30 September if filed on provisional accounts) and Form 3CEB Transfer Pricing Report (V03-SVC-002).",
           "RoC / LLP Annual Filings, MSME-1 vendor payment checks, and Statutory Registers (V02-SVC-017, V02-SVC-010, V11-SVC-002).",
           "Monthly EPF/ESIC payroll compliance for warehouse and operations teams (V04-SVC-001)."
         ],

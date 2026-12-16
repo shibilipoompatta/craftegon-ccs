@@ -229,6 +229,11 @@ function minifyJS(js) {
     out.push(trimmed);
   }
   const minified = out.join('\n');
+  // ES modules (e.g. Cloudflare Pages Functions) intentionally use top-level import/export
+  // and cannot be validated via new Function(); keep original source cleanly.
+  if (/^\s*(?:export|import)\b/m.test(minified)) {
+    return js;
+  }
   // Syntax safety check
   try {
     new Function(minified);

@@ -1,7 +1,7 @@
 {
   "projectName": "CraftEgon Corporate Services (CCS)",
   "buildTarget": "Cloudflare Pages Static Production Distribution",
-  "buildTimestamp": "2026-12-16T07:37:31.910Z",
+  "buildTimestamp": "2026-12-16T08:06:32.447Z",
   "buildStatus": "SUCCESS",
   "environment": {
     "nodeVersion": "v24.20.0",
@@ -11,7 +11,7 @@
   },
   "metrics": {
     "totalFilesIncluded": 258,
-    "totalOutputSizeBytes": 15649470,
+    "totalOutputSizeBytes": 15640890,
     "totalOutputSizeFormatted": "14.92 MB",
     "sanitizedResidualLinksCount": 0,
     "preRenderedSSGPagesCount": 0,
@@ -109,11 +109,11 @@
     },
     {
       "path": "assets/css/conversion-hub.css",
-      "bytes": 6392
+      "bytes": 6657
     },
     {
       "path": "assets/css/directory.css",
-      "bytes": 13735
+      "bytes": 14103
     },
     {
       "path": "assets/css/home-unique.css",
@@ -133,7 +133,7 @@
     },
     {
       "path": "assets/css/theme.css",
-      "bytes": 42301
+      "bytes": 42438
     },
     {
       "path": "assets/css/tokens.css",
@@ -205,7 +205,7 @@
     },
     {
       "path": "assets/images/craftegon-symbol-icon.png",
-      "bytes": 16222
+      "bytes": 4567
     },
     {
       "path": "assets/images/desks/about-governance-charter.jpg",
@@ -353,7 +353,7 @@
     },
     {
       "path": "bundles/exim-cold-chain-kerala.html",
-      "bytes": 107721
+      "bytes": 107718
     },
     {
       "path": "bundles/food-spice-processing-kerala.html",
@@ -513,7 +513,7 @@
     },
     {
       "path": "data/kerala-bundles.json",
-      "bytes": 75010
+      "bytes": 75007
     },
     {
       "path": "data/learning-articles.json",
@@ -845,7 +845,7 @@
     },
     {
       "path": "services/index.html",
-      "bytes": 69411
+      "bytes": 69407
     },
     {
       "path": "services/ip-enforcement-cease-desist.html",
@@ -965,7 +965,7 @@
     },
     {
       "path": "services.html",
-      "bytes": 69411
+      "bytes": 69407
     },
     {
       "path": "site.webmanifest",
@@ -1032,56 +1032,56 @@
       "bytes": 67567
     },
     {
-      "path": "assets/css/pack-ac13e281aa.css",
-      "bytes": 88845
+      "path": "assets/css/pack-b8d99f81fc.css",
+      "bytes": 88982
     },
     {
-      "path": "assets/css/pack-dd01436473.css",
-      "bytes": 147567
+      "path": "assets/css/pack-047f9d9dc0.css",
+      "bytes": 147704
     },
     {
-      "path": "assets/css/pack-a184795c73.css",
-      "bytes": 105692
+      "path": "assets/css/pack-1c6ace88c1.css",
+      "bytes": 105829
     },
     {
-      "path": "assets/css/pack-39d1785916.css",
-      "bytes": 142713
+      "path": "assets/css/pack-45804eb922.css",
+      "bytes": 142850
     },
     {
-      "path": "assets/css/pack-ba0178cb2d.css",
-      "bytes": 110774
+      "path": "assets/css/pack-ed04571aeb.css",
+      "bytes": 110911
     },
     {
-      "path": "assets/css/pack-683d071001.css",
-      "bytes": 112085
+      "path": "assets/css/pack-ced7830c8d.css",
+      "bytes": 112487
     },
     {
-      "path": "assets/css/pack-a0bf5a1ed0.css",
-      "bytes": 117364
+      "path": "assets/css/pack-75cc15b88d.css",
+      "bytes": 117501
     },
     {
-      "path": "assets/css/pack-home-6d647afa9b.css",
-      "bytes": 72110
+      "path": "assets/css/pack-home-f6504f92a0.css",
+      "bytes": 72152
     },
     {
-      "path": "assets/css/pack-b0f2d30021.css",
-      "bytes": 111321
+      "path": "assets/css/pack-5bd823ad75.css",
+      "bytes": 111458
     },
     {
-      "path": "assets/css/pack-2f2361215f.css",
-      "bytes": 138196
+      "path": "assets/css/pack-dcdcec471f.css",
+      "bytes": 138333
     },
     {
-      "path": "assets/css/pack-eb6a4d044c.css",
-      "bytes": 114130
+      "path": "assets/css/pack-e7c722a54a.css",
+      "bytes": 114267
     },
     {
-      "path": "assets/css/pack-8b5f3cab98.css",
-      "bytes": 102581
+      "path": "assets/css/pack-a6430bd10d.css",
+      "bytes": 103086
     },
     {
-      "path": "assets/css/pack-f385411c21.css",
-      "bytes": 114680
+      "path": "assets/css/pack-421ea51d6f.css",
+      "bytes": 114817
     },
     {
       "path": "_redirects",

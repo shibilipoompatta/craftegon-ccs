@@ -727,16 +727,31 @@ body {
     flex-direction: column;
     align-items: stretch;
   }
+  .quick-needs-bar {
+    padding-right: 1.25rem;
+    -webkit-mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+  }
   .filter-chips-group {
     width: 100%;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.35rem;
   }
-  .filter-chips-group::-webkit-scrollbar {
-    display: none;
+  .filter-chips-group .filter-chip {
+    width: 100%;
+    min-width: 0;
+    white-space: normal;
+    text-align: left;
+    justify-content: flex-start;
+    font-size: 0.78rem;
+    line-height: 1.25;
+    padding: 0.45rem 0.6rem;
+  }
+  .filter-chips-group .filter-chip[data-stage="ALL"] {
+    grid-column: 1 / -1;
+    justify-content: center;
+    text-align: center;
   }
   .filter-selects-group {
     display: grid;

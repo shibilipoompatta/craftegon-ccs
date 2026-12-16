@@ -997,6 +997,9 @@ main section[id] {
 .ccs-page-index-link {
   display: flex;
   align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  box-sizing: border-box;
   min-height: 44px;
   padding: 0.5rem 0.75rem;
   border-radius: 6px;
@@ -1040,13 +1043,18 @@ main section[id] {
     margin: 0;
   }
   .ccs-page-index-list {
-    grid-template-columns: 1fr;
-    gap: 0.35rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.4rem;
   }
   .ccs-page-index-link {
     min-height: 44px;
-    padding: 0.5rem 0.75rem;
-    font-size: 0.85rem;
+    padding: 0.45rem 0.65rem;
+    font-size: 0.8125rem;
+  }
+}
+@media (max-width: 339.98px) {
+  .ccs-page-index-list {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -1255,7 +1263,6 @@ a.ccs-btn-compact,
 .passport-btn-secondary,
 .passport-contact-link,
 .if-return-cancel-link,
-.ccs-page-index-link,
 .if-consent-field a,
 label a[href*="privacy"],
 .privacy-notice a,

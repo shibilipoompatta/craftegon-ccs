@@ -105,6 +105,25 @@ if (!state4.title.includes('One Person Company (OPC)')) {
 }
 console.log('PASS: OPC correctly recommended!');
 
+// Test Case 4b: Multiple Founders Bootstrapped Institutional (Private Limited Company)
+console.log('\n--- Test Case 4b: Multiple Founders Bootstrapped Institutional (Pvt Ltd) ---');
+bootRadio.checked = true;
+bootRadio.dispatchEvent(new window.Event('change', { bubbles: true }));
+
+multiTeamRadio.checked = true;
+multiTeamRadio.dispatchEvent(new window.Event('change', { bubbles: true }));
+
+instAuditRadio.checked = true;
+instAuditRadio.dispatchEvent(new window.Event('change', { bubbles: true }));
+
+const state4b = getRecState();
+console.log('After selecting Bootstrapped + Multiple + Institutional:', state4b.title);
+if (!state4b.title.includes('Private Limited Company')) {
+  console.error('FAIL: Expected Private Limited Company for multiple+institutional, got:', state4b.title);
+  process.exit(1);
+}
+console.log('PASS: Private Limited Company correctly recommended for bootstrapped+multiple+institutional!');
+
 // Test Case 5: Direct Nested Text Span Clicks
 console.log('\n--- Test Case 5: Nested Span Clicks (.chip-title and .chip-desc) ---');
 const npChip = document.querySelector('input[name="w-goal"][value="nonprofit"]').closest('.wizard-chip');
