@@ -1,7 +1,7 @@
 {
   "projectName": "CraftEgon Corporate Services (CCS)",
   "buildTarget": "Cloudflare Pages Static Production Distribution",
-  "buildTimestamp": "2026-12-16T08:06:32.447Z",
+  "buildTimestamp": "2026-12-16T08:19:25.086Z",
   "buildStatus": "SUCCESS",
   "environment": {
     "nodeVersion": "v24.20.0",
@@ -11,7 +11,7 @@
   },
   "metrics": {
     "totalFilesIncluded": 258,
-    "totalOutputSizeBytes": 15640890,
+    "totalOutputSizeBytes": 15641694,
     "totalOutputSizeFormatted": "14.92 MB",
     "sanitizedResidualLinksCount": 0,
     "preRenderedSSGPagesCount": 0,
@@ -125,7 +125,7 @@
     },
     {
       "path": "assets/css/search-directory.css",
-      "bytes": 8437
+      "bytes": 8837
     },
     {
       "path": "assets/css/service-page.css",
@@ -845,7 +845,7 @@
     },
     {
       "path": "services/index.html",
-      "bytes": 69407
+      "bytes": 69409
     },
     {
       "path": "services/ip-enforcement-cease-desist.html",
@@ -965,7 +965,7 @@
     },
     {
       "path": "services.html",
-      "bytes": 69407
+      "bytes": 69409
     },
     {
       "path": "site.webmanifest",
@@ -1072,8 +1072,8 @@
       "bytes": 138333
     },
     {
-      "path": "assets/css/pack-e7c722a54a.css",
-      "bytes": 114267
+      "path": "assets/css/pack-1407fb7504.css",
+      "bytes": 114667
     },
     {
       "path": "assets/css/pack-a6430bd10d.css",
