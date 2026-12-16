@@ -1,7 +1,7 @@
 {
   "projectName": "CraftEgon Corporate Services (CCS)",
   "buildTarget": "Cloudflare Pages Static Production Distribution",
-  "buildTimestamp": "2026-12-09T11:46:15.788Z",
+  "buildTimestamp": "2026-12-16T07:09:44.258Z",
   "buildStatus": "SUCCESS",
   "environment": {
     "nodeVersion": "v24.20.0",
@@ -11,7 +11,7 @@
   },
   "metrics": {
     "totalFilesIncluded": 258,
-    "totalOutputSizeBytes": 15742067,
+    "totalOutputSizeBytes": 15743415,
     "totalOutputSizeFormatted": "15.01 MB",
     "sanitizedResidualLinksCount": 0,
     "preRenderedSSGPagesCount": 0,
@@ -277,7 +277,7 @@
     },
     {
       "path": "assets/js/calculator.js",
-      "bytes": 83861
+      "bytes": 83863
     },
     {
       "path": "assets/js/campaign-pixels.js",
@@ -301,7 +301,7 @@
     },
     {
       "path": "assets/js/entity-wizard.js",
-      "bytes": 10311
+      "bytes": 10371
     },
     {
       "path": "assets/js/forms.js",
@@ -325,7 +325,7 @@
     },
     {
       "path": "assets/js/search-engine.js",
-      "bytes": 71504
+      "bytes": 71510
     },
     {
       "path": "assets/js/search-index.js",
@@ -345,23 +345,23 @@
     },
     {
       "path": "bundles/clinics-diagnostics-kerala.html",
-      "bytes": 111069
+      "bytes": 111091
     },
     {
       "path": "bundles/edtech-academies-kerala.html",
-      "bytes": 107694
+      "bytes": 107751
     },
     {
       "path": "bundles/exim-cold-chain-kerala.html",
-      "bytes": 107681
+      "bytes": 107721
     },
     {
       "path": "bundles/food-spice-processing-kerala.html",
-      "bytes": 106280
+      "bytes": 106324
     },
     {
       "path": "bundles/hospitality-resorts-kerala.html",
-      "bytes": 106866
+      "bytes": 106878
     },
     {
       "path": "c7a4e8d21b9f4056a2e8c1d3f5b709a2.txt",
@@ -413,7 +413,7 @@
     },
     {
       "path": "conversion/calculator.html",
-      "bytes": 122321
+      "bytes": 122326
     },
     {
       "path": "conversion/contract-intake.html",
@@ -473,11 +473,11 @@
     },
     {
       "path": "conversion/ppc-company-registration.html",
-      "bytes": 63940
+      "bytes": 64223
     },
     {
       "path": "conversion/ppc-trademark-registration.html",
-      "bytes": 63596
+      "bytes": 63840
     },
     {
       "path": "conversion/retainer-desk.html",
@@ -673,7 +673,7 @@
     },
     {
       "path": "knowledge/spice-plus-mca-v3-blueprint.html",
-      "bytes": 89979
+      "bytes": 90552
     },
     {
       "path": "knowledge/trademark-nice-classification-45-classes-handbook.html",

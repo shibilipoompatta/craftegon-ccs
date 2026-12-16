@@ -54,7 +54,7 @@
       sub: "+ Applicable GST, Govt Fees & Stamp Duty",
       h1: "Complete limited liability protection ring-fencing personal assets",
       h2: "Zero MCA government filing fee for authorized capital up to ₹15 Lakhs",
-      h3: "4–7 working days turnaround supervised by practicing CS & CA",
+      h3: "Indicative turnaround depends on document readiness, service scope and statutory processing",
       url: "/services/pvt-ltd-registration.html",
       ctaText: "Incorporate Company",
       waMsg: "Hello CraftEgon Corporate Services (CCS), I used the Entity Selector and was recommended a Private Limited Company. I want to proceed with incorporation."
@@ -86,7 +86,7 @@
         sub: "+ Applicable GST, Govt Fees & Stamp Duty",
         h1: "Complete limited liability protection ring-fencing personal assets",
         h2: "Zero MCA government filing fee for authorized capital up to ₹15 Lakhs",
-        h3: "4–7 working days turnaround supervised by practicing CS & CA",
+        h3: "Indicative turnaround depends on document readiness, service scope and statutory processing",
         url: "/services/pvt-ltd-registration.html",
         ctaText: "Incorporate Company",
         waMsg: "Hello CraftEgon Corporate Services (CCS), I used the Entity Selector and was recommended a Private Limited Company. I want to proceed with incorporation."
@@ -127,7 +127,7 @@
       }
     } else {
       // Multiple founders (2+ Partners)
-      if (goal === 'bootstrapped' || audit === 'lightweight') {
+      if (audit === 'lightweight') {
         rec = {
           title: "Limited Liability Partnership (LLP)",
           tag: "LLP Act 2008",
@@ -143,7 +143,7 @@
           waMsg: "Hello CraftEgon Corporate Services (CCS), I used the Entity Selector and was recommended an LLP. I want to discuss registration."
         };
       } else {
-        // Institutional + Bootstrapped / Services + Multiple Founders -> Private Limited Company
+        // Bootstrapped + Institutional + Multiple Founders -> Private Limited Company
         rec = {
           title: "Private Limited Company (SPICe+)",
           tag: "Companies Act 2013",
@@ -153,7 +153,7 @@
           sub: "+ Applicable GST, Govt Fees & Stamp Duty",
           h1: "Complete limited liability protection ring-fencing personal assets",
           h2: "Zero MCA government filing fee for authorized capital up to ₹15 Lakhs",
-          h3: "4–7 working days turnaround supervised by practicing CS & CA",
+          h3: "Indicative turnaround depends on document readiness, service scope and statutory processing",
           url: "/services/pvt-ltd-registration.html",
           ctaText: "Incorporate Company",
           waMsg: "Hello CraftEgon Corporate Services (CCS), I used the Entity Selector and was recommended a Private Limited Company. I want to proceed with incorporation."

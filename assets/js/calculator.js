@@ -299,7 +299,7 @@ function setTab1Mode(mode) {
       cardBadge.style.color = '#065F46';
       cardBadge.style.background = '#D1FAE5';
     }
-    if (summaryTitle) summaryTitle.textContent = 'All-Inclusive Statutory Outlay';
+    if (summaryTitle) summaryTitle.textContent = 'Estimated Fee & Statutory Outlay';
     if (summaryBadge) {
       summaryBadge.textContent = 'Formation Ledger';
       summaryBadge.style.color = '#065F46';

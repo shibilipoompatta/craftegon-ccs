@@ -228,29 +228,29 @@ function renderBundlePage(bundle) {
   const canonicalUrl = `https://ccs.craftegon.com/bundles/${bundle.slug}.html`;
   const SEO_META = {
     'KL-BND-CLINIC': {
-      title: 'Clinic Launch & Risk Shield — Kerala | CraftEgon CCS',
+      title: 'Clinic Launch & Risk Shield | Kerala | CraftEgon CCS',
       desc: 'Launch Kerala clinics & diagnostic centres with Clinical Establishments Act dossiers, BMW authorization, doctor SLAs & ongoing compliance under CraftEgon LLP.'
     },
     'KL-BND-EXIM': {
-      title: 'EXIM & Cold-Chain Compliance — Kerala | CraftEgon CCS',
+      title: 'EXIM & Cold-Chain Compliance | Kerala | CraftEgon CCS',
       desc: 'Launch Kerala EXIM & cold-chain operations with IEC, ICEGATE AD Code mapping, export LUTs, warehouse consents, CHA SLAs & FEMA/EDPMS reconciliation.'
     },
     'KL-BND-FOOD': {
-      title: 'Food & Spice Plant Launch — Kerala | CraftEgon CCS',
+      title: 'Food & Spice Plant Launch | Kerala | CraftEgon CCS',
       desc: 'Set up Kerala food & spice units with MSME Udyam, SARAL Keralam / K-SWIFT & KSPCB CTE/CTO dossiers, FSSAI licensing, co-packing contracts & GST tracking.'
     },
     'KL-BND-HOSPITALITY': {
-      title: 'Hospitality & Resort Launch — Kerala | CraftEgon CCS',
+      title: 'Hospitality & Resort Launch | Kerala | CraftEgon CCS',
       desc: 'Launch Kerala resorts & boutique stays with hospitality SPVs, LSGD occupancy checks, KSPCB & Fire checklists, property leases, OTA terms & compliance.'
     },
     'KL-BND-EDTECH': {
-      title: 'Academy & EdTech Foundation — Kerala | CraftEgon CCS',
+      title: 'Academy & EdTech Foundation | Kerala | CraftEgon CCS',
       desc: 'Launch Kerala coaching academies & EdTech platforms with entity setup, DPIIT/KSUM readiness, faculty IP contracts, DPDP consent & payment reconciliation.'
     }
   }[bundle.id] || {};
   const pageTitle = SEO_META.title || `${bundle.bundleName} | CraftEgon CCS`;
   const metaDesc = SEO_META.desc || sector.lead;
-  const schemaDesc = `${sector.lead} Coordinated by CraftEgon LLP (LLPIN: ACO-0239) — Alappuzha Commercial Desk & Malappuram MCA Registered Office.`;
+  const schemaDesc = `${sector.lead} Coordinated by CraftEgon LLP (LLPIN: ACO-0239), Alappuzha Commercial Desk & Malappuram MCA Registered Office.`;
   const faqs = buildBundleFaqs(bundle);
 
   const jsonLd = {
@@ -273,7 +273,7 @@ function renderBundlePage(bundle) {
         "description": schemaDesc,
         "provider": {
           "@type": "Organization",
-          "name": "CraftEgon Corporate Services (CCS) — CraftEgon LLP",
+          "name": "CraftEgon Corporate Services (CCS), CraftEgon LLP",
           "url": "https://ccs.craftegon.com/"
         },
         "areaServed": {
@@ -407,30 +407,54 @@ function renderBundlePage(bundle) {
     return `<a href="${esc(m.canonicalRoute)}" class="kl-service-chip"><span>${esc(m.serviceId)}</span> &middot; ${esc(m.serviceName)} <small class="kl-chip-phase">(${esc(shortPhase)})</small></a>`;
   }).join('\n            ');
 
+  const routeTitleMap = {
+    '/conversion/calculator.html': 'Statutory Cost & Stamp Duty Calculator',
+    '/conversion/calculator.html#calc-tab-1': 'Incorporation & Stamp Duty Estimator',
+    '/conversion/calculator.html#calc-tab-2': 'GST Compliance & ITC Liability Estimator',
+    '/conversion/calculator.html#calc-tab-3': 'Tax Regime & MSMED 43B(h) Calculator',
+    '/conversion/calculator.html#calc-tab-4': 'Cap-Table Dilution & Runway Planner',
+    '/conversion/fema-consultation.html': 'FEMA & Cross-Border Advisory Desk',
+    '/conversion/trademark-search.html': 'Trademark Class & Objection Desk',
+    '/services/msme-udyam.html': 'MSME Udyam Registration',
+    '/services/dpiit-startup-india.html': 'DPIIT Startup India Recognition'
+  };
   const routeSubtextMap = {
     '/conversion/calculator.html': 'Outlay, stamp duty & Section 403 estimator',
+    '/conversion/calculator.html#calc-tab-1': 'Entity setup fees & state stamp duty calculator',
+    '/conversion/calculator.html#calc-tab-2': 'Export LUT, ITC offset & CGST interest calculator',
+    '/conversion/calculator.html#calc-tab-3': 'Income tax slabs, 44ADA & MSMED 45-day tracker',
+    '/conversion/calculator.html#calc-tab-4': 'Seed/angel dilution math & burn runway simulator',
     '/conversion/dpdp-audit-request.html': 'Patient, guest & student privacy gap intake',
     '/conversion/retainer-desk.html': 'Annual RoC & statutory calendar scope review',
+    '/conversion/fema-consultation.html': 'RBI FLA, FC-GPR, ODI & EDPMS compliance intake',
+    '/conversion/trademark-search.html': 'Nice class clearance & Section 9/11 reply triage',
     '/services/trademark-registration.html': 'NICE class clearance & Form TM-A filing guide',
-    '/conversion/license-qualification.html': 'Sectoral K-SWIFT, LSGD & board permit screener',
+    '/services/msme-udyam.html': 'Zero govt-fee Udyam portal registration & classification',
+    '/services/dpiit-startup-india.html': 'NSWS portal recognition & Section 80-IAC dossier prep',
+    '/conversion/license-qualification.html': 'Sectoral K-SWIFT / SARAL, LSGD & board permit screener',
     '/conversion/tax-intake.html': 'GST return, TDS & income-tax scope intake',
     '/conversion/contract-intake.html': 'Vendor, SLA & commercial agreement scoping',
     '/conversion/cross-border-retainer.html': 'FEMA FDI, FLA return & NRI desk intake',
     '/locations/kozhikode-corporate-services.html': 'North Kerala regional corporate coordination desk',
     '/locations/malappuram-nri-business-desk.html': 'NRI & Gulf promoter structuring desk'
   };
-  const routeTitle = route => route
-    .replace('/conversion/', '')
-    .replace('/services/', '')
-    .replace('/locations/', '')
-    .replace('.html', '')
-    .replace(/-/g, ' ')
-    .replace(/\b\w/g, ch => ch.toUpperCase())
-    .replace(/\bDpdp\b/g, 'DPDP')
-    .replace(/\bNri\b/g, 'NRI')
-    .replace(/\bFema\b/g, 'FEMA')
-    .replace(/\bGst\b/g, 'GST')
-    .replace(/\bMsme\b/g, 'MSME');
+  const routeTitle = route => {
+    if (routeTitleMap[route]) return routeTitleMap[route];
+    return route
+      .split('#')[0]
+      .replace('/conversion/', '')
+      .replace('/services/', '')
+      .replace('/locations/', '')
+      .replace('.html', '')
+      .replace(/-/g, ' ')
+      .replace(/\b\w/g, ch => ch.toUpperCase())
+      .replace(/\bDpiit\b/g, 'DPIIT')
+      .replace(/\bDpdp\b/g, 'DPDP')
+      .replace(/\bNri\b/g, 'NRI')
+      .replace(/\bFema\b/g, 'FEMA')
+      .replace(/\bGst\b/g, 'GST')
+      .replace(/\bMsme\b/g, 'MSME');
+  };
 
   const calcCardsHtml = bundle.catalogCrossReferences.calculatorTabs.map(c => `
           <a href="/conversion/calculator.html#${esc(c.tabId)}" class="kl-tool-link-card">

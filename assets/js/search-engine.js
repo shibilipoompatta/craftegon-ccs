@@ -584,7 +584,7 @@ function generateSyntheticTrademark(query) {
     proprietor: 'Applicant Details Pending',
     viennaCode: 'Pending',
     address: 'Address Pending',
-    agent: 'Trademark Attorney Required',
+    agent: 'Registered Trademark Agent Review',
     status: 'NOT FOUND IN BENCHMARKS',
     statusClass: 'status-pending',
     validUntil: 'N/A',
@@ -889,7 +889,7 @@ function renderCompanyResult(entity) {
   `).join('');
 
   container.innerHTML = ` /* sanitized */
-    <div class="result-card" style="animation: cardAppear 0.3s ease-out; border-radius: 12px; box-shadow: 0 4px 20px rgba(11,37,69,0.06);">
+    <div class="result-card" style="animation: cardAppear 0.3s ease-out; border-radius: 12px; box-shadow: 0 4px 20px rgba(15,31,36,0.06);">
       ${renderPreviewNotice(entity.source)}
       
       <!-- Executive Header -->
