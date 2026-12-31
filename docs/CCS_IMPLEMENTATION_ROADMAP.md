@@ -29,7 +29,7 @@ To ensure sustainable commercial growth, operational discipline, and risk manage
 |                               PHASED IMPLEMENTATION TIMELINE                            |
 +-----------------------------------------------------------------------------------------+
 | PHASE 1: Public Business Launch & Strategic Refocusing (CURRENT EXECUTION TARGET)       |
-| • Focused 8-service launch portfolio & positioning refactor                             |
+| • Focused Core 5 launch portfolio & positioning refactor                                |
 | • Lead intake UX refactor (High-trust WhatsApp/Email advisory dispatch)                 |
 | • Transparent pricing & professional boundary disclosures                               |
 | • Zero broken links, 100% technical SEO & mobile conversion optimization                |
@@ -119,17 +119,17 @@ The following work packages represent safe, reversible, high-impact Phase 1 impr
 ---
 
 ### Work Package 3: Service Catalog Categorization & Navigation Refinement
-- **Business Objective:** Clarify the service portfolio so clients instantly identify the 8 Core Launch Services while understanding the professional boundaries for partner-led and specialist offerings.
+- **Business Objective:** Clarify the service portfolio so clients instantly identify the Core 5 Launch Services while understanding the professional boundaries for partner-led and specialist offerings.
 - **Existing State (`OBSERVED IN IMPLEMENTATION`):**
   - `services.html` displays a filter: `DIRECT: Direct Compliance (54)` and `REFERRAL: Referral Service (3)`.
   - Calling 54 services "DIRECT" obscures statutory requirements (e.g. CAs for tax audit, CSs for secretarial audit).
 - **Proposed Change (`PROPOSED DECISION`):**
   - In `services.html` and `services/index.html`, refine the status filter and badging to reflect the five operational tiers:
-    - Launch Portfolio (Core 8 Services)
+    - Launch Portfolio (Core 5 Services)
     - Partner-Led Services (CA / CS / IPR Certified)
     - Specialist Advisory (Custom Scoping)
     - Referral Only (Statutory Non-Advocacy / NCLT)
-  - Ensure the Quick-Needs bar highlights the Core 8 services.
+  - Ensure the Quick-Needs bar highlights the Core 5 services.
 - **Relevant Files:** `services.html`, `services/index.html`, `data/service-registry.json`, `assets/js/service-search.js`.
 - **Dependencies:** Service registry schema.
 - **Risk:** Must preserve existing search index and JSON schemas.
