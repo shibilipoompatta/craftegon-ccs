@@ -27,7 +27,7 @@
 | **DEC-001** | Brand Identity, Tagline & Strategic Positioning Refocus | Strategic Direction | `PROPOSED DECISION` | Yes (`OWNER CONFIRMATION REQUIRED`) | No |
 | **DEC-002** | 15-Vertical Architecture Preservation vs. Initial Focus | Service Strategy | `PROPOSED DECISION` | Yes (`OWNER CONFIRMATION REQUIRED`) | No |
 | **DEC-003** | Service Categorisation Framework (5 Tiers) | Operational Model | `PROPOSED DECISION` | Yes (`OWNER CONFIRMATION REQUIRED`) | Yes (`LEGAL/PROFESSIONAL VALIDATION REQUIRED`) |
-| **DEC-004** | Priority Phase 1 Launch Service Portfolio (8 Core Services) | Service Strategy | `PROPOSED DECISION` | Yes (`OWNER CONFIRMATION REQUIRED`) | Yes (`LEGAL/PROFESSIONAL VALIDATION REQUIRED`) |
+| **DEC-004** | Priority Phase 1 Launch Service Portfolio (Core 5 Services) | Service Strategy | `OWNER APPROVED (2026-12-31)` | Approved (Core 5) | Yes (`LEGAL/PROFESSIONAL VALIDATION REQUIRED`) |
 | **DEC-005** | Pricing Architecture & Status Classification | Revenue Model | `PROPOSED DECISION` | Yes (`OWNER CONFIRMATION REQUIRED`) | No |
 | **DEC-006** | Lead Intake UX Refactoring (Replacing "Static Environment" Alert) | Conversion & UX | `PROPOSED DECISION` | No (Safe in-scope frontend refactor) | No |
 | **DEC-007** | Professional Network Onboarding & Fiduciary Boundary Framework | Professional Network | `PROPOSED DECISION` | Yes (`OWNER CONFIRMATION REQUIRED`) | Yes (`LEGAL/PROFESSIONAL VALIDATION REQUIRED`) |
@@ -82,22 +82,19 @@
 
 ---
 
-### DEC-004: Priority Phase 1 Launch Service Portfolio (8 Core Services)
-- **Decision:** Prioritize the following 8 core services for initial marketing, automated qualification, and active delivery:
-  1. **Private Limited Company Incorporation (SPICe+)** (V01-SVC-007)
-  2. **Limited Liability Partnership (LLP) Registration** (V01-SVC-002)
-  3. **Sole Proprietorship & Partnership Setup** (V01-SVC-005, V01-SVC-006)
-  4. **MSME Udyam & PAN/TAN/GST Registration Coordination** (V01-SVC-003, V03-SVC-003/GST)
-  5. **Trademark Clearance Search & Form TM-A Filing Coordination** (V06-SVC-003)
-  6. **RoC Annual Compliance & Secretarial Retainer Coordination** (V02-SVC-017, AOC-4, MGT-7, DIR-3 KYC)
-  7. **Standard Commercial Contracts (MSA, SOW, Founder Pacts)** (V05-SVC-001, V05-SVC-002)
-  8. **Fast-Track Company Strike-Off (Form STK-2 / LLP-24)** (V02-SVC-013, V02-SVC-015)
-- **Rationale:** High market demand, predictable statutory workflows, repeatable documentation checklists, clear gross contribution margins, and low rework risk when supported by verified checklists.
-- **Evidence:** Commercial demand analysis in Indian SME/startup ecosystem; existing conversion tools (`calculator.html`, `trademark-search.html`, `strike-off-checker.html`).
-- **Status:** `PROPOSED DECISION`.
-- **Owner Approval Required:** Yes (`OWNER CONFIRMATION REQUIRED`).
+### DEC-004: Priority Phase 1 Launch Service Portfolio (Core 5 Services)
+- **Decision:** Prioritize the following **Core 5** services for initial marketing, automated qualification, and active delivery (superseded the earlier preliminary Core 8 proposal; confirmed by owner on 2026-12-31):
+  1. **Private Limited Company Registration (SPICe+)** (`V01-SVC-007`)
+  2. **Limited Liability Partnership (LLP) Registration** (`V01-SVC-002`)
+  3. **MSME / Udyam Registration Online** (`V01-SVC-003`)
+  4. **DIR-3 KYC Annual Director Verification** (`V02-SVC-002`)
+  5. **Brand Name, Logo & Slogan Trademark Registration (Form TM-A)** (`V06-SVC-003`)
+- **Rationale:** Minimizes external partner dependencies on Day 1, offers predictable statutory turnaround times, repeatable documentation checklists, and higher operational quality control.
+- **Evidence:** Commercial readiness alignment in `docs/CCS_OWNER_DECISIONS_REQUIRED.md` (Decision 1), `data/service-registry.json`, and the Core 5 Priority Launch Portfolio shelf on `services.html`.
+- **Status:** `OWNER APPROVED (2026-12-31)`.
+- **Owner Approval Required:** Completed (owner confirmed Core 5 on 2026-12-31).
 - **Legal / Professional Validation Required:** Yes (`LEGAL/PROFESSIONAL VALIDATION REQUIRED`).
-- **Dependencies:** Homepage navigation, quick-needs bar, operational registers.
+- **Dependencies:** Homepage navigation, quick-needs bar, operational registers, partner MSAs (Decision 3).
 
 ---
 
