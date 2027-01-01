@@ -145,11 +145,19 @@ assert(redirectsContent.includes('/admin*            /404.html               404
 assert(/\/api\/v1\/portal\*\s+\/404\.html\s+404/.test(redirectsContent), '_redirects blocks /api/v1/portal* with HTTP 404');
 assert(/\/api\/v1\/portal\/\*\s+\/404\.html\s+404/.test(redirectsContent), '_redirects blocks /api/v1/portal/* with HTTP 404');
 assert(fs.existsSync(path.join(DIST, 'functions/api/v1/enquiries.js')), 'public intake functions/api/v1/enquiries.js remains included in dist-public');
+assert(fs.existsSync(path.join(DIST, 'functions/api/v1/health.js')), 'functions/api/v1/health.js exists in dist-public');
+assert(fs.existsSync(path.join(DIST, 'functions/api/v1/ai/query.js')), 'functions/api/v1/ai/query.js exists in dist-public');
+assert(fs.existsSync(path.join(DIST, 'functions/api/chat.js')), 'functions/api/chat.js alias exists in dist-public');
+assert(fs.existsSync(path.join(DIST, 'functions/api/_cors.js')), 'functions/api/_cors.js helper exists in dist-public');
+assert(fs.existsSync(path.join(DIST, 'sw.js')), 'Service Worker sw.js exists in dist-public');
+assert(fs.existsSync(path.join(DIST, 'offline.html')), 'Offline workspace offline.html exists in dist-public');
 assert(/\/services\s+\/services\/index\.html\s+200/.test(redirectsContent), '_redirects maintains clean /services rewrite');
 
 const headersPath = path.join(DIST, '_headers');
 assert(fs.existsSync(headersPath), '_headers exists in public build');
 const headersContent = fs.readFileSync(headersPath, 'utf8');
+assert(headersContent.includes('/assets/rev/*') && headersContent.includes('Cache-Control: public, max-age=31536000, immutable'), '_headers grants immutable long-lived cache to fingerprinted /assets/rev/* assets');
+assert(headersContent.includes('/sw.js') && /\/sw\.js[\s\S]*?Cache-Control:\s*public,\s*max-age=0,\s*must-revalidate/.test(headersContent), '_headers forces immediate revalidation on /sw.js');
 assert(headersContent.includes('X-Frame-Options: DENY'), '_headers specifies X-Frame-Options');
 assert(headersContent.includes('Content-Security-Policy'), '_headers enforces Content-Security-Policy');
 const cspLineMatch = headersContent.match(/Content-Security-Policy:\s*([^\r\n]+)/i);
@@ -251,7 +259,19 @@ for (const file of htmlFiles) {
     residualPortalLinks++;
   }
 
-  // Link existence check
+  // Link and local script src existence check
+  const srcRegex = /\bsrc=["'](\/[^"'#?]*)/g;
+  let srcMatch;
+  while ((srcMatch = srcRegex.exec(content)) !== null) {
+    const srcTarget = srcMatch[1];
+    if (!srcTarget || srcTarget === '/') continue;
+    const resolvedSrc = path.join(DIST, srcTarget.replace(/\//g, path.sep));
+    if (!fs.existsSync(resolvedSrc)) {
+      brokenLinksCount++;
+      console.error(`  ❌ Broken script/media src in ${rel}: ${srcMatch[1]} -> ${resolvedSrc}`);
+    }
+  }
+
   let match;
   while ((match = linkRegex.exec(content)) !== null) {
     let target = match[1];

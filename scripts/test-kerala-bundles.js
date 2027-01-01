@@ -43,6 +43,7 @@ const runtimeModulePath = path.join(ROOT, 'assets', 'js', 'kerala-bundles.js');
 const serviceRegistryPath = path.join(ROOT, 'data', 'service-registry.json');
 const verticalsPath = path.join(ROOT, 'data', 'verticals.json');
 const dashboardPath = path.join(ROOT, 'portal', 'dashboard.html');
+const dashboardJsPath = path.join(ROOT, 'portal', 'dashboard.js');
 const calculatorHtmlPath = path.join(ROOT, 'conversion', 'calculator.html');
 
 check(fs.existsSync(schemaPath), 'Schema file exists at data/schemas/kerala-bundles.schema.json');
@@ -54,7 +55,7 @@ const dataset = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
 const runtimeModule = require(runtimeModulePath);
 const serviceRegistry = JSON.parse(fs.readFileSync(serviceRegistryPath, 'utf8'));
 const verticals = JSON.parse(fs.readFileSync(verticalsPath, 'utf8'));
-const dashboardHtml = fs.readFileSync(dashboardPath, 'utf8');
+const dashboardHtml = fs.readFileSync(dashboardPath, 'utf8') + '\n' + (fs.existsSync(dashboardJsPath) ? fs.readFileSync(dashboardJsPath, 'utf8') : '');
 const calculatorHtml = fs.readFileSync(calculatorHtmlPath, 'utf8');
 
 // 1. Strict JSON Schema Validation via Ajv Draft 2020-12

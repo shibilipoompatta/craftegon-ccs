@@ -21,6 +21,7 @@ const VALIDATORS = {
   udyam: /^UDYAM-[A-Z]{2}-[0-9]{2}-[0-9]{6}$/i
 };
 
+let formsOnlineListenerBound = false;
 document.addEventListener("DOMContentLoaded", function () {
   initLeadCaptureForms();
   initIntakePortals();
@@ -30,7 +31,8 @@ document.addEventListener("DOMContentLoaded", function () {
     initFormDraftPersistence();
     flushPendingEnquiries();
   }, 0);
-  if (typeof window !== "undefined") {
+  if (typeof window !== "undefined" && !formsOnlineListenerBound) {
+    formsOnlineListenerBound = true;
     window.addEventListener("online", function () {
       flushPendingEnquiries();
     });
@@ -39,6 +41,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 const PENDING_QUEUE_KEY = "ccs_pending_enquiries_v1";
 const PENDING_QUEUE_TTL_MS = 24 * 60 * 60 * 1000;
+let isFlushingPendingQueue = false;
 
 function readPendingQueue() {
   try {
@@ -84,48 +87,54 @@ function queueConsentedEnquiryForRetry(endpoint, payload) {
 }
 
 async function flushPendingEnquiries() {
+  if (isFlushingPendingQueue) return { flushed: 0, remaining: readPendingQueue().length };
   if (typeof navigator !== "undefined" && navigator.onLine === false) return { flushed: 0, remaining: readPendingQueue().length };
   const items = readPendingQueue();
   if (!items.length || typeof fetch !== "function") return { flushed: 0, remaining: 0 };
 
+  isFlushingPendingQueue = true;
   const remaining = [];
   let flushed = 0;
 
-  for (const item of items) {
-    try {
-      const targetUrl = new URL(item.endpoint || "/api/v1/enquiries", window.location.origin);
-      if (targetUrl.origin !== window.location.origin) continue;
-      const res = await fetch(targetUrl.href, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(item.payload),
-        credentials: "same-origin"
-      });
-      if (res && res.ok) {
-        const body = await res.json().catch(() => null);
-        if (body && body.success === true && body.lead_reference) {
-          flushed++;
-          const matchingForm = document.querySelector(`.if-lead-form[data-client-submission-id="${item.id}"]`);
-          if (matchingForm) {
-            matchingForm.dataset.submitted = "true";
-            showFormSuccess(matchingForm, `Queued enquiry synced automatically. Reference: ${body.lead_reference}.`);
-            const btn = matchingForm.querySelector("button[type='submit']");
-            if (btn) {
-              btn.disabled = true;
-              btn.textContent = "Request Submitted";
+  try {
+    for (const item of items) {
+      try {
+        const targetUrl = new URL(item.endpoint || "/api/v1/enquiries", window.location.origin);
+        if (targetUrl.origin !== window.location.origin) continue;
+        const res = await fetch(targetUrl.href, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(item.payload),
+          credentials: "same-origin"
+        });
+        if (res && res.ok) {
+          const body = await res.json().catch(() => null);
+          if (body && body.success === true && body.lead_reference) {
+            flushed++;
+            const matchingForm = document.querySelector(`.if-lead-form[data-client-submission-id="${item.id}"]`);
+            if (matchingForm) {
+              matchingForm.dataset.submitted = "true";
+              showFormSuccess(matchingForm, `Queued enquiry synced automatically. Reference: ${body.lead_reference}.`);
+              const btn = matchingForm.querySelector("button[type='submit']");
+              if (btn) {
+                btn.disabled = true;
+                btn.textContent = "Request Submitted";
+              }
             }
+            continue;
           }
-          continue;
         }
+        remaining.push(item);
+      } catch {
+        remaining.push(item);
       }
-      remaining.push(item);
-    } catch {
-      remaining.push(item);
     }
-  }
 
-  writePendingQueue(remaining);
-  return { flushed, remaining: remaining.length };
+    writePendingQueue(remaining);
+    return { flushed, remaining: remaining.length };
+  } finally {
+    isFlushingPendingQueue = false;
+  }
 }
 
 /**
