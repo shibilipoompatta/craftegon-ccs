@@ -73,6 +73,8 @@ const forbiddenPaths = [
   '.vault',
   '.git',
   '.github',
+  '.agents',
+  '.antigravity',
   '.vscode',
   'node_modules',
   'package.json',
@@ -80,6 +82,8 @@ const forbiddenPaths = [
   'data/pricing.json',
   '.gitignore',
   'README.md',
+  'DESIGN.md',
+  'ARCHITECTURE_MANIFEST.md',
   'MERGE_BLUEPRINT.md',
   'assets/css/portal.css'
 ];

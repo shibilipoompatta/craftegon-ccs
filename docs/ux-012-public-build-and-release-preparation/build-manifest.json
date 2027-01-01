@@ -1,7 +1,7 @@
 {
   "projectName": "CraftEgon Corporate Services (CCS)",
   "buildTarget": "Cloudflare Pages Static Production Distribution",
-  "buildTimestamp": "2026-12-16T17:57:16.058Z",
+  "buildTimestamp": "2027-01-01T12:46:44.030Z",
   "buildStatus": "SUCCESS",
   "environment": {
     "nodeVersion": "v24.20.0",
@@ -36,6 +36,7 @@
     ".git",
     ".github",
     ".agents",
+    ".antigravity",
     ".vault",
     ".vscode",
     ".system_generated",
@@ -58,6 +59,7 @@
     "assets/images/favicon-16x16.png",
     "assets/images/favicon-32x32.png",
     "MERGE_BLUEPRINT.md",
+    "ARCHITECTURE_MANIFEST.md",
     "DESIGN.md",
     "README.md",
     ".commit-msg.txt",
