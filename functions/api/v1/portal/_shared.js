@@ -64,7 +64,10 @@ function isValidPortalSecret(secret) {
   if (typeof secret !== 'string') return false;
   const trimmed = secret.trim();
   if (trimmed.length < 32) return false;
-  return !KNOWN_INSECURE_SECRETS.has(trimmed);
+  if (KNOWN_INSECURE_SECRETS.has(trimmed)) return false;
+  if (/^(?:changeme|placeholder|dummy|example|default)[-_]/i.test(trimmed)) return false;
+  if (/^(.)\1+$/.test(trimmed)) return false;
+  return true;
 }
 
 function normalizeTeamDomain(domain) {
@@ -109,11 +112,13 @@ async function verifyHmacSessionToken(token, secret) {
   if (!claims || typeof claims !== 'object') return null;
 
   const nowSec = Math.floor(Date.now() / 1000);
-  if (typeof claims.exp !== 'number' || claims.exp <= nowSec) return null;
-  if (typeof claims.nbf === 'number' && claims.nbf > nowSec) return null;
+  if (typeof claims.exp !== 'number' || !Number.isFinite(claims.exp) || claims.exp <= nowSec) return null;
+  if (claims.nbf !== undefined && (typeof claims.nbf !== 'number' || !Number.isFinite(claims.nbf) || claims.nbf > nowSec)) return null;
+  if (claims.iat !== undefined && (typeof claims.iat !== 'number' || !Number.isFinite(claims.iat) || claims.iat > nowSec + 30)) return null;
+  if (claims.sub !== undefined && (typeof claims.sub !== 'string' || !claims.sub.trim())) return null;
 
   const email = typeof claims.email === 'string' ? claims.email.trim().toLowerCase() : '';
-  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return null;
+  if (!email || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return null;
 
   const allowedRoles = new Set(['client_admin', 'client_user', 'compliance_officer']);
   const role = allowedRoles.has(claims.role) ? claims.role : 'client_user';
@@ -188,15 +193,17 @@ async function verifyCloudflareAccessJwt(jwtToken, teamDomain, expectedAud, head
   if (!validSig) return null;
 
   const nowSec = Math.floor(Date.now() / 1000);
-  if (typeof claims.exp !== 'number' || claims.exp <= nowSec) return null;
-  if (typeof claims.nbf === 'number' && claims.nbf > nowSec) return null;
+  if (typeof claims.exp !== 'number' || !Number.isFinite(claims.exp) || claims.exp <= nowSec) return null;
+  if (claims.nbf !== undefined && (typeof claims.nbf !== 'number' || !Number.isFinite(claims.nbf) || claims.nbf > nowSec)) return null;
+  if (claims.iat !== undefined && (typeof claims.iat !== 'number' || !Number.isFinite(claims.iat) || claims.iat > nowSec + 30)) return null;
+  if (claims.sub !== undefined && (typeof claims.sub !== 'string' || !claims.sub.trim())) return null;
   if (claims.iss !== `https://${teamDomain}`) return null;
 
   const audList = Array.isArray(claims.aud) ? claims.aud : [claims.aud];
   if (!audList.includes(expectedAud)) return null;
 
   const email = typeof claims.email === 'string' ? claims.email.trim().toLowerCase() : '';
-  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return null;
+  if (!email || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return null;
   if (headerEmail && headerEmail.trim().toLowerCase() !== email) return null;
 
   const entityIds = Array.isArray(claims.custom && claims.custom.entity_ids)

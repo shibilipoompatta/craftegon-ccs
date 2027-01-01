@@ -1094,9 +1094,51 @@ function initOnPageNavigation() {
         requestAnimationFrame(toggleVisibility);
       }
     }
+
+    initOfflineConnectivitySupport();
   } catch (e) {
     // Non-fatal enhancement
   }
+}
+
+function initOfflineConnectivitySupport() {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return;
+
+  if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && (window.isSecureContext || location.hostname === '127.0.0.1' || location.hostname === 'localhost')) {
+    const registerSw = () => {
+      navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {});
+    };
+    if (document.readyState === 'complete') registerSw();
+    else window.addEventListener('load', registerSw, { once: true });
+  }
+
+  function syncOfflineBanner() {
+    const isOffline = typeof navigator !== 'undefined' && navigator.onLine === false;
+    let banner = document.getElementById('ccs-offline-banner');
+    if (isOffline) {
+      if (!banner && document.body) {
+        banner = document.createElement('div');
+        banner.id = 'ccs-offline-banner';
+        banner.setAttribute('role', 'status');
+        banner.setAttribute('aria-live', 'polite');
+        banner.style.cssText = 'position:fixed;left:16px;right:16px;bottom:76px;z-index:9990;max-width:680px;margin:0 auto;background:#0F1F24;color:#F8FAFC;border:1px solid #34D399;border-radius:10px;padding:0.7rem 1rem;font-size:0.83rem;line-height:1.45;display:flex;align-items:center;justify-content:space-between;gap:0.75rem;box-shadow:0 12px 28px rgba(15,31,36,0.22);';
+        const msg = document.createElement('span');
+        msg.textContent = 'Offline mode active: Statutory calculators, search & Jinu Guide remain available. Pending submissions can queue for reconnect.';
+        const link = document.createElement('a');
+        link.href = '/offline.html';
+        link.textContent = 'Offline Desk';
+        link.style.cssText = 'color:#6EE7B7;font-weight:700;text-decoration:underline;white-space:nowrap;';
+        banner.append(msg, link);
+        document.body.appendChild(banner);
+      }
+    } else if (banner) {
+      banner.remove();
+    }
+  }
+
+  window.addEventListener('offline', syncOfflineBanner);
+  window.addEventListener('online', syncOfflineBanner);
+  syncOfflineBanner();
 }
 
 

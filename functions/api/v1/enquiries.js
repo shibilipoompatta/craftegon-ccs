@@ -11,38 +11,27 @@
  * ==============================================================================
  */
 
-const ALLOWED_ORIGINS = [
-  'https://ccs.craftegon.com',
-  'https://craftegon.com',
-  'http://localhost:8080',
-  'http://localhost:3000',
-  'http://127.0.0.1:8080'
-];
-
-function getCorsHeaders(request) {
-  const origin = request.headers.get('Origin') || '';
-  const isAllowed = ALLOWED_ORIGINS.includes(origin) || origin.endsWith('.pages.dev') || origin.endsWith('.craftegon.com');
-  const allowOrigin = isAllowed ? origin : 'https://ccs.craftegon.com';
-
-  return {
-    'Access-Control-Allow-Origin': allowOrigin,
-    'Access-Control-Allow-Methods': 'POST, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-Requested-With',
-    'Access-Control-Max-Age': '86400',
-    'Content-Type': 'application/json; charset=utf-8'
-  };
-}
+import { isOriginAllowed, getApiCorsHeaders, handleApiPreflight } from '../_cors.js';
 
 export async function onRequestOptions({ request }) {
-  return new Response(null, {
-    status: 204,
-    headers: getCorsHeaders(request)
-  });
+  return handleApiPreflight(request, 'POST, OPTIONS');
 }
 
 export async function onRequestPost(context) {
   const { request, env } = context;
-  const corsHeaders = getCorsHeaders(request);
+  const corsHeaders = getApiCorsHeaders(request, 'POST, OPTIONS');
+  const origin = (request.headers.get('Origin') || '').trim();
+
+  if (origin && !isOriginAllowed(origin)) {
+    return new Response(JSON.stringify({
+      success: false,
+      code: 'CORS_ORIGIN_DENIED',
+      message: 'Origin is not authorized to submit enquiries to this endpoint.'
+    }), {
+      status: 403,
+      headers: corsHeaders
+    });
+  }
 
   let body;
   try {
@@ -129,7 +118,30 @@ export async function onRequestPost(context) {
     });
   }
 
-  // 4. Generate verifiable lead reference
+  // 4. Check optional client_submission_id idempotency in KV before generating new lead
+  const rawSubId = String(body.client_submission_id || '').trim();
+  const clientSubmissionId = /^[A-Za-z0-9_-]{8,64}$/.test(rawSubId) ? rawSubId : '';
+  if (clientSubmissionId && kvStore && typeof kvStore.get === 'function') {
+    try {
+      const existingRef = await kvStore.get(`enquiry_idem:${clientSubmissionId}`);
+      if (existingRef && typeof existingRef === 'string') {
+        return new Response(JSON.stringify({
+          success: true,
+          lead_reference: existingRef,
+          idempotent_replay: true,
+          message: `Enquiry already recorded under reference ${existingRef}.`,
+          timestamp: new Date().toISOString()
+        }), {
+          status: 200,
+          headers: corsHeaders
+        });
+      }
+    } catch (err) {
+      console.error('KV idempotency read error:', err.message);
+    }
+  }
+
+  // Generate verifiable lead reference
   const todayStr = new Date().toISOString().slice(0, 10).replace(/-/g, '');
   const randBytes = crypto.getRandomValues(new Uint8Array(3));
   const randHex = Array.from(randBytes, b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
@@ -161,6 +173,9 @@ export async function onRequestPost(context) {
   if (kvStore && typeof kvStore.put === 'function') {
     try {
       await kvStore.put(`enquiry:${lead_reference}`, JSON.stringify(recordPayload));
+      if (clientSubmissionId) {
+        await kvStore.put(`enquiry_idem:${clientSubmissionId}`, lead_reference);
+      }
       deliveredCount++;
     } catch (err) {
       console.error('KV write error:', err.message);
@@ -321,6 +336,6 @@ export async function onRequest({ request }) {
     message: `Method ${request.method} Not Allowed. Expected POST or OPTIONS.`
   }), {
     status: 405,
-    headers: getCorsHeaders(request)
+    headers: getApiCorsHeaders(request, 'POST, OPTIONS')
   });
 }

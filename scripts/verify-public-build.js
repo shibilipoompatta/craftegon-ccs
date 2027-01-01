@@ -152,6 +152,13 @@ assert(fs.existsSync(headersPath), '_headers exists in public build');
 const headersContent = fs.readFileSync(headersPath, 'utf8');
 assert(headersContent.includes('X-Frame-Options: DENY'), '_headers specifies X-Frame-Options');
 assert(headersContent.includes('Content-Security-Policy'), '_headers enforces Content-Security-Policy');
+const cspLineMatch = headersContent.match(/Content-Security-Policy:\s*([^\r\n]+)/i);
+const cspLine = cspLineMatch ? cspLineMatch[1] : '';
+const scriptSrcMatch = cspLine.match(/script-src\s+([^;]+)/i);
+const imgSrcMatch = cspLine.match(/img-src\s+([^;]+)/i);
+assert(Boolean(scriptSrcMatch) && !/'unsafe-inline'|'unsafe-eval'|\*/.test(scriptSrcMatch[1]), '_headers CSP script-src strictly forbids unsafe-inline, unsafe-eval, and wildcards');
+assert(Boolean(imgSrcMatch) && !/\bhttps:\b|\*/.test(imgSrcMatch[1]), '_headers CSP img-src forbids arbitrary external HTTPS image exfiltration');
+assert(cspLine.includes("object-src 'none'") && cspLine.includes("base-uri 'self'") && cspLine.includes('form-action ') && cspLine.includes("frame-ancestors 'none'"), '_headers CSP enforces object-src none, base-uri self, form-action, and frame-ancestors none');
 const apiHeaderSectionMatch = headersContent.match(/\/api\/\*\r?\n([\s\S]*?)(?:\r?\n\r?\n|\r?\n\/)/);
 assert(Boolean(apiHeaderSectionMatch), '_headers defines /api/* block');
 assert(!/Access-Control-Allow-Origin:\s*\*/i.test(apiHeaderSectionMatch ? apiHeaderSectionMatch[1] : ''), '_headers /api/* does not set wildcard Access-Control-Allow-Origin: *');
@@ -180,6 +187,8 @@ let brokenLinksCount = 0;
 let commercialPriceLeaks = 0;
 let structuredPricingLeaks = 0;
 let invalidJsonLdBlocks = 0;
+let inlineExecutableScripts = 0;
+let inlineEventHandlers = 0;
 
 const linkRegex = /href=["'](\/[^"'#?]*)/g;
 
@@ -224,6 +233,18 @@ for (const file of htmlFiles) {
     }
   }
 
+  // Check for executable inline <script> blocks or inline event attributes
+  const badInlineScripts = content.match(/<script(?![^>]*\btype=["']application\/ld\+json["'])(?![^>]*\bsrc=)[^>]*>/gi);
+  if (badInlineScripts) {
+    console.error(`  ❌ Inline executable <script> in ${rel} (${badInlineScripts.length})`);
+    inlineExecutableScripts += badInlineScripts.length;
+  }
+  const badInlineHandlers = content.match(/\son(?:click|change|submit|input|keydown|keyup|load|error)=/gi);
+  if (badInlineHandlers) {
+    console.error(`  ❌ Inline event handler in ${rel} (${badInlineHandlers.length})`);
+    inlineEventHandlers += badInlineHandlers.length;
+  }
+
   // Check for residual portal / admin links
   if (/href=["']\/(?:portal|admin)[\/"']/i.test(content)) {
     console.error(`  ❌ Residual portal/admin link in: ${rel}`);
@@ -259,6 +280,8 @@ assert(brokenLinksCount === 0, 'Zero broken internal links across public distrib
 assert(commercialPriceLeaks === 0, 'Zero unapproved commercial price amounts in public service/navigation markup');
 assert(structuredPricingLeaks === 0, 'Zero unapproved Offer/price metadata in public structured data');
 assert(invalidJsonLdBlocks === 0, 'All public JSON-LD blocks remain valid after pricing sanitization');
+assert(inlineExecutableScripts === 0, 'Zero inline executable <script> blocks remain across all built HTML pages (strict script-src compliance)');
+assert(inlineEventHandlers === 0, 'Zero inline DOM event handler attributes remain across all built HTML pages');
 
 console.log('\n================================================================');
 console.log(`TOTAL PUBLIC BUILD TESTS: ${totalTests} | PASSED: ${passedTests} | FAILED: ${failedTests}`);

@@ -658,7 +658,7 @@ function optimizeHomepageStylesheets(html, bundledCss) {
             const fontPreloads = '<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/plus-jakarta-sans-latin.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin.woff2" crossorigin>';
             for (const m of matches) {
               if (!inserted) {
-                const nonBlockingTag = `${fontPreloads}<style id="ccs-critical-css">${critCss}</style><link rel="stylesheet" media="print" id="ccs-main-pack" href="/${restRel}"><script>(function(){var l=document.getElementById('ccs-main-pack');if(!l)return;var s=function(){l.media='all';};if(l.sheet)s();else l.addEventListener('load',s,{once:true});setTimeout(s,900);})();</script><noscript><link rel="stylesheet" href="/${restRel}"></noscript>`;
+                const nonBlockingTag = `${fontPreloads}<style id="ccs-critical-css">${critCss}</style><link rel="stylesheet" media="print" data-async-css="900" id="ccs-main-pack" href="/${restRel}"><script src="/assets/js/ccs-style-loader.js" defer></script><noscript><link rel="stylesheet" href="/${restRel}"></noscript>`;
                 newHead = newHead.replace(m[0], nonBlockingTag);
                 inserted = true;
               } else {
@@ -700,7 +700,7 @@ function optimizeHomepageStylesheets(html, bundledCss) {
           /<link\b[^>]*rel=["']stylesheet["'][^>]*href=["'](\/assets\/css\/chat-widget\.css(?:\?[^"']*)?)["'][^>]*>/i,
           (full, href) => /\bmedia\s*=/i.test(full)
             ? full
-            : `<link rel="stylesheet" media="print" id="ccs-chat-css" href="${href}"><script>(function(){var l=document.getElementById('ccs-chat-css');if(!l)return;var s=function(){l.media='all';};if(l.sheet)s();else l.addEventListener('load',s,{once:true});setTimeout(s,1200);})();</script><noscript><link rel="stylesheet" href="${href}"></noscript>`
+            : `<link rel="stylesheet" media="print" data-async-css="1200" id="ccs-chat-css" href="${href}"><script src="/assets/js/ccs-style-loader.js" defer></script><noscript><link rel="stylesheet" href="${href}"></noscript>`
         );
         if (nextHead !== curHead) {
           html = nextHead + html.slice(curHeadEnd);
@@ -823,8 +823,9 @@ const publicHeaders = `/favicon.ico
   Cache-Control: public, max-age=31536000, immutable
 
 /api/*
-  Access-Control-Allow-Methods: GET, POST, OPTIONS
-  Access-Control-Allow-Headers: Content-Type, Authorization
+  Vary: Origin
+  Access-Control-Allow-Methods: POST, OPTIONS
+  Access-Control-Allow-Headers: Content-Type, Authorization, X-Requested-With
 
 /api/v1/portal/*
   Cache-Control: no-store, no-cache, must-revalidate
@@ -835,8 +836,12 @@ const publicHeaders = `/favicon.ico
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: camera=(), microphone=(), geolocation=()
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://static.cloudflareinsights.com https://www.googletagmanager.com https://connect.facebook.net https://snap.licdn.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https://api.craftegon.com https://generativelanguage.googleapis.com https://docs.google.com https://forms.google.com https://cloudflareinsights.com https://www.google-analytics.com https://*.google-analytics.com https://stats.g.doubleclick.net https://www.facebook.com https://px.ads.linkedin.com; frame-src 'self' https://docs.google.com https://forms.google.com https://www.facebook.com; frame-ancestors 'none';
+  Permissions-Policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+  X-XSS-Protection: 1; mode=block
+  X-Permitted-Cross-Domain-Policies: none
+  Cross-Origin-Opener-Policy: same-origin
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://challenges.cloudflare.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; connect-src 'self' https://docs.google.com https://forms.google.com https://cloudflareinsights.com; frame-src 'self' https://docs.google.com https://forms.google.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com https://forms.google.com; frame-ancestors 'none'; upgrade-insecure-requests;
 
 /assets/css/*
   Cache-Control: public, max-age=0, must-revalidate

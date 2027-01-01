@@ -19,10 +19,12 @@
 
 ---
 
-## 2. Protected Infrastructure (Untouched by Automation)
+## 2. Protected Infrastructure & Split-Plane Deployment Boundary
+- **Tier 1 — Public Edge Showcase & Lead Plane (`dist-public/` + `functions/api/v1/enquiries.js`, `functions/api/v1/health.js`, `functions/api/v1/ai/query.js`, `functions/api/chat.js`):** Deployed to Cloudflare Pages (`ccs.craftegon.com`). Excludes all private portal/admin HTML (`portal/`, `admin/`), internal pricing registers (`data/pricing.json`), and gated edge portal handlers (`functions/api/v1/portal/*`).
+- **Tier 2 — Private Client & Admin Application Plane (`src/backend/`, `portal/`, `admin/`, `functions/api/v1/portal/*`):** Must only be enabled behind verified authentication (`PORTAL_JWT_SECRET` >= 32 chars or Cloudflare Access RS256 JWKS) + bound D1/R2 storage (`DB`, `VAULT_BUCKET`, `VAULT_UPLOAD_SECRET`) + matching schema migrations.
 - **GitHub & Branches:** Remote `origin` (`https://github.com/shibilipoompatta/craftegon-ccs.git`), branch `main` untouched; work isolated to `feat/autonomous-ui-ux-10-of-10` without auto-merging or deploying.
 - **Cloudflare Pages Config:** `_headers`, `_redirects`, `robots.txt`, `sitemap.xml`, `site.webmanifest`, `functions/api/v1/*.js`.
-- **Governance & Secret Boundaries:** `DESIGN.md`, `README.md`, `assets/js/config.js` (fail-closed `apiMode: "static"`, `advertising.enabled: false`), `data/pricing.json` (`54` owner-approved records excluded from `dist-public/`), `scripts/validate-phase-2-registry.js` (`0 / 153` pending external practitioner sign-off).
+- **Governance & Secret Boundaries:** `DESIGN.md`, `README.md`, `assets/js/config.js` (strict `isStatic: true` guard on monolithic backend routes while decoupling live `/api/v1/enquiries` edge intake, `advertising.enabled: false`), `data/pricing.json` (`54` owner-approved records excluded from `dist-public/`), `scripts/validate-phase-2-registry.js` (`0 / 153` pending external practitioner sign-off).
 - **External Ecosystem Pipelines:** Video (`render_from_spec.py`), `n8n` webhooks, and `TOOLORA_STUDIO` Drive/Sheets paths reside outside this web repo and remain untouched.
 
 ---

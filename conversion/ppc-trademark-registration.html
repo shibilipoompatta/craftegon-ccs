@@ -839,21 +839,7 @@
       </div>
     </div>
     
-    <script>
-      // Dynamic Keyword / Geo Insertion (DKI) for Google & Meta Ads
-      (function() {
-        try {
-          var sp = new URLSearchParams(window.location.search);
-          var geo = sp.get('location') || sp.get('geo') || sp.get('city');
-          if (geo) {
-            var badges = document.querySelectorAll('.desk-eyebrow-badge span');
-            if (badges.length > 0) {
-              badges[0].textContent += ' • ' + geo.toUpperCase() + ' DESK';
-            }
-          }
-        } catch(e) {}
-      })();
-    </script>
+    
     
   </main>
 
@@ -998,5 +984,6 @@
   <script src="/assets/js/navigation.js" defer></script>
   <script src="/assets/js/forms.js" defer></script>
   <script src="/assets/js/checkout.js" defer></script>
+  <script src="/assets/js/pages/ppc-dki.js" defer></script>
 </body>
 </html>

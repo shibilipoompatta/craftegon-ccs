@@ -242,6 +242,8 @@ async function runTask03AFTests() {
 
     // Test form 1: Live API submission
     const formSuccess = formsDom.window.document.querySelector('#form-success');
+    const consent1 = formSuccess.querySelector('input[name="dpdp_consent"]');
+    if (consent1) consent1.checked = true;
     const submitEvt1 = new formsDom.window.Event('submit', { bubbles: true, cancelable: true });
     formSuccess.dispatchEvent(submitEvt1);
 
@@ -254,6 +256,8 @@ async function runTask03AFTests() {
     // 10B. Forms.js API Failure Fallback Simulation
     // When API endpoint returns 404 or fails, forms.js must display the honest fallback notice with WhatsApp & Email
     const formFallback = formsDom.window.document.querySelector('#form-fallback');
+    const consent2 = formFallback.querySelector('input[name="dpdp_consent"]');
+    if (consent2) consent2.checked = true;
     const submitEvt2 = new formsDom.window.Event('submit', { bubbles: true, cancelable: true });
     formFallback.dispatchEvent(submitEvt2);
 
