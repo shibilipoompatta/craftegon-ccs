@@ -105,6 +105,7 @@ function shouldExclude(relPath) {
   const normalized = relPath.replace(/\\/g, '/');
   const segments = normalized.split('/');
   if (normalized === 'data/pricing.json') return true;
+  if (normalized === 'functions/api/v1/portal' || normalized.startsWith('functions/api/v1/portal/')) return true;
   
   // Check directory exclusion
   for (const seg of segments) {
@@ -725,6 +726,8 @@ const publicRedirects = `# =====================================================
 # 1. HARD SECURITY GATES: Internal Applications & Secrets (Return HTTP 404)
 /admin*            /404.html               404
 /portal*           /404.html               404
+/api/v1/portal*    /404.html               404
+/api/v1/portal/*   /404.html               404
 /.env*             /404.html               404
 /.git*             /404.html               404
 /.vault*           /404.html               404
@@ -820,9 +823,13 @@ const publicHeaders = `/favicon.ico
   Cache-Control: public, max-age=31536000, immutable
 
 /api/*
-  Access-Control-Allow-Origin: *
   Access-Control-Allow-Methods: GET, POST, OPTIONS
   Access-Control-Allow-Headers: Content-Type, Authorization
+
+/api/v1/portal/*
+  Cache-Control: no-store, no-cache, must-revalidate
+  X-Content-Type-Options: nosniff
+  X-Robots-Tag: noindex, nofollow
 
 /*
   X-Frame-Options: DENY

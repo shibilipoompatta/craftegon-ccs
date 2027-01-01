@@ -77,6 +77,10 @@ const forbiddenPaths = [
   '.antigravity',
   '.vscode',
   'node_modules',
+  'functions/api/v1/portal',
+  'functions/api/v1/portal/session.js',
+  'functions/api/v1/portal/compliance.js',
+  'functions/api/v1/portal/vault.js',
   'package.json',
   'package-lock.json',
   'data/pricing.json',
@@ -138,6 +142,9 @@ const redirectsContent = fs.readFileSync(redirectsPath, 'utf8');
 
 assert(redirectsContent.includes('/portal*           /404.html               404'), '_redirects blocks /portal* with HTTP 404');
 assert(redirectsContent.includes('/admin*            /404.html               404'), '_redirects blocks /admin* with HTTP 404');
+assert(/\/api\/v1\/portal\*\s+\/404\.html\s+404/.test(redirectsContent), '_redirects blocks /api/v1/portal* with HTTP 404');
+assert(/\/api\/v1\/portal\/\*\s+\/404\.html\s+404/.test(redirectsContent), '_redirects blocks /api/v1/portal/* with HTTP 404');
+assert(fs.existsSync(path.join(DIST, 'functions/api/v1/enquiries.js')), 'public intake functions/api/v1/enquiries.js remains included in dist-public');
 assert(/\/services\s+\/services\/index\.html\s+200/.test(redirectsContent), '_redirects maintains clean /services rewrite');
 
 const headersPath = path.join(DIST, '_headers');
@@ -145,6 +152,12 @@ assert(fs.existsSync(headersPath), '_headers exists in public build');
 const headersContent = fs.readFileSync(headersPath, 'utf8');
 assert(headersContent.includes('X-Frame-Options: DENY'), '_headers specifies X-Frame-Options');
 assert(headersContent.includes('Content-Security-Policy'), '_headers enforces Content-Security-Policy');
+const apiHeaderSectionMatch = headersContent.match(/\/api\/\*\r?\n([\s\S]*?)(?:\r?\n\r?\n|\r?\n\/)/);
+assert(Boolean(apiHeaderSectionMatch), '_headers defines /api/* block');
+assert(!/Access-Control-Allow-Origin:\s*\*/i.test(apiHeaderSectionMatch ? apiHeaderSectionMatch[1] : ''), '_headers /api/* does not set wildcard Access-Control-Allow-Origin: *');
+assert(headersContent.includes('/api/v1/portal/*'), '_headers defines /api/v1/portal/* security headers');
+assert(headersContent.includes('Cache-Control: no-store, no-cache, must-revalidate'), '_headers sets no-store cache policy for /api/v1/portal/*');
+assert(headersContent.includes('X-Robots-Tag: noindex, nofollow'), '_headers sets noindex for /api/v1/portal/*');
 
 const sitemapPath = path.join(DIST, 'sitemap.xml');
 assert(fs.existsSync(sitemapPath), 'sitemap.xml exists in public build');

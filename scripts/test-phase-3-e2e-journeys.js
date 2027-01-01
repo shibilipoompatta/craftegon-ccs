@@ -135,7 +135,7 @@ async function runE2EJourneysSuite() {
       dpdp_consent: true
     });
     assert(validEnquiryRes.statusCode === 201, 'J1.2: Valid corporate enquiry accepted with HTTP 201 Created');
-    assert(validEnquiryRes.body.lead_reference && validEnquiryRes.body.lead_reference.startsWith('LEAD-2026-'), 'J1.2: Server persists enquiry and issues authoritative reference');
+    assert(validEnquiryRes.body.lead_reference && validEnquiryRes.body.lead_reference.startsWith(`LEAD-${new Date().getFullYear()}-`), 'J1.2: Server persists enquiry and issues authoritative reference');
     const enquiryRef = validEnquiryRes.body.lead_reference;
 
     // 1.3 Lead record verification in persistence

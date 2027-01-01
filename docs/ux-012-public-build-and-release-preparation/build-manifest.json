@@ -1,7 +1,7 @@
 {
   "projectName": "CraftEgon Corporate Services (CCS)",
   "buildTarget": "Cloudflare Pages Static Production Distribution",
-  "buildTimestamp": "2027-01-01T12:46:44.030Z",
+  "buildTimestamp": "2027-01-01T13:01:10.711Z",
   "buildStatus": "SUCCESS",
   "environment": {
     "nodeVersion": "v24.20.0",
@@ -11,7 +11,7 @@
   },
   "metrics": {
     "totalFilesIncluded": 258,
-    "totalOutputSizeBytes": 15642167,
+    "totalOutputSizeBytes": 15642367,
     "totalOutputSizeFormatted": "14.92 MB",
     "sanitizedResidualLinksCount": 0,
     "preRenderedSSGPagesCount": 0,
@@ -1087,11 +1087,11 @@
     },
     {
       "path": "_redirects",
-      "bytes": 2764
+      "bytes": 2858
     },
     {
       "path": "_headers",
-      "bytes": 3119
+      "bytes": 3225
     },
     {
       "path": "robots.txt",
