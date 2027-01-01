@@ -15,7 +15,9 @@ const path = require('path');
 const { JSDOM } = require('jsdom');
 
 const filePath = path.resolve(__dirname, '..', 'conversion', 'trademark-search.html');
+const pageJsPath = path.resolve(__dirname, '..', 'assets', 'js', 'pages', 'conversion-trademark-search.js');
 const htmlSource = fs.readFileSync(filePath, 'utf8');
+const pageJsSource = fs.existsSync(pageJsPath) ? fs.readFileSync(pageJsPath, 'utf8') : '';
 
 let totalTests = 0;
 let passedTests = 0;
@@ -39,6 +41,10 @@ function createDomInstance() {
     runScripts: 'dangerously',
     url: 'https://ccs.craftegon.com/conversion/trademark-search.html'
   });
+  if (pageJsSource) {
+    dom.window.eval(pageJsSource);
+    dom.window.document.dispatchEvent(new dom.window.Event('DOMContentLoaded'));
+  }
   return dom;
 }
 

@@ -775,12 +775,14 @@ function optimizeHomepageStylesheets(html, bundledCss) {
     removedRelPaths.add(`assets/css/${rel}`);
   }
 
-  // Step B: Rewrite CSS literals inside all JS files, then topologically hash JS
+  // Step B: Rewrite CSS literals inside all JS files, then topologically hash JS:
+  // Layer 1 (leaves) -> Layer 2 (service-search.js) -> Layer 3 (navigation.js)
   const jsBaseDir = path.join(DIST, 'assets', 'js');
   const allJsRels = walkRelFiles(jsBaseDir);
-  const loaderJsRels = new Set(['navigation.js', 'service-search.js']);
+  const orderedLoaders = ['service-search.js', 'navigation.js'].filter(r => allJsRels.includes(r));
+  const loaderJsRels = new Set(orderedLoaders);
   const leafJsRels = allJsRels.filter(r => !loaderJsRels.has(r));
-  const rootJsRels = allJsRels.filter(r => loaderJsRels.has(r));
+  const rootJsRels = orderedLoaders;
 
   for (const rel of leafJsRels) {
     const full = path.join(jsBaseDir, rel);

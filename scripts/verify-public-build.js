@@ -303,6 +303,27 @@ assert(invalidJsonLdBlocks === 0, 'All public JSON-LD blocks remain valid after 
 assert(inlineExecutableScripts === 0, 'Zero inline executable <script> blocks remain across all built HTML pages (strict script-src compliance)');
 assert(inlineEventHandlers === 0, 'Zero inline DOM event handler attributes remain across all built HTML pages');
 
+// Verify zero un-hashed /assets/css/ or /assets/js/ dynamic path literals remain in dist-public JS bundles
+let staleJsLiterals = 0;
+function checkHashedJsRefs(dir) {
+  for (const e of fs.readdirSync(dir)) {
+    const p = path.join(dir, e);
+    if (fs.statSync(p).isDirectory()) checkHashedJsRefs(p);
+    else if (p.endsWith('.js')) {
+      const txt = fs.readFileSync(p, 'utf8');
+      const unrewritten = txt.match(/\/assets\/(?:css|js)\/[A-Za-z0-9_.\-\/]+\.(?:css|js)/g);
+      if (unrewritten) {
+        console.error('  ❌ Unrewritten asset literal in', path.relative(DIST, p), '->', unrewritten);
+        staleJsLiterals += unrewritten.length;
+      }
+    }
+  }
+}
+if (fs.existsSync(path.join(DIST, 'assets', 'rev', 'js'))) {
+  checkHashedJsRefs(path.join(DIST, 'assets', 'rev', 'js'));
+}
+assert(staleJsLiterals === 0, 'Zero un-fingerprinted /assets/css or /assets/js string literals remain inside fingerprinted JS bundles');
+
 console.log('\n================================================================');
 console.log(`TOTAL PUBLIC BUILD TESTS: ${totalTests} | PASSED: ${passedTests} | FAILED: ${failedTests}`);
 console.log('================================================================\n');
