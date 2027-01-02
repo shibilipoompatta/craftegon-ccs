@@ -5,7 +5,7 @@
   "private": true,
   "scripts": {
     "build": "node scripts/build-public.js",
-    "test:build": "node scripts/verify-public-build.js && node scripts/test-foundation-guardrails.js --built && npm run test:portal-edge && npm run test:csp-cors && npm run test:offline-pwa && npm run test:seo-aeo-geo",
+    "test:build": "node scripts/verify-public-build.js && node scripts/test-foundation-guardrails.js --built && node scripts/test-portal-edge-security.js --built && node scripts/test-csp-cors-hardening.js --built && npm run test:offline-pwa && npm run test:seo-aeo-geo",
     "test:lazy": "node scripts/test-lazy-images-and-observers.js",
     "test:portal-edge": "node scripts/test-portal-edge-security.js",
     "test:csp-cors": "node scripts/test-csp-cors-hardening.js",
