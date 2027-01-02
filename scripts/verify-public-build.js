@@ -179,7 +179,10 @@ assert(fs.existsSync(sitemapPath), 'sitemap.xml exists in public build');
 const sitemapContent = fs.readFileSync(sitemapPath, 'utf8');
 assert(!sitemapContent.includes('/portal/'), 'Public sitemap contains ZERO /portal/ URLs');
 assert(!sitemapContent.includes('/admin/'), 'Public sitemap contains ZERO /admin/ URLs');
-assert(sitemapContent.includes('/contact.html'), 'Public sitemap includes /contact.html');
+assert(sitemapContent.includes('https://ccs.craftegon.com/contact</loc>'), 'Public sitemap includes canonical /contact URL');
+assert(sitemapContent.includes('https://ccs.craftegon.com/services/</loc>'), 'Public sitemap includes canonical /services/ URL');
+assert(sitemapContent.includes('https://ccs.craftegon.com/services/pvt-ltd-registration</loc>'), 'Public sitemap includes canonical /services/pvt-ltd-registration URL');
+assert(!/\.html<\/loc>/i.test(sitemapContent), 'Public sitemap contains ZERO .html redirect URLs');
 
 const robotsPath = path.join(DIST, 'robots.txt');
 assert(fs.existsSync(robotsPath), 'robots.txt exists in public build');
@@ -198,12 +201,21 @@ let invalidJsonLdBlocks = 0;
 let inlineExecutableScripts = 0;
 let inlineEventHandlers = 0;
 
-const linkRegex = /href=["'](\/[^"'#?]*)/g;
+let canonicalHtmlSuffixCount = 0;
+let internalHtmlHrefCount = 0;
+
+const linkRegex = /<a\b[^>]*?\bhref=["'](\/[^"'#?]*)/gi;
 
 for (const file of htmlFiles) {
   const content = fs.readFileSync(file, 'utf8');
   const rel = path.relative(DIST, file).replace(/\\/g, '/');
   const isApprovedPricingRoute = APPROVED_PRICING_ROUTES.has('/' + rel);
+
+  const canonMatch = content.match(/<link\b[^>]*\brel=["']canonical["'][^>]*\bhref=["']([^"']+)["']/i);
+  if (canonMatch && /\.html(?:[?#]|$)/i.test(canonMatch[1])) {
+    console.error(`  ❌ .html canonical URL in dist-public/${rel}: ${canonMatch[1]}`);
+    canonicalHtmlSuffixCount++;
+  }
 
   // Verify unapproved commercial prices are absent from the public HTML.
   if (!isApprovedPricingRoute) {
@@ -278,22 +290,32 @@ for (const file of htmlFiles) {
     // Ignore external or root
     if (target === '/') continue;
 
-    // Check rewrite target if clean URL
-    if (target === '/services' || target === '/services/') target = '/services/index.html';
-    else if (target === '/knowledge' || target === '/knowledge/') target = '/knowledge/index.html';
-    else if (target === '/conversion' || target === '/conversion/') target = '/conversion/index.html';
-    else if (target === '/contact') target = '/contact.html';
-    else if (target === '/about') target = '/about.html';
-    else if (target === '/search' || target === '/search/') target = '/search/index.html';
-    else if (target.endsWith('/')) target += 'index.html';
+    if (/\.html$/i.test(target) && target !== '/404.html' && target !== '/offline.html') {
+      console.error(`  ❌ Internal .html <a> link in ${rel}: ${target}`);
+      internalHtmlHrefCount++;
+    }
 
-    const resolved = path.join(DIST, target.replace(/\//g, path.sep));
+    // Resolve extensionless clean URLs identically to Cloudflare Pages Pretty URLs
+    let resolved = path.join(DIST, target.replace(/\//g, path.sep));
+    if (target === '/bundles' || target === '/bundles/') {
+      resolved = path.join(DIST, 'bundles', 'clinics-diagnostics-kerala.html');
+    } else if (fs.existsSync(resolved) && fs.statSync(resolved).isDirectory()) {
+      resolved = path.join(resolved, 'index.html');
+    } else if (target.endsWith('/')) {
+      resolved = path.join(DIST, target.replace(/\//g, path.sep), 'index.html');
+    } else if (!fs.existsSync(resolved) && !path.extname(resolved) && fs.existsSync(resolved + '.html')) {
+      resolved += '.html';
+    }
+
     if (!fs.existsSync(resolved)) {
       brokenLinksCount++;
       console.error(`  ❌ Broken link in ${rel}: ${match[1]} -> ${resolved}`);
     }
   }
 }
+
+assert(canonicalHtmlSuffixCount === 0, 'Zero .html <link rel="canonical"> URLs remain in dist-public HTML');
+assert(internalHtmlHrefCount === 0, 'Zero .html internal <a> href links remain across dist-public HTML');
 
 assert(residualPortalLinks === 0, 'Zero residual portal links across all public HTML pages');
 assert(brokenLinksCount === 0, 'Zero broken internal links across public distribution build');

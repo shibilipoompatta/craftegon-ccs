@@ -129,7 +129,10 @@ self.addEventListener('fetch', (event) => {
         return net;
       } catch {
         clearTimeout(tid);
-        const exact = (await cache.match(url.pathname)) || (await cache.match(url.pathname + '.html'));
+        const exact = (await cache.match(url.pathname)) ||
+          (await cache.match(url.pathname + '.html')) ||
+          (await cache.match(url.pathname.endsWith('/') ? url.pathname + 'index.html' : url.pathname + '/index.html')) ||
+          (url.pathname === '/services/' ? await cache.match('/services.html') : null);
         if (exact) return exact;
         if (url.pathname === '/' || url.pathname === '') {
           const home = (await cache.match('/')) || (await cache.match('/index.html'));

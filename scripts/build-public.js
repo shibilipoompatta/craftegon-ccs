@@ -440,6 +440,144 @@ function copyAndSanitize(srcDir, destDir, currentRel = '') {
 copyAndSanitize(ROOT, DIST);
 console.log('Masked ' + sanitizedCommercialPriceElementsCount + ' unapproved commercial price elements and removed ' + sanitizedCommercialStructuredDataCount + ' structured-data price/offer fields from the public artifact.');
 
+// 3a. Align all public HTML canonicals, OG URLs, JSON-LD URLs, internal links, JS route maps & llms manifests
+//     to Cloudflare Pages' clean extensionless 200 OK canonical URLs (eliminating .html -> 308 redirect hops).
+function toCanonicalPublicUrl(rawUrl) {
+  if (!rawUrl || typeof rawUrl !== 'string') return rawUrl;
+  const trimmed = rawUrl.trim();
+  if (!trimmed || trimmed.startsWith('#') || trimmed.startsWith('?') || trimmed.startsWith('//')) return rawUrl;
+
+  let origin = '';
+  let rest = '';
+  if (trimmed.startsWith('https://ccs.craftegon.com')) {
+    origin = 'https://ccs.craftegon.com';
+    rest = trimmed.slice(origin.length) || '/';
+  } else if (trimmed.startsWith('/')) {
+    rest = trimmed;
+  } else {
+    return rawUrl;
+  }
+
+  const sepIdx = rest.search(/[?#]/);
+  let p = sepIdx === -1 ? rest : rest.slice(0, sepIdx);
+  const suffix = sepIdx === -1 ? '' : rest.slice(sepIdx);
+
+  if (
+    p.startsWith('/assets/') ||
+    p.startsWith('/api/') ||
+    p.startsWith('/functions/') ||
+    p.startsWith('/data/') ||
+    p === '/sw.js' ||
+    p === '/robots.txt' ||
+    p === '/sitemap.xml' ||
+    p === '/llms.txt' ||
+    p === '/llms-full.txt' ||
+    p === '/site.webmanifest' ||
+    p.startsWith('/favicon') ||
+    p.startsWith('/apple-touch-icon') ||
+    /\.(?:css|js|json|png|jpg|jpeg|webp|svg|woff2?|ico|txt|xml|webmanifest)$/i.test(p)
+  ) {
+    return rawUrl;
+  }
+
+  if (p === '/index.html') {
+    p = '/';
+  } else if (/^\/services(?:\.html|\/index\.html|\/)?$/i.test(p)) {
+    p = '/services/';
+  } else if (/^\/(search|conversion|verticals|categories|knowledge)(?:\/index\.html)?$/i.test(p)) {
+    p = '/' + p.split('/').filter(Boolean)[0] + '/';
+  } else if (/\/index\.html$/i.test(p)) {
+    p = p.slice(0, -'index.html'.length);
+  } else if (/\.html$/i.test(p)) {
+    p = p.slice(0, -5);
+  }
+
+  return origin + p + suffix;
+}
+
+(function canonicalizePublicDistribution() {
+  let canonicalHtmlUpdates = 0;
+
+  // Rewrite canonical tags, social URLs, JSON-LD URLs, and internal <a href> / <form action> across dist HTML
+  for (const item of includedFiles) {
+    if (item.ext !== '.html') continue;
+    const htmlPath = path.join(DIST, item.path);
+    const orig = fs.readFileSync(htmlPath, 'utf8');
+    let next = orig;
+
+    next = next.replace(/<link\b[^>]*\brel=["']canonical["'][^>]*>/gi, (tag) =>
+      tag.replace(/(\bhref=["'])([^"']+)(["'])/i, (m, pre, val, q) => pre + toCanonicalPublicUrl(val) + q)
+    );
+    next = next.replace(/<meta\b[^>]*\b(?:property=["']og:url["']|name=["']twitter:url["'])[^>]*>/gi, (tag) =>
+      tag.replace(/(\bcontent=["'])([^"']+)(["'])/i, (m, pre, val, q) => pre + toCanonicalPublicUrl(val) + q)
+    );
+    next = next.replace(/(<script\b[^>]*\btype=["']application\/ld\+json["'][^>]*>)([\s\S]*?)(<\/script>)/gi, (full, open, body, close) => {
+      try {
+        const parsed = JSON.parse(body);
+        const transformNode = (val) => {
+          if (typeof val === 'string') {
+            return val.startsWith('https://ccs.craftegon.com') ? toCanonicalPublicUrl(val) : val;
+          }
+          if (Array.isArray(val)) return val.map(transformNode);
+          if (val && typeof val === 'object') {
+            const out = {};
+            for (const [k, v] of Object.entries(val)) {
+              out[k] = transformNode(v);
+            }
+            return out;
+          }
+          return val;
+        };
+        return open + JSON.stringify(transformNode(parsed), null, 2) + close;
+      } catch (_) {
+        return full;
+      }
+    });
+    next = next.replace(/(<(?:a|form)\b[^>]*?\b(?:href|action)=["'])([^"']+)(["'])/gi, (m, pre, val, q) =>
+      pre + toCanonicalPublicUrl(val) + q
+    );
+
+    if (next !== orig) {
+      fs.writeFileSync(htmlPath, next, 'utf8');
+      item.size = Buffer.byteLength(next, 'utf8');
+      canonicalHtmlUpdates++;
+    }
+  }
+
+  // Rewrite extensionless route strings inside dist JS modules (skip root sw.js)
+  for (const item of includedFiles) {
+    if (item.ext !== '.js' || !item.path.startsWith('assets/js/')) continue;
+    const jsPath = path.join(DIST, item.path);
+    const orig = fs.readFileSync(jsPath, 'utf8');
+    const next = orig.replace(
+      /((?:https:\/\/ccs\.craftegon\.com)?\/(?:index|about|contact|services|search|conversion|bundles|categories|verticals|knowledge|locations|legal)(?:\/[A-Za-z0-9_${}.\-]*)*\.html)(?=[?#"'\`\s])/g,
+      (match) => toCanonicalPublicUrl(match)
+    );
+    if (next !== orig) {
+      fs.writeFileSync(jsPath, next, 'utf8');
+      item.size = Buffer.byteLength(next, 'utf8');
+    }
+  }
+
+  // Rewrite URLs inside dist llms.txt & llms-full.txt to clean extensionless 200 canonicals
+  for (const txtName of ['llms.txt', 'llms-full.txt']) {
+    const txtPath = path.join(DIST, txtName);
+    if (!fs.existsSync(txtPath)) continue;
+    const orig = fs.readFileSync(txtPath, 'utf8');
+    const next = orig.replace(
+      /https:\/\/ccs\.craftegon\.com(?:\/[A-Za-z0-9_.\-\/]*)?\.html(?=[?#)\]\s"'`]|$)/gi,
+      (match) => toCanonicalPublicUrl(match)
+    );
+    if (next !== orig) {
+      fs.writeFileSync(txtPath, next, 'utf8');
+      const entry = includedFiles.find(f => f.path === txtName);
+      if (entry) entry.size = Buffer.byteLength(next, 'utf8');
+    }
+  }
+
+  console.log(`✅ Public Canonical URL Alignment: normalized ${canonicalHtmlUpdates} HTML pages, JS routes & GEO manifests`);
+})();
+
 // 3b. Bundle synchronous /assets/css/* stylesheet chains per HTML template & minify inline <style>
 function optimizeHomepageStylesheets(html, bundledCss) {
   const ALLOWED_EXACT = new Set([
@@ -928,9 +1066,9 @@ const publicRedirects = `# =====================================================
 /data/backups/*    /404.html               404
 
 # 1.1 RETIRED CATEGORY & TOOL REDIRECTS (HTTP 301)
-/verticals/14-exit-insolvency*  /verticals/index.html   301
-/verticals/12-esg-csr           /verticals/12-data-privacy-tech-law.html 301
-/verticals/12-esg-csr.html      /verticals/12-data-privacy-tech-law.html 301
+/verticals/14-exit-insolvency*  /verticals/             301
+/verticals/12-esg-csr           /verticals/12-data-privacy-tech-law 301
+/verticals/12-esg-csr.html      /verticals/12-data-privacy-tech-law 301
 /conversion/strike-off-checker* /services/form-stk2-strike-off 301
 /conversion/trademark-search*   /services/trademark-registration 301
 
@@ -1160,15 +1298,31 @@ includedFiles.push({ path: 'robots.txt', size: Buffer.byteLength(publicRobots), 
 
 // 7. Generate Hardened Canonical Sitemap (sitemap.xml)
 const sourceSitemapPath = path.join(ROOT, 'sitemap.xml');
-let publicSitemap = fs.readFileSync(sourceSitemapPath, 'utf8');
+let rawSitemap = fs.readFileSync(sourceSitemapPath, 'utf8');
 
 // Strip all /portal/ and /admin/ URLs from sitemap
-publicSitemap = publicSitemap.replace(/<url>\s*<loc>https:\/\/ccs\.craftegon\.com\/(?:portal|admin)\/.*?<\/loc>[\s\S]*?<\/url>/g, '');
+rawSitemap = rawSitemap.replace(/<url>\s*<loc>https:\/\/ccs\.craftegon\.com\/(?:portal|admin)\/.*?<\/loc>[\s\S]*?<\/url>/g, '');
 
-// Ensure /contact.html is included
-if (!publicSitemap.includes('/contact.html')) {
-  publicSitemap = publicSitemap.replace('</urlset>', `  <url>\n    <loc>https://ccs.craftegon.com/contact.html</loc>\n    <lastmod>2026-11-08</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>\n</urlset>`);
+// Ensure /contact is included
+if (!rawSitemap.includes('/contact')) {
+  rawSitemap = rawSitemap.replace('</urlset>', `  <url>\n    <loc>https://ccs.craftegon.com/contact</loc>\n    <lastmod>2027-01-02</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>\n</urlset>`);
 }
+
+// Convert every <loc> to Cloudflare's clean 200 OK canonical form and deduplicate
+const seenSitemapLocs = new Set();
+const canonicalUrlBlocks = [];
+for (const m of rawSitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+  const inner = m[1];
+  const locMatch = inner.match(/<loc>\s*([^<\s]+)\s*<\/loc>/);
+  if (!locMatch) continue;
+  const canonicalLoc = toCanonicalPublicUrl(locMatch[1]);
+  if (canonicalLoc.endsWith('/404') || canonicalLoc.endsWith('/offline')) continue;
+  if (seenSitemapLocs.has(canonicalLoc)) continue;
+  seenSitemapLocs.add(canonicalLoc);
+  canonicalUrlBlocks.push(`  <url>${inner.replace(/<loc>[\s\S]*?<\/loc>/, `<loc>${canonicalLoc}</loc>`)}  </url>`);
+}
+
+const publicSitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${canonicalUrlBlocks.join('\n')}\n</urlset>\n`;
 
 fs.writeFileSync(path.join(DIST, 'sitemap.xml'), publicSitemap, 'utf8');
 includedFiles.push({ path: 'sitemap.xml', size: Buffer.byteLength(publicSitemap), ext: '.xml' });

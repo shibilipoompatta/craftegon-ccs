@@ -145,11 +145,21 @@ check('sitemap.xml has zero 404.html or offline.html URLs and updated dates',
 );
 
 if (fs.existsSync(DIST)) {
+  const distSitemap = fs.readFileSync(path.join(DIST, 'sitemap.xml'), 'utf8');
+  const distPvtHtml = fs.readFileSync(path.join(DIST, 'services', 'pvt-ltd-registration.html'), 'utf8');
+  const distLlmsFull = fs.readFileSync(path.join(DIST, 'llms-full.txt'), 'utf8');
   check('dist-public/ ships llms.txt, llms-full.txt, updated _headers and robots.txt',
     fs.existsSync(path.join(DIST, 'llms.txt')) &&
     fs.existsSync(path.join(DIST, 'llms-full.txt')) &&
     fs.readFileSync(path.join(DIST, '_headers'), 'utf8').includes('/llms-full.txt') &&
     fs.readFileSync(path.join(DIST, 'robots.txt'), 'utf8').includes('/llms-full.txt')
+  );
+  check('dist-public/sitemap.xml & built canonicals use zero .html 308 URLs',
+    !/\.html<\/loc>/i.test(distSitemap) &&
+    distSitemap.includes('https://ccs.craftegon.com/services/pvt-ltd-registration</loc>') &&
+    distSitemap.includes('https://ccs.craftegon.com/services/</loc>') &&
+    distPvtHtml.includes('<link rel="canonical" href="https://ccs.craftegon.com/services/pvt-ltd-registration">') &&
+    !distLlmsFull.includes('pvt-ltd-registration.html')
   );
 }
 

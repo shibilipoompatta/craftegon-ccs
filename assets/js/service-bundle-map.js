@@ -1046,7 +1046,8 @@
   function getByRoute(route) {
     if (!route) return null;
     const clean = String(route).split('?')[0].split('#')[0];
-    return SERVICE_MAPPINGS.find(m => m.r === clean) || null;
+    const cleanNoHtml = clean.replace(/\.html$/i, '');
+    return SERVICE_MAPPINGS.find(m => m.r === clean || m.r.replace(/\.html$/i, '') === cleanNoHtml) || null;
   }
 
   function getByServiceId(id) {

@@ -437,6 +437,7 @@ function initLeadCaptureForms() {
 
       // Extract canonical unified payload across all 42 intake forms
       const currentPath = (window.location.pathname || "").toLowerCase();
+      const currentPathNoHtml = currentPath.replace(/\.html$/i, "");
       const ROUTE_SERVICE_MAP = {
         "/services/pvt-ltd-registration.html": { service_id: "V01-SVC-007", vertical_id: "V01" },
         "/conversion/contract-intake.html": { service_id: "V05-SVC-002", vertical_id: "V05" },
@@ -456,7 +457,7 @@ function initLeadCaptureForms() {
         "/conversion/trademark-search.html": { service_id: "V06-SVC-003", vertical_id: "V06" },
         "/conversion/venture-deal-booking.html": { service_id: "V05-SVC-001", vertical_id: "V05" }
       };
-      const routeContext = ROUTE_SERVICE_MAP[currentPath] || {};
+      const routeContext = ROUTE_SERVICE_MAP[currentPath] || ROUTE_SERVICE_MAP[currentPathNoHtml + ".html"] || {};
 
       // Extract Campaign Attribution (UTM Parameters) with multi-touch session persistence
       const attr = (typeof window !== "undefined" && window.CraftegonAttribution && typeof window.CraftegonAttribution.get === "function")

@@ -719,16 +719,19 @@ function injectContextualReturnTrail() {
       '/bundles/edtech-academies-kerala.html': 'EdTech & Coaching Bundle'
     };
 
-    if (KNOWN_ROUTES[cleanSource]) {
-      sourceTitle = KNOWN_ROUTES[cleanSource];
+    const knownTitle = KNOWN_ROUTES[cleanSource] || KNOWN_ROUTES[cleanSource + '.html'] || KNOWN_ROUTES[cleanSource.replace(/\/+$/, '') + '/index.html'];
+    if (knownTitle) {
+      sourceTitle = knownTitle;
       if (cleanSource === '/' || cleanSource === '/index.html') {
-        sourcePath = '/index.html';
+        sourcePath = '/';
       }
     } else {
-      const serviceMatch = (sourceSlug && catalog.length) ? catalog.find(s => {
+      const cleanSourceNoHtml = cleanSource.replace(/\.html$/i, '');
+      const slugNoHtml = sourceSlug.replace(/\.html$/i, '');
+      const serviceMatch = (slugNoHtml && catalog.length) ? catalog.find(s => {
         if (serviceId && s.id === serviceId) return true;
-        if (s.route === cleanSource) return true;
-        if (sourceSlug.endsWith('.html') && s.route.endsWith('/' + sourceSlug)) return true;
+        if (s.route === cleanSource || s.route.replace(/\.html$/i, '') === cleanSourceNoHtml) return true;
+        if (slugNoHtml && s.route.replace(/\.html$/i, '').endsWith('/' + slugNoHtml)) return true;
         return false;
       }) : null;
 
@@ -830,7 +833,7 @@ function highlightActiveRoute() {
 
 function injectServiceDiscoveryReciprocal() {
   const path = window.location.pathname;
-  if (!path.includes("/services/") || path.endsWith("/services.html") || path.endsWith("/services")) return;
+  if (!path.includes("/services/") || path.endsWith("/services.html") || path.endsWith("/services") || path === "/services/" || path.endsWith("/services/index.html")) return;
 
   // 1. Add back link to breadcrumb if present
   const breadcrumb = document.querySelector(".if-breadcrumb");
@@ -852,7 +855,8 @@ function injectServiceDiscoveryReciprocal() {
       const catalog = window.CRAFTEGON_SERVICE_CATALOG;
       if (!catalog) return;
 
-      const currentService = catalog.find(s => s.route === path || s.route.endsWith(path.split("/").pop()));
+      const pathNoHtml = path.replace(/\.html$/i, '');
+      const currentService = catalog.find(s => s.route === path || s.route.replace(/\.html$/i, '') === pathNoHtml || s.route.replace(/\.html$/i, '').endsWith('/' + pathNoHtml.split('/').pop()));
       if (!currentService) return;
 
       const related = catalog.filter(s => s.vertical_id === currentService.vertical_id && s.route !== currentService.route).slice(0, 3);
