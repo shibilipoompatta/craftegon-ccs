@@ -32,10 +32,12 @@ function check(label, condition, detail = '') {
   console.log('============================================================');
 
   // 1. Source & Built _headers CSP + CORS posture
-  for (const [label, filePath] of [
-    ['source _headers', path.join(ROOT, '_headers')],
-    ['dist-public/_headers', path.join(DIST, '_headers')]
-  ]) {
+  const requireBuilt = process.argv.includes('--built');
+  const headerTargets = [['source _headers', path.join(ROOT, '_headers')]];
+  if (requireBuilt || fs.existsSync(DIST)) {
+    headerTargets.push(['dist-public/_headers', path.join(DIST, '_headers')]);
+  }
+  for (const [label, filePath] of headerTargets) {
     if (!fs.existsSync(filePath)) {
       check(`${label} exists`, false);
       continue;

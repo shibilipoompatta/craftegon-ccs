@@ -533,10 +533,11 @@ async function makeAccessJwt(headerExtra, claims, privateKey) {
       srcHeaders.includes('Cache-Control: no-store, no-cache, must-revalidate') &&
       srcHeaders.includes('X-Robots-Tag: noindex, nofollow'));
 
+    const requireBuilt = process.argv.includes('--built');
     if (fs.existsSync(DIST)) {
       check('dist-public excludes functions/api/v1/portal', !fs.existsSync(path.join(DIST, 'functions/api/v1/portal')));
       check('dist-public keeps functions/api/v1/enquiries.js', fs.existsSync(path.join(DIST, 'functions/api/v1/enquiries.js')));
-    } else {
+    } else if (requireBuilt) {
       check('dist-public exists for edge build check', false, 'run npm run build first');
     }
   }
