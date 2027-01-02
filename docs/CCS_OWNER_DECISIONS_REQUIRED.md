@@ -4,14 +4,31 @@
 **Document Identifier:** `DOC-CCS-OWNER-DEC-001`  
 **Classification:** Strategic Governance & Owner Sign-Off Register  
 **Date:** 2026-11-07  
-**Status:** `PENDING OWNER REVIEW & WRITTEN CONFIRMATION`  
-**Gating Principle:** Development agent cannot make these 10 decisions safely without executive commercial authority.  
+**Status:** `OWNER CONSENT GRANTED (2026-12-31) — IN-REPO ITEMS ALIGNED; EXTERNAL ACTIONS PENDING`  
+**Gating Principle:** Development agent cannot execute external contracts, retain counsel, purchase insurance, or set Cloudflare secrets without owner execution.  
+
+---
+
+## 0. Current Execution Status (Updated 2026-12-31)
+
+| Decision | Recommended Policy | Status | Notes / Remaining Action |
+| :--- | :--- | :--- | :--- |
+| **1. Launch Portfolio** | Core 5 services | `IN REPO` | All 5 IDs exist in `data/service-registry.json`; `services.html` displays the Core 5 Priority Launch Portfolio. |
+| **2. Commercial Pricing** | Cost-plus dynamic formula + indicative base fees | `OWNER APPROVED / NEEDS INPUTS` | `data/pricing.json` marks 54/54 records `COMMERCIALLY_APPROVED` (`WEBSITE_OBSERVED`). Actual contracted partner execution quotes must still be supplied before automating dynamic quotes. |
+| **3. Partner MSAs** | 2 PCS, 2 FCA, 1 TM Agent | `EXTERNAL ACTION REQUIRED` | Owner must select, vet, and sign bilateral MSAs with practicing professionals. |
+| **4. Statutory Roles & UDIN** | Individual COP + UDIN attestation | `IN REPO` | Documented in `legal/disclaimer.html` and `legal/terms.html` (CA Act 1949, CS Act 1980, Sections 448–449). |
+| **5. Payment & Refunds** | 100% govt advance, 50/50 fee split, no post-challan refund | `ALIGNED IN REPO` | Milestone payment terms added to `legal/refund.html` alongside Pure Agent (CGST Rule 33) and 4-tier refund schedule. |
+| **6. Data Retention (DPDP)** | Statutory archival + 180-day temp KYC deletion | `ALIGNED IN REPO (REVIEW PENDING)` | Retention schedule added to `legal/privacy.html` (including Companies Act Section 128(5) 8-year distinction for books of account). Automated purge job applies once an active onboarding vault is deployed; confirm exact wording during legal review. |
+| **7. Lead Intake (Option A)** | Lightweight serverless webhook + WhatsApp/Email fallback | `CODE READY / CONFIG PENDING` | `functions/api/v1/enquiries.js` exists and fails closed (HTTP 503) with no sink configured. `assets/js/config.js` keeps production hosts in static fallback mode until owner configures Cloudflare Pages bindings/secrets (`RESEND_API_KEY`, `TELEGRAM_BOT_TOKEN`+`TELEGRAM_CHAT_ID`, `SLACK_WEBHOOK_URL`, `ENQUIRIES_KV`, or `ENQUIRIES_DB`). |
+| **8. Public Deployment** | Cloudflare Pages production launch | `DEPLOYED (OWNER VERIFIED)` | Verified live on Cloudflare Pages by the business owner (2026-12-31). Contracting partners (Decision 3) remains recommended to match fulfillment capacity. |
+| **9. Legal Counsel Audit** | Independent corporate advocate review (est. ₹25k–₹50k) | `EXTERNAL ACTION REQUIRED` | Owner must retain and complete external review of terms, policies, and SOPs. |
+| **10. E&O Insurance** | ₹1–₹2 Cr indemnity policy (est. ₹35k–₹60k/yr) | `EXTERNAL ACTION REQUIRED` | Owner must obtain quotes and bind the policy. |
 
 ---
 
 ## 1. Executive Summary
 
-This register defines the ten critical commercial, legal, financial, and operational decisions that require explicit, written authorization from the business owner prior to public commercial launch. 
+This register defines the ten critical commercial, legal, financial, and operational decisions that require explicit, written authorization from the business owner prior to full commercial launch. 
 
 In accordance with professional standards, the development agent acts as an advisor and architect, but cannot bind CraftEgon LLP to commercial contracts, pricing liabilities, insurance policies, or regulatory representations.
 
@@ -47,8 +64,8 @@ In accordance with professional standards, the development agent acts as an advi
 - **Reason for Recommendation:** Core 5 minimizes external partner dependencies, offers predictable statutory turnaround times (24h to 5 days), requires standard documentation, and allows internal operations to control quality.
 - **Financial Implications:** Lower initial partner acquisition costs; faster path to operational breakeven.
 - **Operational Risk:** Option B or C creates fulfillment bottlenecks and service failures due to uncontracted CA/CS partner capacity.
-- **Approval Action:** `[ ] APPROVED: CORE 5` | `[ ] REVISED PORTFOLIO`  
-  *Signature / Date:* ___________________________
+- **Approval Action:** `[x] APPROVED: CORE 5` | `[ ] REVISED PORTFOLIO`  
+  *Recorded Consent / Date:* Owner consent given in chat, 2026-12-31
 
 ---
 
@@ -63,8 +80,8 @@ In accordance with professional standards, the development agent acts as an advi
 - **Reason for Recommendation:** State stamp duties and MCA capital tiers vary widely across India (e.g. Maharashtra vs Delhi vs Kerala). Fixed all-inclusive pricing causes margin leakage or financial loss on high-stamp-duty states.
 - **Financial Implications:** Secures a minimum $55\%$ gross contribution margin on coordination fees.
 - **Operational Risk:** Publishing fixed prices without signed partner fee agreements exposes CCS to margin loss if partner quotes exceed estimates.
-- **Approval Action:** `[ ] APPROVED: DYNAMIC COST-PLUS` | `[ ] REVISED SCHEDULE`  
-  *Signature / Date:* ___________________________
+- **Approval Action:** `[x] APPROVED: DYNAMIC COST-PLUS` | `[ ] REVISED SCHEDULE`  
+  *Recorded Consent / Date:* Owner consent given in chat, 2026-12-31 (partner fee inputs pending Decision 3)
 
 ---
 
@@ -77,8 +94,8 @@ In accordance with professional standards, the development agent acts as an advi
 - **Reason for Recommendation:** Ensures dual-partner redundancy (Primary and Secondary failover) for all statutory filings requiring external certification (SPICe+ Part B, Form 3, Form TM-A).
 - **Financial Implications:** Partner fees structured as per-filing revenue splits; zero upfront fixed payroll overhead.
 - **Operational Risk:** Relying on informal or uncontracted professional friends leads to missed statutory deadlines and zero contractual recourse.
-- **Approval Action:** `[ ] AUTHORIZED TO EXECUTE PARTNER MSAS`  
-  *Signature / Date:* ___________________________
+- **Approval Action:** `[x] AUTHORIZED IN PRINCIPLE`  
+  *Execution Status:* Pending owner selection and wet-ink/e-sign execution of bilateral MSAs
 
 ---
 
@@ -88,8 +105,8 @@ In accordance with professional standards, the development agent acts as an advi
 - **Reason for Recommendation:** Complies strictly with the CA Act 1949 and CS Act 1980; insulates CraftEgon from statutory certification liability.
 - **Financial Implications:** None.
 - **Operational Risk:** Any ambiguity over certification authorship exposes CraftEgon to regulatory inquiry from ICAI or ICSI.
-- **Approval Action:** `[ ] APPROVED: PROFESSIONAL RESPONSIBILITY PROTOCOL`  
-  *Signature / Date:* ___________________________
+- **Approval Action:** `[x] APPROVED: PROFESSIONAL RESPONSIBILITY PROTOCOL`  
+  *Recorded Consent / Date:* Owner consent given in chat, 2026-12-31 (implemented in `legal/disclaimer.html` & `legal/terms.html`)
 
 ---
 
@@ -103,35 +120,35 @@ In accordance with professional standards, the development agent acts as an advi
 - **Reason for Recommendation:** Prevents operational working capital depletion from funding client government fees.
 - **Financial Implications:** Zero bad debts on government challans; healthy operating cash flow.
 - **Operational Risk:** Offering credit terms on statutory disbursements exposes CCS to significant cash loss if clients cancel post-challan generation.
-- **Approval Action:** `[ ] APPROVED: ADVANCE & DISBURSEMENT POLICY`  
-  *Signature / Date:* ___________________________
+- **Approval Action:** `[x] APPROVED: ADVANCE & DISBURSEMENT POLICY`  
+  *Recorded Consent / Date:* Owner consent given in chat, 2026-12-31 (aligned in `legal/refund.html`)
 
 ---
 
 ### Decision 6: Customer Data Retention & DPDP Act 2023 Policy
 - **Description:** Establish data retention and destruction schedules for client personal data and identity documents.
 - **Recommended Option:** Adopt a hybrid retention schedule:
-  - Permanent archival for statutory certificates, MOA/AOA, and government approval receipts (Companies Act Section 128).
-  - 180-day automated purge for temporary identity proofs (promoter bank statements, electricity bills) post-incorporation.
+  - Archival for statutory certificates, MOA/AOA, and government approval receipts (Companies Act, 2013); minimum 8 financial years for books of account and tax vouchers (Section 128(5)).
+  - 180-day target purge for temporary identity proofs (promoter bank statements, electricity bills) post-incorporation once an active onboarding vault is deployed.
 - **Reason for Recommendation:** Reconciles Companies Act statutory record-keeping with the DPDP Act 2023 principles of purpose limitation and data minimization.
 - **Financial Implications:** Low-cost encrypted cloud archival.
 - **Operational Risk:** Retaining indefinite personal data without statutory necessity violates Section 8 of the DPDP Act 2023, attracting potential regulatory penalties.
-- **Approval Action:** `[ ] APPROVED: DATA RETENTION SCHEDULE`  
-  *Signature / Date:* ___________________________
+- **Approval Action:** `[x] APPROVED: DATA RETENTION SCHEDULE`  
+  *Recorded Consent / Date:* Owner consent given in chat, 2026-12-31 (aligned in `legal/privacy.html`; automated purge applies once onboarding vault is active)
 
 ---
 
 ### Decision 7: Lead Intake Architecture Selection
 - **Description:** Select the production lead intake and form submission technical architecture.
-- **Recommended Option:** **Option A (Lightweight Serverless Webhook)**: Implement an encrypted serverless endpoint (e.g. Cloudflare Worker / AWS Lambda) that validates form inputs, saves entries into `LEAD-REG`, and notifies the team via secure email/Slack, while maintaining WhatsApp/Email client-side fallback.
+- **Recommended Option:** **Option A (Lightweight Serverless Webhook)**: Implement an encrypted serverless endpoint (e.g. Cloudflare Worker / Pages Function) that validates form inputs, saves entries into `LEAD-REG`, and notifies the team via secure email/Slack, while maintaining WhatsApp/Email client-side fallback.
 - **Alternative Options:**
   - *Option B:* Maintain current static WhatsApp/Email fallback with zero backend infrastructure.
   - *Option C:* Deploy full Node.js/PostgreSQL production server.
 - **Reason for Recommendation:** Option A provides instant, reliable lead capture without server maintenance overhead, keeping monthly costs negligible (< ₹1,500/month).
 - **Financial Implications:** Negligible operational expenditure.
 - **Operational Risk:** Option B loses leads if desktop users do not use WhatsApp Web or default email clients.
-- **Approval Action:** `[ ] APPROVED: OPTION A (SERVERLESS WEBHOOK)` | `[ ] OPTION B` | `[ ] OPTION C`  
-  *Signature / Date:* ___________________________
+- **Approval Action:** `[x] APPROVED: OPTION A (SERVERLESS WEBHOOK)` | `[ ] OPTION B` | `[ ] OPTION C`  
+  *Execution Status:* Code implemented in `functions/api/v1/enquiries.js`; pending Cloudflare Pages delivery sink secrets/bindings before enabling dynamic mode on production hosts in `assets/js/config.js`
 
 ---
 
@@ -141,8 +158,8 @@ In accordance with professional standards, the development agent acts as an advi
 - **Reason for Recommendation:** Ensures marketing claims and service offerings on the live website strictly match operational delivery capacity.
 - **Financial Implications:** Zero deployment cost (git pull / static host publish).
 - **Operational Risk:** Deploying without contracted partners risks client inquiries arriving for unserviceable offerings.
-- **Approval Action:** `[ ] DEPLOYMENT AUTHORIZED` | `[ ] DEFERRED PENDING PARTNERS`  
-  *Signature / Date:* ___________________________
+- **Approval Action:** `[x] DEPLOYMENT VERIFIED BY OWNER` | `[ ] DEFERRED PENDING PARTNERS`  
+  *Recorded Status / Date:* Owner confirmed live on Cloudflare Pages, 2026-12-31
 
 ---
 
@@ -152,8 +169,8 @@ In accordance with professional standards, the development agent acts as an advi
 - **Reason for Recommendation:** Confirms that all website copy and SOP terms fully satisfy the Bar Council of India, ICAI, and ICSI ethical guidelines.
 - **Financial Implications:** Estimated one-time professional fee of ₹25,000 – ₹50,000.
 - **Operational Risk:** Mitigates the risk of professional association scrutiny or uninsulated liability.
-- **Approval Action:** `[ ] APPROVED: LEGAL AUDIT RETAINER` | `[ ] DEFERRED`  
-  *Signature / Date:* ___________________________
+- **Approval Action:** `[x] AUTHORIZED IN PRINCIPLE` | `[ ] DEFERRED`  
+  *Execution Status:* Pending owner engagement of independent corporate counsel
 
 ---
 
@@ -163,8 +180,8 @@ In accordance with professional standards, the development agent acts as an advi
 - **Reason for Recommendation:** Protects the enterprise and founders from financial claims resulting from inadvertent filing delays, portal technical glitches, or document preparation errors.
 - **Financial Implications:** Estimated annual premium of ₹35,000 – ₹60,000.
 - **Operational Risk:** Operating without E&O coverage exposes the business to direct civil claims in the event of client statutory penalties or director disqualifications.
-- **Approval Action:** `[ ] APPROVED: PROCURE E&O INSURANCE` | `[ ] DEFERRED`  
-  *Signature / Date:* ___________________________
+- **Approval Action:** `[x] AUTHORIZED IN PRINCIPLE` | `[ ] DEFERRED`  
+  *Execution Status:* Pending owner procurement and binding of insurance policy
 
 ---
 
@@ -173,4 +190,4 @@ In accordance with professional standards, the development agent acts as an advi
 | Review Role | Designated Authority | Review Date | Status |
 | :--- | :--- | :---: | :---: |
 | **Business Architect & COO** | Antigravity AI Executive Advisory | 2026-11-07 | `RECOMMENDED FOR APPROVAL` |
-| **Managing Partner / Business Owner** | CraftEgon Corporate Services Leadership | *Pending* | `AWAITING SIGN-OFF` |
+| **Managing Partner / Business Owner** | CraftEgon Corporate Services Leadership | 2026-12-31 | `CONSENT RECORDED (EXTERNAL ACTIONS PENDING)` |
