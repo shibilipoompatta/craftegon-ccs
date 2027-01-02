@@ -992,6 +992,11 @@ const publicHeaders = `/favicon.ico
   Content-Type: text/plain; charset=utf-8
   Cache-Control: public, max-age=86400
 
+/llms-full.txt
+  Cross-Origin-Resource-Policy: same-origin
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=86400
+
 /c7a4e8d21b9f4056a2e8c1d3f5b709a2.txt
   Cross-Origin-Resource-Policy: same-origin
   Content-Type: text/plain; charset=utf-8
@@ -1144,7 +1149,9 @@ Allow: /
 Disallow: /admin/
 Disallow: /portal/
 
-# Canonical Sitemap Declaration
+# Canonical Sitemap & Machine-Readable AI Knowledge Manifest (GEO)
+# Index: https://ccs.craftegon.com/llms.txt
+# Full Corpus: https://ccs.craftegon.com/llms-full.txt
 Sitemap: https://ccs.craftegon.com/sitemap.xml
 `;
 

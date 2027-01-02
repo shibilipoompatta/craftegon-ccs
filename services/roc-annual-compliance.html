@@ -38,7 +38,7 @@
 
   <!-- Structured Schema Data (JSON-LD) -->
   <script type="application/ld+json">
-  {
+{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -81,8 +81,120 @@
         "@type": "Organization",
         "@id": "https://ccs.craftegon.com/#organization",
         "name": "CraftEgon Corporate Services (CCS)",
-        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg"
+        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg",
+        "url": "https://ccs.craftegon.com/",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ]
+      },
+      "about": {
+        "@id": "https://ccs.craftegon.com/#organization"
+      },
+      "inLanguage": "en-IN",
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "h1"
+        ]
       }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://ccs.craftegon.com/services/roc-annual-compliance.html#service",
+      "name": "RoC Annual Compliance & Secretarial Retainer",
+      "serviceType": "Corporate Compliance & Secretarial & Compliance Coordination",
+      "category": "Corporate Compliance & Secretarial",
+      "url": "https://ccs.craftegon.com/services/roc-annual-compliance.html",
+      "description": "Year-round ROC compliance support for Indian Private Limited Companies and LLPs: annual filings, governance calendar, MCA forms, document coordination and retainer options.",
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://ccs.craftegon.com/#organization",
+        "name": "CraftEgon Corporate Services (CCS)",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ],
+        "url": "https://ccs.craftegon.com/",
+        "logo": "https://ccs.craftegon.com/assets/images/favicon-192x192.png"
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "India"
+        },
+        {
+          "@type": "State",
+          "name": "Kerala"
+        }
+      ],
+      "alternateName": [
+        "RoC Annual Compliance & Retainer"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ccs.craftegon.com/services/roc-annual-compliance.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does a company have to file annual returns if it had no business?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Generally yes. A company remains subject to applicable annual filing and governance requirements even if it has nil turnover or no active business, unless a specific statutory exemption or status changes the obligation. Dormant status is a separate statutory process; inactivity alone does not remove filings."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does every company file MGT-7?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Eligible small companies and One Person Companies generally use MGT-7A. Other companies use MGT-7. Confirm small-company eligibility under section 2(85), including statutory exclusions and current prescribed thresholds."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is DIR-3 KYC still an annual filing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. From 31 March 2026, the amended Rule 12A provides for KYC intimation once every third consecutive financial year, by 30 June following that cycle. Changes to mobile number, email or residential address must be reported within 30 days."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is ADT-1 filed every year?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not automatically. ADT-1 is associated with the appointment of an auditor and the applicable filing requirement. A routine AGM does not by itself mean a fresh ADT-1 is required every year during an existing valid appointment."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are Form 8 and Form 11 required for every LLP?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every registered LLP is generally required to file its annual return in Form 11 and statement of account and solvency in Form 8, even where it has little or no business. The content, certification and audit requirements depend on the LLP's facts and current rules."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the annual retainer include statutory audit and government fees?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not unless expressly stated in the signed engagement. Independent audit and professional certification are separately performed by eligible professionals. MCA fees, additional fees, stamp duty, taxes and third-party costs should be identified separately in the written quote."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if the company or LLP has old filing defaults?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A fresh annual retainer does not automatically regularise historic defaults. CCS should first conduct a filing-status review, identify pending forms and exposure, and provide a separate remediation scope with professional review where required."
+          }
+        }
+      ]
     }
   ]
 }

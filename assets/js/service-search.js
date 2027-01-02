@@ -44,14 +44,15 @@
     return false;
   }
 
-  // Lightweight Levenshtein distance for typo tolerance (max distance 2 for words >= 5 chars)
+  // Lightweight Levenshtein distance for typo tolerance (max distance 2 for words >= 7 chars, 1 for 5-6 chars)
   function isFuzzyMatch(needle, haystack) {
-    if (needle.length < 4) return false;
+    if (!needle || needle.length < 5) return false;
     const words = haystack.split(' ');
     for (let i = 0; i < words.length; i++) {
       const w = words[i];
-      if (Math.abs(w.length - needle.length) > 2) continue;
-      if (levenshtein(needle, w) <= (needle.length > 6 ? 2 : 1)) {
+      if (w.length < 5 || Math.abs(w.length - needle.length) > 2) continue;
+      const maxDist = (needle.length >= 7 && w.length >= 7) ? 2 : 1;
+      if (levenshtein(needle, w) <= maxDist) {
         return true;
       }
     }
@@ -149,29 +150,32 @@
   ];
 
   class ServiceSearchEngine {
-    constructor(catalog) {
-      this.catalog = Array.isArray(catalog) ? catalog : (window.CRAFTEGON_SERVICE_CATALOG || []);
+    constructor(catalog, extendedCatalog) {
+      this.catalog = Array.isArray(catalog) ? catalog : (typeof window !== 'undefined' && Array.isArray(window.CRAFTEGON_SERVICE_CATALOG) ? window.CRAFTEGON_SERVICE_CATALOG : []);
+      this.extendedCatalog = Array.isArray(extendedCatalog)
+        ? extendedCatalog
+        : (typeof window !== 'undefined' && Array.isArray(window.CRAFTEGON_EXTENDED_DISCOVERY) ? window.CRAFTEGON_EXTENDED_DISCOVERY : []);
     }
 
     setCatalog(catalog) {
       this.catalog = catalog;
     }
 
-    search(query, filters = {}) {
-      if (!this.catalog || this.catalog.length === 0) {
-        if (window.CRAFTEGON_SERVICE_CATALOG) {
-          this.catalog = window.CRAFTEGON_SERVICE_CATALOG;
-        } else {
-          return [];
-        }
+    setExtendedCatalog(extendedCatalog) {
+      this.extendedCatalog = Array.isArray(extendedCatalog) ? extendedCatalog : [];
+    }
+
+    _syncGlobalCatalogs() {
+      if ((!this.catalog || this.catalog.length === 0) && typeof window !== 'undefined' && Array.isArray(window.CRAFTEGON_SERVICE_CATALOG)) {
+        this.catalog = window.CRAFTEGON_SERVICE_CATALOG;
       }
+      if ((!this.extendedCatalog || this.extendedCatalog.length === 0) && typeof window !== 'undefined' && Array.isArray(window.CRAFTEGON_EXTENDED_DISCOVERY)) {
+        this.extendedCatalog = window.CRAFTEGON_EXTENDED_DISCOVERY;
+      }
+    }
 
-      const qRaw = String(query || '').trim();
-      const qNorm = normalize(qRaw);
-      const queryTokens = qNorm.split(' ').filter(t => t.length > 0);
-
-      // Filter catalog if vertical_id or status or entity_type filter is applied
-      let pool = this.catalog.filter(item => {
+    _filterPool(sourcePool, filters = {}) {
+      return (sourcePool || []).filter(item => {
         if (filters.vertical_id && filters.vertical_id !== 'ALL' && item.vertical_id !== filters.vertical_id) {
           return false;
         }
@@ -180,19 +184,16 @@
           if (filters.status === 'REFERRAL' && !item.is_referral) return false;
         }
         if (filters.entity_type && filters.entity_type !== 'ALL') {
-          const matchEntity = item.entity_types && item.entity_types.some(e => 
+          const matchEntity = item.entity_types && item.entity_types.some(e =>
             normalize(e).includes(normalize(filters.entity_type))
           );
           if (!matchEntity) return false;
         }
         return true;
       });
+    }
 
-      // If no query string, return pool sorted by vertical and name
-      if (queryTokens.length === 0) {
-        return pool.map(item => ({ item, score: 10, matchType: 'DEFAULT' }));
-      }
-
+    _scorePool(pool, qRaw, qNorm, queryTokens, allowFuzzy) {
       const scored = [];
 
       pool.forEach(item => {
@@ -207,53 +208,36 @@
         let score = 0;
         let matchType = 'BROAD';
 
-        // 1. Exact Name Match (Score: 100)
         if (nameNorm === qNorm) {
           score += 100;
           matchType = 'EXACT_NAME';
-        }
-        // 2. Exact Service ID or Form Code (Score: 95)
-        else if (idNorm === qNorm || formsNorm.includes(qNorm)) {
+        } else if (idNorm === qNorm || formsNorm.includes(qNorm)) {
           score += 95;
           matchType = 'EXACT_FORM_OR_ID';
-        }
-        // 3. Exact Alias Match (Score: 90)
-        else if (aliasesNorm.includes(qNorm)) {
+        } else if (aliasesNorm.includes(qNorm)) {
           score += 90;
           matchType = 'EXACT_ALIAS';
-        }
-        // 4. Name starts with Query phrase (Score: 85)
-        else if (nameNorm.startsWith(qNorm + ' ') || nameNorm === qNorm) {
+        } else if (nameNorm.startsWith(qNorm + ' ') || nameNorm === qNorm) {
           score += 85;
           matchType = 'PREFIX_NAME';
-        }
-        // 5. Whole word match in Name (Score: 75)
-        else if (hasExactWord(nameNorm, qNorm)) {
+        } else if (hasExactWord(nameNorm, qNorm)) {
           score += 75;
           matchType = 'WORD_IN_NAME';
-        }
-        // 6. Whole word match in Alias (Score: 65)
-        else if (aliasesNorm.some(a => hasExactWord(a, qNorm))) {
+        } else if (aliasesNorm.some(a => hasExactWord(a, qNorm))) {
           score += 65;
           matchType = 'WORD_IN_ALIAS';
-        }
-        // 7. Whole word match in Form (Score: 60)
-        else if (formsNorm.some(f => hasExactWord(f, qNorm))) {
+        } else if (formsNorm.some(f => hasExactWord(f, qNorm))) {
           score += 60;
           matchType = 'WORD_IN_FORM';
-        }
-        // 8. Substring in Name (Score: 40, ONLY IF query is >= 4 chars to prevent false positives like 'nda' in 'mandatory')
-        else if (qNorm.length >= 4 && nameNorm.includes(qNorm)) {
+        } else if (qNorm.length >= 4 && nameNorm.includes(qNorm)) {
           score += 40;
           matchType = 'SUBSTRING_NAME';
         }
 
-        // Title relevance bonus: if the title itself contains the query phrase as a whole word
         if (hasExactWord(nameNorm, qNorm) && matchType !== 'EXACT_NAME') {
           score += 30;
         }
 
-        // Business problem intent boost: match common business needs with stepped-down boost for secondary targets
         for (let b = 0; b < PROBLEM_QUERY_BOOSTS.length; b++) {
           const pb = PROBLEM_QUERY_BOOSTS[b];
           if (pb.pattern.test(qRaw)) {
@@ -267,7 +251,6 @@
           }
         }
 
-        // Token-level matching with whole-word preference
         let matchedTokensCount = 0;
         queryTokens.forEach(token => {
           let tokenMatched = false;
@@ -303,9 +286,8 @@
             score += 6;
             tokenMatched = true;
           } else if (
-            isFuzzyMatch(token, nameNorm) || 
-            aliasesNorm.some(a => isFuzzyMatch(token, a)) ||
-            keywordsNorm.some(k => isFuzzyMatch(token, k))
+            allowFuzzy &&
+            (isFuzzyMatch(token, nameNorm) || aliasesNorm.some(a => isFuzzyMatch(token, a)))
           ) {
             score += 15;
             tokenMatched = true;
@@ -315,19 +297,80 @@
           if (tokenMatched) matchedTokensCount++;
         });
 
-        // Penalize items that don't match all tokens if query has multiple words
         if (queryTokens.length > 1 && matchType !== 'PROBLEM_INTENT_MATCH' && matchType !== 'EXACT_NAME' && matchType !== 'EXACT_ALIAS') {
           const matchRatio = matchedTokensCount / queryTokens.length;
           score = score * matchRatio;
         }
 
         if (score > 10) {
+          if (!item.is_extended) score += 2;
           scored.push({ item, score, matchType });
         }
       });
 
-      // Sort descending by score
       scored.sort((a, b) => b.score - a.score);
+      return scored;
+    }
+
+    search(query, filters = {}) {
+      this._syncGlobalCatalogs();
+      if (!this.catalog || this.catalog.length === 0) {
+        return [];
+      }
+
+      const qRaw = String(query || '').trim();
+      const qNorm = normalize(qRaw);
+      const queryTokens = qNorm.split(' ').filter(t => t.length > 0);
+      const pool = this._filterPool(this.catalog, filters);
+
+      if (queryTokens.length === 0) {
+        return pool.map(item => ({ item, score: 10, matchType: 'DEFAULT' }));
+      }
+
+      // Pass 1: exact, alias, form & prefix matching without speculative Levenshtein guesses
+      let scored = this._scorePool(pool, qRaw, qNorm, queryTokens, false);
+
+      // Pass 2: typo recovery fallback ONLY if neither catalog nor extended resources have a direct hit
+      if (scored.length === 0) {
+        const extStrict = (this.extendedCatalog && this.extendedCatalog.length > 0)
+          ? this._scorePool(this.extendedCatalog, qRaw, qNorm, queryTokens, false)
+          : [];
+        if (extStrict.length === 0) {
+          scored = this._scorePool(pool, qRaw, qNorm, queryTokens, true);
+        }
+      }
+
+      return scored;
+    }
+
+    searchExtended(query) {
+      this._syncGlobalCatalogs();
+      if (!this.extendedCatalog || this.extendedCatalog.length === 0) {
+        return [];
+      }
+      const qRaw = String(query || '').trim();
+      const qNorm = normalize(qRaw);
+      const queryTokens = qNorm.split(' ').filter(t => t.length > 0);
+      if (queryTokens.length === 0) return [];
+      return this._scorePool(this.extendedCatalog, qRaw, qNorm, queryTokens, false);
+    }
+
+    searchSitewide(query, filters = {}) {
+      this._syncGlobalCatalogs();
+      const qRaw = String(query || '').trim();
+      const qNorm = normalize(qRaw);
+      const queryTokens = qNorm.split(' ').filter(t => t.length > 0);
+      if (queryTokens.length === 0) {
+        return this.search(query, filters);
+      }
+      const combinedPool = [
+        ...this._filterPool(this.catalog.filter(item => item.route !== '/search/'), filters),
+        ...this._filterPool(this.extendedCatalog, {})
+      ];
+      let scored = this._scorePool(combinedPool, qRaw, qNorm, queryTokens, false);
+      if (scored.length === 0) {
+        scored = this._scorePool(this._filterPool(this.catalog, filters), qRaw, qNorm, queryTokens, true);
+      }
       return scored;
     }
   }
@@ -362,6 +405,9 @@
         s.onload = function() {
           if (searchEngine && window.CRAFTEGON_SERVICE_CATALOG) {
             searchEngine.setCatalog(window.CRAFTEGON_SERVICE_CATALOG);
+          }
+          if (searchEngine && window.CRAFTEGON_EXTENDED_DISCOVERY) {
+            searchEngine.setExtendedCatalog(window.CRAFTEGON_EXTENDED_DISCOVERY);
           }
           if (callback) callback();
         };
@@ -438,7 +484,7 @@
 
       let html = `
         <div class="search-section-header">
-          <span>MATCHING CANONICAL SERVICES (${results.length})</span>
+          <span>MATCHING SERVICES &amp; RESOURCES (${results.length})</span>
           <span style="font-size: 0.72rem; color: var(--text-muted);">Top ${displayCount} shown</span>
         </div>
         <div class="search-suggestions-list" role="listbox">
@@ -447,7 +493,9 @@
       for (let i = 0; i < displayCount; i++) {
         const item = results[i].item;
         const statusClass = item.is_referral ? 'search-badge-referral' : 'search-badge-direct';
-        const statusText = item.is_referral ? 'Referral Service' : 'Direct Service';
+        const statusText = item.is_extended
+          ? (item.category_badge || 'Resource')
+          : (item.is_referral ? 'Referral Service' : 'Direct Service');
 
         html += `
           <a href="${item.route}" class="search-result-item" role="option" id="search-opt-${i}" data-index="${i}">
@@ -500,7 +548,7 @@
         if (q.length === 0) {
           renderEmptySuggestions();
         } else {
-          const results = searchEngine.search(q);
+          const results = searchEngine.searchSitewide(q);
           renderSearchResults(results, q);
         }
       }, 100);
@@ -510,7 +558,7 @@
       ensureSearchCatalogLoaded(() => {
         const q = input.value.trim();
         if (q.length > 0) {
-          const results = searchEngine.search(q);
+          const results = searchEngine.searchSitewide(q);
           renderSearchResults(results, q);
         }
       });
@@ -521,7 +569,7 @@
       if (q.length === 0) {
         renderEmptySuggestions();
       } else {
-        const results = searchEngine.search(q);
+        const results = searchEngine.searchSitewide(q);
         renderSearchResults(results, q);
       }
     });

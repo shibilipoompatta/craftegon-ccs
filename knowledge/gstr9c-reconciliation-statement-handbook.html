@@ -38,93 +38,100 @@
 
   <!-- Structured Schema Data (JSON-LD) -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        "@id": "https://ccs.craftegon.com/knowledge/gstr9c-reconciliation-statement-handbook.html#breadcrumb",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://ccs.craftegon.com/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Knowledge Centre",
-            "item": "https://ccs.craftegon.com/knowledge/index.html"
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "GSTR-9C Reconciliation Handbook",
-            "item": "https://ccs.craftegon.com/knowledge/gstr9c-reconciliation-statement-handbook.html"
-          }
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ccs.craftegon.com/knowledge/gstr9c-reconciliation-statement-handbook.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://ccs.craftegon.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Knowledge Centre",
+          "item": "https://ccs.craftegon.com/knowledge/index.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "GSTR-9C Reconciliation Handbook",
+          "item": "https://ccs.craftegon.com/knowledge/gstr9c-reconciliation-statement-handbook.html"
+        }
+      ]
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://ccs.craftegon.com/knowledge/gstr9c-reconciliation-statement-handbook.html#article",
+      "headline": "GSTR-9C Reconciliation Statement Handbook: Self-Certification & Audit Alignment",
+      "url": "https://ccs.craftegon.com/knowledge/gstr9c-reconciliation-statement-handbook.html",
+      "description": "In-depth guide to Form GSTR-9C self-certification for turnovers above ₹5 Crore. Detailed breakdown of Table 5 turnover reconciliations, Table 9 tax paid reconciliation, and Table 12 ITC verification.",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Organization",
+        "name": "CraftEgon Indirect Taxation & Corporate Audit Desk",
+        "url": "https://ccs.craftegon.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "CraftEgon Corporate Services (CCS)",
+        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg",
+        "@id": "https://ccs.craftegon.com/#organization",
+        "url": "https://ccs.craftegon.com/",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
         ]
       },
-      {
-        "@type": "TechArticle",
-        "@id": "https://ccs.craftegon.com/knowledge/gstr9c-reconciliation-statement-handbook.html#article",
-        "headline": "GSTR-9C Reconciliation Statement Handbook: Self-Certification & Audit Alignment",
-        "url": "https://ccs.craftegon.com/knowledge/gstr9c-reconciliation-statement-handbook.html",
-        "description": "In-depth guide to Form GSTR-9C self-certification for turnovers above ₹5 Crore. Detailed breakdown of Table 5 turnover reconciliations, Table 9 tax paid reconciliation, and Table 12 ITC verification.",
-        "inLanguage": "en",
-        "author": {
-          "@type": "Organization",
-          "name": "CraftEgon Indirect Taxation & Corporate Audit Desk",
-          "url": "https://ccs.craftegon.com"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "CraftEgon Corporate Services (CCS)",
-          "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg"
-        },
-        "datePublished": "2026-11-16",
-        "dateModified": "2026-11-16"
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://ccs.craftegon.com/knowledge/gstr9c-reconciliation-statement-handbook.html#faq",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Is certification by a practicing Chartered Accountant or Cost Accountant mandatory for Form GSTR-9C?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. Following amendments introduced by the Finance Act, 2021 with effect from FY 2020-21 onwards, mandatory CA/CMA audit certification of GSTR-9C was omitted. Form GSTR-9C is currently a self-certified reconciliation statement prepared and signed digitally by the registered taxpayer."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How is the ₹5 Crore threshold for GSTR-9C computed?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The ₹5 Crore threshold is based on PAN-level Aggregate Turnover as defined under Section 2(6) of the CGST Act. It aggregates the turnover of all GST registrations of the same legal entity across India, including taxable supplies, exempt supplies, exports, and inter-state branch transfers."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Does filing Form GSTR-9 alone satisfy compliance if GSTR-9C is applicable?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. Under CBIC Circular No. 246/03/2025-GST dated 30 January 2025, where aggregate turnover exceeds ₹5 Crore, filing GSTR-9 without GSTR-9C does not discharge the Section 44 annual return obligation. Late fees under Section 47 continue to accrue until both GSTR-9 and GSTR-9C are furnished."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How does GSTR-9C differ from a Tax Audit under Section 44AB of the Income Tax Act?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "A Section 44AB tax audit certifies income tax computations, profit & loss, and balance sheet disclosures for the Income Tax Department. Form GSTR-9C reconciles the turnover and tax paid reported in GST returns against the audited financial statements. GSTR-9C relies on the audited financial statements as a starting point."
-            }
+      "datePublished": "2026-11-16",
+      "dateModified": "2026-11-16"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ccs.craftegon.com/knowledge/gstr9c-reconciliation-statement-handbook.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is certification by a practicing Chartered Accountant or Cost Accountant mandatory for Form GSTR-9C?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Following amendments introduced by the Finance Act, 2021 with effect from FY 2020-21 onwards, mandatory CA/CMA audit certification of GSTR-9C was omitted. Form GSTR-9C is currently a self-certified reconciliation statement prepared and signed digitally by the registered taxpayer."
           }
-        ]
-      }
-    ]
-  }
+        },
+        {
+          "@type": "Question",
+          "name": "How is the ₹5 Crore threshold for GSTR-9C computed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The ₹5 Crore threshold is based on PAN-level Aggregate Turnover as defined under Section 2(6) of the CGST Act. It aggregates the turnover of all GST registrations of the same legal entity across India, including taxable supplies, exempt supplies, exports, and inter-state branch transfers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does filing Form GSTR-9 alone satisfy compliance if GSTR-9C is applicable?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Under CBIC Circular No. 246/03/2025-GST dated 30 January 2025, where aggregate turnover exceeds ₹5 Crore, filing GSTR-9 without GSTR-9C does not discharge the Section 44 annual return obligation. Late fees under Section 47 continue to accrue until both GSTR-9 and GSTR-9C are furnished."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does GSTR-9C differ from a Tax Audit under Section 44AB of the Income Tax Act?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A Section 44AB tax audit certifies income tax computations, profit & loss, and balance sheet disclosures for the Income Tax Department. Form GSTR-9C reconciles the turnover and tax paid reported in GST returns against the audited financial statements. GSTR-9C relies on the audited financial statements as a starting point."
+          }
+        }
+      ]
+    }
+  ]
+}
   </script>
 
   <style>

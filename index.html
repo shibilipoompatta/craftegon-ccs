@@ -36,14 +36,21 @@
   <link rel="stylesheet" href="/assets/css/bundles.css?v=4.0">
   <!-- Structured Data JSON-LD (WCAG & Schema.org Compliant) -->
   <script type="application/ld+json">
-  {
+{
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "Organization",
       "@id": "https://ccs.craftegon.com/#organization",
       "name": "CraftEgon Corporate Services (CCS)",
-      "alternateName": "CraftEgon Corporate Services",
+      "alternateName": [
+        "CCS",
+        "CraftEgon CCS",
+        "CraftEgon Corporate Services",
+        "CraftEgon Corporate Services (CCS)",
+        "CCS Kerala",
+        "CraftEgon LLP"
+      ],
       "url": "https://ccs.craftegon.com/",
       "logo": "https://ccs.craftegon.com/assets/images/favicon-192x192.png",
       "description": "CraftEgon Corporate Services (CCS) under CraftEgon LLP (LLPIN: ACO-0239) helps businesses navigate registrations, pre-launch approvals, commercial agreements, and ongoing compliance. Commercial Desk: Alappuzha 690501; MCA Registered Office: Chettipadi, Malappuram 676319.",
@@ -70,6 +77,24 @@
           "@type": "Country",
           "name": "India"
         }
+      ],
+      "legalName": "CraftEgon LLP",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "LLPIN",
+        "value": "ACO-0239"
+      },
+      "knowsAbout": [
+        "Companies Act 2013 Incorporation & MCA V3 Filings",
+        "Limited Liability Partnership (LLP) Act 2008 Compliance",
+        "RoC Secretarial Compliance (AOC-4, MGT-7, DIR-3 KYC, DPT-3)",
+        "SARAL Keralam Act 2026 & K-SWIFT Kerala Single-Window Facilitation",
+        "Kerala Clinical Establishments, KSPCB BMW, FSSAI & LSGD Compliance",
+        "Income Tax (ITR-6, ITR-7, Form 3CEB, Form 10B) & GST Annual Returns (GSTR-9/9C)",
+        "RBI FEMA Compliance (FC-GPR, FC-TRS, ODI, FLA Return)",
+        "Trade Marks Act 1999 & IP India Filings",
+        "Digital Personal Data Protection (DPDP) Act 2023 & CERT-In Reporting",
+        "MSMED Act 2006 & Section 43B(h) Delayed Payment Compliance"
       ]
     },
     {
@@ -78,12 +103,22 @@
       "url": "https://ccs.craftegon.com/",
       "name": "CraftEgon Corporate Services (CCS)",
       "alternateName": [
+        "CCS",
+        "CraftEgon CCS",
         "CraftEgon Corporate Services",
         "CCS Corporate Services",
         "ccs.craftegon.com"
       ],
       "publisher": {
         "@id": "https://ccs.craftegon.com/#organization"
+      },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://ccs.craftegon.com/services.html?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
       }
     },
     {
@@ -127,6 +162,96 @@
         {
           "@type": "Country",
           "name": "India"
+        }
+      ],
+      "alternateName": [
+        "CCS",
+        "CraftEgon CCS",
+        "CraftEgon Corporate Services (CCS)"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://ccs.craftegon.com/#webpage",
+      "url": "https://ccs.craftegon.com/",
+      "name": "CraftEgon CCS | Business Setup, Approvals & Compliance in Kerala",
+      "description": "Business setup, Kerala single-window approvals (K-SWIFT / SARAL Keralam Act, 2026), commercial contracts & ongoing compliance under CraftEgon LLP.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@id": "https://ccs.craftegon.com/#website"
+      },
+      "about": {
+        "@id": "https://ccs.craftegon.com/#organization"
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          ".hero-headline",
+          ".hero-lead",
+          ".faq-question",
+          ".faq-answer"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ccs.craftegon.com/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why does CraftEgon organize services around Kerala industry solutions instead of isolated filings?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Setting up a company or LLP is only the first step. In Kerala, healthcare clinics, export logistics hubs, food processing plants, boutique resorts, and training academies often run into delays when state single-window portals (transitioning from K-SWIFT under the 1999 Act / MSME Facilitation Act toward the SARAL Keralam Act, 2026 framework), local body (LSGD) rules, KSPCB consents, Kerala Clinical Establishments registration, and vendor contracts are handled by disconnected vendors. Our four-stage lifecycle model organizes entity launch, ongoing compliance, capital readiness, and asset protection under one desk."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do CraftEgon Corporate Services (CCS) and CraftEgon LLP work together?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "CraftEgon LLP (LLPIN: ACO-0239) is our operating entity (Commercial Desk: Room No.2, NS Building, Kaanjippuzha, Alappuzha 690501; MCA Registered Office: 92/D, Thiruthummal Panakkad, Chettipadi, Tirurangadi, Malappuram 676319), operating CraftEgon Corporate Services (CCS) for corporate structuring, regulatory filings, licensing coordination, and Year-1 governance retainers (with zero banking partnerships). Where helpful for sector ethics and transparency checklists, our playbooks include Periodic Governance and Ethical Compliance Audits (a proprietary, non-statutory CraftEgon diagnostic standard)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does Private Limited company incorporation work under MCA V3?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Under the MCA V3 portal and unified SPICe+ (INC-32) mechanism, incorporation includes Name Reservation (Part A), SPICe+ Part B, up to 2 Director DINs, Certificate of Incorporation (CoI), PAN, TAN, and statutory EPFO/ESIC codes, plus board resolution documentation so you can open an account independently with whichever bank you choose. Actual timelines depend on KYC verification, DSC readiness, and Central Registration Centre (CRC) scrutiny."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the mandatory annual RoC secretarial compliance deadlines?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Key company compliance items include Form AOC-4 (financial statements) within 30 days of the AGM and Form MGT-7/7A (annual return) within 60 days of the AGM, subject to the applicable rules and company category. DIR-3 KYC is a separate requirement: under amended Rule 12A, it is generally due once in every third consecutive financial year by 30 June following that cycle; specified changes to mobile number, email address or residential address must be intimated within 30 days. Section 403 additional fees concern delayed filings under Sections 92 and 137; they should not be applied as a generic DIR-3 KYC penalty. For entities with NRI or foreign capital (FDI/ODI), the annual RBI FLA Return on FLAIR is due by 15 July (with a mandatory revised return due by 30 September if provisional unaudited accounts are submitted first)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are government MCA portal fees and stamp duties included in packages?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Before engagement, you receive an itemised quotation separating our professional fee, applicable government fees, stamp duty, taxes, inclusions, and exclusions. Statutory fees and stamp duty vary by filing, entity, capital, and state against the current official MCA / RoC challan."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can foreign founders or NRIs incorporate an entity in India?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Foreign nationals, NRIs, and foreign corporate bodies can incorporate wholly-owned subsidiaries in India under the 100% Automatic FDI Route across most industry sectors. At least one director on the board must be a resident of India (present in India for at least 182 days in the preceding financial year). Foreign KYC documents require apostille or consular notarization in the origin country."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is CraftEgon Corporate Services (CCS)'s statutory scope under the Advocates Act?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "CraftEgon Corporate Services (CCS) provides corporate secretarial, non-contentious legal drafting, and regulatory filing infrastructure under Indian corporate law. In strict compliance with the Advocates Act, 1961 and Bar Council regulations, CCS does not provide contentious courtroom representation. Formal tribunal or High Court litigation representation is referred to independent practicing advocates engaged under a separate vakalatnama."
+          }
         }
       ]
     }

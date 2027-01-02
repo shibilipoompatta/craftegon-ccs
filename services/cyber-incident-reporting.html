@@ -41,7 +41,7 @@
 
   <!-- Structured Schema Data (JSON-LD) -->
   <script type="application/ld+json">
-  {
+{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -84,8 +84,80 @@
         "@type": "Organization",
         "@id": "https://ccs.craftegon.com/#organization",
         "name": "CraftEgon Corporate Services (CCS)",
-        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg"
+        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg",
+        "url": "https://ccs.craftegon.com/",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ]
+      },
+      "about": {
+        "@id": "https://ccs.craftegon.com/#organization"
+      },
+      "inLanguage": "en-IN",
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "h1",
+          ".if-service-hero p",
+          ".if-faq-question",
+          ".if-faq-answer"
+        ]
       }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://ccs.craftegon.com/services/cyber-incident-reporting.html#service",
+      "name": "Cyber Incident Reporting, CERT-In & IT Act Statutory Mandates",
+      "serviceType": "Data Privacy & Tech Law & Compliance Coordination",
+      "category": "Data Privacy & Tech Law",
+      "url": "https://ccs.craftegon.com/services/cyber-incident-reporting.html",
+      "description": "Cyber Incident Reporting & IT Act Compliance. Supervised by practicing CS & CA professionals.",
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://ccs.craftegon.com/#organization",
+        "name": "CraftEgon Corporate Services (CCS)",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ],
+        "url": "https://ccs.craftegon.com/",
+        "logo": "https://ccs.craftegon.com/assets/images/favicon-192x192.png"
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "India"
+        },
+        {
+          "@type": "State",
+          "name": "Kerala"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ccs.craftegon.com/services/cyber-incident-reporting.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the mandatory timeline for reporting a cybersecurity incident to CERT-In?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cyber incidents must be formally reported to CERT-In within 6 hours of noticing the incident or being brought to notice, as mandated by the 2022 CERT-In directions."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the requirements for system log retention under Indian law?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "All corporate entities and service providers must enable and securely maintain ICT system logs within the Indian jurisdiction for a rolling period of 180 days."
+          }
+        }
+      ]
     }
   ]
 }

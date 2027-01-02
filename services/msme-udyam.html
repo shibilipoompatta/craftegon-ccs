@@ -41,7 +41,7 @@
 
   <!-- Structured Schema Data (JSON-LD) -->
   <script type="application/ld+json">
-  {
+{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -84,8 +84,102 @@
         "@type": "Organization",
         "@id": "https://ccs.craftegon.com/#organization",
         "name": "CraftEgon Corporate Services (CCS)",
-        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg"
+        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg",
+        "url": "https://ccs.craftegon.com/",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ]
+      },
+      "about": {
+        "@id": "https://ccs.craftegon.com/#organization"
+      },
+      "inLanguage": "en-IN",
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "h1",
+          ".if-service-hero p"
+        ]
       }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://ccs.craftegon.com/services/msme-udyam.html#service",
+      "name": "MSME / Udyam Registration Online",
+      "serviceType": "Business Formation & Structuring & Compliance Coordination",
+      "category": "Business Formation & Structuring",
+      "url": "https://ccs.craftegon.com/services/msme-udyam.html",
+      "description": "Official MSME / Udyam Registration Online advisory and filing by CraftEgon Corporate Services (CCS) under the MSMED Act, 2006. Secure priority sector lending.",
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://ccs.craftegon.com/#organization",
+        "name": "CraftEgon Corporate Services (CCS)",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ],
+        "url": "https://ccs.craftegon.com/",
+        "logo": "https://ccs.craftegon.com/assets/images/favicon-192x192.png"
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "India"
+        },
+        {
+          "@type": "State",
+          "name": "Kerala"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ccs.craftegon.com/services/msme-udyam.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is GSTIN mandatory to obtain an Udyam Registration?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "GSTIN is mandatory for all enterprises that are statutorily required to register under the Central Goods and Services Tax Act, 2017. However, micro enterprises that are legally exempt from GST registration (e.g. annual turnover below statutory threshold limits) can register on Udyam with PAN and Aadhaar only."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does an Udyam Registration Certificate expire or require annual renewal?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The Udyam Registration Certificate has permanent lifetime validity and does not expire. However, enterprises must update their annual ITR and GST return details on the Udyam portal each year to maintain their official Micro, Small, or Medium classification status."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can retail and wholesale traders register on Udyam?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The Ministry of MSME issued an official office memorandum allowing retail and wholesale traders (NIC codes 45, 46, and 47) to obtain Udyam Registration, specifically extending Priority Sector Lending (PSL) benefits from commercial banks."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does Section 43B(h) of the Income Tax Act benefit MSME suppliers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Under Section 43B(h), any buyer purchasing goods or services from a registered Micro or Small enterprise must clear their invoices within 15 days (or up to 45 days if agreed in writing). If delayed beyond this period, the buyer cannot claim the expense as a tax deduction until actual payment is made."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a business have more than one Udyam Registration Number?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Under Ministry regulations, only one URN can be issued per PAN. An enterprise operating multiple branches, manufacturing plants, or diverse business activities must add all additional units and NIC codes under its single master Udyam registration."
+          }
+        }
+      ]
     }
   ]
 }

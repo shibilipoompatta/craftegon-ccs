@@ -41,7 +41,7 @@
 
   <!-- Structured Schema Data (JSON-LD) -->
   <script type="application/ld+json">
-  {
+{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -84,8 +84,83 @@
         "@type": "Organization",
         "@id": "https://ccs.craftegon.com/#organization",
         "name": "CraftEgon Corporate Services (CCS)",
-        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg"
+        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg",
+        "url": "https://ccs.craftegon.com/",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ]
+      },
+      "about": {
+        "@id": "https://ccs.craftegon.com/#organization"
+      },
+      "inLanguage": "en-IN",
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "h1",
+          ".if-service-hero p",
+          ".if-faq-question",
+          ".if-faq-answer"
+        ]
       }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://ccs.craftegon.com/services/llp-form24-strike-off.html#service",
+      "name": "LLP Form 24 Fast-Track Strike-Off & Closure",
+      "serviceType": "Corporate Compliance & Secretarial & Compliance Coordination",
+      "category": "Corporate Compliance & Secretarial",
+      "url": "https://ccs.craftegon.com/services/llp-form24-strike-off.html",
+      "description": "LLP Form 24 Fast-Track Strike-Off coordinated by CraftEgon CCS: structured documentation, statutory e-filing, and compliance support across Kerala & India.",
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://ccs.craftegon.com/#organization",
+        "name": "CraftEgon Corporate Services (CCS)",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ],
+        "url": "https://ccs.craftegon.com/",
+        "logo": "https://ccs.craftegon.com/assets/images/favicon-192x192.png"
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "India"
+        },
+        {
+          "@type": "State",
+          "name": "Kerala"
+        }
+      ],
+      "alternateName": [
+        "LLP Form 24 Fast-Track Strike-Off"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ccs.craftegon.com/services/llp-form24-strike-off.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can an LLP be struck off if overdue Form 8 or Form 11 have not been filed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Under Rule 37(1)(b), an inoperative LLP can file Form 24 provided it has closed bank accounts and extinguished all liabilities, but Form 3 must be on record."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do all partners need to consent to LLP strike-off?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Unanimous written consent of all partners is mandatory for voluntary strike-off."
+          }
+        }
+      ]
     }
   ]
 }

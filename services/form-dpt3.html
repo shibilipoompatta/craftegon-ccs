@@ -41,7 +41,7 @@
 
   <!-- Structured Schema Data (JSON-LD) -->
   <script type="application/ld+json">
-  {
+{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -84,8 +84,80 @@
         "@type": "Organization",
         "@id": "https://ccs.craftegon.com/#organization",
         "name": "CraftEgon Corporate Services (CCS)",
-        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg"
+        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg",
+        "url": "https://ccs.craftegon.com/",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ]
+      },
+      "about": {
+        "@id": "https://ccs.craftegon.com/#organization"
+      },
+      "inLanguage": "en-IN",
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "h1",
+          ".if-service-hero p",
+          ".if-faq-question",
+          ".if-faq-answer"
+        ]
       }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://ccs.craftegon.com/services/form-dpt3.html#service",
+      "name": "Form DPT-3 Return of Deposits & Loans",
+      "serviceType": "Corporate Compliance & Secretarial & Compliance Coordination",
+      "category": "Corporate Compliance & Secretarial",
+      "url": "https://ccs.craftegon.com/services/form-dpt3.html",
+      "description": "Form DPT-3 Return of Deposits coordinated by CraftEgon CCS: structured documentation, statutory e-filing, and compliance support across Kerala & India.",
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://ccs.craftegon.com/#organization",
+        "name": "CraftEgon Corporate Services (CCS)",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ],
+        "url": "https://ccs.craftegon.com/",
+        "logo": "https://ccs.craftegon.com/assets/images/favicon-192x192.png"
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "India"
+        },
+        {
+          "@type": "State",
+          "name": "Kerala"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ccs.craftegon.com/services/form-dpt3.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is DPT-3 mandatory for companies with zero loans?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. If a company has zero deposits and zero outstanding loans or advances as of March 31st, filing Form DPT-3 is not required."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a private company accept loans from shareholders?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Loans from shareholders are treated as deposits unless specific exemptions under the Deposit Rules are satisfied."
+          }
+        }
+      ]
     }
   ]
 }

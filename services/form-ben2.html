@@ -41,7 +41,7 @@
 
   <!-- Structured Schema Data (JSON-LD) -->
   <script type="application/ld+json">
-  {
+{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -84,8 +84,80 @@
         "@type": "Organization",
         "@id": "https://ccs.craftegon.com/#organization",
         "name": "CraftEgon Corporate Services (CCS)",
-        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg"
+        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg",
+        "url": "https://ccs.craftegon.com/",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ]
+      },
+      "about": {
+        "@id": "https://ccs.craftegon.com/#organization"
+      },
+      "inLanguage": "en-IN",
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "h1",
+          ".if-service-hero p",
+          ".if-faq-question",
+          ".if-faq-answer"
+        ]
       }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://ccs.craftegon.com/services/form-ben2.html#service",
+      "name": "Form BEN-2 Significant Beneficial Ownership (SBO)",
+      "serviceType": "Corporate Compliance & Secretarial & Compliance Coordination",
+      "category": "Corporate Compliance & Secretarial",
+      "url": "https://ccs.craftegon.com/services/form-ben2.html",
+      "description": "Form BEN-2 Significant Beneficial Ownership. Supervised by practicing CS & CA professionals.",
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://ccs.craftegon.com/#organization",
+        "name": "CraftEgon Corporate Services (CCS)",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ],
+        "url": "https://ccs.craftegon.com/",
+        "logo": "https://ccs.craftegon.com/assets/images/favicon-192x192.png"
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "India"
+        },
+        {
+          "@type": "State",
+          "name": "Kerala"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ccs.craftegon.com/services/form-ben2.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does BEN-2 apply if all shareholders are natural individuals?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. If all shares are held directly by natural individuals in their personal names, Form BEN-2 is not triggered."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who is considered a Significant Beneficial Owner (SBO)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "An individual who holds directly or indirectly ≥ 10% shares, voting rights, or right to receive ≥ 10% distributable dividends, or exercises significant influence or control."
+          }
+        }
+      ]
     }
   ]
 }

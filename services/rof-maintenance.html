@@ -41,7 +41,7 @@
 
   <!-- Structured Schema Data (JSON-LD) -->
   <script type="application/ld+json">
-  {
+{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -84,8 +84,80 @@
         "@type": "Organization",
         "@id": "https://ccs.craftegon.com/#organization",
         "name": "CraftEgon Corporate Services (CCS)",
-        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg"
+        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg",
+        "url": "https://ccs.craftegon.com/",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ]
+      },
+      "about": {
+        "@id": "https://ccs.craftegon.com/#organization"
+      },
+      "inLanguage": "en-IN",
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "h1",
+          ".if-service-hero p",
+          ".if-faq-question",
+          ".if-faq-answer"
+        ]
       }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://ccs.craftegon.com/services/rof-maintenance.html#service",
+      "name": "Registrar of Firms (RoF) Maintenance & Amendments",
+      "serviceType": "Corporate Compliance & Secretarial & Compliance Coordination",
+      "category": "Corporate Compliance & Secretarial",
+      "url": "https://ccs.craftegon.com/services/rof-maintenance.html",
+      "description": "Registrar of Firms (RoF) Maintenance coordinated by CraftEgon CCS: structured documentation, statutory e-filing, and compliance support across Kerala & India.",
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://ccs.craftegon.com/#organization",
+        "name": "CraftEgon Corporate Services (CCS)",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ],
+        "url": "https://ccs.craftegon.com/",
+        "logo": "https://ccs.craftegon.com/assets/images/favicon-192x192.png"
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "India"
+        },
+        {
+          "@type": "State",
+          "name": "Kerala"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ccs.craftegon.com/services/rof-maintenance.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is a supplementary partnership deed mandatory for adding a partner?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Any change in partners, profit-sharing ratios, or capital contributions must be formalized via an executed supplementary partnership deed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does it take for RoF to update partner records?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Typically 15 to 30 working days depending on state municipal/district RoF processing timelines."
+          }
+        }
+      ]
     }
   ]
 }

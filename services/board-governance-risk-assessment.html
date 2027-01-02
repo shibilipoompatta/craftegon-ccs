@@ -41,7 +41,7 @@
 
   <!-- Structured Schema Data (JSON-LD) -->
   <script type="application/ld+json">
-  {
+{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -84,8 +84,80 @@
         "@type": "Organization",
         "@id": "https://ccs.craftegon.com/#organization",
         "name": "CraftEgon Corporate Services (CCS)",
-        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg"
+        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg",
+        "url": "https://ccs.craftegon.com/",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ]
+      },
+      "about": {
+        "@id": "https://ccs.craftegon.com/#organization"
+      },
+      "inLanguage": "en-IN",
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "h1",
+          ".if-service-hero p",
+          ".if-faq-question",
+          ".if-faq-answer"
+        ]
       }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://ccs.craftegon.com/services/board-governance-risk-assessment.html#service",
+      "name": "Internal Board Governance & Secretarial Health Check",
+      "serviceType": "Governance, Audit & Risk & Compliance Coordination",
+      "category": "Governance, Audit & Risk",
+      "url": "https://ccs.craftegon.com/services/board-governance-risk-assessment.html",
+      "description": "Internal Board Governance Risk Assessment. Supervised by practicing CS & CA professionals.",
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://ccs.craftegon.com/#organization",
+        "name": "CraftEgon Corporate Services (CCS)",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ],
+        "url": "https://ccs.craftegon.com/",
+        "logo": "https://ccs.craftegon.com/assets/images/favicon-192x192.png"
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "India"
+        },
+        {
+          "@type": "State",
+          "name": "Kerala"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ccs.craftegon.com/services/board-governance-risk-assessment.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the difference between an internal governance health check and a statutory secretarial audit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A governance health check is a proactive internal diagnostic and rectification exercise for any company. A statutory secretarial audit (MR-3) is a mandatory annual legal compliance requirement under Section 204 for specified larger entities."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How often should a company conduct an internal board governance review?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Best corporate governance practices recommend an annual review, or a dedicated comprehensive review 3 to 6 months prior to any planned institutional equity fundraising or major corporate restructuring."
+          }
+        }
+      ]
     }
   ]
 }

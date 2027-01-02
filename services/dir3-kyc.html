@@ -41,7 +41,7 @@
 
   <!-- Structured Schema Data (JSON-LD) -->
   <script type="application/ld+json">
-  {
+{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -84,8 +84,105 @@
         "@type": "Organization",
         "@id": "https://ccs.craftegon.com/#organization",
         "name": "CraftEgon Corporate Services (CCS)",
-        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg"
+        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg",
+        "url": "https://ccs.craftegon.com/",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ]
+      },
+      "about": {
+        "@id": "https://ccs.craftegon.com/#organization"
+      },
+      "inLanguage": "en-IN",
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "h1",
+          ".if-service-hero p"
+        ]
       }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://ccs.craftegon.com/services/dir3-kyc.html#service",
+      "name": "DIR-3 KYC Director Verification (Rule 12A)",
+      "serviceType": "Corporate Compliance & Secretarial & Compliance Coordination",
+      "category": "Corporate Compliance & Secretarial",
+      "url": "https://ccs.craftegon.com/services/dir3-kyc.html",
+      "description": "DIR-3 KYC and director particulars update support under Rule 12A, including the current periodic KYC cycle and event-based particulars updates.",
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://ccs.craftegon.com/#organization",
+        "name": "CraftEgon Corporate Services (CCS)",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ],
+        "url": "https://ccs.craftegon.com/",
+        "logo": "https://ccs.craftegon.com/assets/images/favicon-192x192.png"
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "India"
+        },
+        {
+          "@type": "State",
+          "name": "Kerala"
+        }
+      ],
+      "alternateName": [
+        "DIR-3 KYC and Director Particulars Update"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ccs.craftegon.com/services/dir3-kyc.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the current DIR-3 KYC filing cycle?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Under amended Rule 12A, KYC is generally required once in every third consecutive financial year, by 30 June following that third financial year. Check the individual’s last KYC filing and current MCA record to calculate the next due date."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if I miss the applicable KYC due date?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The DIN status and remedial filing route should be checked on the MCA portal. Any additional fee or reactivation step depends on applicable rules and the individual record; confirm applicable fees from the current MCA portal."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do disqualified directors or directors of dormant companies still need to file?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Applicability depends on the DIN holder’s status, filing history and current MCA records. A dormant or defunct company does not by itself determine the individual’s next KYC due date; check the applicable Rule 12A cycle and portal status."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a foreign national holding a DIN file DIR-3 KYC with an international phone number?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The MCA V3 system allows foreign mobile country codes for verified foreign nationals holding DIN, enabling international OTP delivery during the verification process."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I know if I should file Web KYC or the e-Form?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The MCA portal and current filing instructions determine whether Web KYC or the e-Form route applies. Do not infer the filing mode solely from a prior-year submission. Changes to prescribed particulars must be intimated within the applicable 30-day period."
+          }
+        }
+      ]
     }
   ]
 }

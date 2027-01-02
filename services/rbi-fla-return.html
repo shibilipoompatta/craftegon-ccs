@@ -41,7 +41,7 @@
 
   <!-- Structured Schema Data (JSON-LD) -->
   <script type="application/ld+json">
-  {
+{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -84,8 +84,80 @@
         "@type": "Organization",
         "@id": "https://ccs.craftegon.com/#organization",
         "name": "CraftEgon Corporate Services (CCS)",
-        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg"
+        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg",
+        "url": "https://ccs.craftegon.com/",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ]
+      },
+      "about": {
+        "@id": "https://ccs.craftegon.com/#organization"
+      },
+      "inLanguage": "en-IN",
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "h1",
+          ".if-service-hero p",
+          ".if-faq-question",
+          ".if-faq-answer"
+        ]
       }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://ccs.craftegon.com/services/rbi-fla-return.html#service",
+      "name": "RBI Foreign Liabilities and Assets (FLA) Return Filing",
+      "serviceType": "International Business & FEMA & Compliance Coordination",
+      "category": "International Business & FEMA",
+      "url": "https://ccs.craftegon.com/services/rbi-fla-return.html",
+      "description": "RBI FLA Return Filing (Foreign Liabilities & Assets). Supervised by practicing CS & CA professionals.",
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://ccs.craftegon.com/#organization",
+        "name": "CraftEgon Corporate Services (CCS)",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ],
+        "url": "https://ccs.craftegon.com/",
+        "logo": "https://ccs.craftegon.com/assets/images/favicon-192x192.png"
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "India"
+        },
+        {
+          "@type": "State",
+          "name": "Kerala"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ccs.craftegon.com/services/rbi-fla-return.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the annual statutory deadline for filing the RBI FLA return?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The mandatory statutory deadline is 15th July of every year, reporting financial positions as of 31st March of the preceding financial year."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can the FLA return be filed on the basis of unaudited provisional accounts?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. If the company's annual audit is not finalized by 15th July, the FLA return can be submitted based on provisional unaudited accounts on or before 15th July. A mandatory revised return incorporating audited figures must then be filed on the FLAIR portal on or before 30th September."
+          }
+        }
+      ]
     }
   ]
 }

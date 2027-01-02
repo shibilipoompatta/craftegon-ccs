@@ -80,6 +80,8 @@ Disallow: /admin/
 Disallow: /portal/
 
 # ------------------------------------------------------------------------------
-# Sitemaps & Machine-Readable AI Knowledge Manifest
+# Sitemaps & Machine-Readable AI Knowledge Manifest (GEO)
+# Index: https://ccs.craftegon.com/llms.txt
+# Full Corpus: https://ccs.craftegon.com/llms-full.txt
 # ------------------------------------------------------------------------------
 Sitemap: https://ccs.craftegon.com/sitemap.xml

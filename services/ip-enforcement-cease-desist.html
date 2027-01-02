@@ -41,7 +41,7 @@
 
   <!-- Structured Schema Data (JSON-LD) -->
   <script type="application/ld+json">
-  {
+{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -84,8 +84,80 @@
         "@type": "Organization",
         "@id": "https://ccs.craftegon.com/#organization",
         "name": "CraftEgon Corporate Services (CCS)",
-        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg"
+        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg",
+        "url": "https://ccs.craftegon.com/",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ]
+      },
+      "about": {
+        "@id": "https://ccs.craftegon.com/#organization"
+      },
+      "inLanguage": "en-IN",
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "h1",
+          ".if-service-hero p",
+          ".if-faq-question",
+          ".if-faq-answer"
+        ]
       }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://ccs.craftegon.com/services/ip-enforcement-cease-desist.html#service",
+      "name": "IP Enforcement & Cease and Desist Issuance",
+      "serviceType": "Intellectual Property (IPR) & Compliance Coordination",
+      "category": "Intellectual Property (IPR)",
+      "url": "https://ccs.craftegon.com/services/ip-enforcement-cease-desist.html",
+      "description": "IP Enforcement & Cease and Desist Issuance. Supervised by practicing CS & CA professionals.",
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://ccs.craftegon.com/#organization",
+        "name": "CraftEgon Corporate Services (CCS)",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ],
+        "url": "https://ccs.craftegon.com/",
+        "logo": "https://ccs.craftegon.com/assets/images/favicon-192x192.png"
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "India"
+        },
+        {
+          "@type": "State",
+          "name": "Kerala"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ccs.craftegon.com/services/ip-enforcement-cease-desist.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What should be the response timeline given in a Cease and Desist notice?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Enrolled counsel and standard commercial practice generally provide 7 to 15 calendar days from receipt for the recipient to comply, withdraw infringing goods, and execute formal written undertakings; formal legal notices and court filings are referred to independent enrolled Indian Advocates."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can an infringer sue for 'groundless threats' under the Trade Marks Act?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Section 142 of the Trade Marks Act permits actions against groundless threats of legal proceedings, which is why notices must be drafted strictly by experienced IP counsel establishing clear prima facie infringement."
+          }
+        }
+      ]
     }
   ]
 }

@@ -41,7 +41,7 @@
 
   <!-- Structured Schema Data (JSON-LD) -->
   <script type="application/ld+json">
-  {
+{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -84,8 +84,80 @@
         "@type": "Organization",
         "@id": "https://ccs.craftegon.com/#organization",
         "name": "CraftEgon Corporate Services (CCS)",
-        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg"
+        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg",
+        "url": "https://ccs.craftegon.com/",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ]
+      },
+      "about": {
+        "@id": "https://ccs.craftegon.com/#organization"
+      },
+      "inLanguage": "en-IN",
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "h1",
+          ".if-service-hero p",
+          ".if-faq-question",
+          ".if-faq-answer"
+        ]
       }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://ccs.craftegon.com/services/fast-track-mergers.html#service",
+      "name": "Section 233 Fast-Track Parent-Subsidiary & Small Company Mergers",
+      "serviceType": "Corporate Transactions & M&A & Compliance Coordination",
+      "category": "Corporate Transactions & M&A",
+      "url": "https://ccs.craftegon.com/services/fast-track-mergers.html",
+      "description": "Section 233 Fast-Track Mergers & Amalgamations. Supervised by practicing CS & CA professionals.",
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://ccs.craftegon.com/#organization",
+        "name": "CraftEgon Corporate Services (CCS)",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ],
+        "url": "https://ccs.craftegon.com/",
+        "logo": "https://ccs.craftegon.com/assets/images/favicon-192x192.png"
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "India"
+        },
+        {
+          "@type": "State",
+          "name": "Kerala"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ccs.craftegon.com/services/fast-track-mergers.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How long does a Section 233 fast-track merger take?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A Section 233 merger typically takes 4 to 6 months from board approval to RD confirmation, compared to 12 to 18 months for standard NCLT court mergers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens if the Regional Director or ROC objects to the fast-track scheme?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "If the Regional Director considers the scheme not in public interest or prejudicial to creditors, they file an application before the NCLT within 60 days to convert it into a standard Section 232 proceeding."
+          }
+        }
+      ]
     }
   ]
 }

@@ -41,7 +41,7 @@
 
   <!-- Structured Schema Data (JSON-LD) -->
   <script type="application/ld+json">
-  {
+{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -84,8 +84,80 @@
         "@type": "Organization",
         "@id": "https://ccs.craftegon.com/#organization",
         "name": "CraftEgon Corporate Services (CCS)",
-        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg"
+        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg",
+        "url": "https://ccs.craftegon.com/",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ]
+      },
+      "about": {
+        "@id": "https://ccs.craftegon.com/#organization"
+      },
+      "inLanguage": "en-IN",
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "h1",
+          ".if-service-hero p",
+          ".if-faq-question",
+          ".if-faq-answer"
+        ]
       }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://ccs.craftegon.com/services/pf-esic-compliance.html#service",
+      "name": "PF / ESIC Statutory Registration & Monthly Return Filings",
+      "serviceType": "Licenses & Statutory Registrations & Compliance Coordination",
+      "category": "Licenses & Statutory Registrations",
+      "url": "https://ccs.craftegon.com/services/pf-esic-compliance.html",
+      "description": "PF, ESIC & Professional Tax Compliance coordinated by CraftEgon CCS: structured documentation, statutory e-filing, and compliance support across Kerala & India.",
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://ccs.craftegon.com/#organization",
+        "name": "CraftEgon Corporate Services (CCS)",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ],
+        "url": "https://ccs.craftegon.com/",
+        "logo": "https://ccs.craftegon.com/assets/images/favicon-192x192.png"
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "India"
+        },
+        {
+          "@type": "State",
+          "name": "Kerala"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ccs.craftegon.com/services/pf-esic-compliance.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the statutory deadline for depositing monthly PF and ESIC contributions?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Monthly PF and ESIC contributions must be deposited on or before the 15th of the succeeding month via the respective government portals."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can an establishment register voluntarily under PF even with fewer than 20 employees?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Establishments with fewer than 20 employees can apply for voluntary registration under Section 1(4) of the EPF Act upon mutual agreement."
+          }
+        }
+      ]
     }
   ]
 }

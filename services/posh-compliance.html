@@ -41,7 +41,7 @@
 
   <!-- Structured Schema Data (JSON-LD) -->
   <script type="application/ld+json">
-  {
+{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -84,8 +84,80 @@
         "@type": "Organization",
         "@id": "https://ccs.craftegon.com/#organization",
         "name": "CraftEgon Corporate Services (CCS)",
-        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg"
+        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg",
+        "url": "https://ccs.craftegon.com/",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ]
+      },
+      "about": {
+        "@id": "https://ccs.craftegon.com/#organization"
+      },
+      "inLanguage": "en-IN",
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "h1",
+          ".if-service-hero p",
+          ".if-faq-question",
+          ".if-faq-answer"
+        ]
       }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://ccs.craftegon.com/services/posh-compliance.html#service",
+      "name": "Mandatory POSH Act Compliance & Internal Committee (IC) Setup",
+      "serviceType": "Employment & HR Compliance & Compliance Coordination",
+      "category": "Employment & HR Compliance",
+      "url": "https://ccs.craftegon.com/services/posh-compliance.html",
+      "description": "POSH Act Compliance & Internal Committee Setup. Supervised by practicing CS & CA professionals.",
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://ccs.craftegon.com/#organization",
+        "name": "CraftEgon Corporate Services (CCS)",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ],
+        "url": "https://ccs.craftegon.com/",
+        "logo": "https://ccs.craftegon.com/assets/images/favicon-192x192.png"
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "India"
+        },
+        {
+          "@type": "State",
+          "name": "Kerala"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ccs.craftegon.com/services/posh-compliance.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is POSH compliance mandatory if an enterprise has fewer than 10 employees?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "While an Internal Committee (IC) is not required for fewer than 10 employees, the employer must still comply with basic anti-harassment provisions; complaints are handled by the District Local Committee (LC)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the annual POSH report need to be disclosed in the MCA Board Report?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Under Section 134 read with the Companies (Accounts) Rules, every company must include a mandatory disclosure in its Annual Board Report confirming compliance with the constitution of the Internal Committee."
+          }
+        }
+      ]
     }
   ]
 }

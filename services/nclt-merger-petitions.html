@@ -41,7 +41,7 @@
 
   <!-- Structured Schema Data (JSON-LD) -->
   <script type="application/ld+json">
-  {
+{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -84,8 +84,115 @@
         "@type": "Organization",
         "@id": "https://ccs.craftegon.com/#organization",
         "name": "CraftEgon Corporate Services (CCS)",
-        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg"
+        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg",
+        "url": "https://ccs.craftegon.com/",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ]
+      },
+      "about": {
+        "@id": "https://ccs.craftegon.com/#organization"
+      },
+      "inLanguage": "en-IN",
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "h1",
+          ".if-service-hero p",
+          ".if-faq-question",
+          ".if-faq-answer"
+        ]
       }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://ccs.craftegon.com/services/nclt-merger-petitions.html#service",
+      "name": "NCLT Merger Petition & Complex Amalgamation Execution",
+      "serviceType": "Corporate Transactions & M&A & Compliance Coordination",
+      "category": "Corporate Transactions & M&A",
+      "url": "https://ccs.craftegon.com/services/nclt-merger-petitions.html",
+      "description": "Transactional secretarial support, meeting convening, valuation coordination, and statutory filings for corporate schemes under Sections 230–232 of Companies Act 2013.",
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://ccs.craftegon.com/#organization",
+        "name": "CraftEgon Corporate Services (CCS)",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ],
+        "url": "https://ccs.craftegon.com/",
+        "logo": "https://ccs.craftegon.com/assets/images/favicon-192x192.png"
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "India"
+        },
+        {
+          "@type": "State",
+          "name": "Kerala"
+        }
+      ],
+      "alternateName": [
+        "NCLT Merger Scheme Secretarial & Transactional Execution"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ccs.craftegon.com/services/nclt-merger-petitions.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the typical timeline for an NCLT merger scheme from inception to completion?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A standard corporate scheme under Sections 230–232 typically spans 9 to 15 months. The timeline comprises: 1–2 months for valuation and board approvals; 2–3 months for First Motion listing and orders; 1–2 months for convening meetings and newspaper notices; 3–4 months for Second Motion regulatory representations (RD, RoC, OL, Income Tax); and 1–2 months for final order pronouncement and Form INC-28 filing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can the NCLT dispense with holding shareholder or creditor meetings?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Under Section 230(9), the Tribunal may dispense with calling a meeting of creditors or any class of creditors where creditors having at least ninety percent (90%) value agree and confirm the scheme by way of consent affidavits. For shareholders, while Section 230 does not contain an identical dispensation clause, tribunals routinely grant meeting dispensations where 100% written consent affidavits are submitted by all shareholders in closely-held private companies."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between the \"Appointed Date\" and the \"Effective Date\"?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The \"Appointed Date\" is the specific date from which the scheme legally and financially takes effect for accounting, asset valuation, and income tax purposes (usually the beginning of a financial year). The \"Effective Date\" is the date on which the certified sanction order is formally filed with the Registrar of Companies in Form INC-28. Once the Effective Date is reached, the scheme operates retrospectively from the Appointed Date."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What role does the Official Liquidator (OL) play in an NCLT merger?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Under Section 232(7), the NCLT cannot sanction the dissolution of a transferor company without receiving a report from the Official Liquidator confirming that the affairs of the transferor company have not been conducted in a manner prejudicial to the interests of its members or to public interest. The OL scrutinizes books, auditor reports, and statutory registers before submitting this report."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does an NCLT scheme ensure tax neutrality under the Income Tax Act?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Under Section 47(vi) and Section 47(vii) of the Income Tax Act, 1961, any transfer of capital assets in an amalgamation is exempt from capital gains tax, provided: (1) All property and liabilities of the amalgamating company become the property and liabilities of the amalgamated company; and (2) Shareholders holding not less than three-fourths (75%) in value of shares in the amalgamating company become shareholders of the amalgamated company."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why must courtroom advocacy be conducted by independent practicing advocates?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Under the Advocates Act, 1961 and Bar Council of India regulations, corporate services entities are legally prohibited from acting as litigation counsel or conducting oral advocacy before judicial and quasi-judicial tribunals. CraftEgon Corporate Services (CCS) specializes in transactional corporate secretarial execution, accounting alignment, valuation management, and regulatory compliance. All courtroom appearances and tribunal arguments before NCLT benches are conducted strictly by independent practicing advocates engaged on separate vakalatnama."
+          }
+        }
+      ]
     }
   ]
 }

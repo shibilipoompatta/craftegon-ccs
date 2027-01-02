@@ -41,119 +41,148 @@
 
   <!-- Structured Schema Data (JSON-LD) -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        "@id": "https://ccs.craftegon.com/services/partnership-registration.html#breadcrumb",
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ccs.craftegon.com/services/partnership-registration.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://ccs.craftegon.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Entity Formation & Structuring",
+          "item": "https://ccs.craftegon.com/verticals/01-entity-formation.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Partnership Firm Registration",
+          "item": "https://ccs.craftegon.com/services/partnership-registration.html"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://ccs.craftegon.com/services/partnership-registration.html#service",
+      "name": "Partnership Firm Registration & Governance",
+      "serviceType": "Commercial Legal & Registrar of Firms Filing Service",
+      "provider": {
+        "@type": "Organization",
+        "name": "CraftEgon Corporate Services (CCS)",
+        "url": "https://ccs.craftegon.com",
+        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg",
+        "@id": "https://ccs.craftegon.com/#organization",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ]
+      },
+      "description": "Comprehensive legal drafting of customized Partnership Deeds, stamp duty verification, professional attestation, and statutory registration with the Registrar of Firms (RoF) under Section 58 of the Indian Partnership Act, 1932, including Kerala eGroops 2.0 filing and PAN/GST operationalization.",
+      "areaServed": "IN",
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Partnership Registration Retainer Packages",
         "itemListElement": [
           {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://ccs.craftegon.com/"
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Standard RoF Registration & Deed Drafting"
+            },
+            "price": "6999",
+            "priceCurrency": "INR"
           },
           {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Entity Formation & Structuring",
-            "item": "https://ccs.craftegon.com/verticals/01-entity-formation.html"
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "Partnership Firm Registration",
-            "item": "https://ccs.craftegon.com/services/partnership-registration.html"
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Comprehensive Enterprise & Tax Retainer"
+            },
+            "price": "12999",
+            "priceCurrency": "INR"
           }
         ]
       },
-      {
-        "@type": "Service",
-        "@id": "https://ccs.craftegon.com/services/partnership-registration.html#service",
-        "name": "Partnership Firm Registration & Governance",
-        "serviceType": "Commercial Legal & Registrar of Firms Filing Service",
-        "provider": {
-          "@type": "Organization",
-          "name": "CraftEgon Corporate Services (CCS)",
-          "url": "https://ccs.craftegon.com",
-          "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg"
-        },
-        "description": "Comprehensive legal drafting of customized Partnership Deeds, stamp duty verification, professional attestation, and statutory registration with the Registrar of Firms (RoF) under Section 58 of the Indian Partnership Act, 1932, including Kerala eGroops 2.0 filing and PAN/GST operationalization.",
-        "areaServed": "IN",
-        "hasOfferCatalog": {
-          "@type": "OfferCatalog",
-          "name": "Partnership Registration Retainer Packages",
-          "itemListElement": [
-            {
-              "@type": "Offer",
-              "itemOffered": {
-                "@type": "Service",
-                "name": "Standard RoF Registration & Deed Drafting"
-              },
-              "price": "6999",
-              "priceCurrency": "INR"
-            },
-            {
-              "@type": "Offer",
-              "itemOffered": {
-                "@type": "Service",
-                "name": "Comprehensive Enterprise & Tax Retainer"
-              },
-              "price": "12999",
-              "priceCurrency": "INR"
-            }
-          ]
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://ccs.craftegon.com/services/partnership-registration.html#faq",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Is registration of a partnership firm compulsory under Indian law?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Registration under the Indian Partnership Act, 1932 is technically voluntary at inception. However, Section 69 imposes severe civil legal disabilities on unregistered firms: an unregistered firm cannot file a lawsuit against third parties to enforce contractual rights, nor can co-partners sue each other or the firm on partnership contracts. Therefore, registration with the Registrar of Firms (RoF) is commercially essential."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Does notarizing a partnership deed make the firm legally registered?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. Notarisation merely proves the identity of signatories under the Notaries Act, 1952. It does NOT register the firm. A firm is registered only when an application in Form A is filed under Section 58 with the jurisdictional Registrar of Firms (RoF) and an entry is made in the Register of Firms under Section 59, leading to the issuance of Form C (Certificate of Registration)."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What is the maximum number of partners permitted in a partnership firm?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Under Section 464 of the Companies Act, 2013 read with Rule 10 of the Companies (Miscellaneous) Rules, 2014, a partnership firm cannot exceed 50 partners. Exceeding 50 partners renders the firm an 'Illegal Association', making partners personally liable with penalties up to ₹1,00,000 and total forfeiture of judicial enforcement rights."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How is a partnership firm taxed in India?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "A partnership firm is assessed as a separate taxable entity under Section 2(31)(iv) of the Income-tax Act, 1961 and is taxed at a flat base rate of 30% plus 12% surcharge (if income exceeds ₹1 Crore) and 4% Health & Education Cess (effective rate 31.20% or 34.944%). Partner profit share is 100% tax-exempt in their personal hands under Section 10(2A)."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How does Kerala's eGroops 2.0 system handle partnership registration under S.R.O. 255/2025?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Kerala mandates 100% electronic filing via eGroops 2.0 under S.R.O. No. 255/2025. Applications in Form A require mandatory official firm email and mobile OTP authentication, execution on ₹1,000 Kerala e-stamp paper, certification by an Authorized Attesting Officer (CA, Advocate, or Gazetted Officer), and online e-Treasury fee remittance before the District Registrar issues the digitally signed Form C Certificate."
-            }
+      "url": "https://ccs.craftegon.com/services/partnership-registration.html",
+      "category": "Business Formation & Structuring"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ccs.craftegon.com/services/partnership-registration.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is registration of a partnership firm compulsory under Indian law?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Registration under the Indian Partnership Act, 1932 is technically voluntary at inception. However, Section 69 imposes severe civil legal disabilities on unregistered firms: an unregistered firm cannot file a lawsuit against third parties to enforce contractual rights, nor can co-partners sue each other or the firm on partnership contracts. Therefore, registration with the Registrar of Firms (RoF) is commercially essential."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Does notarizing a partnership deed make the firm legally registered?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Notarisation merely proves the identity of signatories under the Notaries Act, 1952. It does NOT register the firm. A firm is registered only when an application in Form A is filed under Section 58 with the jurisdictional Registrar of Firms (RoF) and an entry is made in the Register of Firms under Section 59, leading to the issuance of Form C (Certificate of Registration)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the maximum number of partners permitted in a partnership firm?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Under Section 464 of the Companies Act, 2013 read with Rule 10 of the Companies (Miscellaneous) Rules, 2014, a partnership firm cannot exceed 50 partners. Exceeding 50 partners renders the firm an 'Illegal Association', making partners personally liable with penalties up to ₹1,00,000 and total forfeiture of judicial enforcement rights."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is a partnership firm taxed in India?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A partnership firm is assessed as a separate taxable entity under Section 2(31)(iv) of the Income-tax Act, 1961 and is taxed at a flat base rate of 30% plus 12% surcharge (if income exceeds ₹1 Crore) and 4% Health & Education Cess (effective rate 31.20% or 34.944%). Partner profit share is 100% tax-exempt in their personal hands under Section 10(2A)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does Kerala's eGroops 2.0 system handle partnership registration under S.R.O. 255/2025?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Kerala mandates 100% electronic filing via eGroops 2.0 under S.R.O. No. 255/2025. Applications in Form A require mandatory official firm email and mobile OTP authentication, execution on ₹1,000 Kerala e-stamp paper, certification by an Authorized Attesting Officer (CA, Advocate, or Gazetted Officer), and online e-Treasury fee remittance before the District Registrar issues the digitally signed Form C Certificate."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://ccs.craftegon.com/services/partnership-registration.html#webpage",
+      "url": "https://ccs.craftegon.com/services/partnership-registration.html",
+      "name": "Partnership Firm Registration in India | CraftEgon Corporate Services (CCS)",
+      "description": "Authoritative Partnership Firm Registration in India under the Indian Partnership Act, 1932: Section 58 & 59 RoF certification.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@id": "https://ccs.craftegon.com/#website"
+      },
+      "about": {
+        "@id": "https://ccs.craftegon.com/#organization"
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "h1",
+          ".if-service-hero p"
         ]
       }
-    ]
-  }
+    }
+  ]
+}
   </script>
 </head>
 <body>

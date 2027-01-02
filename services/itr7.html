@@ -38,7 +38,7 @@
 
   <!-- Structured Schema Data (JSON-LD) -->
   <script type="application/ld+json">
-  {
+{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -81,8 +81,83 @@
         "@type": "Organization",
         "@id": "https://ccs.craftegon.com/#organization",
         "name": "CraftEgon Corporate Services (CCS)",
-        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg"
+        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg",
+        "url": "https://ccs.craftegon.com/",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ]
+      },
+      "about": {
+        "@id": "https://ccs.craftegon.com/#organization"
+      },
+      "inLanguage": "en-IN",
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "h1",
+          ".if-service-hero p",
+          ".if-faq-question",
+          ".if-faq-answer"
+        ]
       }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://ccs.craftegon.com/services/itr7.html#service",
+      "name": "ITR-7 Filing for Companies, Trusts & Institutions",
+      "serviceType": "Tax & Regulatory Registrations & Compliance Coordination",
+      "category": "Tax & Regulatory Registrations",
+      "url": "https://ccs.craftegon.com/services/itr7.html",
+      "description": "ITR-7 Filing for Section 8 Companies, Trusts & Exempt Institutions. Supervised by practicing CS & CA professionals.",
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://ccs.craftegon.com/#organization",
+        "name": "CraftEgon Corporate Services (CCS)",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ],
+        "url": "https://ccs.craftegon.com/",
+        "logo": "https://ccs.craftegon.com/assets/images/favicon-192x192.png"
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "India"
+        },
+        {
+          "@type": "State",
+          "name": "Kerala"
+        }
+      ],
+      "alternateName": [
+        "ITR-7 Filing for Section 8 Companies, Trusts & Exempt Institutions"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ccs.craftegon.com/services/itr7.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What happens if a trust fails to apply 85% of its income during the year?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The trust can file Form 9A (for deemed application) or Form 10 (accumulating funds up to 5 years for a specific purpose) before the ITR-7 deadline to safeguard exemption."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is DSC mandatory for filing ITR-7?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. For trusts, political parties, and Section 8 companies, ITR-7 must be electronically signed using a valid Class 3 Digital Signature Certificate."
+          }
+        }
+      ]
     }
   ]
 }

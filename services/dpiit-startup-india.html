@@ -38,111 +38,140 @@
 
   <!-- Structured Schema Data (JSON-LD) -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        "@id": "https://ccs.craftegon.com/services/dpiit-startup-india.html#breadcrumb",
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ccs.craftegon.com/services/dpiit-startup-india.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://ccs.craftegon.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Entity Formation & Structuring",
+          "item": "https://ccs.craftegon.com/verticals/01-entity-formation.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "DPIIT Startup India Recognition",
+          "item": "https://ccs.craftegon.com/services/dpiit-startup-india.html"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://ccs.craftegon.com/services/dpiit-startup-india.html#service",
+      "name": "DPIIT Startup India Recognition & IMB Tax Holiday Advisory",
+      "serviceType": "NSWS Startup Registration, Section 140 (80-IAC) IMB Certification & IPR Facilitation",
+      "provider": {
+        "@type": "Organization",
+        "name": "CraftEgon Corporate Services (CCS)",
+        "url": "https://ccs.craftegon.com",
+        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg",
+        "@id": "https://ccs.craftegon.com/#organization",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ]
+      },
+      "description": "End-to-end NSWS DPIIT Startup Recognition under Notification G.S.R. 108(E) (4 Feb 2026), Section 140 (formerly 80-IAC) Inter-Ministerial Board tax holiday preparation, IPR 80%/50% rebate claims, FEMA/Section 68 post-Angel-Tax valuation support, and Kerala Startup Mission (KSUM) grant structuring.",
+      "areaServed": "IN",
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Startup India Retainer Packages",
         "itemListElement": [
           {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://ccs.craftegon.com/"
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "NSWS DPIIT Recognition & Innovation Dossier"
+            },
+            "price": "4999",
+            "priceCurrency": "INR"
           },
           {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Entity Formation & Structuring",
-            "item": "https://ccs.craftegon.com/verticals/01-entity-formation.html"
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "DPIIT Startup India Recognition",
-            "item": "https://ccs.craftegon.com/services/dpiit-startup-india.html"
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "IMB Section 140 Tax Holiday & IPR Launch Bundle"
+            },
+            "price": "19999",
+            "priceCurrency": "INR"
           }
         ]
       },
-      {
-        "@type": "Service",
-        "@id": "https://ccs.craftegon.com/services/dpiit-startup-india.html#service",
-        "name": "DPIIT Startup India Recognition & IMB Tax Holiday Advisory",
-        "serviceType": "NSWS Startup Registration, Section 140 (80-IAC) IMB Certification & IPR Facilitation",
-        "provider": {
-          "@type": "Organization",
-          "name": "CraftEgon Corporate Services (CCS)",
-          "url": "https://ccs.craftegon.com",
-          "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg"
-        },
-        "description": "End-to-end NSWS DPIIT Startup Recognition under Notification G.S.R. 108(E) (4 Feb 2026), Section 140 (formerly 80-IAC) Inter-Ministerial Board tax holiday preparation, IPR 80%/50% rebate claims, FEMA/Section 68 post-Angel-Tax valuation support, and Kerala Startup Mission (KSUM) grant structuring.",
-        "areaServed": "IN",
-        "hasOfferCatalog": {
-          "@type": "OfferCatalog",
-          "name": "Startup India Retainer Packages",
-          "itemListElement": [
-            {
-              "@type": "Offer",
-              "itemOffered": {
-                "@type": "Service",
-                "name": "NSWS DPIIT Recognition & Innovation Dossier"
-              },
-              "price": "4999",
-              "priceCurrency": "INR"
-            },
-            {
-              "@type": "Offer",
-              "itemOffered": {
-                "@type": "Service",
-                "name": "IMB Section 140 Tax Holiday & IPR Launch Bundle"
-              },
-              "price": "19999",
-              "priceCurrency": "INR"
-            }
-          ]
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://ccs.craftegon.com/services/dpiit-startup-india.html#faq",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "What changed under DPIIT Notification G.S.R. 108(E) dated 4 February 2026?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Notification G.S.R. 108(E) superseded the 2019 G.S.R. 127(E) framework by doubling the standard startup annual turnover cap from ₹100 Crore to ₹200 Crore (within 10 years), introducing a dedicated Deep Tech Startup category with an extended 20-year age window and ₹300 Crore turnover ceiling, and officially recognizing Cooperative Societies and Multi-State Cooperative Societies alongside Private Limited Companies, LLPs, and Registered Partnerships."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Do startups still need to apply for Section 56(2)(viib) Angel Tax Exemption?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. The Finance (No. 2) Act, 2024 prospectively abolished Section 56(2)(viib) Angel Tax with effect from 1 April 2025 across all investors. Historical Form 2 exemption applications are obsolete for new funding rounds from April 2025 onward, though older rounds prior to April 2025 remain subject to legacy assessments, and active Section 68 cash-credit and FEMA Non-Debt Instruments pricing floor rules still require formal CA valuations."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What is the successor provision to Section 80-IAC under the Income-tax Act, 2025?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Under the Income-tax Act, 2025 (effective 1 April 2026), Section 80-IAC corresponds to Section 140, continuing the 100% profit-linked tax holiday for any 3 consecutive tax years out of the first 10 years from incorporation (with turnover aligned up to ₹300 Crore). Section 140 applies exclusively to eligible Private Limited Companies and LLPs holding Inter-Ministerial Board (IMB) certification."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What IPR fee concessions are granted to DPIIT-recognized startups?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Recognized startups qualify for an 80% statutory fee rebate on patent filings (with expedited examination and govt-borne SIPP facilitator fees) and a 50% statutory fee rebate on trademark filings (₹4,500 per class instead of ₹9,000 for corporate entities)."
-            }
+      "url": "https://ccs.craftegon.com/services/dpiit-startup-india.html",
+      "category": "Business Formation & Structuring"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ccs.craftegon.com/services/dpiit-startup-india.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What changed under DPIIT Notification G.S.R. 108(E) dated 4 February 2026?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Notification G.S.R. 108(E) superseded the 2019 G.S.R. 127(E) framework by doubling the standard startup annual turnover cap from ₹100 Crore to ₹200 Crore (within 10 years), introducing a dedicated Deep Tech Startup category with an extended 20-year age window and ₹300 Crore turnover ceiling, and officially recognizing Cooperative Societies and Multi-State Cooperative Societies alongside Private Limited Companies, LLPs, and Registered Partnerships."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Do startups still need to apply for Section 56(2)(viib) Angel Tax Exemption?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The Finance (No. 2) Act, 2024 prospectively abolished Section 56(2)(viib) Angel Tax with effect from 1 April 2025 across all investors. Historical Form 2 exemption applications are obsolete for new funding rounds from April 2025 onward, though older rounds prior to April 2025 remain subject to legacy assessments, and active Section 68 cash-credit and FEMA Non-Debt Instruments pricing floor rules still require formal CA valuations."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the successor provision to Section 80-IAC under the Income-tax Act, 2025?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Under the Income-tax Act, 2025 (effective 1 April 2026), Section 80-IAC corresponds to Section 140, continuing the 100% profit-linked tax holiday for any 3 consecutive tax years out of the first 10 years from incorporation (with turnover aligned up to ₹300 Crore). Section 140 applies exclusively to eligible Private Limited Companies and LLPs holding Inter-Ministerial Board (IMB) certification."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What IPR fee concessions are granted to DPIIT-recognized startups?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Recognized startups qualify for an 80% statutory fee rebate on patent filings (with expedited examination and govt-borne SIPP facilitator fees) and a 50% statutory fee rebate on trademark filings (₹4,500 per class instead of ₹9,000 for corporate entities)."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://ccs.craftegon.com/services/dpiit-startup-india.html#webpage",
+      "url": "https://ccs.craftegon.com/services/dpiit-startup-india.html",
+      "name": "DPIIT Startup India & KSUM Recognition | CraftEgon CCS",
+      "description": "Authoritative DPIIT Startup India Recognition via NSWS under Notification G.S.R. 108(E) (4 Feb 2026): ₹200 Cr standard & ₹300 Cr Deep Tech (20-yr) caps.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@id": "https://ccs.craftegon.com/#website"
+      },
+      "about": {
+        "@id": "https://ccs.craftegon.com/#organization"
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "h1",
+          ".if-service-hero p"
         ]
       }
-    ]
-  }
+    }
+  ]
+}
   </script>
 </head>
 <body>

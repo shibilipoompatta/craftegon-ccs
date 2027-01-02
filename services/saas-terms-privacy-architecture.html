@@ -41,7 +41,7 @@
 
   <!-- Structured Schema Data (JSON-LD) -->
   <script type="application/ld+json">
-  {
+{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -84,8 +84,80 @@
         "@type": "Organization",
         "@id": "https://ccs.craftegon.com/#organization",
         "name": "CraftEgon Corporate Services (CCS)",
-        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg"
+        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg",
+        "url": "https://ccs.craftegon.com/",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ]
+      },
+      "about": {
+        "@id": "https://ccs.craftegon.com/#organization"
+      },
+      "inLanguage": "en-IN",
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "h1",
+          ".if-service-hero p",
+          ".if-faq-question",
+          ".if-faq-answer"
+        ]
       }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://ccs.craftegon.com/services/saas-terms-privacy-architecture.html#service",
+      "name": "SaaS Terms of Service, EULAs & Privacy Architecture",
+      "serviceType": "Data Privacy & Tech Law & Compliance Coordination",
+      "category": "Data Privacy & Tech Law",
+      "url": "https://ccs.craftegon.com/services/saas-terms-privacy-architecture.html",
+      "description": "SaaS Terms of Service & Privacy Architecture. Supervised by practicing CS & CA professionals.",
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://ccs.craftegon.com/#organization",
+        "name": "CraftEgon Corporate Services (CCS)",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ],
+        "url": "https://ccs.craftegon.com/",
+        "logo": "https://ccs.craftegon.com/assets/images/favicon-192x192.png"
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "India"
+        },
+        {
+          "@type": "State",
+          "name": "Kerala"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ccs.craftegon.com/services/saas-terms-privacy-architecture.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How can a SaaS company ensure clickwrap agreements are legally binding in India?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Under Section 10A of the Information Technology Act, electronic contracts entered into via electronic means (e.g., clicking 'I Agree' during signup) are fully recognized and enforceable in Indian courts if clear notice and consent logging are implemented."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What should be the limitation of liability cap in enterprise SaaS agreements?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Standard industry practice caps the vendor's aggregate commercial liability to the total subscription fees paid by the customer in the preceding 12 months, excluding breaches of confidentiality or gross negligence."
+          }
+        }
+      ]
     }
   ]
 }

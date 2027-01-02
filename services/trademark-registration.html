@@ -41,7 +41,7 @@
 
   <!-- Structured Schema Data (JSON-LD) -->
   <script type="application/ld+json">
-  {
+{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -84,8 +84,105 @@
         "@type": "Organization",
         "@id": "https://ccs.craftegon.com/#organization",
         "name": "CraftEgon Corporate Services (CCS)",
-        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg"
+        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg",
+        "url": "https://ccs.craftegon.com/",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ]
+      },
+      "about": {
+        "@id": "https://ccs.craftegon.com/#organization"
+      },
+      "inLanguage": "en-IN",
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "h1",
+          ".if-service-hero p"
+        ]
       }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://ccs.craftegon.com/services/trademark-registration.html#service",
+      "name": "Brand Name, Logo & Slogan Trademark Registration (Form TM-A)",
+      "serviceType": "Intellectual Property (IPR) & Compliance Coordination",
+      "category": "Intellectual Property (IPR)",
+      "url": "https://ccs.craftegon.com/services/trademark-registration.html",
+      "description": "Register your brand name, logo, or slogan under the Trade Marks Act, 1999 via IP India Form TM-A with CraftEgon Corporate Services (CCS). Phonetic search, Nice class mapping.",
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://ccs.craftegon.com/#organization",
+        "name": "CraftEgon Corporate Services (CCS)",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ],
+        "url": "https://ccs.craftegon.com/",
+        "logo": "https://ccs.craftegon.com/assets/images/favicon-192x192.png"
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "India"
+        },
+        {
+          "@type": "State",
+          "name": "Kerala"
+        }
+      ],
+      "alternateName": [
+        "Brand Name, Logo & Trademark Registration (Form TM-A)"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ccs.craftegon.com/services/trademark-registration.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "When can I legally start using the ™ symbol?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can start using the ™ symbol immediately upon filing Form TM-A and receiving the official Trademark Application Number from the Registry. The ® symbol can ONLY be used after the Registry issues the final Certificate of Registration."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does it take to get a final Trademark Registration Certificate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "While the ™ rights and application number are obtained within 24–48 hours, the complete statutory process - including examination by the Registrar, advertisement in the official Journal, and the mandatory 4-month public opposition period - typically takes 6 to 12 months."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I apply for a Wordmark or a Logo (Device Mark)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A Wordmark provides the broadest legal protection because it protects the brand name in any style, font, size, or color. A Device Mark protects a specific graphic logo design or stylized artwork. We generally recommend filing a Wordmark first, followed by a Device Mark for key brand symbols."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does a trademark registration remain valid in India?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Under Section 25 of the Trade Marks Act, a registered trademark is valid for 10 years from the application filing date. It can be renewed indefinitely every 10 years by filing Form TM-R with the statutory renewal fee."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does MSME Udyam registration save 50% on government trademark fees?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Under the Trade Marks Rules 2017, the Government of India provides a 50% statutory fee waiver for small enterprises. By attaching a valid Udyam certificate, the statutory filing fee is reduced from ₹9,000 to ₹4,500 per class, creating immediate cost savings."
+          }
+        }
+      ]
     }
   ]
 }

@@ -41,7 +41,7 @@
 
   <!-- Structured Schema Data (JSON-LD) -->
   <script type="application/ld+json">
-  {
+{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -84,8 +84,83 @@
         "@type": "Organization",
         "@id": "https://ccs.craftegon.com/#organization",
         "name": "CraftEgon Corporate Services (CCS)",
-        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg"
+        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg",
+        "url": "https://ccs.craftegon.com/",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ]
+      },
+      "about": {
+        "@id": "https://ccs.craftegon.com/#organization"
+      },
+      "inLanguage": "en-IN",
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "h1",
+          ".if-service-hero p",
+          ".if-faq-question",
+          ".if-faq-answer"
+        ]
       }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://ccs.craftegon.com/services/llp-compliance-forms.html#service",
+      "name": "LLP Annual Filings (Form 11 Annual Return & Form 8 Statement of Account)",
+      "serviceType": "Corporate Compliance & Secretarial & Compliance Coordination",
+      "category": "Corporate Compliance & Secretarial",
+      "url": "https://ccs.craftegon.com/services/llp-compliance-forms.html",
+      "description": "LLP Annual Filings (Form 11 & 8) coordinated by CraftEgon CCS: structured documentation, statutory e-filing, and compliance support across Kerala & India.",
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://ccs.craftegon.com/#organization",
+        "name": "CraftEgon Corporate Services (CCS)",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ],
+        "url": "https://ccs.craftegon.com/",
+        "logo": "https://ccs.craftegon.com/assets/images/favicon-192x192.png"
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "India"
+        },
+        {
+          "@type": "State",
+          "name": "Kerala"
+        }
+      ],
+      "alternateName": [
+        "LLP Annual Compliance (Form 11 & Form 8)"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ccs.craftegon.com/services/llp-compliance-forms.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What are the filing deadlines for LLP annual compliance?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Form 11 is due on or before May 30th. Form 8 is due on or before October 30th."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a zero-turnover LLP required to file Form 11 and Form 8?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Even if an LLP has had zero commercial operations since incorporation, filing Form 11 and Form 8 is legally mandatory."
+          }
+        }
+      ]
     }
   ]
 }

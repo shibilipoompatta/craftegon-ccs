@@ -41,7 +41,7 @@
 
   <!-- Structured Schema Data (JSON-LD) -->
   <script type="application/ld+json">
-  {
+{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -84,8 +84,80 @@
         "@type": "Organization",
         "@id": "https://ccs.craftegon.com/#organization",
         "name": "CraftEgon Corporate Services (CCS)",
-        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg"
+        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg",
+        "url": "https://ccs.craftegon.com/",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ]
+      },
+      "about": {
+        "@id": "https://ccs.craftegon.com/#organization"
+      },
+      "inLanguage": "en-IN",
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "h1",
+          ".if-service-hero p",
+          ".if-faq-question",
+          ".if-faq-answer"
+        ]
       }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://ccs.craftegon.com/services/cross-border-tech-transfer.html#service",
+      "name": "Cross-Border Technology Transfer & Licensing Agreements",
+      "serviceType": "International Business & FEMA & Compliance Coordination",
+      "category": "International Business & FEMA",
+      "url": "https://ccs.craftegon.com/services/cross-border-tech-transfer.html",
+      "description": "Cross-Border Technology Transfer Agreements. Supervised by practicing CS & CA professionals.",
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://ccs.craftegon.com/#organization",
+        "name": "CraftEgon Corporate Services (CCS)",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ],
+        "url": "https://ccs.craftegon.com/",
+        "logo": "https://ccs.craftegon.com/assets/images/favicon-192x192.png"
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "India"
+        },
+        {
+          "@type": "State",
+          "name": "Kerala"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ccs.craftegon.com/services/cross-border-tech-transfer.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is royalty paid for standard off-the-shelf foreign software subject to withholding tax in India?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Following the landmark Supreme Court ruling in Engineering Analysis Centre of Excellence, payment by Indian end-users for shrink-wrapped or off-the-shelf software is not taxable as royalty, exempting it from Section 195 TDS when DTAA benefits apply."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the requirement for Form 15CA and 15CB?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Form 15CB is a statutory certificate from a Chartered Accountant verifying tax withholding rates, which is then submitted alongside Form 15CA on the Income Tax Portal prior to making an overseas remittance through an AD Bank."
+          }
+        }
+      ]
     }
   ]
 }
