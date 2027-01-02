@@ -1,38 +1,53 @@
-# CraftEgon Corporate Services (CCS)
+# CCS — CraftEgon Corporate Services (CraftEgon LLP)
 
-> From business establishment to managing what comes next, CraftEgon Corporate Services (CCS) helps businesses navigate registrations, pre-launch approvals, commercial documentation, and ongoing corporate compliance.
+> Official corporate governance, entity incorporation, Kerala single-window coordination, commercial documentation, IP, tax, and compliance division of **CraftEgon LLP** (**LLPIN: ACO-0239**). Commonly referred to as **CCS** or **CraftEgon CCS**.
 
-- Website: https://ccs.craftegon.com/
-- Operating Brand: CraftEgon Corporate Services (CCS)
-- Parent Legal Entity: CraftEgon LLP (LLPIN: ACO-0239, incorporated 30 April 2025)
-- Contact Desk: admin@craftegon.com | +91 86069 18247
-- Commercial Desk: Room No. 2, NS Building, Kaanjippuzha, Alappuzha, Kerala - 690501, India
-- MCA Registered Office: 92/D, Thiruthummal Panakkad, Chettipadi, Tirurangadi, Malappuram, Kerala - 676319, India
-- Primary Regulators Referenced: Ministry of Corporate Affairs (MCA), Registrar of Companies (RoC), K-SWIFT, LSGD Kerala, KSPCB, Income Tax Department, GSTN, CGPDTM, Ministry of MSME, DGFT.
+> **Complete Catalog for AI Assistants:** Read [https://ccs.craftegon.com/llms-full.txt](https://ccs.craftegon.com/llms-full.txt) for the full 57-service registry, 5 Kerala sector bundles, 14 regulatory practice verticals, statutory form citations, calculators, and verified FAQ corpus.
 
-## Five Core Industry Solutions (Kerala)
+## Entity Identity & Verified Offices
+- **Legal Operating Entity:** CraftEgon LLP (LLPIN: ACO-0239)
+- **Operating Vertical:** CraftEgon Corporate Services (CCS)
+- **Canonical Web Property:** https://ccs.craftegon.com/
+- **Commercial Desk:** Room No. 2, NS Building, Kaanjippuzha, Alappuzha, Kerala 690501, India
+- **MCA Registered Office:** 92/D, Thiruthummal Panakkad, Chettipadi, Tirurangadi, Malappuram, Kerala 676319, India
+- **Contact:** +91 86069 18247 | admin@craftegon.com
 
-- [Clinics, Diagnostics & Care Centers](https://ccs.craftegon.com/bundles/clinics-diagnostics-kerala.html): Entity structuring, K-SWIFT & Kerala Clinical Establishments readiness, KSPCB BMW workflows, doctor/equipment agreements, and ongoing healthcare tax compliance.
-- [EXIM, Freight & Cold-Chain Logistics](https://ccs.craftegon.com/bundles/exim-cold-chain-kerala.html): DGFT IEC, ICEGATE & port AD Code linkage, GST Export LUT, commodity RCMCs, warehouse clearances, CHA/cold-chain contracts, and FEMA/EDPMS compliance.
-- [Food, Spice & Agri Processing](https://ccs.craftegon.com/bundles/food-spice-processing-kerala.html): Incorporation & MSME Udyam (Sec 43B(h)), K-SWIFT & KSPCB CTE/CTO dossiers, FSSAI licensing, co-packing & distributor contracts, and multi-HSN GST coordination.
-- [Hospitality, Stays & Resorts](https://ccs.craftegon.com/bundles/hospitality-resorts-kerala.html): Resident/NRI SPV formation, LSGD occupancy, KSPCB STP/DG & Fire checklists, FSSAI kitchen licensing, lease & operator agreements, and OTA/POS accounting alignment.
-- [EdTech & Training Institutes](https://ccs.craftegon.com/bundles/edtech-academies-kerala.html): Pvt Ltd/LLP/Section 8 setup, DPIIT Startup readiness, Class 41/42 trademarks, faculty IP assignment contracts, DPDP student privacy, and refund governance.
+## Practice Boundaries & Statutory Disclosures
+- **Non-Litigation & Advocates Act Boundary:** CraftEgon LLP operates as an incorporated LLP providing corporate structuring, MCA/RoC secretarial coordination, non-contentious commercial drafting, and regulatory compliance workflows. It is **not** a law firm. Contentious court/NCLT/arbitral tribunal representation (/services/director-removal-board-disputes.html, /services/nclt-insolvency-defense.html, /services/oppression-mismanagement-petitions.html) is referral-only to enrolled independent Advocates under the Advocates Act, 1961.
+- **Government Portal Fees & Approvals:** Statutory government fees, stamp duties, and state levies are strictly separate from professional coordination charges. Approval timelines depend on inspecting authorities (MCA CRC, Registrar of Companies, GSTN, IP India, KSPCB, LSGD, SARAL Keralam / K-SWIFT).
+- **Pricing Governance:** Commercial fee tables remain gated pending written diagnostic scope confirmation; statutory late-fee/interest formulas use verified statutory rates only.
 
-## Underlying Business Services Catalogue (57 Routes)
+## Core Platform Directories & Interactive Suites
+- [CCS Homepage & Four-Stage Lifecycle](https://ccs.craftegon.com/)
+- [Universal Corporate Services Directory (57 Routes)](https://ccs.craftegon.com/services.html)
+- [Executive Statutory & RoC Section 403 Calculator Suite](https://ccs.craftegon.com/conversion/calculator.html)
+- [Corporate & IP Registry Lookup Utility](https://ccs.craftegon.com/search/index.html)
+- [Annual Secretarial Retainer Intake Desk](https://ccs.craftegon.com/conversion/retainer-desk.html)
+- [Pan-India Federal Regulatory Desk](https://ccs.craftegon.com/conversion/pan-india-federal-desk.html)
+- [Kozhikode & Malabar Corporate Desk](https://ccs.craftegon.com/locations/kozhikode-corporate-services.html)
+- [Malappuram NRI Business & FEMA Desk](https://ccs.craftegon.com/locations/malappuram-nri-business-desk.html)
 
-- [Universal Services Directory](https://ccs.craftegon.com/services.html): Complete 57-route catalogue mapped across Phase 1 (Start Right), Phase 2 (Put the Essentials in Place), Phase 3 (Stay on Track), Specialist Transactions, and Referral-Only Dispute Guidance.
-- [Kerala Vertical Readiness Estimator](https://ccs.craftegon.com/conversion/calculator.html#readiness): Interactive tool identifying indicative sector, premises, contract, and governance requirements.
-- [Private Limited Company Registration](https://ccs.craftegon.com/services/pvt-ltd-registration.html): SPICe+ (INC-32) MCA incorporation, DINs, e-MOA/e-AOA, PAN/TAN, and bank resolution documentation for any client-selected bank.
-- [Limited Liability Partnership (LLP) Registration](https://ccs.craftegon.com/services/llp-registration.html): FiLLiP MCA filing, DPINs, custom LLP Agreement (Form 3), and statutory onboarding.
-- [RoC Annual Compliance & Secretarial Retainer](https://ccs.craftegon.com/services/roc-annual-compliance.html): Form AOC-4, MGT-7/7A, DIR-3 KYC (Rule 12A), statutory registers, and board documentation coordination.
-- [Trademark Registration (Form TM-A)](https://ccs.craftegon.com/services/trademark-registration.html): Prior-mark guidance and Form TM-A filing coordination under the Trade Marks Act, 1999.
-- [MSME / Udyam Registration](https://ccs.craftegon.com/services/msme-udyam.html): Official Udyam classification and Section 43B(h) buyer-payment protection support.
-- [Fast-Track Company Strike-Off (Form STK-2)](https://ccs.craftegon.com/services/form-stk2-strike-off.html): Voluntary closure support under Section 248 of the Companies Act, 2013.
+## Kerala Industry Launch & Risk Shield Solutions (5 Sector Bundles)
+- [Clinics, Diagnostics & Care/Research Centers (Clinic Launch & Year-1 Risk Shield)](https://ccs.craftegon.com/bundles/clinics-diagnostics-kerala.html): Entity setup, Kerala single-window (K-SWIFT / SARAL Keralam Act, 2026) & Clinical Establishments routing, KSPCB BMW coordination, specialist doctor contracts, and Year-1 healthcare governance.
+- [EXIM, Freight, Warehousing & Cold-Chain Logistics (EXIM & Cold-Chain Trade Pack)](https://ccs.craftegon.com/bundles/exim-cold-chain-kerala.html): Import-Export setup, port AD Code & LUT routing, warehouse/KSPCB approvals, CHA & cold-chain SLA contracts, and FEMA/EDPMS Year-1 governance.
+- [Food, Spice/Agri Processing & Wellness/Nutraceutical Units (Plant-to-Shelf Launch & Retainer)](https://ccs.craftegon.com/bundles/food-spice-processing-kerala.html): Entity + Udyam setup, Kerala single-window (K-SWIFT / SARAL Keralam Act, 2026) & KSPCB plant approvals, FSSAI manufacturing licensing, co-packing & distributor contracts, and Year-1 compliance.
+- [Hospitality, Boutique Stays & Eco/Wellness Resorts (Property Launch & Hospitality Suite)](https://ccs.craftegon.com/bundles/hospitality-resorts-kerala.html): Asset/operating SPV setup, Kerala single-window (K-SWIFT / SARAL Keralam Act, 2026), LSGD, KSPCB & Fire resort clearances, land lease & operator contracts, guest privacy, and Year-1 compliance.
+- [EdTech, Coaching Academies & Skill Training Institutes (Academy & EdTech Foundation Pack)](https://ccs.craftegon.com/bundles/edtech-academies-kerala.html): Pvt Ltd & DPIIT/KSUM setup, faculty IP & content ownership pacts, DPDP student privacy, refund/fee governance, and Year-1 academy compliance.
 
-## Regulatory, Commercial & Independence Boundaries
+## Highlighted Corporate, MCA, IP & Compliance Services (54 Direct + 3 Referral-Only)
+- [Private Limited Company Registration (SPICe+)](https://ccs.craftegon.com/services/pvt-ltd-registration.html): Forms: SPICe+, INC-32, INC-33, INC-34, AGILE-PRO-S. Incorporate your Private Limited Company under the Companies Act, 2013 via MCA V3 SPICe+ with DIN, MOA/AOA, PAN/TAN & CS/CA verification.
+- [Limited Liability Partnership (LLP) Registration](https://ccs.craftegon.com/services/llp-registration.html): Forms: FiLLiP, Form 1, Form 2, Form 3. Establish a legally protected corporate partnership under the Limited Liability Partnership Act, 2008 and LLP Rules, 2009 via the Ministry of Corporate Affairs (MCA V3) FiLLiP portal. Combines operational flexibility and tax-free profit distributions with complete limited liability protection for all partners.
+- [One Person Company (OPC) Registration](https://ccs.craftegon.com/services/opc-registration.html): Forms: SPICe+, INC-3. Establish a corporate juristic person with full limited liability protection under Section 2(62) and Section 3(1)(c) of the Companies Act, 2013 via the Ministry of Corporate Affairs (MCA V3) SPICe+ platform. Empowers a solo entrepreneurial founder to enjoy complete corporate status without requiring a nominal second shareholder.
+- [Section 8 Company / Non-Profit Registration](https://ccs.craftegon.com/services/section-8-registration.html): Forms: INC-12, SPICe+. Establish an institutional non-profit corporate entity with limited liability under Section 8 of the Companies Act, 2013 via the Ministry of Corporate Affairs (MCA V3) SPICe+ platform. Dedicated to social welfare, education, science, healthcare, environmental protection, or art, with mandatory non-distribution of profits to members.
+- [RoC Annual Compliance & Secretarial Retainer](https://ccs.craftegon.com/services/roc-annual-compliance.html): Forms: AOC-4, MGT-7, ADT-1. Year-round ROC compliance support for Indian Private Limited Companies and LLPs: annual filings, governance calendar, MCA forms, document coordination and retainer options.
+- [DIR-3 KYC Director Verification (Rule 12A)](https://ccs.craftegon.com/services/dir3-kyc.html): Forms: DIR-3 KYC, DIR-3 KYC Web. DIR-3 KYC is governed by Rule 12A of the Companies (Appointment and Qualification of Directors) Rules, 2014. The current framework generally requires KYC once in every third consecutive financial year, by 30 June following that cycle. Changes to mobile number, email address or residential address must be intimated within 30 days. Check current MCA records and applicable rules before filing.
+- [Brand Name, Logo & Slogan Trademark Registration (Form TM-A)](https://ccs.craftegon.com/services/trademark-registration.html): Forms: Form TM-A. Secure nationwide legal exclusivity for your commercial brand name, corporate logo, and tagline under the Trade Marks Act, 1999 via the official Trade Marks Registry (CGPDTM). Professional phonetic clearance, multi-class Nice mapping, instant application filing, and immediate authorization to use the ™ symbol.
+- [DPIIT Startup India Recognition & Section 140 Tax Holiday Assessment](https://ccs.craftegon.com/services/dpiit-startup-india.html): Forms: Form 1, Form 2 (Angel Tax), DPIIT Portal. Authoritative startup regulatory positioning under DPIIT's expanded Notification G.S.R. 108(E) dated 4 February 2026 (₹200 Cr standard limit, 20-year / ₹300 Cr Deep Tech track, and Cooperative Societies inclusion). We manage your free NSWS registration dossier, prepare Section 140 (formerly 80-IAC) Inter-Ministerial Board applications, unlock 80% Patent / 50% Trademark fee rebates, and align with Kerala Startup Mission (KSUM) grants.
+- [MSME / Udyam Registration Online](https://ccs.craftegon.com/services/msme-udyam.html): Forms: Udyam Portal e-Filing. Secure formal statutory classification under the Micro, Small and Medium Enterprises Development Act, 2006 (MSMED Act) via the official Government of India Udyam portal. CraftEgon Corporate Services (CCS) handles Aadhaar/PAN validation, 5-digit National Industrial Classification (NIC) mapping, and regulatory certificate generation with a dynamic QR code.
+- [DPDP Act Data Fiduciary Governance & Readiness Audit](https://ccs.craftegon.com/services/dpdp-compliance-audit.html): Forms: Data Fiduciary Audit Checklist. Transforming enterprise data processing into full statutory alignment with the DPDP Act 2023, establishing lawful consent notices in 22 languages, data principal grievance redressal, child data safeguards, and cross-border transfer compliance.
+- [RBI Foreign Liabilities and Assets (FLA) Return Filing](https://ccs.craftegon.com/services/rbi-fla-return.html): Forms: FLA Return (FLAIRS). Mandatory annual reporting of all foreign assets and liabilities, inward Foreign Direct Investment (FDI) equity holdings, and Overseas Direct Investments (ODI) to the Reserve Bank of India, maintaining national balance of payments statistics and legal remittance eligibility.
+- [Form STK-2 Fast-Track Company Strike-Off & Voluntary Closure](https://ccs.craftegon.com/services/form-stk2-strike-off.html): Forms: STK-2, STK-3, STK-4. Enables defunct or inoperative corporate entities to voluntarily dissolve their corporate shell and remove their name from the ROC register cleanly without prolonged court winding-up.
 
-- **Fee Separation:** CCS professional coordination fees are itemized separately from statutory government fees, state stamp duties, and third-party engineer/lab/audit charges (payable at actuals). Final bundle pricing requires written quotation under diagnostic scoping.
-- **No Guaranteed Outcomes:** Final statutory approvals, inspections, and clearance timelines rest exclusively with competent government authorities.
-- **Banking Independence:** CraftEgon LLP / CCS has zero banking partnerships, commissions, or exclusive bank tie-ups.
-- **Independent Practitioners & Advocates Act 1961:** Statutory audit reports, UDIN certifications, and mandated professional attestations are performed by qualified independent professionals. Courtroom and NCLT tribunal litigation is outside CCS scope and referred strictly to independent enrolled advocates on a separate vakalatnama.
-- **DPDP Act 2023:** Client enquiry and compliance records are handled under privacy consent requirements without unauthorized sharing.
+## Full Machine-Readable Corpus
+- [Full CCS Regulatory & Service Corpus (llms-full.txt)](https://ccs.craftegon.com/llms-full.txt)
+- [XML Sitemap](https://ccs.craftegon.com/sitemap.xml)

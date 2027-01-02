@@ -41,7 +41,7 @@
 
   <!-- Structured Schema Data (JSON-LD) -->
   <script type="application/ld+json">
-  {
+{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -84,8 +84,80 @@
         "@type": "Organization",
         "@id": "https://ccs.craftegon.com/#organization",
         "name": "CraftEgon Corporate Services (CCS)",
-        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg"
+        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg",
+        "url": "https://ccs.craftegon.com/",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ]
+      },
+      "about": {
+        "@id": "https://ccs.craftegon.com/#organization"
+      },
+      "inLanguage": "en-IN",
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "h1",
+          ".if-service-hero p",
+          ".if-faq-question",
+          ".if-faq-answer"
+        ]
       }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://ccs.craftegon.com/services/software-copyright-patents.html#service",
+      "name": "Software Copyright, Source Code & Tech Patent Filings",
+      "serviceType": "Intellectual Property (IPR) & Compliance Coordination",
+      "category": "Intellectual Property (IPR)",
+      "url": "https://ccs.craftegon.com/services/software-copyright-patents.html",
+      "description": "Software Copyright & Tech Patent Filings. Supervised by practicing CS & CA professionals.",
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://ccs.craftegon.com/#organization",
+        "name": "CraftEgon Corporate Services (CCS)",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ],
+        "url": "https://ccs.craftegon.com/",
+        "logo": "https://ccs.craftegon.com/assets/images/favicon-192x192.png"
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "India"
+        },
+        {
+          "@type": "State",
+          "name": "Kerala"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ccs.craftegon.com/services/software-copyright-patents.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is software patentable in India?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Under Section 3(k) of the Patents Act, a computer program per se is not patentable. However, if the software produces a technical effect or is tied to novel hardware demonstrating technical advancement, it qualifies as a Computer-Related Invention (CRI)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does software copyright protection last in India?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Software copyright lasts for 60 years from the year following the publication date (or 60 years from the author's death for individual authors)."
+          }
+        }
+      ]
     }
   ]
 }

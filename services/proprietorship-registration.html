@@ -38,119 +38,148 @@
 
   <!-- Structured Schema Data (JSON-LD) -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        "@id": "https://ccs.craftegon.com/services/proprietorship-registration.html#breadcrumb",
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ccs.craftegon.com/services/proprietorship-registration.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://ccs.craftegon.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Entity Formation & Structuring",
+          "item": "https://ccs.craftegon.com/verticals/01-entity-formation.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Sole Proprietorship Registration",
+          "item": "https://ccs.craftegon.com/services/proprietorship-registration.html"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://ccs.craftegon.com/services/proprietorship-registration.html#service",
+      "name": "Sole Proprietorship Registration & Bank-Ready Licensing",
+      "serviceType": "MSME, GST, State Shop Act & RBI Current Account Compliance Service",
+      "provider": {
+        "@type": "Organization",
+        "name": "CraftEgon Corporate Services (CCS)",
+        "url": "https://ccs.craftegon.com",
+        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg",
+        "@id": "https://ccs.craftegon.com/#organization",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ]
+      },
+      "description": "End-to-end establishment support for Sole Proprietorships across India and Kerala, covering MSME Udyam registration (Notification S.O. 1364(E)), GST registration (where applicable under Sec 22/24), Kerala Shops & Commercial Establishments Act (LCAS), LSGD Trade Licences, and RBI KYC Master Direction two-document banking kits.",
+      "areaServed": "IN",
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Sole Proprietorship Compliance Retainers",
         "itemListElement": [
           {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://ccs.craftegon.com/"
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Starter Establishment & Udyam + Shop Act Kit"
+            },
+            "price": "2999",
+            "priceCurrency": "INR"
           },
           {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Entity Formation & Structuring",
-            "item": "https://ccs.craftegon.com/verticals/01-entity-formation.html"
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "Sole Proprietorship Registration",
-            "item": "https://ccs.craftegon.com/services/proprietorship-registration.html"
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Complete GST, Bank-Ready & Kerala Licensing Package"
+            },
+            "price": "5999",
+            "priceCurrency": "INR"
           }
         ]
       },
-      {
-        "@type": "Service",
-        "@id": "https://ccs.craftegon.com/services/proprietorship-registration.html#service",
-        "name": "Sole Proprietorship Registration & Bank-Ready Licensing",
-        "serviceType": "MSME, GST, State Shop Act & RBI Current Account Compliance Service",
-        "provider": {
-          "@type": "Organization",
-          "name": "CraftEgon Corporate Services (CCS)",
-          "url": "https://ccs.craftegon.com",
-          "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg"
-        },
-        "description": "End-to-end establishment support for Sole Proprietorships across India and Kerala, covering MSME Udyam registration (Notification S.O. 1364(E)), GST registration (where applicable under Sec 22/24), Kerala Shops & Commercial Establishments Act (LCAS), LSGD Trade Licences, and RBI KYC Master Direction two-document banking kits.",
-        "areaServed": "IN",
-        "hasOfferCatalog": {
-          "@type": "OfferCatalog",
-          "name": "Sole Proprietorship Compliance Retainers",
-          "itemListElement": [
-            {
-              "@type": "Offer",
-              "itemOffered": {
-                "@type": "Service",
-                "name": "Starter Establishment & Udyam + Shop Act Kit"
-              },
-              "price": "2999",
-              "priceCurrency": "INR"
-            },
-            {
-              "@type": "Offer",
-              "itemOffered": {
-                "@type": "Service",
-                "name": "Complete GST, Bank-Ready & Kerala Licensing Package"
-              },
-              "price": "5999",
-              "priceCurrency": "INR"
-            }
-          ]
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://ccs.craftegon.com/services/proprietorship-registration.html#faq",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Is a sole proprietorship incorporated under the Companies Act, 2013 or given a separate PAN?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. A sole proprietorship has no separate legal existence distinct from its owner and is not incorporated under the Companies Act, 2013. It does not get a separate corporate PAN; all business revenues, tax filings, Udyam registration, and GSTIN are linked directly to the proprietor's personal PAN."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What are the revised MSME Udyam limits effective from 1 April 2025?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Under Notification S.O. 1364(E) dated March 21, 2025, effective 1 April 2025: Micro Enterprises include investment up to ₹2.5 Crore and turnover up to ₹10 Crore; Small Enterprises cover investment up to ₹25 Crore and turnover up to ₹100 Crore; Medium Enterprises cover investment up to ₹125 Crore and turnover up to ₹500 Crore."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Is GST registration mandatory for every sole proprietorship?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. Under Section 22 of the CGST Act, 2017, registration in Kerala is mandatory only if aggregate annual turnover exceeds ₹40 Lakhs (for exclusive goods supply) or ₹20 Lakhs (for services/mixed supply). However, Section 24 triggers immediate compulsory registration irrespective of turnover for interstate supply of goods or e-commerce marketplace sales."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Does the Kerala Shops and Commercial Establishments Act apply even if I have zero employees?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. In Kerala, commercial establishments and shops operating within the state must obtain registration under the Kerala Shops and Commercial Establishments Act, 1960 via the Labour Commissionerate Automation System (lcas.kerala.gov.in) even if the proprietor operates alone with zero employees."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What documents does the RBI require to open a business current account for a proprietorship?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Under the RBI KYC Master Direction, alongside personal identity/address KYC (PAN & Aadhaar), banks generally require any two official proofs of business activity in the proprietary firm's name (such as Udyam Certificate, Shop & Establishment Certificate, GST Certificate, Municipal Licence, or Utility Bill). If only one document is available, RBI allows banks discretion to accept one document provided Contact Point Verification (CPV) confirms the physical existence of the business."
-            }
+      "url": "https://ccs.craftegon.com/services/proprietorship-registration.html",
+      "category": "Business Formation & Structuring"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ccs.craftegon.com/services/proprietorship-registration.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is a sole proprietorship incorporated under the Companies Act, 2013 or given a separate PAN?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A sole proprietorship has no separate legal existence distinct from its owner and is not incorporated under the Companies Act, 2013. It does not get a separate corporate PAN; all business revenues, tax filings, Udyam registration, and GSTIN are linked directly to the proprietor's personal PAN."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the revised MSME Udyam limits effective from 1 April 2025?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Under Notification S.O. 1364(E) dated March 21, 2025, effective 1 April 2025: Micro Enterprises include investment up to ₹2.5 Crore and turnover up to ₹10 Crore; Small Enterprises cover investment up to ₹25 Crore and turnover up to ₹100 Crore; Medium Enterprises cover investment up to ₹125 Crore and turnover up to ₹500 Crore."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is GST registration mandatory for every sole proprietorship?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Under Section 22 of the CGST Act, 2017, registration in Kerala is mandatory only if aggregate annual turnover exceeds ₹40 Lakhs (for exclusive goods supply) or ₹20 Lakhs (for services/mixed supply). However, Section 24 triggers immediate compulsory registration irrespective of turnover for interstate supply of goods or e-commerce marketplace sales."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the Kerala Shops and Commercial Establishments Act apply even if I have zero employees?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. In Kerala, commercial establishments and shops operating within the state must obtain registration under the Kerala Shops and Commercial Establishments Act, 1960 via the Labour Commissionerate Automation System (lcas.kerala.gov.in) even if the proprietor operates alone with zero employees."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What documents does the RBI require to open a business current account for a proprietorship?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Under the RBI KYC Master Direction, alongside personal identity/address KYC (PAN & Aadhaar), banks generally require any two official proofs of business activity in the proprietary firm's name (such as Udyam Certificate, Shop & Establishment Certificate, GST Certificate, Municipal Licence, or Utility Bill). If only one document is available, RBI allows banks discretion to accept one document provided Contact Point Verification (CPV) confirms the physical existence of the business."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://ccs.craftegon.com/services/proprietorship-registration.html#webpage",
+      "url": "https://ccs.craftegon.com/services/proprietorship-registration.html",
+      "name": "Sole Proprietorship Registration India & Kerala | CraftEgon CCS",
+      "description": "Authoritative Sole Proprietorship Registration in India and Kerala: Free MSME Udyam registration (1 April 2025 revised thresholds).",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@id": "https://ccs.craftegon.com/#website"
+      },
+      "about": {
+        "@id": "https://ccs.craftegon.com/#organization"
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "h1",
+          ".if-service-hero p"
         ]
       }
-    ]
-  }
+    }
+  ]
+}
   </script>
 </head>
 <body>
@@ -1252,105 +1281,8 @@
   <script src="/assets/js/navigation.js"></script>
 
   <!-- Interactive Calculators Script -->
-  <script>
-    function evaluateProprietorshipMatrix() {
-      const activity = document.getElementById('sp-activity').value;
-      const turnover = document.getElementById('sp-turnover').value;
-      const interstate = document.getElementById('sp-interstate').value;
-      const location = document.getElementById('sp-location').value;
-      const box = document.getElementById('sp-eval-result');
+  
 
-      box.style.display = 'block';
-
-      let gstStatus = '';
-      if (activity === 'ecommerce') {
-        gstStatus = '<span style="color:#DC2626; font-weight:700;">COMPULSORY (Sec 24 CGST):</span> Selling goods on TCS e-commerce marketplaces normally requires GST registration from Day 1 (subject to notified intra-state enrollment exemptions).';
-      } else if (interstate === 'yes' && (activity === 'goods' || activity === 'food' || activity === 'export')) {
-        gstStatus = '<span style="color:#DC2626; font-weight:700;">COMPULSORY (Sec 24 CGST):</span> Interstate supply of taxable goods triggers mandatory GST registration irrespective of turnover.';
-      } else if (turnover === 'over40' || (turnover === '20to40' && activity === 'services')) {
-        gstStatus = '<span style="color:#DC2626; font-weight:700;">MANDATORY (Sec 22 CGST):</span> Aggregate turnover crosses the statutory threshold (₹40L Goods / ₹20L Services).';
-      } else {
-        gstStatus = '<span style="color:#065F46; font-weight:700;">NOT MANDATORY (EXEMPT):</span> Your projected turnover is below statutory thresholds. Optional voluntary registration available only if corporate B2B clients demand Input Tax Credit.';
-      }
-
-      let keralaNote = '';
-      if (location === 'kerala-commercial') {
-        keralaNote = '<li><strong>Kerala Shops &amp; Establishments Act, 1960:</strong> Mandatory even with zero employees via <code>lcas.kerala.gov.in</code>.</li><li><strong>LSGD Trade Licence (K-SMART):</strong> Mandatory D&amp;O Licence required from your Grama Panchayat, Municipality, or Corporation before physical retail operations.</li>';
-      } else if (location === 'kerala-home') {
-        keralaNote = '<li><strong>Kerala Shops &amp; Establishments Act, 1960:</strong> Applicable to commercial offices/agencies in Kerala even with 0 employees (nominal ₹50–₹70 tier via LCAS).</li><li><strong>Home-Based Exemption:</strong> Typically exempt from D&amp;O trade licence unless storing stock or employing external staff (verify local zoning).</li>';
-      } else {
-        keralaNote = '<li><strong>State Shops &amp; Establishments Act:</strong> Governed by the respective State Labour Department portal; municipal trade licences depend on urban zoning.</li>';
-      }
-
-      let sectorLicence = '';
-      if (activity === 'food') {
-        sectorLicence = '<li><strong>FSSAI Basic Registration / Licence:</strong> Strictly mandatory prior to handling or selling food products.</li>';
-      } else if (activity === 'export') {
-        sectorLicence = '<li><strong>Importer-Exporter Code (IEC):</strong> Mandatory DGFT registration before customs clearance.</li>';
-      }
-
-      box.innerHTML = `
-        <div class="ccs-h3-sub">Custom Statutory Compliance Determination:</div>
-        <ul style="margin:0 0 0.75rem 0; padding-left:1.25rem;">
-          <li><strong>Legal Form:</strong> Sole Proprietorship (Personal PAN + Unlimited Liability; zero RoC filings).</li>
-          <li><strong>GST Applicability:</strong> ${gstStatus}</li>
-          <li><strong>MSME Udyam Certificate:</strong> <em>Voluntary &amp; Free (₹0 Govt Fee)</em> on <code>udyamregistration.gov.in</code>. Strongly recommended as Document 1 for bank current account.</li>
-          ${keralaNote}
-          ${sectorLicence}
-        </ul>
-        <div style="font-size:0.75rem; color:var(--text-muted); border-top:1px solid var(--border-subtle); padding-top:0.5rem;">
-          <em>Assumptions &amp; Disclaimer: This diagnostic provides general statutory orientation based on your inputs and current Indian/Kerala law; final licensing applicability depends on physical premises inspection and bank KYC discretion.</em>
-        </div>
-      `;
-    }
-
-    function calculateMsmeTier() {
-      const inv = parseFloat(document.getElementById('msme-inv').value) || 0;
-      const turn = parseFloat(document.getElementById('msme-turn').value) || 0;
-      const out = document.getElementById('msme-tier-output');
-
-      let tier = '';
-      let desc = '';
-      if (inv <= 250 && turn <= 1000) {
-        tier = 'MICRO ENTERPRISE';
-        desc = 'Qualifies under the April 2025 limits (Investment ≤ ₹2.5 Cr &amp; Turnover ≤ ₹10 Cr). Eligible for MUDRA loans &amp; 45-day Sec 43B(h) payment shield.';
-      } else if (inv <= 2500 && turn <= 10000) {
-        tier = 'SMALL ENTERPRISE';
-        desc = 'Qualifies under the April 2025 limits (Investment ≤ ₹25 Cr &amp; Turnover ≤ ₹100 Cr). Protected under MSMED Act 45-day buyer payment mandate.';
-      } else if (inv <= 12500 && turn <= 50000) {
-        tier = 'MEDIUM ENTERPRISE';
-        desc = 'Qualifies under the April 2025 limits (Investment ≤ ₹125 Cr &amp; Turnover ≤ ₹500 Cr). Eligible for government MSME credit guarantees.';
-      } else {
-        tier = 'ABOVE MSME CEILING';
-        desc = 'Exceeds revised April 2025 MSME ceilings (₹125 Cr investment or ₹500 Cr turnover). Consider incorporating as a Private Limited Company.';
-      }
-
-      out.innerHTML = `
-        <div style="font-size:0.72rem; font-weight:700; text-transform:uppercase;">2025 Statutory Classification:</div>
-        <div style="font-size:1.25rem; font-weight:800; margin:0.2rem 0;">${tier}</div>
-        <div style="font-size:0.82rem; line-height:1.45;">${desc}</div>
-      `;
-    }
-
-    document.addEventListener('DOMContentLoaded', () => {
-      calculateMsmeTier();
-    });
-  </script>
-
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-  var evalBtn = document.getElementById('btn-eval-matrix');
-  if (evalBtn) evalBtn.addEventListener('click', function() { if (typeof evaluateProprietorshipMatrix === 'function') evaluateProprietorshipMatrix(); });
-  ['msme-inv', 'msme-turn'].forEach(function(id) {
-    var el = document.getElementById(id);
-    if (el) {
-      el.addEventListener('input', function() { if (typeof calculateMsmeTier === 'function') calculateMsmeTier(); });
-      el.addEventListener('change', function() { if (typeof calculateMsmeTier === 'function') calculateMsmeTier(); });
-    }
-  });
-  var printBtn = document.getElementById('btn-print-summary');
-  if (printBtn) printBtn.addEventListener('click', function() { window.print(); });
-});
-</script>
+  <script src="/assets/js/pages/services-proprietorship-registration.js" defer></script>
 </body>
 </html>

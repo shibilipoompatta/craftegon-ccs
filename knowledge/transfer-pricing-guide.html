@@ -38,7 +38,7 @@
 
   <!-- Structured Schema Data (JSON-LD) -->
   <script type="application/ld+json">
-  {
+{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -81,7 +81,19 @@
         "@type": "Organization",
         "@id": "https://ccs.craftegon.com/#organization",
         "name": "CraftEgon Corporate Services (CCS)",
-        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg"
+        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg",
+        "url": "https://ccs.craftegon.com/",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ]
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "h1"
+        ]
       }
     }
   ]

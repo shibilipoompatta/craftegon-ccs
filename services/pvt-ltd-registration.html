@@ -38,7 +38,7 @@
 
   <!-- Structured Schema Data (JSON-LD) -->
   <script type="application/ld+json">
-  {
+{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -81,8 +81,101 @@
         "@type": "Organization",
         "@id": "https://ccs.craftegon.com/#organization",
         "name": "CraftEgon Corporate Services (CCS)",
-        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg"
+        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg",
+        "url": "https://ccs.craftegon.com/",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ]
+      },
+      "about": {
+        "@id": "https://ccs.craftegon.com/#organization"
+      },
+      "inLanguage": "en-IN",
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "h1"
+        ]
       }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://ccs.craftegon.com/services/pvt-ltd-registration.html#service",
+      "name": "Private Limited Company Registration (SPICe+)",
+      "serviceType": "Business Formation & Structuring & Compliance Coordination",
+      "category": "Business Formation & Structuring",
+      "url": "https://ccs.craftegon.com/services/pvt-ltd-registration.html",
+      "description": "Incorporate your Private Limited Company under the Companies Act, 2013 via MCA V3 SPICe+ with DIN, MOA/AOA, PAN/TAN & CS/CA verification.",
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://ccs.craftegon.com/#organization",
+        "name": "CraftEgon Corporate Services (CCS)",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ],
+        "url": "https://ccs.craftegon.com/",
+        "logo": "https://ccs.craftegon.com/assets/images/favicon-192x192.png"
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "India"
+        },
+        {
+          "@type": "State",
+          "name": "Kerala"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ccs.craftegon.com/services/pvt-ltd-registration.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can a foreign national or Non-Resident Indian (NRI) be a director?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Any foreign national or NRI can be appointed as a director in an Indian Private Limited Company. However, under Section 149(3) of the Companies Act, 2013, at least one director on the Board must be an Indian Resident who stayed in India for at least 182 days during the financial year."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a commercial office lease required, or can a residential address be used?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Under MCA regulations, your company's registered office can be a residential premises (such as a director's home or rented apartment), provided you furnish a recent utility bill and an authorized No Objection Certificate (NOC) from the property owner."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the statutory minimum paid-up capital required?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Following the Companies (Amendment) Act 2015, the minimum paid-up capital requirement of ₹1,00,000 was abolished. You can incorporate with any nominal paid-up capital (e.g. ₹1,000 or ₹10,000), although standard authorized capital is typically kept at ₹1,00,000 or ₹10,00,000 for startup valuation structuring."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens if the CRC issues a resubmission query on our name or filing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "MCA Central Registration Centre (CRC) permits up to 2 statutory resubmissions within 15 calendar days without charging additional government filing fees. CraftEgon Corporate Services (CCS) reviews and resolves any CRC scrutiny queries promptly to maintain compliance momentum."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What immediate compliances must be completed after receiving the COI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Within 30 days, the Board must appoint the first statutory auditor (Form ADT-1). Within 180 days, directors must deposit their subscribed capital into the bank account and file Form INC-20A (Commencement of Business) before initiating commercial operations."
+          }
+        }
+      ]
     }
   ]
 }

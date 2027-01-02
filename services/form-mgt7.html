@@ -41,7 +41,7 @@
 
   <!-- Structured Schema Data (JSON-LD) -->
   <script type="application/ld+json">
-  {
+{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -84,8 +84,80 @@
         "@type": "Organization",
         "@id": "https://ccs.craftegon.com/#organization",
         "name": "CraftEgon Corporate Services (CCS)",
-        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg"
+        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg",
+        "url": "https://ccs.craftegon.com/",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ]
+      },
+      "about": {
+        "@id": "https://ccs.craftegon.com/#organization"
+      },
+      "inLanguage": "en-IN",
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "h1",
+          ".if-service-hero p",
+          ".if-faq-question",
+          ".if-faq-answer"
+        ]
       }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://ccs.craftegon.com/services/form-mgt7.html#service",
+      "name": "Form MGT-7 Annual Return Filing",
+      "serviceType": "Corporate Compliance & Secretarial & Compliance Coordination",
+      "category": "Corporate Compliance & Secretarial",
+      "url": "https://ccs.craftegon.com/services/form-mgt7.html",
+      "description": "Form MGT-7 Annual Return Filing coordinated by CraftEgon CCS: structured documentation, statutory e-filing, and compliance support across Kerala & India.",
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://ccs.craftegon.com/#organization",
+        "name": "CraftEgon Corporate Services (CCS)",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ],
+        "url": "https://ccs.craftegon.com/",
+        "logo": "https://ccs.craftegon.com/assets/images/favicon-192x192.png"
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "India"
+        },
+        {
+          "@type": "State",
+          "name": "Kerala"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ccs.craftegon.com/services/form-mgt7.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the difference between Form MGT-7 and MGT-7A?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "MGT-7A is a simplified annual return exclusively for One Person Companies (OPCs) and Small Companies, signed solely by a director without requiring PCS certification."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the statutory deadline for filing MGT-7?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Within 60 days from the date on which the Annual General Meeting (AGM) was held."
+          }
+        }
+      ]
     }
   ]
 }

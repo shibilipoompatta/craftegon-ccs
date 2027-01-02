@@ -41,7 +41,7 @@
 
   <!-- Structured Schema Data (JSON-LD) -->
   <script type="application/ld+json">
-  {
+{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -84,8 +84,80 @@
         "@type": "Organization",
         "@id": "https://ccs.craftegon.com/#organization",
         "name": "CraftEgon Corporate Services (CCS)",
-        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg"
+        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg",
+        "url": "https://ccs.craftegon.com/",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ]
+      },
+      "about": {
+        "@id": "https://ccs.craftegon.com/#organization"
+      },
+      "inLanguage": "en-IN",
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "h1",
+          ".if-service-hero p",
+          ".if-faq-question",
+          ".if-faq-answer"
+        ]
       }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://ccs.craftegon.com/services/slump-sale-asset-purchase.html#service",
+      "name": "Corporate Slump Sale & Business Asset Purchase Governance",
+      "serviceType": "Corporate Transactions & M&A & Compliance Coordination",
+      "category": "Corporate Transactions & M&A",
+      "url": "https://ccs.craftegon.com/services/slump-sale-asset-purchase.html",
+      "description": "Corporate Slump Sale & Asset Purchase Governance. Supervised by practicing CS & CA professionals.",
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://ccs.craftegon.com/#organization",
+        "name": "CraftEgon Corporate Services (CCS)",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ],
+        "url": "https://ccs.craftegon.com/",
+        "logo": "https://ccs.craftegon.com/assets/images/favicon-192x192.png"
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "India"
+        },
+        {
+          "@type": "State",
+          "name": "Kerala"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ccs.craftegon.com/services/slump-sale-asset-purchase.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is GST applicable on a slump sale of a business undertaking?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Under GST Notification No. 12/2017-Central Tax (Rate), transfer of a business undertaking as a going concern is considered a service exempt from GST."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a slump sale be executed for non-cash consideration (e.g., share swap)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Post-Finance Act 2021 amendments to Section 2(42C), a slump sale includes transfers effected by any means including exchange of shares or securities."
+          }
+        }
+      ]
     }
   ]
 }

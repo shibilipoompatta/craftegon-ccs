@@ -41,7 +41,7 @@
 
   <!-- Structured Schema Data (JSON-LD) -->
   <script type="application/ld+json">
-  {
+{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -84,8 +84,80 @@
         "@type": "Organization",
         "@id": "https://ccs.craftegon.com/#organization",
         "name": "CraftEgon Corporate Services (CCS)",
-        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg"
+        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg",
+        "url": "https://ccs.craftegon.com/",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ]
+      },
+      "about": {
+        "@id": "https://ccs.craftegon.com/#organization"
+      },
+      "inLanguage": "en-IN",
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "h1",
+          ".if-service-hero p",
+          ".if-faq-question",
+          ".if-faq-answer"
+        ]
       }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://ccs.craftegon.com/services/board-minutes.html#service",
+      "name": "Board Minutes & Statutory Registers Maintenance",
+      "serviceType": "Governance, Audit & Risk & Compliance Coordination",
+      "category": "Governance, Audit & Risk",
+      "url": "https://ccs.craftegon.com/services/board-minutes.html",
+      "description": "Board Minutes & Statutory Registers Maintenance. Supervised by practicing CS & CA professionals.",
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://ccs.craftegon.com/#organization",
+        "name": "CraftEgon Corporate Services (CCS)",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ],
+        "url": "https://ccs.craftegon.com/",
+        "logo": "https://ccs.craftegon.com/assets/images/favicon-192x192.png"
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "India"
+        },
+        {
+          "@type": "State",
+          "name": "Kerala"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ccs.craftegon.com/services/board-minutes.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can board minutes be maintained purely in electronic format?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Under the Companies Act, 2013 and SS-1, minutes can be maintained in electronic form with timestamping and digital signatures ensuring tamper-proof integrity."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the statutory deadline for entering and signing minutes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Minutes must be entered in the Minutes Book within 30 days of the conclusion of the meeting and signed by the Chairman of the meeting or the Chairman of the next succeeding meeting."
+          }
+        }
+      ]
     }
   ]
 }

@@ -41,7 +41,7 @@
 
   <!-- Structured Schema Data (JSON-LD) -->
   <script type="application/ld+json">
-  {
+{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -84,8 +84,80 @@
         "@type": "Organization",
         "@id": "https://ccs.craftegon.com/#organization",
         "name": "CraftEgon Corporate Services (CCS)",
-        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg"
+        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg",
+        "url": "https://ccs.craftegon.com/",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ]
+      },
+      "about": {
+        "@id": "https://ccs.craftegon.com/#organization"
+      },
+      "inLanguage": "en-IN",
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "h1",
+          ".if-service-hero p",
+          ".if-faq-question",
+          ".if-faq-answer"
+        ]
       }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://ccs.craftegon.com/services/aoc4-xbrl.html#service",
+      "name": "AOC-4 XBRL Financial Tagging & Filing",
+      "serviceType": "Corporate Compliance & Secretarial & Compliance Coordination",
+      "category": "Corporate Compliance & Secretarial",
+      "url": "https://ccs.craftegon.com/services/aoc4-xbrl.html",
+      "description": "AOC-4 XBRL Document Formatting & Filing. Supervised by practicing CS & CA professionals.",
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://ccs.craftegon.com/#organization",
+        "name": "CraftEgon Corporate Services (CCS)",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ],
+        "url": "https://ccs.craftegon.com/",
+        "logo": "https://ccs.craftegon.com/assets/images/favicon-192x192.png"
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "India"
+        },
+        {
+          "@type": "State",
+          "name": "Kerala"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ccs.craftegon.com/services/aoc4-xbrl.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Once a company files in XBRL, is it required to file in XBRL in future years?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Under Rule 3(2), once a company files its financial statements in XBRL, it must continue filing in XBRL even if its capital or turnover subsequently falls below the threshold."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can small companies file Form AOC-4 XBRL?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Small companies file standard Form AOC-4 or AOC-4 (CFS). Only entities covered by Section 137 XBRL rules are required to tag in XBRL."
+          }
+        }
+      ]
     }
   ]
 }

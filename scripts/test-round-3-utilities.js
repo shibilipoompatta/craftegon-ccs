@@ -110,9 +110,15 @@ function testCalculator() {
 function testPartnerDesk() {
   const dom = loadDom('conversion/partner-ecosystems.html', 'https://ccs.craftegon.com/conversion/partner-ecosystems.html');
   const { document, window } = dom.window;
+  const pageScripts = Array.from(document.querySelectorAll('script[src^="/assets/js/pages/"]'));
+  pageScripts.forEach(script => {
+    const jsPath = path.join(root, script.getAttribute('src').replace(/^\/+/, ''));
+    if (fs.existsSync(jsPath)) window.eval(fs.readFileSync(jsPath, 'utf8'));
+  });
   const scripts = Array.from(document.querySelectorAll('script:not([src])'))
     .filter(script => script.type !== 'application/ld+json');
   scripts.forEach(script => window.eval(script.textContent));
+  dispatchReady(dom);
 
   window.openBankOnboarding('hdfc');
   assert.strictEqual(document.getElementById('panel-resolutions').classList.contains('active'), true, 'Bank onboarding should open the local draft workflow');

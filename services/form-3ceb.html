@@ -41,7 +41,7 @@
 
   <!-- Structured Schema Data (JSON-LD) -->
   <script type="application/ld+json">
-  {
+{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -84,8 +84,80 @@
         "@type": "Organization",
         "@id": "https://ccs.craftegon.com/#organization",
         "name": "CraftEgon Corporate Services (CCS)",
-        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg"
+        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg",
+        "url": "https://ccs.craftegon.com/",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ]
+      },
+      "about": {
+        "@id": "https://ccs.craftegon.com/#organization"
+      },
+      "inLanguage": "en-IN",
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "h1",
+          ".if-service-hero p",
+          ".if-faq-question",
+          ".if-faq-answer"
+        ]
       }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://ccs.craftegon.com/services/form-3ceb.html#service",
+      "name": "Form 3CEB International Transfer Pricing Report",
+      "serviceType": "Tax & Regulatory Registrations & Compliance Coordination",
+      "category": "Tax & Regulatory Registrations",
+      "url": "https://ccs.craftegon.com/services/form-3ceb.html",
+      "description": "Form 3CEB Transfer Pricing Report coordinated by CraftEgon CCS: structured documentation, statutory e-filing, and compliance support across Kerala & India.",
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://ccs.craftegon.com/#organization",
+        "name": "CraftEgon Corporate Services (CCS)",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ],
+        "url": "https://ccs.craftegon.com/",
+        "logo": "https://ccs.craftegon.com/assets/images/favicon-192x192.png"
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "India"
+        },
+        {
+          "@type": "State",
+          "name": "Kerala"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ccs.craftegon.com/services/form-3ceb.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the statutory deadline for filing Form 3CEB?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The statutory deadline is 31st October of the relevant assessment year, which is one month prior to the corporate income tax return deadline for entities subject to TP audit."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Form 3CEB mandatory if international transactions are below a certain monetary threshold?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There is no monetary de minimis threshold for international transactions with Associated Enterprises; even a ₹1 international transaction mandates Form 3CEB filing."
+          }
+        }
+      ]
     }
   ]
 }

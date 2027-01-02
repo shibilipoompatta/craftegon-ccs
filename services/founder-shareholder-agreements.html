@@ -41,7 +41,7 @@
 
   <!-- Structured Schema Data (JSON-LD) -->
   <script type="application/ld+json">
-  {
+{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -84,8 +84,80 @@
         "@type": "Organization",
         "@id": "https://ccs.craftegon.com/#organization",
         "name": "CraftEgon Corporate Services (CCS)",
-        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg"
+        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg",
+        "url": "https://ccs.craftegon.com/",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ]
+      },
+      "about": {
+        "@id": "https://ccs.craftegon.com/#organization"
+      },
+      "inLanguage": "en-IN",
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "h1",
+          ".if-service-hero p",
+          ".if-faq-question",
+          ".if-faq-answer"
+        ]
       }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://ccs.craftegon.com/services/founder-shareholder-agreements.html#service",
+      "name": "Founder Pacts, Shareholder Agreements (SHA) & Share Purchase Agreements (SPA)",
+      "serviceType": "Contracts & Legal Architecture & Compliance Coordination",
+      "category": "Contracts & Legal Architecture",
+      "url": "https://ccs.craftegon.com/services/founder-shareholder-agreements.html",
+      "description": "Founder & Shareholder Agreements (SHA/SPA). Supervised by practicing CS & CA professionals.",
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://ccs.craftegon.com/#organization",
+        "name": "CraftEgon Corporate Services (CCS)",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ],
+        "url": "https://ccs.craftegon.com/",
+        "logo": "https://ccs.craftegon.com/assets/images/favicon-192x192.png"
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "India"
+        },
+        {
+          "@type": "State",
+          "name": "Kerala"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ccs.craftegon.com/services/founder-shareholder-agreements.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why must SHA terms be incorporated into the company's Articles of Association (AoA)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Under Indian corporate law precedents, any agreement between shareholders is enforceable against the company only if its terms are formally incorporated into the Articles of Association."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between good leaver and bad leaver provisions?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Good leavers (voluntary resignation without fraud, death, or disability) retain vested equity. Bad leavers (breach of contract, fraud, or gross misconduct) typically forfeit unvested equity and may face forced buyback of vested shares at nominal face value."
+          }
+        }
+      ]
     }
   ]
 }

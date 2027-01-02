@@ -193,78 +193,90 @@
 
   <!-- Structured Schema Data (JSON-LD) -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        "@id": "https://ccs.craftegon.com/categories/index.html#breadcrumb",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://ccs.craftegon.com/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Core Service Categories",
-            "item": "https://ccs.craftegon.com/categories/index.html"
-          }
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ccs.craftegon.com/categories/index.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://ccs.craftegon.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Core Service Categories",
+          "item": "https://ccs.craftegon.com/categories/index.html"
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://ccs.craftegon.com/categories/index.html#webpage",
+      "url": "https://ccs.craftegon.com/categories/index.html",
+      "name": "The 6 Core Corporate Services Pillars | CraftEgon Corporate Services (CCS)",
+      "description": "Comprehensive index of the 6 core corporate service practice categories offered by CraftEgon Corporate Services.",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://ccs.craftegon.com/#website",
+        "name": "CraftEgon Corporate Services (CCS)",
+        "url": "https://ccs.craftegon.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://ccs.craftegon.com/#organization",
+        "name": "CraftEgon Corporate Services (CCS)",
+        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg",
+        "url": "https://ccs.craftegon.com/",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
         ]
       },
-      {
-        "@type": "WebPage",
-        "@id": "https://ccs.craftegon.com/categories/index.html#webpage",
-        "url": "https://ccs.craftegon.com/categories/index.html",
-        "name": "The 6 Core Corporate Services Pillars | CraftEgon Corporate Services (CCS)",
-        "description": "Comprehensive index of the 6 core corporate service practice categories offered by CraftEgon Corporate Services.",
-        "isPartOf": {
-          "@type": "WebSite",
-          "@id": "https://ccs.craftegon.com/#website",
-          "name": "CraftEgon Corporate Services (CCS)",
-          "url": "https://ccs.craftegon.com"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "@id": "https://ccs.craftegon.com/#organization",
-          "name": "CraftEgon Corporate Services (CCS)",
-          "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg"
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://ccs.craftegon.com/categories/index.html#faq",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "How are CraftEgon Corporate Services (CCS) services organized?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "CraftEgon Corporate Services (CCS) organizes its client-facing portfolio into 6 clear core categories: Business Setup, Corporate Compliance, Tax & GST, Licences & Registrations, Legal Contracts & IPR, and Workforce & Governance Support."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Are corporate filings supervised by qualified professionals?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. All corporate filings, statutory returns, and secretarial reviews are managed and supervised by practicing Company Secretaries and Chartered Accountants in accordance with Indian statutory requirements."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can an enterprise engage CCS on an ongoing compliance retainer?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. CCS provides integrated annual compliance retainers covering ROC annual filings (AOC-4, MGT-7), monthly GST returns, and corporate secretarial governance under fixed, transparent scopes."
-            }
-          }
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "h1"
         ]
       }
-    ]
-  }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ccs.craftegon.com/categories/index.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How are CraftEgon Corporate Services (CCS) services organized?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "CraftEgon Corporate Services (CCS) organizes its client-facing portfolio into 6 clear core categories: Business Setup, Corporate Compliance, Tax & GST, Licences & Registrations, Legal Contracts & IPR, and Workforce & Governance Support."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are corporate filings supervised by qualified professionals?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. All corporate filings, statutory returns, and secretarial reviews are managed and supervised by practicing Company Secretaries and Chartered Accountants in accordance with Indian statutory requirements."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can an enterprise engage CCS on an ongoing compliance retainer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. CCS provides integrated annual compliance retainers covering ROC annual filings (AOC-4, MGT-7), monthly GST returns, and corporate secretarial governance under fixed, transparent scopes."
+          }
+        }
+      ]
+    }
+  ]
+}
   </script>
 </head>
 <body>

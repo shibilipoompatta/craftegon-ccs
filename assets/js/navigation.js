@@ -719,16 +719,19 @@ function injectContextualReturnTrail() {
       '/bundles/edtech-academies-kerala.html': 'EdTech & Coaching Bundle'
     };
 
-    if (KNOWN_ROUTES[cleanSource]) {
-      sourceTitle = KNOWN_ROUTES[cleanSource];
+    const knownTitle = KNOWN_ROUTES[cleanSource] || KNOWN_ROUTES[cleanSource + '.html'] || KNOWN_ROUTES[cleanSource.replace(/\/+$/, '') + '/index.html'];
+    if (knownTitle) {
+      sourceTitle = knownTitle;
       if (cleanSource === '/' || cleanSource === '/index.html') {
-        sourcePath = '/index.html';
+        sourcePath = '/';
       }
     } else {
-      const serviceMatch = (sourceSlug && catalog.length) ? catalog.find(s => {
+      const cleanSourceNoHtml = cleanSource.replace(/\.html$/i, '');
+      const slugNoHtml = sourceSlug.replace(/\.html$/i, '');
+      const serviceMatch = (slugNoHtml && catalog.length) ? catalog.find(s => {
         if (serviceId && s.id === serviceId) return true;
-        if (s.route === cleanSource) return true;
-        if (sourceSlug.endsWith('.html') && s.route.endsWith('/' + sourceSlug)) return true;
+        if (s.route === cleanSource || s.route.replace(/\.html$/i, '') === cleanSourceNoHtml) return true;
+        if (slugNoHtml && s.route.replace(/\.html$/i, '').endsWith('/' + slugNoHtml)) return true;
         return false;
       }) : null;
 
@@ -830,7 +833,7 @@ function highlightActiveRoute() {
 
 function injectServiceDiscoveryReciprocal() {
   const path = window.location.pathname;
-  if (!path.includes("/services/") || path.endsWith("/services.html") || path.endsWith("/services")) return;
+  if (!path.includes("/services/") || path.endsWith("/services.html") || path.endsWith("/services") || path === "/services/" || path.endsWith("/services/index.html")) return;
 
   // 1. Add back link to breadcrumb if present
   const breadcrumb = document.querySelector(".if-breadcrumb");
@@ -852,7 +855,8 @@ function injectServiceDiscoveryReciprocal() {
       const catalog = window.CRAFTEGON_SERVICE_CATALOG;
       if (!catalog) return;
 
-      const currentService = catalog.find(s => s.route === path || s.route.endsWith(path.split("/").pop()));
+      const pathNoHtml = path.replace(/\.html$/i, '');
+      const currentService = catalog.find(s => s.route === path || s.route.replace(/\.html$/i, '') === pathNoHtml || s.route.replace(/\.html$/i, '').endsWith('/' + pathNoHtml.split('/').pop()));
       if (!currentService) return;
 
       const related = catalog.filter(s => s.vertical_id === currentService.vertical_id && s.route !== currentService.route).slice(0, 3);
@@ -1094,9 +1098,51 @@ function initOnPageNavigation() {
         requestAnimationFrame(toggleVisibility);
       }
     }
+
+    initOfflineConnectivitySupport();
   } catch (e) {
     // Non-fatal enhancement
   }
+}
+
+function initOfflineConnectivitySupport() {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return;
+
+  if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && (window.isSecureContext || location.hostname === '127.0.0.1' || location.hostname === 'localhost')) {
+    const registerSw = () => {
+      navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {});
+    };
+    if (document.readyState === 'complete') registerSw();
+    else window.addEventListener('load', registerSw, { once: true });
+  }
+
+  function syncOfflineBanner() {
+    const isOffline = typeof navigator !== 'undefined' && navigator.onLine === false;
+    let banner = document.getElementById('ccs-offline-banner');
+    if (isOffline) {
+      if (!banner && document.body) {
+        banner = document.createElement('div');
+        banner.id = 'ccs-offline-banner';
+        banner.setAttribute('role', 'status');
+        banner.setAttribute('aria-live', 'polite');
+        banner.style.cssText = 'position:fixed;left:16px;right:16px;bottom:76px;z-index:9990;max-width:680px;margin:0 auto;background:#0F1F24;color:#F8FAFC;border:1px solid #34D399;border-radius:10px;padding:0.7rem 1rem;font-size:0.83rem;line-height:1.45;display:flex;align-items:center;justify-content:space-between;gap:0.75rem;box-shadow:0 12px 28px rgba(15,31,36,0.22);';
+        const msg = document.createElement('span');
+        msg.textContent = 'Offline mode active: Statutory calculators, search & Jinu Guide remain available. Pending submissions can queue for reconnect.';
+        const link = document.createElement('a');
+        link.href = '/offline.html';
+        link.textContent = 'Offline Desk';
+        link.style.cssText = 'color:#6EE7B7;font-weight:700;text-decoration:underline;white-space:nowrap;';
+        banner.append(msg, link);
+        document.body.appendChild(banner);
+      }
+    } else if (banner) {
+      banner.remove();
+    }
+  }
+
+  window.addEventListener('offline', syncOfflineBanner);
+  window.addEventListener('online', syncOfflineBanner);
+  syncOfflineBanner();
 }
 
 

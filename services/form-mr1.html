@@ -41,7 +41,7 @@
 
   <!-- Structured Schema Data (JSON-LD) -->
   <script type="application/ld+json">
-  {
+{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -84,8 +84,83 @@
         "@type": "Organization",
         "@id": "https://ccs.craftegon.com/#organization",
         "name": "CraftEgon Corporate Services (CCS)",
-        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg"
+        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg",
+        "url": "https://ccs.craftegon.com/",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ]
+      },
+      "about": {
+        "@id": "https://ccs.craftegon.com/#organization"
+      },
+      "inLanguage": "en-IN",
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "h1",
+          ".if-service-hero p",
+          ".if-faq-question",
+          ".if-faq-answer"
+        ]
       }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://ccs.craftegon.com/services/form-mr1.html#service",
+      "name": "Form MR-1 Appointment of Managing Director, WTD or Manager",
+      "serviceType": "Corporate Compliance & Secretarial & Compliance Coordination",
+      "category": "Corporate Compliance & Secretarial",
+      "url": "https://ccs.craftegon.com/services/form-mr1.html",
+      "description": "Form MR-1 Appointment of Manager/KMP coordinated by CraftEgon CCS: structured documentation, statutory e-filing, and compliance support across Kerala & India.",
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://ccs.craftegon.com/#organization",
+        "name": "CraftEgon Corporate Services (CCS)",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ],
+        "url": "https://ccs.craftegon.com/",
+        "logo": "https://ccs.craftegon.com/assets/images/favicon-192x192.png"
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "India"
+        },
+        {
+          "@type": "State",
+          "name": "Kerala"
+        }
+      ],
+      "alternateName": [
+        "Form MR-1 MD/WTD Appointment Return"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ccs.craftegon.com/services/form-mr1.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does Form MR-1 apply to Private Limited Companies?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Private limited companies are fully exempt from filing Form MR-1 pursuant to MCA Exemption Notification G.S.R. 464(E)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a person aged above 70 be appointed as Managing Director?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, provided a Special Resolution is passed by shareholders with an explanatory statement justifying the appointment."
+          }
+        }
+      ]
     }
   ]
 }

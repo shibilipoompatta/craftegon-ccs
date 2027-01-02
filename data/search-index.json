@@ -25,7 +25,10 @@
       "Section 56(2)(viib) Angel Tax Exemption",
       "Section 80-IAC Tax Holiday",
       "Find a service for my startup",
-      "Startup Recognition"
+      "Startup Recognition",
+      "KSUM Startup Recognition",
+      "Kerala Startup Mission Registration",
+      "DPIIT Certificate"
     ],
     "keywords": [
       "startup",
@@ -34,10 +37,19 @@
       "80-iac",
       "innovation",
       "tax holiday",
-      "seed fund"
+      "seed fund",
+      "ksum",
+      "kerala startup mission",
+      "gsr 108e",
+      "section 140",
+      "deep tech",
+      "ipr rebate",
+      "patent rebate",
+      "trademark rebate",
+      "tds"
     ],
     "description": "Authoritative startup regulatory positioning under DPIIT's expanded Notification G.S.R. 108(E) dated 4 February 2026 (₹200 Cr standard limit, 20-year / ₹300 Cr Deep Tech track, and Cooperative Societies inclusion). We manage your free NSWS registration dossier, prepare Section 140 (formerly 80-IAC) Inter-Ministerial Board applications, unlock 80% Patent / 50% Trademark fee rebates, and align with Kerala Startup Mission (KSUM) grants.",
-    "search_tokens": "dpiit startup india recognition & section 140 tax holiday assessment v01-svc-001 business formation & structuring formation & startup dpiit startup india recognition startup india certificate section 56(2)(viib) angel tax exemption section 80-iac tax holiday find a service for my startup startup recognition form 1 form 2 (angel tax) dpiit portal startup dpiit angel tax 80-iac innovation tax holiday seed fund private limited llp"
+    "search_tokens": "dpiit startup india recognition & section 140 tax holiday assessment v01-svc-001 business formation & structuring formation & startup dpiit startup india recognition startup india certificate section 56(2)(viib) angel tax exemption section 80-iac tax holiday find a service for my startup startup recognition ksum startup recognition kerala startup mission registration dpiit certificate form 1 form 2 (angel tax) dpiit portal startup dpiit angel tax 80-iac innovation tax holiday seed fund ksum kerala startup mission gsr 108e section 140 deep tech ipr rebate patent rebate trademark rebate tds private limited llp"
   },
   {
     "id": "V01-SVC-002",
@@ -64,7 +76,9 @@
       "Limited Liability Partnership Formation",
       "FiLLiP Incorporation",
       "Register an LLP",
-      "Partnership with limited liability"
+      "Partnership with limited liability",
+      "LLP Incorporation",
+      "LLPIN Registration"
     ],
     "keywords": [
       "llp",
@@ -74,10 +88,16 @@
       "dpin",
       "agreement",
       "roc",
-      "mca"
+      "mca",
+      "llpin",
+      "limited liability partnership",
+      "designated partner",
+      "llp agreement",
+      "form 3",
+      "partnership firm"
     ],
     "description": "Establish a legally protected corporate partnership under the Limited Liability Partnership Act, 2008 and LLP Rules, 2009 via the Ministry of Corporate Affairs (MCA V3) FiLLiP portal. Combines operational flexibility and tax-free profit distributions with complete limited liability protection for all partners.",
-    "search_tokens": "limited liability partnership (llp) registration v01-svc-002 business formation & structuring formation & startup llp registration limited liability partnership formation fillip incorporation register an llp partnership with limited liability fillip form 1 form 2 form 3 llp fillip partnership partners dpin agreement roc mca limited liability partnership (llp)"
+    "search_tokens": "limited liability partnership (llp) registration v01-svc-002 business formation & structuring formation & startup llp registration limited liability partnership formation fillip incorporation register an llp partnership with limited liability llp incorporation llpin registration fillip form 1 form 2 form 3 llp fillip partnership partners dpin agreement roc mca llpin limited liability partnership designated partner llp agreement form 3 partnership firm limited liability partnership (llp)"
   },
   {
     "id": "V01-SVC-003",
@@ -108,7 +128,9 @@
       "MSME 45-day payment",
       "MSME Samadhaan delayed payment",
       "MSEFC arbitration recovery",
-      "Retail wholesale trader udyam"
+      "Retail wholesale trader udyam",
+      "Udyog Aadhaar to Udyam",
+      "MSME Delayed Payment Recovery"
     ],
     "keywords": [
       "msme",
@@ -124,10 +146,14 @@
       "msefc",
       "export deduction",
       "cgtmse",
-      "trader udyam"
+      "trader udyam",
+      "udyog aadhaar",
+      "45 days rule",
+      "pollution",
+      "subsidy"
     ],
     "description": "Secure formal statutory classification under the Micro, Small and Medium Enterprises Development Act, 2006 (MSMED Act) via the official Government of India Udyam portal. CraftEgon Corporate Services (CCS) handles Aadhaar/PAN validation, 5-digit National Industrial Classification (NIC) mapping, and regulatory certificate generation with a dynamic QR code.",
-    "search_tokens": "msme / udyam registration online v01-svc-003 business formation & structuring formation & startup msme registration udyam registration udyam certificate small business registration msme certificate online section 43b(h) msme msme 45-day payment msme samadhaan delayed payment msefc arbitration recovery retail wholesale trader udyam udyam portal e-filing msme udyam priority lending collateral free subsidies nic code 43b(h) section 37(2)(g) delayed payment samadhaan msefc export deduction cgtmse trader udyam micro small medium enterprises"
+    "search_tokens": "msme / udyam registration online v01-svc-003 business formation & structuring formation & startup msme registration udyam registration udyam certificate small business registration msme certificate online section 43b(h) msme msme 45-day payment msme samadhaan delayed payment msefc arbitration recovery retail wholesale trader udyam udyog aadhaar to udyam msme delayed payment recovery udyam portal e-filing msme udyam priority lending collateral free subsidies nic code 43b(h) section 37(2)(g) delayed payment samadhaan msefc export deduction cgtmse trader udyam udyog aadhaar 45 days rule pollution subsidy micro small medium enterprises"
   },
   {
     "id": "V01-SVC-004",
@@ -151,7 +177,9 @@
       "One Person Company Registration",
       "OPC Registration",
       "Single founder company",
-      "Solo entrepreneur company"
+      "Solo entrepreneur company",
+      "Single Owner Company",
+      "Solo Founder Company Registration"
     ],
     "keywords": [
       "opc",
@@ -159,10 +187,14 @@
       "nominee",
       "solo",
       "incorporation",
-      "mca"
+      "mca",
+      "one person company",
+      "inc-3",
+      "single director",
+      "solo founder"
     ],
     "description": "Establish a corporate juristic person with full limited liability protection under Section 2(62) and Section 3(1)(c) of the Companies Act, 2013 via the Ministry of Corporate Affairs (MCA V3) SPICe+ platform. Empowers a solo entrepreneurial founder to enjoy complete corporate status without requiring a nominal second shareholder.",
-    "search_tokens": "one person company (opc) registration v01-svc-004 business formation & structuring formation & startup one person company registration opc registration single founder company solo entrepreneur company spice+ inc-3 opc single member nominee solo incorporation mca one person company (opc)"
+    "search_tokens": "one person company (opc) registration v01-svc-004 business formation & structuring formation & startup one person company registration opc registration single founder company solo entrepreneur company single owner company solo founder company registration spice+ inc-3 opc single member nominee solo incorporation mca one person company inc-3 single director solo founder one person company (opc)"
   },
   {
     "id": "V01-SVC-005",
@@ -186,7 +218,10 @@
       "Partnership Firm Registration",
       "Register a Partnership",
       "Traditional Partnership Deed",
-      "RoF Firm Registration"
+      "RoF Firm Registration",
+      "Registered Partnership Firm",
+      "Kerala RoF Partnership",
+      "Partnership Deed Drafting"
     ],
     "keywords": [
       "partnership",
@@ -194,10 +229,15 @@
       "rof",
       "firm",
       "unincorporated",
-      "partners"
+      "partners",
+      "partnership firm",
+      "partnership deed",
+      "rof kerala",
+      "registrar of firms",
+      "firm registration"
     ],
     "description": "Institutional corporate secretarial architecture for Indian Partnership Firms: Customized Partnership Deed drafting optimized for Section 40(b) tax deductions, state-specific stamp duty compliance, professional attestation, and statutory registration with the Registrar of Firms (RoF) under Section 58 & 59. Eliminate Section 69 litigation disabilities and safeguard mutual commercial rights.",
-    "search_tokens": "partnership firm registration v01-svc-005 business formation & structuring formation & startup partnership firm registration register a partnership traditional partnership deed rof firm registration form a partnership deed partnership deed rof firm unincorporated partners partnership firm"
+    "search_tokens": "partnership firm registration v01-svc-005 business formation & structuring formation & startup partnership firm registration register a partnership traditional partnership deed rof firm registration registered partnership firm kerala rof partnership partnership deed drafting form a partnership deed partnership deed rof firm unincorporated partners partnership firm partnership deed rof kerala registrar of firms firm registration partnership firm"
   },
   {
     "id": "V01-SVC-006",
@@ -221,17 +261,27 @@
       "Sole Proprietorship Registration",
       "Register a Proprietorship",
       "Individual business registration",
-      "Shop and establishment proprietorship"
+      "Shop and establishment proprietorship",
+      "Sole Trader Setup",
+      "Shop License & Udyam Setup",
+      "Small Business Setup"
     ],
     "keywords": [
       "proprietor",
       "sole proprietorship",
       "individual",
       "trade license",
-      "udyam"
+      "udyam",
+      "proprietorship",
+      "sole proprietor",
+      "lsgd",
+      "saral keralam",
+      "k-swift",
+      "shop license",
+      "gst registration"
     ],
     "description": "A sole proprietorship does not involve company incorporation under the Companies Act, 2013 - instead, legal legitimacy and current account readiness are established through statutory business licences. We assemble your compliant operational foundation: MSME Udyam Registration (aligned to the April 2025 revised limits), Kerala Shops & Establishments Act certification (mandatory even with zero workers), conditional GST registration, and a bank-compliant RBI KYC documentation kit.",
-    "search_tokens": "sole proprietorship registration v01-svc-006 business formation & structuring formation & startup sole proprietorship registration register a proprietorship individual business registration shop and establishment proprietorship udyam gst-reg-01 proprietor sole proprietorship individual trade license udyam sole proprietorship"
+    "search_tokens": "sole proprietorship registration v01-svc-006 business formation & structuring formation & startup sole proprietorship registration register a proprietorship individual business registration shop and establishment proprietorship sole trader setup shop license & udyam setup small business setup udyam gst-reg-01 proprietor sole proprietorship individual trade license udyam proprietorship sole proprietor lsgd saral keralam k-swift shop license gst registration sole proprietorship"
   },
   {
     "id": "V01-SVC-007",
@@ -261,7 +311,10 @@
       "Company Registration",
       "SPICe+ Incorporation",
       "Start a company",
-      "New company formation"
+      "New company formation",
+      "Company Incorporation India",
+      "New Company Registration",
+      "Incorporate Company"
     ],
     "keywords": [
       "incorporation",
@@ -274,10 +327,21 @@
       "pan",
       "tan",
       "name approval",
-      "run"
+      "run",
+      "company registration",
+      "new company",
+      "spice+",
+      "inc-32",
+      "inc-35",
+      "agile-pro",
+      "moa",
+      "aoa",
+      "tds",
+      "business setup",
+      "startup company"
     ],
-    "description": "Incorporate your Private Limited Company under Companies Act, 2013 via MCA SPICe+ with CraftEgon Corporate Services (CCS). Full statutory advisory, DIN allocation, MOA/AOA, PAN.",
-    "search_tokens": "private limited company registration (spice+) v01-svc-007 business formation & structuring formation & startup register a private limited company pvt ltd registration private limited company incorporation company registration spice+ incorporation start a company new company formation spice+ inc-32 inc-33 inc-34 agile-pro-s incorporation formation roc mca spice director din pan tan name approval run private limited company"
+    "description": "Incorporate your Private Limited Company under the Companies Act, 2013 via MCA V3 SPICe+ with DIN, MOA/AOA, PAN/TAN & CS/CA verification.",
+    "search_tokens": "private limited company registration (spice+) v01-svc-007 business formation & structuring formation & startup register a private limited company pvt ltd registration private limited company incorporation company registration spice+ incorporation start a company new company formation company incorporation india new company registration incorporate company spice+ inc-32 inc-33 inc-34 agile-pro-s incorporation formation roc mca spice director din pan tan name approval run company registration new company spice+ inc-32 inc-35 agile-pro moa aoa tds business setup startup company private limited company"
   },
   {
     "id": "V01-SVC-008",
@@ -302,7 +366,9 @@
       "Section 8 Company Registration",
       "Non-Profit Company",
       "NGO Registration",
-      "Charitable company incorporation"
+      "Charitable company incorporation",
+      "Non-Profit Company Registration",
+      "Charitable Section 8 Foundation"
     ],
     "keywords": [
       "ngo",
@@ -312,10 +378,13 @@
       "license",
       "donation",
       "12a",
-      "80g"
+      "80g",
+      "foundation",
+      "fcra",
+      "inc-12"
     ],
     "description": "Establish an institutional non-profit corporate entity with limited liability under Section 8 of the Companies Act, 2013 via the Ministry of Corporate Affairs (MCA V3) SPICe+ platform. Dedicated to social welfare, education, science, healthcare, environmental protection, or art, with mandatory non-distribution of profits to members.",
-    "search_tokens": "section 8 company / non-profit registration v01-svc-008 business formation & structuring formation & startup section 8 company registration non-profit company ngo registration charitable company incorporation inc-12 spice+ ngo non-profit charity section 8 license donation 12a 80g section 8 company non-profit"
+    "search_tokens": "section 8 company / non-profit registration v01-svc-008 business formation & structuring formation & startup section 8 company registration non-profit company ngo registration charitable company incorporation non-profit company registration charitable section 8 foundation inc-12 spice+ ngo non-profit charity section 8 license donation 12a 80g foundation fcra inc-12 section 8 company non-profit"
   },
   {
     "id": "V01-SVC-009",
@@ -339,17 +408,25 @@
       "Society Registration",
       "Register a Society",
       "Societies Registration Act",
-      "Welfare society"
+      "Welfare society",
+      "Charitable Society Registration Kerala",
+      "Clubs & Association Registration"
     ],
     "keywords": [
       "society",
       "ngo",
       "bylaws",
       "governing body",
-      "registrar of societies"
+      "registrar of societies",
+      "society registration",
+      "kerala society act",
+      "travancore cochin",
+      "ngo society",
+      "club",
+      "association"
     ],
     "description": "Authoritative legal structuring and State Registrar filing for charitable, educational, cultural, scientific, and sports societies across India. Built natively for Kerala's unified Kerala Societies Registration Act, 2025 (Act 14 of 2025) - alongside state-specific frameworks in Tamil Nadu, Karnataka, Maharashtra, and West Bengal - covering custom 12AB-ready MoA/Bye-laws, District Registrar certification, NGO Darpan ID, and Income Tax Form 10A/10AB compliance.",
-    "search_tokens": "society registration v01-svc-009 business formation & structuring formation & startup society registration register a society societies registration act welfare society memorandum of association society rules society ngo bylaws governing body registrar of societies society"
+    "search_tokens": "society registration v01-svc-009 business formation & structuring formation & startup society registration register a society societies registration act welfare society charitable society registration kerala clubs & association registration memorandum of association society rules society ngo bylaws governing body registrar of societies society registration kerala society act travancore cochin ngo society club association society"
   },
   {
     "id": "V01-SVC-010",
@@ -373,7 +450,9 @@
       "Trust Registration",
       "Public Charitable Trust",
       "Private Trust Deed",
-      "Register a Trust"
+      "Register a Trust",
+      "Public Charitable Trust Deed",
+      "SRO Trust Registration Kerala"
     ],
     "keywords": [
       "trust",
@@ -381,10 +460,17 @@
       "settlor",
       "deed",
       "charitable",
-      "sub-registrar"
+      "sub-registrar",
+      "charitable trust",
+      "trust deed",
+      "sro",
+      "sub registrar",
+      "ngo",
+      "religious trust",
+      "endowment"
     ],
     "description": "Institutional legal drafting and Sub-Registrar execution for educational, medical, religious, and social welfare Public Charitable Trusts across India and Kerala. Engineered around the Registration Act, 1908, Kerala's PEARL portal and Article 57 ad-valorem stamp schedules, Charity Commissioner compliance (for BPTA states), and the operative Income-tax Act, 2025 Form 105 framework under Sections 332 & 354.",
-    "search_tokens": "charitable trust registration v01-svc-010 business formation & structuring formation & startup trust registration public charitable trust private trust deed register a trust trust deed sub-registrar filing trust trustee settlor deed charitable sub-registrar trust"
+    "search_tokens": "charitable trust registration v01-svc-010 business formation & structuring formation & startup trust registration public charitable trust private trust deed register a trust public charitable trust deed sro trust registration kerala trust deed sub-registrar filing trust trustee settlor deed charitable sub-registrar charitable trust trust deed sro sub registrar ngo religious trust endowment trust"
   },
   {
     "id": "V02-SVC-001",
@@ -445,7 +531,9 @@
       "DIR-3 KYC Filing",
       "Director KYC Online",
       "DIR-3 KYC Web",
-      "Director Identification Number KYC"
+      "Director Identification Number KYC",
+      "Rule 12A Director KYC",
+      "Triennial DIR-3 KYC Filing"
     ],
     "keywords": [
       "dir3",
@@ -454,10 +542,16 @@
       "director",
       "otp verification",
       "deactivation",
-      "penalty"
+      "penalty",
+      "dir-3 kyc",
+      "rule 12a",
+      "triennial",
+      "30 june",
+      "din deactivation",
+      "director kyc"
     ],
     "description": "DIR-3 KYC is governed by Rule 12A of the Companies (Appointment and Qualification of Directors) Rules, 2014. The current framework generally requires KYC once in every third consecutive financial year, by 30 June following that cycle. Changes to mobile number, email address or residential address must be intimated within 30 days. Check current MCA records and applicable rules before filing.",
-    "search_tokens": "dir-3 kyc director verification rule 12a triennial june 30 v02-svc-002 corporate compliance & secretarial annual governance dir-3 kyc filing director kyc online dir-3 kyc web director identification number kyc dir-3 kyc dir-3 kyc web dir3 kyc din director otp verification deactivation penalty din holders directors designated partners"
+    "search_tokens": "dir-3 kyc director verification (rule 12a) v02-svc-002 corporate compliance & secretarial annual governance dir-3 kyc filing director kyc online dir-3 kyc web director identification number kyc rule 12a director kyc triennial dir-3 kyc filing dir-3 kyc dir-3 kyc web dir3 kyc din director otp verification deactivation penalty dir-3 kyc rule 12a triennial 30 june din deactivation director kyc din holders directors designated partners"
   },
   {
     "id": "V02-SVC-003",
@@ -517,7 +611,9 @@
       "Form AOC-4 Filing",
       "Financial Statement Filing",
       "AOC-4 RoC E-Filing",
-      "Balance Sheet Filing"
+      "Balance Sheet Filing",
+      "AOC-4 Financial Statements",
+      "Balance Sheet & P&L Filing"
     ],
     "keywords": [
       "aoc4",
@@ -525,10 +621,14 @@
       "balance sheet",
       "p&l",
       "auditor report",
-      "section 137"
+      "section 137",
+      "aoc-4",
+      "profit and loss",
+      "financial statements",
+      "section 403"
     ],
     "description": "Mandatory public filing of the company's annual financial accounts, directors' report, and auditor's report with the ROC to maintain corporate transparency and financial standing.",
-    "search_tokens": "form aoc-4 financial statements filing v02-svc-004 corporate compliance & secretarial annual governance form aoc-4 filing financial statement filing aoc-4 roc e-filing balance sheet filing aoc-4 aoc-4 cfs aoc4 financials balance sheet p&l auditor report section 137 private limited public limited"
+    "search_tokens": "form aoc-4 financial statements filing v02-svc-004 corporate compliance & secretarial annual governance form aoc-4 filing financial statement filing aoc-4 roc e-filing balance sheet filing aoc-4 financial statements balance sheet & p&l filing aoc-4 aoc-4 cfs aoc4 financials balance sheet p&l auditor report section 137 aoc-4 profit and loss financial statements section 403 private limited public limited"
   },
   {
     "id": "V02-SVC-005",
@@ -621,7 +721,10 @@
       "Board Resolution Filing RoC",
       "Special Resolution MGT-14",
       "Business address change",
-      "Object clause change"
+      "Object clause change",
+      "Company Name Change Filing",
+      "Registered Office Change Filing",
+      "MOA Object Clause Alteration"
     ],
     "keywords": [
       "mgt14",
@@ -629,10 +732,18 @@
       "board resolution",
       "section 117",
       "address change",
-      "capital increase"
+      "capital increase",
+      "name change",
+      "registered office",
+      "inc-22",
+      "inc-24",
+      "office shift",
+      "authorized capital",
+      "sh-7",
+      "mgt-14"
     ],
     "description": "Mandatory filing of special resolutions passed by shareholders, agreements, and specified board resolutions with the ROC within 30 days of passing.",
-    "search_tokens": "form mgt-14 resolution & filing solutions v02-svc-007 corporate compliance & secretarial corporate compliance form mgt-14 resolutions filing board resolution filing roc special resolution mgt-14 business address change object clause change mgt-14 mgt14 special resolution board resolution section 117 address change capital increase private limited public limited"
+    "search_tokens": "form mgt-14 resolution & filing solutions v02-svc-007 corporate compliance & secretarial corporate compliance form mgt-14 resolutions filing board resolution filing roc special resolution mgt-14 business address change object clause change company name change filing registered office change filing moa object clause alteration mgt-14 mgt14 special resolution board resolution section 117 address change capital increase name change registered office inc-22 inc-24 office shift authorized capital sh-7 mgt-14 private limited public limited"
   },
   {
     "id": "V02-SVC-008",
@@ -657,7 +768,8 @@
     "aliases": [
       "Form MGT-7 Filing",
       "MGT-7A Small Company Annual Return",
-      "Annual Return Filing RoC"
+      "Annual Return Filing RoC",
+      "MGT-7 & MGT-7A Annual Return"
     ],
     "keywords": [
       "mgt7",
@@ -665,10 +777,13 @@
       "annual return",
       "shareholders",
       "directors",
-      "section 92"
+      "section 92",
+      "mgt-7",
+      "mgt-7a",
+      "shareholding pattern"
     ],
     "description": "Mandatory annual statutory snapshot of the enterprise: shareholding pattern, transfers, promoter holdings, directorships, board meetings, and KMP remuneration.",
-    "search_tokens": "form mgt-7 annual return filing v02-svc-008 corporate compliance & secretarial annual governance form mgt-7 filing mgt-7a small company annual return annual return filing roc mgt-7 mgt-7a mgt7 mgt7a annual return shareholders directors section 92 private limited small company public limited"
+    "search_tokens": "form mgt-7 annual return filing v02-svc-008 corporate compliance & secretarial annual governance form mgt-7 filing mgt-7a small company annual return annual return filing roc mgt-7 & mgt-7a annual return mgt-7 mgt-7a mgt7 mgt7a annual return shareholders directors section 92 mgt-7 mgt-7a shareholding pattern private limited small company public limited"
   },
   {
     "id": "V02-SVC-009",
@@ -831,7 +946,9 @@
       "Fast-Track Company Closure",
       "Close a Private Limited Company",
       "Defunct Company Strike Off",
-      "Shut down company"
+      "Shut down company",
+      "Close Pvt Ltd Company",
+      "Wind Up Company Fast Track"
     ],
     "keywords": [
       "strike off",
@@ -840,10 +957,15 @@
       "defunct",
       "dissolution",
       "section 248",
-      "indemnity"
+      "indemnity",
+      "close company",
+      "wind up company",
+      "dissolve company",
+      "stk-2",
+      "defunct company"
     ],
     "description": "Enables defunct or inoperative corporate entities to voluntarily dissolve their corporate shell and remove their name from the ROC register cleanly without prolonged court winding-up.",
-    "search_tokens": "form stk-2 fast-track company strike-off & voluntary closure v02-svc-013 corporate compliance & secretarial restructuring & exit form stk-2 strike off fast-track company closure close a private limited company defunct company strike off shut down company stk-2 stk-3 stk-4 strike off closure stk2 defunct dissolution section 248 indemnity private limited opc public limited"
+    "search_tokens": "form stk-2 fast-track company strike-off & voluntary closure v02-svc-013 corporate compliance & secretarial restructuring & exit form stk-2 strike off fast-track company closure close a private limited company defunct company strike off shut down company close pvt ltd company wind up company fast track stk-2 stk-3 stk-4 strike off closure stk2 defunct dissolution section 248 indemnity close company wind up company dissolve company stk-2 defunct company private limited opc public limited"
   },
   {
     "id": "V02-SVC-014",
@@ -866,17 +988,21 @@
     "aliases": [
       "LLP Annual Compliance Forms",
       "LLP Form 8 & Form 11",
-      "LLP Annual Filing"
+      "LLP Annual Filing",
+      "LLP Form 8 & Form 11 Filing"
     ],
     "keywords": [
       "form 8",
       "form 11",
       "statement of solvency",
       "llp annual return",
-      "late fee"
+      "late fee",
+      "llpin",
+      "llp annual filing",
+      "llp late fee"
     ],
     "description": "Mandatory annual statutory reporting for LLPs disclosing partners, capital contributions, financial accounts, and partner solvency declarations to the Registrar.",
-    "search_tokens": "llp annual filings (form 11 annual return & form 8 statement of account) v02-svc-014 corporate compliance & secretarial annual governance llp annual compliance forms llp form 8 & form 11 llp annual filing form 8 form 11 form 8 form 11 statement of solvency llp annual return late fee limited liability partnership"
+    "search_tokens": "llp annual filings (form 11 annual return & form 8 statement of account) v02-svc-014 corporate compliance & secretarial annual governance llp annual compliance forms llp form 8 & form 11 llp annual filing llp form 8 & form 11 filing form 8 form 11 form 8 form 11 statement of solvency llp annual return late fee llpin llp annual filing llp late fee limited liability partnership"
   },
   {
     "id": "V02-SVC-015",
@@ -899,17 +1025,23 @@
       "LLP Form 24 Strike Off",
       "Close an LLP",
       "LLP Closure Online",
-      "Defunct LLP Strike Off"
+      "Defunct LLP Strike Off",
+      "Wind Up LLP",
+      "LLP Closure Form 24"
     ],
     "keywords": [
       "llp closure",
       "form 24",
       "strike off",
       "defunct llp",
-      "affidavit"
+      "affidavit",
+      "llpin",
+      "close llp",
+      "wind up llp",
+      "llp strike off"
     ],
     "description": "Enables partners of an inoperative LLP with zero commercial activity to formally strike off its name from the ROC register without formal liquidation proceedings.",
-    "search_tokens": "llp form 24 fast-track strike-off & closure v02-svc-015 corporate compliance & secretarial restructuring & exit llp form 24 strike off close an llp llp closure online defunct llp strike off form 24 llp closure form 24 strike off defunct llp affidavit limited liability partnership"
+    "search_tokens": "llp form 24 fast-track strike-off & closure v02-svc-015 corporate compliance & secretarial restructuring & exit llp form 24 strike off close an llp llp closure online defunct llp strike off wind up llp llp closure form 24 form 24 llp closure form 24 strike off defunct llp affidavit llpin close llp wind up llp llp strike off limited liability partnership"
   },
   {
     "id": "V02-SVC-016",
@@ -971,7 +1103,9 @@
       "RoC Annual Compliance",
       "Annual Compliance Package",
       "Company Annual Filing",
-      "Yearly RoC Filings"
+      "Yearly RoC Filings",
+      "CCS Annual Secretarial Retainer",
+      "Corporate Governance Retainer"
     ],
     "keywords": [
       "annual filing",
@@ -979,10 +1113,19 @@
       "financial statements",
       "board report",
       "agm",
-      "roc"
+      "roc",
+      "ccs",
+      "craftegon",
+      "retainer",
+      "aoc-4",
+      "mgt-7",
+      "section 403",
+      "late fee",
+      "roc compliance",
+      "secretarial retainer"
     ],
     "description": "Year-round ROC compliance support for Indian Private Limited Companies and LLPs: annual filings, governance calendar, MCA forms, document coordination and retainer options.",
-    "search_tokens": "roc annual compliance & secretarial retainer v02-svc-017 corporate compliance & secretarial annual governance roc annual compliance annual compliance package company annual filing yearly roc filings aoc-4 mgt-7 adt-1 annual filing compliance calendar financial statements board report agm roc private limited public limited opc"
+    "search_tokens": "roc annual compliance & secretarial retainer v02-svc-017 corporate compliance & secretarial annual governance roc annual compliance annual compliance package company annual filing yearly roc filings ccs annual secretarial retainer corporate governance retainer aoc-4 mgt-7 adt-1 annual filing compliance calendar financial statements board report agm roc ccs craftegon retainer aoc-4 mgt-7 section 403 late fee roc compliance secretarial retainer private limited public limited opc"
   },
   {
     "id": "V02-SVC-018",
@@ -1076,17 +1219,24 @@
       "Form 3CEB Transfer Pricing Report",
       "Transfer Pricing Audit",
       "Section 92E Accountant Report",
-      "International Transactions Transfer Pricing"
+      "International Transactions Transfer Pricing",
+      "International Tax & Transfer Pricing",
+      "Section 92E Audit Report"
     ],
     "keywords": [
       "transfer pricing",
       "3ceb",
       "arm length price",
       "international transactions",
-      "associated enterprise"
+      "associated enterprise",
+      "tds",
+      "dtaa",
+      "withholding tax",
+      "form 3ceb",
+      "international transaction"
     ],
     "description": "Mandatory annual certification by an independent Chartered Accountant verifying that cross-border transactions and specified domestic transactions with Associated Enterprises (AEs) adhere to Arm's Length Pricing (ALP) principles, preventing illicit base erosion and profit shifting.",
-    "search_tokens": "form 3ceb international transfer pricing report v03-svc-002 tax & regulatory registrations tax & regulatory form 3ceb transfer pricing report transfer pricing audit section 92e accountant report international transactions transfer pricing form 3ceb transfer pricing 3ceb arm length price international transactions associated enterprise entities with cross-border associated enterprise deals"
+    "search_tokens": "form 3ceb international transfer pricing report v03-svc-002 tax & regulatory registrations tax & regulatory form 3ceb transfer pricing report transfer pricing audit section 92e accountant report international transactions transfer pricing international tax & transfer pricing section 92e audit report form 3ceb transfer pricing 3ceb arm length price international transactions associated enterprise tds dtaa withholding tax form 3ceb international transaction entities with cross-border associated enterprise deals"
   },
   {
     "id": "V03-SVC-003",
@@ -1111,7 +1261,9 @@
       "GSTR-9 Filing",
       "GSTR-9C Reconciliation Statement",
       "GST compliance",
-      "GST registration"
+      "GST registration",
+      "GST Return & ITC Reconciliation",
+      "GSTR-9 & GSTR-9C Filing"
     ],
     "keywords": [
       "gst",
@@ -1120,16 +1272,24 @@
       "annual return",
       "itc reconciliation",
       "turnover",
-      "cgst"
+      "cgst",
+      "gstin",
+      "gstr-9",
+      "gstr-9c",
+      "gst audit",
+      "tds",
+      "tcs",
+      "input tax credit",
+      "gst annual return"
     ],
     "description": "Multi-point statutory reconciliation of annual outward tax supplies, Input Tax Credit (ITC Table 8 matching), and audited financial statements under Section 44 of the CGST Act, 2017 and Rule 80 of the CGST Rules, 2017. Eliminate departmental audit scrutiny, ITC recovery notices, and Section 47 cumulative late fees.",
-    "search_tokens": "gst annual return & reconciliation (gstr-9 & gstr-9c) v03-svc-003 tax & regulatory registrations tax & regulatory gst annual return gstr-9 filing gstr-9c reconciliation statement gst compliance gst registration gstr-9 gstr-9c gst gstr9 gstr9c annual return itc reconciliation turnover cgst regular gst registered taxpayers"
+    "search_tokens": "gst annual return & reconciliation (gstr-9 & gstr-9c) v03-svc-003 tax & regulatory registrations tax & regulatory gst annual return gstr-9 filing gstr-9c reconciliation statement gst compliance gst registration gst return & itc reconciliation gstr-9 & gstr-9c filing gstr-9 gstr-9c gst gstr9 gstr9c annual return itc reconciliation turnover cgst gstin gstr-9 gstr-9c gst audit tds tcs input tax credit gst annual return regular gst registered taxpayers"
   },
   {
     "id": "V03-SVC-004",
     "name": "ITR-7 Filing for Companies, Trusts & Institutions",
     "route": "/services/itr7.html",
-    "h1": "ITR-7 Filing for Companies, Trusts & Institutions",
+    "h1": "ITR-7 Filing for Section 8 Companies, Trusts & Exempt Institutions",
     "vertical_id": "V03",
     "vertical_name": "Tax & Regulatory Registrations",
     "status": "DIRECT_SERVICE",
@@ -1185,7 +1345,8 @@
       "Proprietorship Tax Return",
       "ITR-3 & ITR-4 Presumptive Filing",
       "Income tax filing for business",
-      "Individual business tax return"
+      "Individual business tax return",
+      "Business Income Tax & TDS Return Filing"
     ],
     "keywords": [
       "itr3",
@@ -1193,10 +1354,18 @@
       "presumptive tax",
       "44ad",
       "44ada",
-      "income tax return"
+      "income tax return",
+      "tds",
+      "itr",
+      "itr-3",
+      "itr-4",
+      "tax return",
+      "26as",
+      "ais",
+      "income tax"
     ],
     "description": "Accurate reporting of business profits, professional earnings, and balance sheet positions for sole proprietorships and micro-enterprises, optimizing allowable business deductions, depreciation schedules, and presumptive tax benefits.",
-    "search_tokens": "proprietorship & sme income tax returns v03-svc-005 tax & regulatory registrations tax & regulatory proprietorship tax return itr-3 & itr-4 presumptive filing income tax filing for business individual business tax return itr-3 itr-4 (sugam) form 10-iea itr3 itr4 presumptive tax 44ad 44ada income tax return sole proprietor freelancers professionals"
+    "search_tokens": "proprietorship & sme income tax returns v03-svc-005 tax & regulatory registrations tax & regulatory proprietorship tax return itr-3 & itr-4 presumptive filing income tax filing for business individual business tax return business income tax & tds return filing itr-3 itr-4 (sugam) form 10-iea itr3 itr4 presumptive tax 44ad 44ada income tax return tds itr itr-3 itr-4 tax return 26as ais income tax sole proprietor freelancers professionals"
   },
   {
     "id": "V04-SVC-001",
@@ -1222,7 +1391,8 @@
       "Labour registration",
       "EPFO Monthly ECR Filing",
       "ESIC Monthly Contribution Return",
-      "Provident Fund Registration"
+      "Provident Fund Registration",
+      "EPFO ESIC Payroll & Social Security Registration"
     ],
     "keywords": [
       "pf",
@@ -1232,10 +1402,16 @@
       "social security",
       "ecr",
       "provident fund",
-      "employees"
+      "employees",
+      "epfo",
+      "uan",
+      "pf registration",
+      "gratuity",
+      "payroll",
+      "labour registration"
     ],
     "description": "Mandatory statutory social security registration and monthly wage deductions for formal workforce protection, safeguarding enterprises against crippling labour department recovery citations, attachment orders, and compounding penal damages.",
-    "search_tokens": "pf / esic statutory registration & monthly return filings v04-svc-001 licenses & statutory registrations labour & workforce pf & esic compliance labour registration epfo monthly ecr filing esic monthly contribution return provident fund registration ecr portal return form 5 form 10 pf epf esic labour social security ecr provident fund employees establishments with 10/20+ employees"
+    "search_tokens": "pf / esic statutory registration & monthly return filings v04-svc-001 licenses & statutory registrations labour & workforce pf & esic compliance labour registration epfo monthly ecr filing esic monthly contribution return provident fund registration epfo esic payroll & social security registration ecr portal return form 5 form 10 pf epf esic labour social security ecr provident fund employees epfo uan pf registration gratuity payroll labour registration establishments with 10/20+ employees"
   },
   {
     "id": "V05-SVC-001",
@@ -1262,7 +1438,8 @@
       "SHA Drafting",
       "Founder Vesting Agreement",
       "Share Subscription Agreement (SSA)",
-      "Co-founder agreement"
+      "Co-founder agreement",
+      "Shareholders Agreement, Cap Table & Share Transfer SH-4"
     ],
     "keywords": [
       "sha",
@@ -1272,10 +1449,16 @@
       "co-founder",
       "tag-along",
       "drag-along",
-      "pre-emption"
+      "pre-emption",
+      "share transfer",
+      "sh-4",
+      "esop",
+      "cap table",
+      "founder agreement",
+      "investor agreement"
     ],
     "description": "Drafting robust, enforceable contractual architectures defining equity vesting schedules, board representation, affirmative voting rights, liquidation preferences, drag-along/tag-along covenants, and non-compete protections between founders and institutional venture investors.",
-    "search_tokens": "founder pacts, shareholder agreements (sha) & share purchase agreements (spa) v05-svc-001 contracts & legal architecture contracts & legal architecture founder & shareholders agreements sha drafting founder vesting agreement share subscription agreement (ssa) co-founder agreement sha ssa reverse vesting agreement sha ssa vesting equity co-founder tag-along drag-along pre-emption startups venture funded entities"
+    "search_tokens": "founder pacts, shareholder agreements (sha) & share purchase agreements (spa) v05-svc-001 contracts & legal architecture contracts & legal architecture founder & shareholders agreements sha drafting founder vesting agreement share subscription agreement (ssa) co-founder agreement shareholders agreement, cap table & share transfer sh-4 sha ssa reverse vesting agreement sha ssa vesting equity co-founder tag-along drag-along pre-emption share transfer sh-4 esop cap table founder agreement investor agreement startups venture funded entities"
   },
   {
     "id": "V05-SVC-002",
@@ -1301,7 +1484,8 @@
       "Master Service Agreements (MSA)",
       "SOW Contract Drafting",
       "Commercial Service Contracts",
-      "B2B Client Contracts"
+      "B2B Client Contracts",
+      "Commercial Contracts, NDA, Vendor & Service Agreements"
     ],
     "keywords": [
       "msa",
@@ -1309,10 +1493,16 @@
       "contract",
       "indemnity",
       "ip assignment",
-      "commercial agreement"
+      "commercial agreement",
+      "nda",
+      "non-disclosure agreement",
+      "vendor contract",
+      "consulting agreement",
+      "service agreement",
+      "sla"
     ],
     "description": "Structuring legally enforceable, commercially protective commercial contracting frameworks establishing clear payment terms, IP work-for-hire assignment, SLAs, warranty caps, indemnification mechanisms, and dispute resolution architecture.",
-    "search_tokens": "master service agreements (msa), sows & commercial vendor contracts v05-svc-002 contracts & legal architecture contracts & legal architecture master service agreements (msa) sow contract drafting commercial service contracts b2b client contracts msa framework statement of work msa sow contract indemnity ip assignment commercial agreement saas it companies service providers"
+    "search_tokens": "master service agreements (msa), sows & commercial vendor contracts v05-svc-002 contracts & legal architecture contracts & legal architecture master service agreements (msa) sow contract drafting commercial service contracts b2b client contracts commercial contracts, nda, vendor & service agreements msa framework statement of work msa sow contract indemnity ip assignment commercial agreement nda non-disclosure agreement vendor contract consulting agreement service agreement sla saas it companies service providers"
   },
   {
     "id": "V06-SVC-001",
@@ -1335,7 +1525,8 @@
     "aliases": [
       "IP Enforcement & Cease & Desist",
       "Legal Notice for Trademark Infringement",
-      "Brand Protection Notice"
+      "Brand Protection Notice",
+      "Trademark Infringement Notice & Enforcement"
     ],
     "keywords": [
       "cease and desist",
@@ -1343,10 +1534,13 @@
       "passing off",
       "brand protection",
       "notice",
-      "ip dispute"
+      "ip dispute",
+      "trademark infringement",
+      "legal notice",
+      "ip enforcement"
     ],
     "description": "Issuing formal statutory legal demands to halt trademark infringement, copyright piracy, trade dress imitation, or domain cybersquatting, creating an evidentiary foundation for subsequent injunctions and damages in commercial court.",
-    "search_tokens": "ip enforcement & cease and desist issuance v06-svc-001 intellectual property (ipr) ipr protection ip enforcement & cease & desist legal notice for trademark infringement brand protection notice statutory cease & desist notice cease and desist infringement passing off brand protection notice ip dispute brand owners enterprises"
+    "search_tokens": "ip enforcement & cease and desist issuance v06-svc-001 intellectual property (ipr) ipr protection ip enforcement & cease & desist legal notice for trademark infringement brand protection notice trademark infringement notice & enforcement statutory cease & desist notice cease and desist infringement passing off brand protection notice ip dispute trademark infringement legal notice ip enforcement brand owners enterprises"
   },
   {
     "id": "V06-SVC-002",
@@ -1370,7 +1564,9 @@
     "aliases": [
       "Software Copyright & Patent Advisory",
       "Source Code Copyright Registration",
-      "Tech IP Filing"
+      "Tech IP Filing",
+      "Software Copyrights & Patents Filing",
+      "Tech IP & Patent Advisory"
     ],
     "keywords": [
       "copyright",
@@ -1378,10 +1574,14 @@
       "software code",
       "provisional patent",
       "cr act",
-      "invention"
+      "invention",
+      "patents",
+      "copyrights",
+      "patent filing",
+      "source code"
     ],
     "description": "Securing statutory copyright protection for proprietary computer software, source code, APIs, and GUI designs as literary works, and patenting qualifying Computer-Related Inventions (CRIs) that demonstrate technical advancement and technical effect.",
-    "search_tokens": "software copyright, source code & tech patent filings v06-svc-002 intellectual property (ipr) ipr protection software copyright & patent advisory source code copyright registration tech ip filing form xiv (copyright) form 1 (patent) copyright patent software code provisional patent cr act invention tech startups software companies"
+    "search_tokens": "software copyright, source code & tech patent filings v06-svc-002 intellectual property (ipr) ipr protection software copyright & patent advisory source code copyright registration tech ip filing software copyrights & patents filing tech ip & patent advisory form xiv (copyright) form 1 (patent) copyright patent software code provisional patent cr act invention patents copyrights patent filing source code tech startups software companies"
   },
   {
     "id": "V06-SVC-003",
@@ -1407,7 +1607,9 @@
       "Trademark search",
       "TM Application Filing (TM-A)",
       "Brand Name Protection",
-      "Logo Registration"
+      "Logo Registration",
+      "TM-A Brand & Logo Registration",
+      "IP India Trademark Search & Filing"
     ],
     "keywords": [
       "trademark",
@@ -1416,10 +1618,15 @@
       "tm-a",
       "nice classification",
       "ip india",
-      "trademark search"
+      "trademark search",
+      "trademarks",
+      "brand name",
+      "wordmark",
+      "device mark",
+      "nice class"
     ],
     "description": "Secure nationwide legal exclusivity for your commercial brand name, corporate logo, and tagline under the Trade Marks Act, 1999 via the official Trade Marks Registry (CGPDTM). Professional phonetic clearance, multi-class Nice mapping, instant application filing, and immediate authorization to use the ™ symbol.",
-    "search_tokens": "brand name, logo & slogan trademark registration (form tm-a) v06-svc-003 intellectual property (ipr) ipr protection trademark registration trademark search tm application filing (tm-a) brand name protection logo registration form tm-a trademark brand logo tm-a nice classification ip india trademark search startups enterprises individuals"
+    "search_tokens": "brand name, logo & slogan trademark registration (form tm-a) v06-svc-003 intellectual property (ipr) ipr protection trademark registration trademark search tm application filing (tm-a) brand name protection logo registration tm-a brand & logo registration ip india trademark search & filing form tm-a trademark brand logo tm-a nice classification ip india trademark search trademarks brand name wordmark device mark nice class startups enterprises individuals"
   },
   {
     "id": "V07-SVC-001",
@@ -1444,17 +1651,26 @@
       "Labour Code Compliant HR Handbooks",
       "Employee Handbook Drafting",
       "Employment Policy Formulation",
-      "Labour registration compliance"
+      "Labour registration compliance",
+      "Shops & Establishments Compliance & HR Handbooks",
+      "Gratuity & Wage Code Policies"
     ],
     "keywords": [
       "labour codes",
       "hr handbook",
       "employment agreement",
       "wages code",
-      "leave policy"
+      "leave policy",
+      "shop act",
+      "shops and commercial establishments",
+      "kerala shops",
+      "gratuity",
+      "employment contract",
+      "hr policy",
+      "appointment letter"
     ],
     "description": "Modernizing enterprise employment documentation to comply with India's 4 Unified Labour Codes, establishing transparent HR policies, wage structures (50% basic wage rule), overtime caps, leaves, and confidential IP assignments.",
-    "search_tokens": "labour code healthcheck & comprehensive employee handbooks v07-svc-001 employment & hr compliance labour & workforce labour code compliant hr handbooks employee handbook drafting employment policy formulation labour registration compliance employment policy manual labour codes hr handbook employment agreement wages code leave policy startups growing enterprises corporates"
+    "search_tokens": "labour code healthcheck & comprehensive employee handbooks v07-svc-001 employment & hr compliance labour & workforce labour code compliant hr handbooks employee handbook drafting employment policy formulation labour registration compliance shops & establishments compliance & hr handbooks gratuity & wage code policies employment policy manual labour codes hr handbook employment agreement wages code leave policy shop act shops and commercial establishments kerala shops gratuity employment contract hr policy appointment letter startups growing enterprises corporates"
   },
   {
     "id": "V07-SVC-002",
@@ -1722,17 +1938,24 @@
     "aliases": [
       "Board Governance & Risk Assessment",
       "Corporate Governance Framework",
-      "Board Performance Evaluation"
+      "Board Performance Evaluation",
+      "Compliance Audit",
+      "Governance Audit",
+      "Due Diligence Review"
     ],
     "keywords": [
       "board governance",
       "risk assessment",
       "independent directors",
       "committees",
-      "internal controls"
+      "internal controls",
+      "compliance audit",
+      "due diligence",
+      "secretarial audit",
+      "governance"
     ],
     "description": "Proactive diagnostic review of corporate records, board committee composition, disclosure filings, related party transactions, and register maintenance to detect latent statutory defaults prior to institutional diligence or ROC scrutiny.",
-    "search_tokens": "internal board governance & secretarial health check v11-svc-001 governance, audit & risk governance, audit & risk board governance & risk assessment corporate governance framework board performance evaluation governance charter board audit report board governance risk assessment independent directors committees internal controls listed & large unlisted companies"
+    "search_tokens": "internal board governance & secretarial health check v11-svc-001 governance, audit & risk governance, audit & risk board governance & risk assessment corporate governance framework board performance evaluation compliance audit governance audit due diligence review governance charter board audit report board governance risk assessment independent directors committees internal controls compliance audit due diligence secretarial audit governance listed & large unlisted companies"
   },
   {
     "id": "V11-SVC-002",
@@ -1888,7 +2111,8 @@
       "DPDP Compliance Audit",
       "Digital Personal Data Protection Act 2023",
       "Data Protection Officer (DPO) Advisory",
-      "Data Privacy Audit"
+      "Data Privacy Audit",
+      "DPDP Data Privacy Audit & Consent Compliance"
     ],
     "keywords": [
       "dpdp",
@@ -1896,10 +2120,14 @@
       "data fiduciary",
       "consent manager",
       "privacy policy",
-      "penalty"
+      "penalty",
+      "privacy audit",
+      "data privacy",
+      "consent",
+      "cookie policy"
     ],
     "description": "Transforming enterprise data processing into full statutory alignment with the DPDP Act 2023, establishing lawful consent notices in 22 languages, data principal grievance redressal, child data safeguards, and cross-border transfer compliance.",
-    "search_tokens": "dpdp act data fiduciary governance & readiness audit v12-svc-002 data privacy & tech law data privacy & tech law dpdp compliance audit digital personal data protection act 2023 data protection officer (dpo) advisory data privacy audit data fiduciary audit checklist dpdp data protection data fiduciary consent manager privacy policy penalty data fiduciaries tech platforms"
+    "search_tokens": "dpdp act data fiduciary governance & readiness audit v12-svc-002 data privacy & tech law data privacy & tech law dpdp compliance audit digital personal data protection act 2023 data protection officer (dpo) advisory data privacy audit dpdp data privacy audit & consent compliance data fiduciary audit checklist dpdp data protection data fiduciary consent manager privacy policy penalty privacy audit data privacy consent cookie policy data fiduciaries tech platforms"
   },
   {
     "id": "V12-SVC-003",
@@ -1960,7 +2188,8 @@
     "aliases": [
       "Cross-Border Tech Transfer & IP Licensing",
       "FEMA Technology Transfer Advisory",
-      "International Software Licensing"
+      "International Software Licensing",
+      "FEMA Cross-Border IP, Royalty & Section 195 TDS"
     ],
     "keywords": [
       "tech transfer",
@@ -1968,10 +2197,15 @@
       "fema",
       "royalty",
       "ip licensing",
-      "withholding tax"
+      "withholding tax",
+      "tds",
+      "section 195",
+      "dtaa",
+      "cross-border",
+      "foreign remittance"
     ],
     "description": "Structuring cross-border technology licensing, intellectual property assignments, and technical services agreements between Indian entities and overseas parents/partners, ensuring optimal withholding tax rates under DTAA treaties and zero FEMA contraventions.",
-    "search_tokens": "cross-border technology transfer & licensing agreements v13-svc-001 international business & fema international business & fema cross-border tech transfer & ip licensing fema technology transfer advisory international software licensing tech transfer agreement form fc-gpr/fla tech transfer cross border fema royalty ip licensing withholding tax multinationals cross-border tech entities"
+    "search_tokens": "cross-border technology transfer & licensing agreements v13-svc-001 international business & fema international business & fema cross-border tech transfer & ip licensing fema technology transfer advisory international software licensing fema cross-border ip, royalty & section 195 tds tech transfer agreement form fc-gpr/fla tech transfer cross border fema royalty ip licensing withholding tax tds section 195 dtaa cross-border foreign remittance multinationals cross-border tech entities"
   },
   {
     "id": "V13-SVC-002",
@@ -2037,10 +2271,15 @@
       "fdi",
       "odi",
       "foreign liabilities",
-      "july 15"
+      "july 15",
+      "fema",
+      "fc-gpr",
+      "fc-trs",
+      "nri investment",
+      "overseas direct investment"
     ],
     "description": "Mandatory annual reporting of all foreign assets and liabilities, inward Foreign Direct Investment (FDI) equity holdings, and Overseas Direct Investments (ODI) to the Reserve Bank of India, maintaining national balance of payments statistics and legal remittance eligibility.",
-    "search_tokens": "rbi foreign liabilities and assets (fla) return filing v13-svc-003 international business & fema international business & fema rbi fla return foreign liabilities & assets annual return flair portal return annual fema reporting fla return (flairs) fla flair rbi fdi odi foreign liabilities july 15 indian companies with fdi or odi"
+    "search_tokens": "rbi foreign liabilities and assets (fla) return filing v13-svc-003 international business & fema international business & fema rbi fla return foreign liabilities & assets annual return flair portal return annual fema reporting fla return (flairs) fla flair rbi fdi odi foreign liabilities july 15 fema fc-gpr fc-trs nri investment overseas direct investment indian companies with fdi or odi"
   },
   {
     "id": "TOOL-SEARCH",

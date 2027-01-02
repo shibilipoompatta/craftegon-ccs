@@ -375,10 +375,15 @@ function getGeminiModel() {
   return 'gemini-2.0-flash';
 }
 
+let edgeAiUnavailable = false;
+
 function canUseLiveAi() {
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) return null;
   if (getGeminiApiKey()) return 'gemini';
-  if (typeof window !== 'undefined' && window.CRAFTEGON_CONFIG && window.CRAFTEGON_CONFIG.isStatic === false) {
-    return 'proxy';
+  if (edgeAiUnavailable) return null;
+  if (typeof window !== 'undefined' && window.CRAFTEGON_CONFIG) {
+    if (window.CRAFTEGON_CONFIG.isStatic === false) return 'proxy';
+    if (window.CRAFTEGON_CONFIG.capabilities && window.CRAFTEGON_CONFIG.capabilities.aiProxyEdge === true) return 'proxy';
   }
   return null;
 }
@@ -628,7 +633,7 @@ async function callGeminiApi(userQuery) {
 async function callCoPilotEngine(userQuery) {
   const aiKind = canUseLiveAi();
   if (aiKind === 'proxy') {
-    const proxyEndpoint = (window.CRAFTEGON_CONFIG && window.CRAFTEGON_CONFIG.aiAssistant && window.CRAFTEGON_CONFIG.aiAssistant.proxyEndpoint) || '/api/chat';
+    const proxyEndpoint = (window.CRAFTEGON_CONFIG && window.CRAFTEGON_CONFIG.aiAssistant && window.CRAFTEGON_CONFIG.aiAssistant.proxyEndpoint) || '/api/v1/ai/query';
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 5000);
     try {
@@ -643,6 +648,9 @@ async function callCoPilotEngine(userQuery) {
         signal: controller.signal
       });
       clearTimeout(timeoutId);
+      if (proxyRes.status === 404 || proxyRes.status === 503) {
+        edgeAiUnavailable = true;
+      }
       if (proxyRes.ok) {
         const data = await proxyRes.json();
         const rawText = data.reply || data.answer || data.content;

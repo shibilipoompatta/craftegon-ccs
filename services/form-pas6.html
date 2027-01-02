@@ -41,7 +41,7 @@
 
   <!-- Structured Schema Data (JSON-LD) -->
   <script type="application/ld+json">
-  {
+{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -84,8 +84,83 @@
         "@type": "Organization",
         "@id": "https://ccs.craftegon.com/#organization",
         "name": "CraftEgon Corporate Services (CCS)",
-        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg"
+        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg",
+        "url": "https://ccs.craftegon.com/",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ]
+      },
+      "about": {
+        "@id": "https://ccs.craftegon.com/#organization"
+      },
+      "inLanguage": "en-IN",
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "h1",
+          ".if-service-hero p",
+          ".if-faq-question",
+          ".if-faq-answer"
+        ]
       }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://ccs.craftegon.com/services/form-pas6.html#service",
+      "name": "Form PAS-6 Reconciliation of Share Capital Audit",
+      "serviceType": "Corporate Compliance & Secretarial & Compliance Coordination",
+      "category": "Corporate Compliance & Secretarial",
+      "url": "https://ccs.craftegon.com/services/form-pas6.html",
+      "description": "Form PAS-6 Reconciliation of Share Capital. Supervised by practicing CS & CA professionals.",
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://ccs.craftegon.com/#organization",
+        "name": "CraftEgon Corporate Services (CCS)",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ],
+        "url": "https://ccs.craftegon.com/",
+        "logo": "https://ccs.craftegon.com/assets/images/favicon-192x192.png"
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "India"
+        },
+        {
+          "@type": "State",
+          "name": "Kerala"
+        }
+      ],
+      "alternateName": [
+        "Form PAS-6 Share Capital Reconciliation Audit"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ccs.craftegon.com/services/form-pas6.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What are the filing due dates for Form PAS-6?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Due May 30th (for October to March half-year) and November 29th (for April to September half-year)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are small companies required to file Form PAS-6?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Small companies (capital ≤ ₹4 Cr & turnover ≤ ₹40 Cr) and government companies are fully exempt from mandatory dematerialization under Rule 9B."
+          }
+        }
+      ]
     }
   ]
 }

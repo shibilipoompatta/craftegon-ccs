@@ -49,6 +49,7 @@ const EXCLUDED_DIRS = new Set([
   '.git',
   '.github',
   '.agents',
+  '.antigravity',
   '.vault',
   '.vscode',
   '.system_generated',
@@ -74,6 +75,7 @@ const EXCLUDED_FILES = new Set([
   'assets/images/favicon-16x16.png',
   'assets/images/favicon-32x32.png',
   'MERGE_BLUEPRINT.md',
+  'ARCHITECTURE_MANIFEST.md',
   'DESIGN.md',
   'README.md',
   '.commit-msg.txt',
@@ -103,6 +105,7 @@ function shouldExclude(relPath) {
   const normalized = relPath.replace(/\\/g, '/');
   const segments = normalized.split('/');
   if (normalized === 'data/pricing.json') return true;
+  if (normalized === 'functions/api/v1/portal' || normalized.startsWith('functions/api/v1/portal/')) return true;
   
   // Check directory exclusion
   for (const seg of segments) {
@@ -437,6 +440,144 @@ function copyAndSanitize(srcDir, destDir, currentRel = '') {
 copyAndSanitize(ROOT, DIST);
 console.log('Masked ' + sanitizedCommercialPriceElementsCount + ' unapproved commercial price elements and removed ' + sanitizedCommercialStructuredDataCount + ' structured-data price/offer fields from the public artifact.');
 
+// 3a. Align all public HTML canonicals, OG URLs, JSON-LD URLs, internal links, JS route maps & llms manifests
+//     to Cloudflare Pages' clean extensionless 200 OK canonical URLs (eliminating .html -> 308 redirect hops).
+function toCanonicalPublicUrl(rawUrl) {
+  if (!rawUrl || typeof rawUrl !== 'string') return rawUrl;
+  const trimmed = rawUrl.trim();
+  if (!trimmed || trimmed.startsWith('#') || trimmed.startsWith('?') || trimmed.startsWith('//')) return rawUrl;
+
+  let origin = '';
+  let rest = '';
+  if (trimmed.startsWith('https://ccs.craftegon.com')) {
+    origin = 'https://ccs.craftegon.com';
+    rest = trimmed.slice(origin.length) || '/';
+  } else if (trimmed.startsWith('/')) {
+    rest = trimmed;
+  } else {
+    return rawUrl;
+  }
+
+  const sepIdx = rest.search(/[?#]/);
+  let p = sepIdx === -1 ? rest : rest.slice(0, sepIdx);
+  const suffix = sepIdx === -1 ? '' : rest.slice(sepIdx);
+
+  if (
+    p.startsWith('/assets/') ||
+    p.startsWith('/api/') ||
+    p.startsWith('/functions/') ||
+    p.startsWith('/data/') ||
+    p === '/sw.js' ||
+    p === '/robots.txt' ||
+    p === '/sitemap.xml' ||
+    p === '/llms.txt' ||
+    p === '/llms-full.txt' ||
+    p === '/site.webmanifest' ||
+    p.startsWith('/favicon') ||
+    p.startsWith('/apple-touch-icon') ||
+    /\.(?:css|js|json|png|jpg|jpeg|webp|svg|woff2?|ico|txt|xml|webmanifest)$/i.test(p)
+  ) {
+    return rawUrl;
+  }
+
+  if (p === '/index.html') {
+    p = '/';
+  } else if (/^\/services(?:\.html|\/index\.html|\/)?$/i.test(p)) {
+    p = '/services/';
+  } else if (/^\/(search|conversion|verticals|categories|knowledge)(?:\/index\.html)?$/i.test(p)) {
+    p = '/' + p.split('/').filter(Boolean)[0] + '/';
+  } else if (/\/index\.html$/i.test(p)) {
+    p = p.slice(0, -'index.html'.length);
+  } else if (/\.html$/i.test(p)) {
+    p = p.slice(0, -5);
+  }
+
+  return origin + p + suffix;
+}
+
+(function canonicalizePublicDistribution() {
+  let canonicalHtmlUpdates = 0;
+
+  // Rewrite canonical tags, social URLs, JSON-LD URLs, and internal <a href> / <form action> across dist HTML
+  for (const item of includedFiles) {
+    if (item.ext !== '.html') continue;
+    const htmlPath = path.join(DIST, item.path);
+    const orig = fs.readFileSync(htmlPath, 'utf8');
+    let next = orig;
+
+    next = next.replace(/<link\b[^>]*\brel=["']canonical["'][^>]*>/gi, (tag) =>
+      tag.replace(/(\bhref=["'])([^"']+)(["'])/i, (m, pre, val, q) => pre + toCanonicalPublicUrl(val) + q)
+    );
+    next = next.replace(/<meta\b[^>]*\b(?:property=["']og:url["']|name=["']twitter:url["'])[^>]*>/gi, (tag) =>
+      tag.replace(/(\bcontent=["'])([^"']+)(["'])/i, (m, pre, val, q) => pre + toCanonicalPublicUrl(val) + q)
+    );
+    next = next.replace(/(<script\b[^>]*\btype=["']application\/ld\+json["'][^>]*>)([\s\S]*?)(<\/script>)/gi, (full, open, body, close) => {
+      try {
+        const parsed = JSON.parse(body);
+        const transformNode = (val) => {
+          if (typeof val === 'string') {
+            return val.startsWith('https://ccs.craftegon.com') ? toCanonicalPublicUrl(val) : val;
+          }
+          if (Array.isArray(val)) return val.map(transformNode);
+          if (val && typeof val === 'object') {
+            const out = {};
+            for (const [k, v] of Object.entries(val)) {
+              out[k] = transformNode(v);
+            }
+            return out;
+          }
+          return val;
+        };
+        return open + JSON.stringify(transformNode(parsed), null, 2) + close;
+      } catch (_) {
+        return full;
+      }
+    });
+    next = next.replace(/(<(?:a|form)\b[^>]*?\b(?:href|action)=["'])([^"']+)(["'])/gi, (m, pre, val, q) =>
+      pre + toCanonicalPublicUrl(val) + q
+    );
+
+    if (next !== orig) {
+      fs.writeFileSync(htmlPath, next, 'utf8');
+      item.size = Buffer.byteLength(next, 'utf8');
+      canonicalHtmlUpdates++;
+    }
+  }
+
+  // Rewrite extensionless route strings inside dist JS modules (skip root sw.js)
+  for (const item of includedFiles) {
+    if (item.ext !== '.js' || !item.path.startsWith('assets/js/')) continue;
+    const jsPath = path.join(DIST, item.path);
+    const orig = fs.readFileSync(jsPath, 'utf8');
+    const next = orig.replace(
+      /((?:https:\/\/ccs\.craftegon\.com)?\/(?:index|about|contact|services|search|conversion|bundles|categories|verticals|knowledge|locations|legal)(?:\/[A-Za-z0-9_${}.\-]*)*\.html)(?=[?#"'\`\s])/g,
+      (match) => toCanonicalPublicUrl(match)
+    );
+    if (next !== orig) {
+      fs.writeFileSync(jsPath, next, 'utf8');
+      item.size = Buffer.byteLength(next, 'utf8');
+    }
+  }
+
+  // Rewrite URLs inside dist llms.txt & llms-full.txt to clean extensionless 200 canonicals
+  for (const txtName of ['llms.txt', 'llms-full.txt']) {
+    const txtPath = path.join(DIST, txtName);
+    if (!fs.existsSync(txtPath)) continue;
+    const orig = fs.readFileSync(txtPath, 'utf8');
+    const next = orig.replace(
+      /https:\/\/ccs\.craftegon\.com(?:\/[A-Za-z0-9_.\-\/]*)?\.html(?=[?#)\]\s"'`]|$)/gi,
+      (match) => toCanonicalPublicUrl(match)
+    );
+    if (next !== orig) {
+      fs.writeFileSync(txtPath, next, 'utf8');
+      const entry = includedFiles.find(f => f.path === txtName);
+      if (entry) entry.size = Buffer.byteLength(next, 'utf8');
+    }
+  }
+
+  console.log(`✅ Public Canonical URL Alignment: normalized ${canonicalHtmlUpdates} HTML pages, JS routes & GEO manifests`);
+})();
+
 // 3b. Bundle synchronous /assets/css/* stylesheet chains per HTML template & minify inline <style>
 function optimizeHomepageStylesheets(html, bundledCss) {
   const ALLOWED_EXACT = new Set([
@@ -611,6 +752,7 @@ function optimizeHomepageStylesheets(html, bundledCss) {
 
 (function bundlePublicPageStylesheets() {
   const createdPacks = new Set();
+  fs.mkdirSync(path.join(DIST, 'assets', 'rev', 'css'), { recursive: true });
   const cssLinkRe = /<link\b[^>]*rel=["']stylesheet["'][^>]*href=["']\/assets\/css\/([^"'?]+\.css)(?:\?[^"']*)?["'][^>]*>/gi;
   for (const item of includedFiles) {
     if (item.ext !== '.html') continue;
@@ -644,7 +786,7 @@ function optimizeHomepageStylesheets(html, bundledCss) {
             const { critCss, restCss } = optimizeHomepageStylesheets(html, bundledCss);
             const restHash = crypto.createHash('sha256').update(restCss).digest('hex').slice(0, 10);
             const restName = `pack-home-${restHash}.css`;
-            const restRel = `assets/css/${restName}`;
+            const restRel = `assets/rev/css/${restName}`;
             const restDest = path.join(DIST, restRel);
             fs.writeFileSync(restDest, restCss, 'utf8');
             createdPacks.add(restName);
@@ -655,7 +797,7 @@ function optimizeHomepageStylesheets(html, bundledCss) {
             const fontPreloads = '<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/plus-jakarta-sans-latin.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin.woff2" crossorigin>';
             for (const m of matches) {
               if (!inserted) {
-                const nonBlockingTag = `${fontPreloads}<style id="ccs-critical-css">${critCss}</style><link rel="stylesheet" media="print" id="ccs-main-pack" href="/${restRel}"><script>(function(){var l=document.getElementById('ccs-main-pack');if(!l)return;var s=function(){l.media='all';};if(l.sheet)s();else l.addEventListener('load',s,{once:true});setTimeout(s,900);})();</script><noscript><link rel="stylesheet" href="/${restRel}"></noscript>`;
+                const nonBlockingTag = `${fontPreloads}<style id="ccs-critical-css">${critCss}</style><link rel="stylesheet" media="print" data-async-css="900" id="ccs-main-pack" href="/${restRel}"><script src="/assets/js/ccs-style-loader.js" defer></script><noscript><link rel="stylesheet" href="/${restRel}"></noscript>`;
                 newHead = newHead.replace(m[0], nonBlockingTag);
                 inserted = true;
               } else {
@@ -667,7 +809,7 @@ function optimizeHomepageStylesheets(html, bundledCss) {
           } else {
             const hash = crypto.createHash('sha256').update(bundledCss).digest('hex').slice(0, 10);
             const packName = `pack-${hash}.css`;
-            const packRel = `assets/css/${packName}`;
+            const packRel = `assets/rev/css/${packName}`;
             const packDest = path.join(DIST, packRel);
             if (!createdPacks.has(packName)) {
               fs.writeFileSync(packDest, bundledCss, 'utf8');
@@ -697,7 +839,7 @@ function optimizeHomepageStylesheets(html, bundledCss) {
           /<link\b[^>]*rel=["']stylesheet["'][^>]*href=["'](\/assets\/css\/chat-widget\.css(?:\?[^"']*)?)["'][^>]*>/i,
           (full, href) => /\bmedia\s*=/i.test(full)
             ? full
-            : `<link rel="stylesheet" media="print" id="ccs-chat-css" href="${href}"><script>(function(){var l=document.getElementById('ccs-chat-css');if(!l)return;var s=function(){l.media='all';};if(l.sheet)s();else l.addEventListener('load',s,{once:true});setTimeout(s,1200);})();</script><noscript><link rel="stylesheet" href="${href}"></noscript>`
+            : `<link rel="stylesheet" media="print" data-async-css="1200" id="ccs-chat-css" href="${href}"><script src="/assets/js/ccs-style-loader.js" defer></script><noscript><link rel="stylesheet" href="${href}"></noscript>`
         );
         if (nextHead !== curHead) {
           html = nextHead + html.slice(curHeadEnd);
@@ -714,6 +856,196 @@ function optimizeHomepageStylesheets(html, bundledCss) {
   console.log(`✅ Bundled Stylesheet Packs: ${createdPacks.size} shared CSS bundles generated`);
 })();
 
+// 3c. Fingerprint CSS/JS assets into /assets/rev/ (immutable caching) & compile precache /sw.js
+(function fingerprintAssetsAndBuildServiceWorker() {
+  const revRoot = path.join(DIST, 'assets', 'rev');
+  const revCssDir = path.join(revRoot, 'css');
+  const revJsDir = path.join(revRoot, 'js');
+  fs.mkdirSync(revCssDir, { recursive: true });
+  fs.mkdirSync(revJsDir, { recursive: true });
+
+  const assetMap = new Map();
+  const removedRelPaths = new Set();
+
+  function hashBuffer(buf) {
+    return crypto.createHash('sha256').update(buf).digest('hex').slice(0, 8);
+  }
+
+  function walkRelFiles(baseDir, subRel = '') {
+    const abs = subRel ? path.join(baseDir, subRel) : baseDir;
+    if (!fs.existsSync(abs)) return [];
+    const out = [];
+    for (const entry of fs.readdirSync(abs)) {
+      const rel = subRel ? `${subRel}/${entry}` : entry;
+      const full = path.join(baseDir, rel);
+      if (fs.statSync(full).isDirectory()) {
+        out.push(...walkRelFiles(baseDir, rel));
+      } else {
+        out.push(rel.replace(/\\/g, '/'));
+      }
+    }
+    return out;
+  }
+
+  function rewriteAssetLiterals(srcText, map) {
+    return srcText.replace(/\/assets\/(?:css|js)\/[A-Za-z0-9_.\-\/]+\.(?:css|js)(?:\?[^"'`\s)]*)?/g, (match) => {
+      const baseOnly = match.split('?')[0];
+      return map.get(baseOnly) || match;
+    });
+  }
+
+  // Step A: Fingerprint all standalone CSS under assets/css/ into assets/rev/css/
+  const cssBaseDir = path.join(DIST, 'assets', 'css');
+  for (const rel of walkRelFiles(cssBaseDir)) {
+    const full = path.join(cssBaseDir, rel);
+    const buf = fs.readFileSync(full);
+    const hash = hashBuffer(buf);
+    const ext = path.extname(rel);
+    const revRel = rel.slice(0, -ext.length) + `.${hash}${ext}`;
+    const revFull = path.join(revCssDir, revRel);
+    fs.mkdirSync(path.dirname(revFull), { recursive: true });
+    fs.writeFileSync(revFull, buf);
+    const origUrl = `/assets/css/${rel}`;
+    const revUrl = `/assets/rev/css/${revRel}`;
+    assetMap.set(origUrl, revUrl);
+    includedFiles.push({ path: `assets/rev/css/${revRel}`, size: buf.length, ext: '.css' });
+    fs.unlinkSync(full);
+    removedRelPaths.add(`assets/css/${rel}`);
+  }
+
+  // Step B: Rewrite CSS literals inside all JS files, then topologically hash JS:
+  // Layer 1 (leaves) -> Layer 2 (service-search.js) -> Layer 3 (navigation.js)
+  const jsBaseDir = path.join(DIST, 'assets', 'js');
+  const allJsRels = walkRelFiles(jsBaseDir);
+  const orderedLoaders = ['service-search.js', 'navigation.js'].filter(r => allJsRels.includes(r));
+  const loaderJsRels = new Set(orderedLoaders);
+  const leafJsRels = allJsRels.filter(r => !loaderJsRels.has(r));
+  const rootJsRels = orderedLoaders;
+
+  for (const rel of leafJsRels) {
+    const full = path.join(jsBaseDir, rel);
+    const updated = rewriteAssetLiterals(fs.readFileSync(full, 'utf8'), assetMap);
+    const buf = Buffer.from(updated, 'utf8');
+    const hash = hashBuffer(buf);
+    const ext = path.extname(rel);
+    const revRel = rel.slice(0, -ext.length) + `.${hash}${ext}`;
+    const revFull = path.join(revJsDir, revRel);
+    fs.mkdirSync(path.dirname(revFull), { recursive: true });
+    fs.writeFileSync(revFull, buf);
+    assetMap.set(`/assets/js/${rel}`, `/assets/rev/js/${revRel}`);
+    includedFiles.push({ path: `assets/rev/js/${revRel}`, size: buf.length, ext: '.js' });
+    fs.unlinkSync(full);
+    removedRelPaths.add(`assets/js/${rel}`);
+  }
+
+  for (const rel of rootJsRels) {
+    const full = path.join(jsBaseDir, rel);
+    const updated = rewriteAssetLiterals(fs.readFileSync(full, 'utf8'), assetMap);
+    const buf = Buffer.from(updated, 'utf8');
+    const hash = hashBuffer(buf);
+    const ext = path.extname(rel);
+    const revRel = rel.slice(0, -ext.length) + `.${hash}${ext}`;
+    const revFull = path.join(revJsDir, revRel);
+    fs.mkdirSync(path.dirname(revFull), { recursive: true });
+    fs.writeFileSync(revFull, buf);
+    assetMap.set(`/assets/js/${rel}`, `/assets/rev/js/${revRel}`);
+    includedFiles.push({ path: `assets/rev/js/${revRel}`, size: buf.length, ext: '.js' });
+    fs.unlinkSync(full);
+    removedRelPaths.add(`assets/js/${rel}`);
+  }
+
+  // Step C: Rewrite HTML asset URLs across all dist-public/**/*.html
+  for (const item of includedFiles) {
+    if (item.ext !== '.html') continue;
+    const htmlPath = path.join(DIST, item.path);
+    const orig = fs.readFileSync(htmlPath, 'utf8');
+    const next = orig.replace(
+      /((?:href|src)=["'])(\/assets\/(?:css|js)\/[^"'?]+\.(?:css|js)(?:\?[^"']*)?)(["'])/gi,
+      (full, prefix, urlPath, suffix) => {
+        const cleanBase = urlPath.split('?')[0];
+        const mapped = assetMap.get(cleanBase);
+        return mapped ? `${prefix}${mapped}${suffix}` : full;
+      }
+    );
+    if (next !== orig) {
+      fs.writeFileSync(htmlPath, next, 'utf8');
+      item.size = Buffer.byteLength(next, 'utf8');
+    }
+  }
+
+  // Prune removed unhashed entries from includedFiles list
+  for (let idx = includedFiles.length - 1; idx >= 0; idx--) {
+    if (removedRelPaths.has(includedFiles[idx].path)) {
+      includedFiles.splice(idx, 1);
+    }
+  }
+
+  // Step D: Build lean precache list (offline workspace + core tools <= 2MB) for dist-public/sw.js
+  const offlineRoutes = [
+    'index.html',
+    'offline.html',
+    'services.html',
+    'conversion/calculator.html',
+    'search/index.html',
+    'contact.html'
+  ];
+  const precacheSet = new Set([
+    '/',
+    '/index.html',
+    '/offline.html',
+    '/services.html',
+    '/conversion/calculator.html',
+    '/search/index.html',
+    '/contact.html',
+    '/site.webmanifest',
+    '/assets/images/craftegon-symbol-icon.png',
+    '/assets/fonts/inter-latin.woff2',
+    '/assets/fonts/plus-jakarta-sans-latin.woff2',
+    '/assets/fonts/jetbrains-mono-latin.woff2'
+  ]);
+  for (const route of offlineRoutes) {
+    const fp = path.join(DIST, route);
+    if (!fs.existsSync(fp)) continue;
+    const html = fs.readFileSync(fp, 'utf8');
+    for (const m of html.matchAll(/\/assets\/rev\/[A-Za-z0-9_.\-\/]+\.(?:css|js)/g)) {
+      precacheSet.add(m[0]);
+    }
+  }
+  // Include lazy-loaded runtime helpers used by offline calculator/guide/search
+  for (const lazySrc of [
+    '/assets/js/config.js',
+    '/assets/js/search-index.js',
+    '/assets/js/service-search.js',
+    '/assets/js/chat-widget.js',
+    '/assets/css/chat-widget.css'
+  ]) {
+    if (assetMap.get(lazySrc)) precacheSet.add(assetMap.get(lazySrc));
+  }
+
+  const swDest = path.join(DIST, 'sw.js');
+  if (fs.existsSync(swDest)) {
+    const precacheList = Array.from(precacheSet).filter(url => {
+      const checkRel = url === '/' ? 'index.html' : url.replace(/^\/+/, '');
+      return fs.existsSync(path.join(DIST, checkRel));
+    });
+    let swCode = fs.readFileSync(swDest, 'utf8');
+    const swManifestHash = crypto.createHash('sha256').update(precacheList.join('|')).digest('hex').slice(0, 10);
+    swCode = swCode.replace(/const CACHE_VERSION\s*=\s*['"][^'"]+['"];/, `const CACHE_VERSION = 'ccs-v-${swManifestHash}';`);
+    const replacedSwCode = swCode.replace(
+      /const PRECACHE_URLS\s*=\s*\[[\s\S]*?\];/,
+      `const PRECACHE_URLS = ${JSON.stringify(precacheList)};`
+    );
+    if (replacedSwCode === swCode) {
+      throw new Error('Failed to inject PRECACHE_URLS manifest into dist-public/sw.js');
+    }
+    swCode = replacedSwCode;
+    fs.writeFileSync(swDest, swCode, 'utf8');
+    const swItem = includedFiles.find(f => f.path === 'sw.js');
+    if (swItem) swItem.size = Buffer.byteLength(swCode, 'utf8');
+  }
+  console.log(`✅ Hashed Assets & Offline SW: ${assetMap.size} assets fingerprinted into /assets/rev/ (${precacheSet.size} precached URLs)`);
+})();
+
 // 4. Generate Hardened Edge Routing Configuration (_redirects)
 const publicRedirects = `# ==============================================================================
 # CRAFTEGON CCS: HARDENED CLOUDFLARE PAGES EDGE ROUTING (_redirects)
@@ -723,6 +1055,8 @@ const publicRedirects = `# =====================================================
 # 1. HARD SECURITY GATES: Internal Applications & Secrets (Return HTTP 404)
 /admin*            /404.html               404
 /portal*           /404.html               404
+/api/v1/portal*    /404.html               404
+/api/v1/portal/*   /404.html               404
 /.env*             /404.html               404
 /.git*             /404.html               404
 /.vault*           /404.html               404
@@ -732,9 +1066,9 @@ const publicRedirects = `# =====================================================
 /data/backups/*    /404.html               404
 
 # 1.1 RETIRED CATEGORY & TOOL REDIRECTS (HTTP 301)
-/verticals/14-exit-insolvency*  /verticals/index.html   301
-/verticals/12-esg-csr           /verticals/12-data-privacy-tech-law.html 301
-/verticals/12-esg-csr.html      /verticals/12-data-privacy-tech-law.html 301
+/verticals/14-exit-insolvency*  /verticals/             301
+/verticals/12-esg-csr           /verticals/12-data-privacy-tech-law 301
+/verticals/12-esg-csr.html      /verticals/12-data-privacy-tech-law 301
 /conversion/strike-off-checker* /services/form-stk2-strike-off 301
 /conversion/trademark-search*   /services/trademark-registration 301
 
@@ -775,41 +1109,39 @@ includedFiles.push({ path: '_redirects', size: Buffer.byteLength(publicRedirects
 
 // 5. Generate Hardened Security Headers (_headers)
 const publicHeaders = `/favicon.ico
-  Access-Control-Allow-Origin: *
-  Cross-Origin-Resource-Policy: cross-origin
+  Cross-Origin-Resource-Policy: same-origin
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 
 /favicon.png
-  Access-Control-Allow-Origin: *
-  Cross-Origin-Resource-Policy: cross-origin
+  Cross-Origin-Resource-Policy: same-origin
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 
 /apple-touch-icon.png
-  Access-Control-Allow-Origin: *
-  Cross-Origin-Resource-Policy: cross-origin
+  Cross-Origin-Resource-Policy: same-origin
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 
 /site.webmanifest
-  Access-Control-Allow-Origin: *
-  Cross-Origin-Resource-Policy: cross-origin
+  Cross-Origin-Resource-Policy: same-origin
   Content-Type: application/manifest+json; charset=utf-8
   Cache-Control: public, max-age=86400
 
 /llms.txt
-  Access-Control-Allow-Origin: *
-  Cross-Origin-Resource-Policy: cross-origin
+  Cross-Origin-Resource-Policy: same-origin
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=86400
+
+/llms-full.txt
+  Cross-Origin-Resource-Policy: same-origin
   Content-Type: text/plain; charset=utf-8
   Cache-Control: public, max-age=86400
 
 /c7a4e8d21b9f4056a2e8c1d3f5b709a2.txt
-  Access-Control-Allow-Origin: *
-  Cross-Origin-Resource-Policy: cross-origin
+  Cross-Origin-Resource-Policy: same-origin
   Content-Type: text/plain; charset=utf-8
   Cache-Control: public, max-age=86400
 
 /assets/images/*
-  Access-Control-Allow-Origin: *
-  Cross-Origin-Resource-Policy: cross-origin
+  Cross-Origin-Resource-Policy: same-origin
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 
 /assets/fonts/*
@@ -817,17 +1149,33 @@ const publicHeaders = `/favicon.ico
   Cross-Origin-Resource-Policy: cross-origin
   Cache-Control: public, max-age=31536000, immutable
 
+/assets/rev/*
+  Cross-Origin-Resource-Policy: same-origin
+  Cache-Control: public, max-age=31536000, immutable
+
+/sw.js
+  Cache-Control: public, max-age=0, must-revalidate
+
 /api/*
-  Access-Control-Allow-Origin: *
-  Access-Control-Allow-Methods: GET, POST, OPTIONS
-  Access-Control-Allow-Headers: Content-Type, Authorization
+  Vary: Origin
+  Access-Control-Allow-Methods: POST, OPTIONS
+  Access-Control-Allow-Headers: Content-Type, Authorization, X-Requested-With
+
+/api/v1/portal/*
+  Cache-Control: no-store, no-cache, must-revalidate
+  X-Content-Type-Options: nosniff
+  X-Robots-Tag: noindex, nofollow
 
 /*
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: camera=(), microphone=(), geolocation=()
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://static.cloudflareinsights.com https://www.googletagmanager.com https://connect.facebook.net https://snap.licdn.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https://api.craftegon.com https://generativelanguage.googleapis.com https://docs.google.com https://forms.google.com https://cloudflareinsights.com https://www.google-analytics.com https://*.google-analytics.com https://stats.g.doubleclick.net https://www.facebook.com https://px.ads.linkedin.com; frame-src 'self' https://docs.google.com https://forms.google.com https://www.facebook.com; frame-ancestors 'none';
+  Permissions-Policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+  X-XSS-Protection: 1; mode=block
+  X-Permitted-Cross-Domain-Policies: none
+  Cross-Origin-Opener-Policy: same-origin
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://challenges.cloudflare.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; connect-src 'self' https://docs.google.com https://forms.google.com https://cloudflareinsights.com; frame-src 'self' https://docs.google.com https://forms.google.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com https://forms.google.com; frame-ancestors 'none'; upgrade-insecure-requests;
 
 /assets/css/*
   Cache-Control: public, max-age=0, must-revalidate
@@ -939,7 +1287,9 @@ Allow: /
 Disallow: /admin/
 Disallow: /portal/
 
-# Canonical Sitemap Declaration
+# Canonical Sitemap & Machine-Readable AI Knowledge Manifest (GEO)
+# Index: https://ccs.craftegon.com/llms.txt
+# Full Corpus: https://ccs.craftegon.com/llms-full.txt
 Sitemap: https://ccs.craftegon.com/sitemap.xml
 `;
 
@@ -948,15 +1298,31 @@ includedFiles.push({ path: 'robots.txt', size: Buffer.byteLength(publicRobots), 
 
 // 7. Generate Hardened Canonical Sitemap (sitemap.xml)
 const sourceSitemapPath = path.join(ROOT, 'sitemap.xml');
-let publicSitemap = fs.readFileSync(sourceSitemapPath, 'utf8');
+let rawSitemap = fs.readFileSync(sourceSitemapPath, 'utf8');
 
 // Strip all /portal/ and /admin/ URLs from sitemap
-publicSitemap = publicSitemap.replace(/<url>\s*<loc>https:\/\/ccs\.craftegon\.com\/(?:portal|admin)\/.*?<\/loc>[\s\S]*?<\/url>/g, '');
+rawSitemap = rawSitemap.replace(/<url>\s*<loc>https:\/\/ccs\.craftegon\.com\/(?:portal|admin)\/.*?<\/loc>[\s\S]*?<\/url>/g, '');
 
-// Ensure /contact.html is included
-if (!publicSitemap.includes('/contact.html')) {
-  publicSitemap = publicSitemap.replace('</urlset>', `  <url>\n    <loc>https://ccs.craftegon.com/contact.html</loc>\n    <lastmod>2026-11-08</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>\n</urlset>`);
+// Ensure /contact is included
+if (!rawSitemap.includes('/contact')) {
+  rawSitemap = rawSitemap.replace('</urlset>', `  <url>\n    <loc>https://ccs.craftegon.com/contact</loc>\n    <lastmod>2027-01-02</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>\n</urlset>`);
 }
+
+// Convert every <loc> to Cloudflare's clean 200 OK canonical form and deduplicate
+const seenSitemapLocs = new Set();
+const canonicalUrlBlocks = [];
+for (const m of rawSitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+  const inner = m[1];
+  const locMatch = inner.match(/<loc>\s*([^<\s]+)\s*<\/loc>/);
+  if (!locMatch) continue;
+  const canonicalLoc = toCanonicalPublicUrl(locMatch[1]);
+  if (canonicalLoc.endsWith('/404') || canonicalLoc.endsWith('/offline')) continue;
+  if (seenSitemapLocs.has(canonicalLoc)) continue;
+  seenSitemapLocs.add(canonicalLoc);
+  canonicalUrlBlocks.push(`  <url>${inner.replace(/<loc>[\s\S]*?<\/loc>/, `<loc>${canonicalLoc}</loc>`)}  </url>`);
+}
+
+const publicSitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${canonicalUrlBlocks.join('\n')}\n</urlset>\n`;
 
 fs.writeFileSync(path.join(DIST, 'sitemap.xml'), publicSitemap, 'utf8');
 includedFiles.push({ path: 'sitemap.xml', size: Buffer.byteLength(publicSitemap), ext: '.xml' });

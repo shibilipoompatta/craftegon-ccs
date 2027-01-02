@@ -21,6 +21,7 @@ const VALIDATORS = {
   udyam: /^UDYAM-[A-Z]{2}-[0-9]{2}-[0-9]{6}$/i
 };
 
+let formsOnlineListenerBound = false;
 document.addEventListener("DOMContentLoaded", function () {
   initLeadCaptureForms();
   initIntakePortals();
@@ -28,8 +29,113 @@ document.addEventListener("DOMContentLoaded", function () {
   setTimeout(function () {
     initRealtimeValidation();
     initFormDraftPersistence();
+    flushPendingEnquiries();
   }, 0);
+  if (typeof window !== "undefined" && !formsOnlineListenerBound) {
+    formsOnlineListenerBound = true;
+    window.addEventListener("online", function () {
+      flushPendingEnquiries();
+    });
+  }
 });
+
+const PENDING_QUEUE_KEY = "ccs_pending_enquiries_v1";
+const PENDING_QUEUE_TTL_MS = 24 * 60 * 60 * 1000;
+let isFlushingPendingQueue = false;
+
+function readPendingQueue() {
+  try {
+    if (typeof window === "undefined" || !window.localStorage) return [];
+    const raw = window.localStorage.getItem(PENDING_QUEUE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    const now = Date.now();
+    return parsed.filter(item => item && typeof item.id === "string" && item.expiresAt > now);
+  } catch {
+    return [];
+  }
+}
+
+function writePendingQueue(items) {
+  try {
+    if (typeof window === "undefined" || !window.localStorage) return false;
+    if (!items || items.length === 0) {
+      window.localStorage.removeItem(PENDING_QUEUE_KEY);
+      return true;
+    }
+    window.localStorage.setItem(PENDING_QUEUE_KEY, JSON.stringify(items.slice(-5)));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function queueConsentedEnquiryForRetry(endpoint, payload) {
+  if (!payload || payload.dpdp_consent !== true) return false;
+  const items = readPendingQueue();
+  const id = payload.client_submission_id || ("sub_" + Date.now().toString(36));
+  const filtered = items.filter(x => x.id !== id);
+  filtered.push({
+    id,
+    endpoint: endpoint || "/api/v1/enquiries",
+    payload,
+    queuedAt: Date.now(),
+    expiresAt: Date.now() + PENDING_QUEUE_TTL_MS
+  });
+  return writePendingQueue(filtered);
+}
+
+async function flushPendingEnquiries() {
+  if (isFlushingPendingQueue) return { flushed: 0, remaining: readPendingQueue().length };
+  if (typeof navigator !== "undefined" && navigator.onLine === false) return { flushed: 0, remaining: readPendingQueue().length };
+  const items = readPendingQueue();
+  if (!items.length || typeof fetch !== "function") return { flushed: 0, remaining: 0 };
+
+  isFlushingPendingQueue = true;
+  const remaining = [];
+  let flushed = 0;
+
+  try {
+    for (const item of items) {
+      try {
+        const targetUrl = new URL(item.endpoint || "/api/v1/enquiries", window.location.origin);
+        if (targetUrl.origin !== window.location.origin) continue;
+        const res = await fetch(targetUrl.href, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(item.payload),
+          credentials: "same-origin"
+        });
+        if (res && res.ok) {
+          const body = await res.json().catch(() => null);
+          if (body && body.success === true && body.lead_reference) {
+            flushed++;
+            const matchingForm = document.querySelector(`.if-lead-form[data-client-submission-id="${item.id}"]`);
+            if (matchingForm) {
+              matchingForm.dataset.submitted = "true";
+              showFormSuccess(matchingForm, `Queued enquiry synced automatically. Reference: ${body.lead_reference}.`);
+              const btn = matchingForm.querySelector("button[type='submit']");
+              if (btn) {
+                btn.disabled = true;
+                btn.textContent = "Request Submitted";
+              }
+            }
+            continue;
+          }
+        }
+        remaining.push(item);
+      } catch {
+        remaining.push(item);
+      }
+    }
+
+    writePendingQueue(remaining);
+    return { flushed, remaining: remaining.length };
+  } finally {
+    isFlushingPendingQueue = false;
+  }
+}
 
 /**
  * Real-time format validation for all form fields
@@ -331,6 +437,7 @@ function initLeadCaptureForms() {
 
       // Extract canonical unified payload across all 42 intake forms
       const currentPath = (window.location.pathname || "").toLowerCase();
+      const currentPathNoHtml = currentPath.replace(/\.html$/i, "");
       const ROUTE_SERVICE_MAP = {
         "/services/pvt-ltd-registration.html": { service_id: "V01-SVC-007", vertical_id: "V01" },
         "/conversion/contract-intake.html": { service_id: "V05-SVC-002", vertical_id: "V05" },
@@ -350,7 +457,7 @@ function initLeadCaptureForms() {
         "/conversion/trademark-search.html": { service_id: "V06-SVC-003", vertical_id: "V06" },
         "/conversion/venture-deal-booking.html": { service_id: "V05-SVC-001", vertical_id: "V05" }
       };
-      const routeContext = ROUTE_SERVICE_MAP[currentPath] || {};
+      const routeContext = ROUTE_SERVICE_MAP[currentPath] || ROUTE_SERVICE_MAP[currentPathNoHtml + ".html"] || {};
 
       // Extract Campaign Attribution (UTM Parameters) with multi-touch session persistence
       const attr = (typeof window !== "undefined" && window.CraftegonAttribution && typeof window.CraftegonAttribution.get === "function")
@@ -384,7 +491,19 @@ function initLeadCaptureForms() {
         // Fallback gracefully if URLSearchParams is unavailable
       }
 
+      if (!form.dataset.clientSubmissionId) {
+        let randHex = Math.random().toString(36).slice(2, 10);
+        try {
+          if (typeof crypto !== "undefined" && typeof crypto.getRandomValues === "function") {
+            const bytes = crypto.getRandomValues(new Uint8Array(6));
+            randHex = Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("");
+          }
+        } catch {}
+        form.dataset.clientSubmissionId = "sub_" + Date.now().toString(36) + "_" + randHex;
+      }
+
       const payload = {
+        client_submission_id: form.dataset.clientSubmissionId,
         name: (data.contact_name || data.director_name || data.applicant_name || data["signatory-name"] || data.name || "Prospective Client").trim(),
         contact_name: (data.contact_name || data.director_name || data.applicant_name || data["signatory-name"] || data.name || "Prospective Client").trim(),
         email: data.email ? String(data.email).trim() : "",
@@ -416,9 +535,10 @@ function initLeadCaptureForms() {
       // Unverified Google Apps Script / Drive webhooks are disabled. Do not use no-cors for enquiries because receipt cannot be confirmed.
 
       const endpoint = form.dataset.endpoint || cfg.apiEndpoint || "/api/v1/enquiries";
+      const hasEdgeEnquiries = Boolean(cfg.capabilities && cfg.capabilities.enquiriesEdge === true);
 
-      // 2. Bypass live API on explicit static-fallback forms or when client config resolves static mode
-      if (form.dataset.staticFallback === "true" || cfg.isStatic === true) {
+      // 2. Bypass live API ONLY on explicit static-fallback forms or when neither dynamic mode nor edge enquiries are active
+      if (form.dataset.staticFallback === "true" || (cfg.isStatic === true && !hasEdgeEnquiries)) {
         showFormFallbackNotice(form, data);
         const submitBtn = form.querySelector("button[type='submit']");
         if (submitBtn) {
@@ -525,7 +645,10 @@ function initLeadCaptureForms() {
         if (error.name === "TypeError" || /failed to fetch|networkerror|abort/i.test(error.message)) {
           showFormFallbackNotice(form, data, {
             reason: "unconfirmed",
-            detail: "Network connection disrupted - receipt could not be confirmed"
+            detail: "Network connection disrupted - receipt could not be confirmed",
+            canQueueRetry: true,
+            endpoint: "/api/v1/enquiries",
+            retryPayload: payload
           });
           if (submitBtn) {
             submitBtn.disabled = false;
@@ -768,6 +891,24 @@ function showFormFallbackNotice(form, data, options = {}) {
       </a>
     </div>
   `;
+  if (options.canQueueRetry === true && options.retryPayload && options.retryPayload.dpdp_consent === true) {
+    const actionRow = alertBox.querySelector("div:last-child");
+    if (actionRow) {
+      const queueBtn = document.createElement("button");
+      queueBtn.type = "button";
+      queueBtn.className = "if-btn-primary";
+      queueBtn.style.cssText = "padding: 0.55rem 1rem; min-height: 44px; font-size: 0.85rem; border-radius: 6px;";
+      queueBtn.textContent = "Queue Auto-Retry When Online";
+      queueBtn.addEventListener("click", () => {
+        const ok = queueConsentedEnquiryForRetry(options.endpoint, options.retryPayload);
+        if (ok) {
+          queueBtn.disabled = true;
+          queueBtn.textContent = "Queued (24h Auto-Retry)";
+        }
+      });
+      actionRow.appendChild(queueBtn);
+    }
+  }
   form.prepend(alertBox);
 }
 
@@ -992,7 +1133,8 @@ window.CraftegonForms = {
   VALIDATORS,
   generateAIPreliminaryAudit,
   initRealtimeValidation,
-  showFormFallbackNotice
+  showFormFallbackNotice,
+  flushPendingEnquiries
 };
 
 /**
@@ -1035,7 +1177,14 @@ function initFormDraftPersistence() {
           const notice = document.createElement('div');
           notice.className = 'ccs-draft-notice';
           notice.style.cssText = 'background: #DDF5EA; border: 1px solid #75CDA9; color: #10262E; font-size: 0.8rem; padding: 0.5rem 0.75rem; border-radius: 6px; margin-bottom: 1rem; display: flex; align-items: center; justify-content: space-between;';
-          notice.innerHTML = '<span>ℹ️ Previous draft inputs restored.</span><button type="button" style="background: none; border: none; cursor: pointer; color: #247A62; font-weight: 700; font-size: 0.75rem;" onclick="this.parentElement.remove();">Dismiss</button>' /* sanitized */;
+          const noticeText = document.createElement('span');
+          noticeText.textContent = 'Previous draft inputs restored.';
+          const dismissBtn = document.createElement('button');
+          dismissBtn.type = 'button';
+          dismissBtn.textContent = 'Dismiss';
+          dismissBtn.style.cssText = 'background: none; border: none; cursor: pointer; color: #247A62; font-weight: 700; font-size: 0.75rem;';
+          dismissBtn.addEventListener('click', () => notice.remove());
+          notice.append(noticeText, dismissBtn);
           form.insertBefore(notice, form.firstChild);
         }
       }

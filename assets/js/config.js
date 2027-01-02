@@ -151,15 +151,24 @@
       provider: "google-gemini",
       model: "gemini-2.0-flash",
       fallbackModels: ["gemini-2.0-flash", "gemini-1.5-flash-latest", "gemini-1.5-flash", "gemini-2.5-flash"],
-      apiKey: "", // Master institutional key can be set here, via window.CRAFTEGON_GEMINI_KEY, or env
-      proxyEndpoint: "/api/chat",
+      apiKey: "", // Master institutional key must remain unset in public frontend; configured server-side in GEMINI_API_KEY
+      proxyEndpoint: "/api/v1/ai/query",
       temperature: 0.3,
       maxOutputTokens: 750
     },
 
-    // Architecture State: Safe Static Default; Dynamic only when explicitly configured on allowed hosts
+    // Architecture State: Monolithic app routes remain disabled on static hosts;
+    // granular Edge capabilities allow Cloudflare Pages Functions (/api/v1/enquiries, /ai/query, /health)
+    // to serve live requests with fail-closed client fallback when unbound.
     isStatic: !isDynamic,
     apiMode: isDynamic ? "dynamic" : "static",
+    capabilities: {
+      enquiriesEdge: isDynamic || isProductionHost(currentHost),
+      aiProxyEdge: isDynamic || isProductionHost(currentHost),
+      healthEdge: isDynamic || isProductionHost(currentHost),
+      liveSearchEdge: false,
+      portalAppPlane: isDynamic
+    },
     environment: isProductionHost(currentHost)
       ? "production"
       : (isAllowedDynamicHost(currentHost)

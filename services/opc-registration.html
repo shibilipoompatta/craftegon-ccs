@@ -41,91 +41,162 @@
 
   <!-- Structured Schema Data (JSON-LD) -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        "@id": "https://ccs.craftegon.com/services/opc-registration.html#breadcrumb",
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ccs.craftegon.com/services/opc-registration.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://ccs.craftegon.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Entity Formation & Structuring",
+          "item": "https://ccs.craftegon.com/verticals/01-entity-formation.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "One Person Company (OPC) Registration",
+          "item": "https://ccs.craftegon.com/services/opc-registration.html"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://ccs.craftegon.com/services/opc-registration.html#service",
+      "name": "One Person Company (OPC) Registration",
+      "serviceType": "Corporate Legal & Secretarial Advisory",
+      "provider": {
+        "@type": "Organization",
+        "name": "CraftEgon Corporate Services (CCS)",
+        "url": "https://ccs.craftegon.com",
+        "@id": "https://ccs.craftegon.com/#organization",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ]
+      },
+      "url": "https://ccs.craftegon.com/services/opc-registration.html",
+      "description": "Statutory incorporation of One Person Companies under Section 2(62) and Section 3(1)(c) of Companies Act 2013 via MCA V3 SPICe+, DIN allocation, nominee appointment, e-MOA/AOA drafting, and PAN/TAN issuance.",
+      "areaServed": "India",
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "OPC Incorporation Packages",
         "itemListElement": [
           {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://ccs.craftegon.com/"
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Standard OPC Incorporation Package"
+            },
+            "price": "6999",
+            "priceCurrency": "INR"
           },
           {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Entity Formation & Structuring",
-            "item": "https://ccs.craftegon.com/verticals/01-entity-formation.html"
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "One Person Company (OPC) Registration",
-            "item": "https://ccs.craftegon.com/services/opc-registration.html"
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "OPC Growth & Post-Incorporation Retainer"
+            },
+            "price": "9999",
+            "priceCurrency": "INR"
           }
         ]
       },
-      {
-        "@type": "Service",
-        "@id": "https://ccs.craftegon.com/services/opc-registration.html#service",
-        "name": "One Person Company (OPC) Registration",
-        "serviceType": "Corporate Legal & Secretarial Advisory",
-        "provider": {
-          "@type": "Organization",
-          "name": "CraftEgon Corporate Services (CCS)",
-          "url": "https://ccs.craftegon.com"
-        },
-        "url": "https://ccs.craftegon.com/services/opc-registration.html",
-        "description": "Statutory incorporation of One Person Companies under Section 2(62) and Section 3(1)(c) of Companies Act 2013 via MCA V3 SPICe+, DIN allocation, nominee appointment, e-MOA/AOA drafting, and PAN/TAN issuance.",
-        "areaServed": "India",
-        "hasOfferCatalog": {
-          "@type": "OfferCatalog",
-          "name": "OPC Incorporation Packages",
-          "itemListElement": [
-            {
-              "@type": "Offer",
-              "itemOffered": {
-                "@type": "Service",
-                "name": "Standard OPC Incorporation Package"
-              },
-              "price": "6999",
-              "priceCurrency": "INR"
-            },
-            {
-              "@type": "Offer",
-              "itemOffered": {
-                "@type": "Service",
-                "name": "OPC Growth & Post-Incorporation Retainer"
-              },
-              "price": "9999",
-              "priceCurrency": "INR"
-            }
-          ]
-        }
+      "category": "Business Formation & Structuring"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://ccs.craftegon.com/services/opc-registration.html#webpage",
+      "url": "https://ccs.craftegon.com/services/opc-registration.html",
+      "name": "One Person Company (OPC) Registration | CraftEgon Corporate Services (CCS)",
+      "description": "Incorporate your One Person Company (OPC) under Section 2(62) of the Companies Act, 2013 via MCA V3 SPICe+ with CraftEgon Corporate Services (CCS). Full statutory advisory, DIN allocation, nominee integration, e-MOA/AOA, and PAN/TAN (DSC not included in package; existing accepted).",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://ccs.craftegon.com/#website",
+        "name": "CraftEgon Corporate Services (CCS)",
+        "url": "https://ccs.craftegon.com"
       },
-      {
-        "@type": "WebPage",
-        "@id": "https://ccs.craftegon.com/services/opc-registration.html#webpage",
-        "url": "https://ccs.craftegon.com/services/opc-registration.html",
-        "name": "One Person Company (OPC) Registration | CraftEgon Corporate Services (CCS)",
-        "description": "Incorporate your One Person Company (OPC) under Section 2(62) of the Companies Act, 2013 via MCA V3 SPICe+ with CraftEgon Corporate Services (CCS). Full statutory advisory, DIN allocation, nominee integration, e-MOA/AOA, and PAN/TAN (DSC not included in package; existing accepted).",
-        "isPartOf": {
-          "@type": "WebSite",
-          "@id": "https://ccs.craftegon.com/#website",
-          "name": "CraftEgon Corporate Services (CCS)",
-          "url": "https://ccs.craftegon.com"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "CraftEgon Corporate Services (CCS)",
-          "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg"
-        }
+      "publisher": {
+        "@type": "Organization",
+        "name": "CraftEgon Corporate Services (CCS)",
+        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg",
+        "@id": "https://ccs.craftegon.com/#organization",
+        "url": "https://ccs.craftegon.com/",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ]
+      },
+      "about": {
+        "@id": "https://ccs.craftegon.com/#organization"
+      },
+      "inLanguage": "en-IN",
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "h1",
+          ".if-service-hero p"
+        ]
       }
-    ]
-  }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ccs.craftegon.com/services/opc-registration.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can a Non-Resident Indian (NRI) incorporate an OPC in India?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Under the amended Rule 3 of the Companies (Incorporation) Rules, 2014 (effective April 1, 2021), any natural person who is an Indian citizen, whether resident in India or otherwise (including NRIs holding Indian passports), is legally eligible to incorporate an OPC and act as a nominee."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a foreign national or foreign company incorporate an OPC?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Foreign nationals, foreign citizens, and overseas corporate bodies are strictly prohibited from incorporating an OPC or acting as a nominee. A foreign national or entity wanting to establish a wholly-owned subsidiary in India must incorporate a multi-member Private Limited Company."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Form INC-3 still filed as a separate e-form at incorporation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Under the Companies (Incorporation) Amendment Rules, 2023, nominee consent is integrated directly into the SPICe+ (INC-32) Part B webform. However, for any subsequent change or replacement of a nominee post-incorporation, the company must file Form INC-4 within 30 days."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is an OPC required to hold Annual General Meetings (AGMs)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Under the proviso to Section 96(1) of the Companies Act, 2013, One Person Companies are completely exempt from the requirement to hold Annual General Meetings (AGMs). Any resolution is passed simply by entering it into the minutes book and having it signed and dated by the sole member under Section 122."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can an OPC be voluntarily converted into a Private Limited Company?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Under amended Rule 6 (effective April 1, 2021), the historical 2-year waiting bar and ₹50 Lakh capital / ₹2 Crore turnover caps were abolished. An OPC can voluntarily convert into a Private Limited Company or Public Company at any time by increasing its members and directors and filing Form INC-6."
+          }
+        }
+      ]
+    }
+  ]
+}
   </script>
 </head>
 <body>
@@ -1358,62 +1429,8 @@
 </div>
   <script src="/assets/js/navigation.js"></script>
   <script src="/assets/js/forms.js"></script>
-  <script>
-    function checkOPCEligibility() {
-      const citizenship = document.getElementById('diag-citizenship').value;
-      const existingOPC = document.getElementById('diag-existing-opc').value;
-      const businessType = document.getElementById('diag-business-type').value;
-      const res = document.getElementById('diag-eligibility-result');
+  
 
-      if (citizenship === 'FOREIGN') {
-        res.innerHTML = `<strong>Ineligible:</strong> Foreign nationals/citizens cannot incorporate an OPC in India under Rule 3. You may incorporate a standard Private Limited Company instead.`;
-        res.style.borderColor = '#EF4444';
-        res.style.background = '#FEF2F2';
-      } else if (existingOPC === 'YES') {
-        res.innerHTML = `<strong>Rule 3(2) Restriction:</strong> A natural person cannot be a member of more than 1 OPC simultaneously. You must convert or exit your existing OPC before forming a new one.`;
-        res.style.borderColor = '#F59E0B';
-        res.style.background = '#FFFBEB';
-      } else if (businessType === 'SECTION_8') {
-        res.innerHTML = `<strong>Rule 3(5) Prohibition:</strong> An OPC cannot be incorporated for charitable / non-profit Section 8 objects.`;
-        res.style.borderColor = '#EF4444';
-        res.style.background = '#FEF2F2';
-      } else if (businessType === 'NBFC') {
-        res.innerHTML = `<strong>Rule 3(6) Prohibition:</strong> An OPC is statutorily prohibited from non-banking financial investment activities, including investing in corporate securities.`;
-        res.style.borderColor = '#EF4444';
-        res.style.background = '#FEF2F2';
-      } else {
-        const nriNote = citizenship === 'INDIAN_NRI' ? ' (Eligible under amended 2021 NRI provisions)' : '';
-        res.innerHTML = `<strong>Eligibility Confirmed:</strong> You meet all statutory requirements under Rule 3 to incorporate an OPC${nriNote}.`;
-        res.style.borderColor = '#10B981';
-        res.style.background = '#ECFDF5';
-      }
-    }
-
-    function simulateNomineeTimeline() {
-      const eventType = document.getElementById('sim-event-type').value;
-      const res = document.getElementById('sim-timeline-result');
-
-      if (eventType === 'VOLUNTARY_CHANGE') {
-        res.innerHTML = `<strong>Action:</strong> Member gives written notice of new nominee to company.<br><strong>ROC Compliance:</strong> Company files <strong>Form INC-4</strong> with ROC within <strong>30 days</strong> of notice. Does not require MOA alteration.`;
-      } else if (eventType === 'NOMINEE_WITHDRAWAL') {
-        res.innerHTML = `<strong>Action:</strong> Nominee delivers written notice of withdrawal.<br><strong>Member Window:</strong> Member must nominate replacement within <strong>15 days</strong>.<br><strong>ROC Compliance:</strong> Company files <strong>Form INC-4</strong> within <strong>30 days</strong> of withdrawal notice.`;
-      } else {
-        res.innerHTML = `<strong>Action:</strong> Nominee automatically becomes sole member upon death/incapacity.<br><strong>Immediate Filing:</strong> Company files <strong>Form INC-4</strong> within <strong>30 days</strong> reporting transmission.<br><strong>Subsequent Requirement:</strong> New member must appoint a new nominee within <strong>15 days</strong> and file a second Form INC-4.`;
-      }
-    }
-  </script>
-
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-  ['diag-citizenship', 'diag-existing-opc', 'diag-business-type'].forEach(function(id) {
-    var el = document.getElementById(id);
-    if (el) el.addEventListener('change', function() { if (typeof checkOPCEligibility === 'function') checkOPCEligibility(); });
-  });
-  var simEvent = document.getElementById('sim-event-type');
-  if (simEvent) simEvent.addEventListener('change', function() { if (typeof simulateNomineeTimeline === 'function') simulateNomineeTimeline(); });
-  if (typeof checkOPCEligibility === 'function') checkOPCEligibility();
-  if (typeof simulateNomineeTimeline === 'function') simulateNomineeTimeline();
-});
-</script>
+  <script src="/assets/js/pages/services-opc-registration.js" defer></script>
 </body>
 </html>

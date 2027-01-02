@@ -41,7 +41,7 @@
 
   <!-- Structured Schema Data (JSON-LD) -->
   <script type="application/ld+json">
-  {
+{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -84,8 +84,86 @@
         "@type": "Organization",
         "@id": "https://ccs.craftegon.com/#organization",
         "name": "CraftEgon Corporate Services (CCS)",
-        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg"
+        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg",
+        "url": "https://ccs.craftegon.com/",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ]
+      },
+      "about": {
+        "@id": "https://ccs.craftegon.com/#organization"
+      },
+      "inLanguage": "en-IN",
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "h1",
+          ".if-service-hero p"
+        ]
       }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://ccs.craftegon.com/services/gst-annual.html#service",
+      "name": "GST Annual Return & Reconciliation (GSTR-9 & GSTR-9C)",
+      "serviceType": "Tax & Regulatory Registrations & Compliance Coordination",
+      "category": "Tax & Regulatory Registrations",
+      "url": "https://ccs.craftegon.com/services/gst-annual.html",
+      "description": "Official GST Annual Return (GSTR-9) and Reconciliation Statement (GSTR-9C) preparation and e-filing under Section 44 of CGST Act, 2017 with CraftEgon Corporate Services (CCS).",
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://ccs.craftegon.com/#organization",
+        "name": "CraftEgon Corporate Services (CCS)",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ],
+        "url": "https://ccs.craftegon.com/",
+        "logo": "https://ccs.craftegon.com/assets/images/favicon-192x192.png"
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "India"
+        },
+        {
+          "@type": "State",
+          "name": "Kerala"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ccs.craftegon.com/services/gst-annual.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "When are GSTR-9 and GSTR-9C mandatory based on annual aggregate turnover?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Registered regular taxpayers with annual aggregate PAN-level turnover exceeding ₹2 Crores must file Form GSTR-9 annually. Taxpayers crossing ₹5 Crores annual aggregate turnover must additionally self-certify and submit the reconciliation statement in Form GSTR-9C alongside audited annual financial statements."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do GSTR-2B credits reconcile with GSTR-9 Table 8?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Annual reconciliation cross-verifies ITC auto-populated in Table 8A against books of accounts, credit notes, Rule 37/37A reversals, and GSTR-3B claims across the financial year plus any permitted adjustments claimed up to 30 November of the following financial year."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can unpaid output tax or wrongly availed ITC discovered during GSTR-9 prep be paid willingly?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Any short-paid tax liability or excess ITC identified during annual reconciliation can be voluntarily discharged in cash (with applicable interest) via Form DRC-03 to close exposure prior to departmental audit or ASMT-10 scrutiny notices."
+          }
+        }
+      ]
     }
   ]
 }

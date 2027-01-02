@@ -139,17 +139,25 @@ async function runBrowserTestSuite() {
     const dom = loadPageDom('conversion/trademark-search.html');
     const { document, window } = dom.window;
 
+    const searchEnginePath = path.resolve(__dirname, '..', 'assets', 'js', 'search-engine.js');
+    if (fs.existsSync(searchEnginePath)) {
+      window.eval(fs.readFileSync(searchEnginePath, 'utf8'));
+    }
+    const pageJsPath = path.resolve(__dirname, '..', 'assets', 'js', 'pages', 'conversion-trademark-search.js');
+    if (fs.existsSync(pageJsPath)) {
+      window.eval(fs.readFileSync(pageJsPath, 'utf8'));
+    }
+
     const queryInput = document.getElementById('brand-query');
     const searchBtn = document.getElementById('search-btn');
     assert.ok(queryInput, 'Wordmark input must exist');
     assert.ok(searchBtn, 'Search action button must exist');
 
     queryInput.value = 'CraftEgon Safe Mark';
-    if (typeof window.executeTrademarkSearch === 'function') {
-      window.executeTrademarkSearch();
-      const resultsDiv = document.getElementById('search-results');
-      assert.ok(resultsDiv, 'Search results container must be present in DOM');
-    }
+    assert.strictEqual(typeof window.executeTrademarkSearch, 'function', 'executeTrademarkSearch must be exposed cleanly');
+    window.executeTrademarkSearch();
+    const resultsDiv = document.getElementById('search-results');
+    assert.ok(resultsDiv, 'Search results container must be present in DOM');
   });
 
   // -----------------------------------------------------------------

@@ -41,7 +41,7 @@
 
   <!-- Structured Schema Data (JSON-LD) -->
   <script type="application/ld+json">
-  {
+{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -84,8 +84,83 @@
         "@type": "Organization",
         "@id": "https://ccs.craftegon.com/#organization",
         "name": "CraftEgon Corporate Services (CCS)",
-        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg"
+        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg",
+        "url": "https://ccs.craftegon.com/",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ]
+      },
+      "about": {
+        "@id": "https://ccs.craftegon.com/#organization"
+      },
+      "inLanguage": "en-IN",
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "h1",
+          ".if-service-hero p",
+          ".if-faq-question",
+          ".if-faq-answer"
+        ]
       }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://ccs.craftegon.com/services/form-10b.html#service",
+      "name": "Form 10B / 10BB Trust Audit Report",
+      "serviceType": "Tax & Regulatory Registrations & Compliance Coordination",
+      "category": "Tax & Regulatory Registrations",
+      "url": "https://ccs.craftegon.com/services/form-10b.html",
+      "description": "Form 10B / 10BB Audit Report coordinated by CraftEgon CCS: structured documentation, statutory e-filing, and compliance support across Kerala & India.",
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://ccs.craftegon.com/#organization",
+        "name": "CraftEgon Corporate Services (CCS)",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ],
+        "url": "https://ccs.craftegon.com/",
+        "logo": "https://ccs.craftegon.com/assets/images/favicon-192x192.png"
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "India"
+        },
+        {
+          "@type": "State",
+          "name": "Kerala"
+        }
+      ],
+      "alternateName": [
+        "Form 10B / 10BB Trust Audit Report Filing"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ccs.craftegon.com/services/form-10b.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the difference between Form 10B and Form 10BB?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Form 10B applies if total income exceeds ₹5 Crores, foreign contribution is received, or funds are applied abroad. Form 10BB applies to smaller domestic trusts with income up to ₹5 Crores without foreign contributions."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can Form 10B be filed after the ITR-7 due date?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Form 10B/10BB must be filed at least one month prior to the due date for filing return of income under Section 139(4A) to preserve exemption."
+          }
+        }
+      ]
     }
   ]
 }

@@ -323,8 +323,72 @@
           (currentFilters.status && currentFilters.status !== 'ALL')
         );
 
+        const trimmedQ = (currentFilters.query || '').trim();
+        const extendedMatches = (trimmedQ.length > 0 &&
+          window.CraftEgonSearch &&
+          window.CraftEgonSearch.engine &&
+          typeof window.CraftEgonSearch.engine.searchExtended === 'function')
+          ? window.CraftEgonSearch.engine.searchExtended(trimmedQ)
+          : [];
+
+        let extContainer = document.getElementById('directory-extended-section');
+        if (!extContainer && container && container.parentNode) {
+          extContainer = document.createElement('div');
+          extContainer.id = 'directory-extended-section';
+          extContainer.style.marginTop = '2rem';
+          container.parentNode.insertBefore(extContainer, container.nextSibling);
+        }
+
+        function renderExtendedMatches() {
+          if (!extContainer) return;
+          if (!extendedMatches || extendedMatches.length === 0) {
+            extContainer.style.display = 'none';
+            extContainer.innerHTML = '';
+            return;
+          }
+          const topExt = extendedMatches.slice(0, 12);
+          let extHtml = `
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.15rem;padding-bottom:0.65rem;border-bottom:1px solid var(--border-color,#D8E3DC);flex-wrap:wrap;gap:0.5rem;">
+              <div>
+                <h2 style="font-family:var(--font-heading);font-size:var(--type-h3);font-weight:700;color:var(--charcoal);margin:0 0 0.2rem;">Matching Kerala Sector Solutions, Tools &amp; Regulatory Guides (${extendedMatches.length})</h2>
+                <span style="font-size:0.82rem;color:var(--text-muted);">Sitewide discovery results across CCS bundles, statutory calculators, office desks &amp; practitioner blueprints</span>
+              </div>
+            </div>
+            <div class="service-cards-grid">
+          `;
+          topExt.forEach(({ item }) => {
+            const tags = (item.forms || []).slice(0, 3).map(f => `<span class="service-card-tag">${escapeHtml(f)}</span>`).join('');
+            extHtml += `
+              <article class="service-card" data-service-id="${escapeHtml(item.id)}">
+                <div>
+                  <div class="service-card-top">
+                    <span class="service-vertical-badge">${escapeHtml(item.vertical_name || 'CCS Resource')}</span>
+                    <span class="service-id-tag">${escapeHtml(item.id)}</span>
+                  </div>
+                  <h3 class="service-card-title"><a href="${escapeHtml(item.route)}">${escapeHtml(item.name)}</a></h3>
+                  <p class="service-card-desc">${escapeHtml(item.description || '')}</p>
+                  <div class="service-card-tags">${tags}</div>
+                </div>
+                <div class="service-card-footer">
+                  <span class="service-status-pill status-direct">${escapeHtml(item.category_badge || 'CCS Resource')}</span>
+                  <a href="${escapeHtml(item.route)}" class="service-card-btn"><span>Open Guide</span></a>
+                </div>
+              </article>
+            `;
+          });
+          extHtml += '</div>';
+          extContainer.innerHTML = extHtml;
+          extContainer.style.display = 'block';
+        }
+
         if (counterEl) {
-          counterEl.innerHTML = isFiltering ? `Showing <strong>${results.length}</strong> matching corporate services` : 'Showing all available corporate services';
+          if (results.length > 0) {
+            counterEl.innerHTML = isFiltering ? `Showing <strong>${results.length}</strong> matching corporate services` : 'Showing all available corporate services';
+          } else if (extendedMatches.length > 0) {
+            counterEl.innerHTML = `Showing <strong>${extendedMatches.length}</strong> matching Kerala sector solutions, tools &amp; guides`;
+          } else {
+            counterEl.innerHTML = isFiltering ? 'Showing <strong>0</strong> matching corporate services' : 'Showing all available corporate services';
+          }
         }
 
         if (featuredShelf) {
@@ -334,8 +398,10 @@
         renderActiveFilters();
         syncUrlParams();
 
-        if (results.length === 0) {
+        if (results.length === 0 && extendedMatches.length === 0) {
           container.innerHTML = '';
+          container.style.display = '';
+          renderExtendedMatches();
           const msgEl = document.getElementById('empty-state-message');
           if (msgEl) {
             msgEl.textContent = currentFilters.query
@@ -347,6 +413,8 @@
         }
 
         emptyState.style.display = 'none';
+        container.style.display = results.length === 0 ? 'none' : '';
+        renderExtendedMatches();
 
         let html = '';
         results.forEach(({ item }) => {

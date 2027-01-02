@@ -41,7 +41,7 @@
 
   <!-- Structured Schema Data (JSON-LD) -->
   <script type="application/ld+json">
-  {
+{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -84,8 +84,105 @@
         "@type": "Organization",
         "@id": "https://ccs.craftegon.com/#organization",
         "name": "CraftEgon Corporate Services (CCS)",
-        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg"
+        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg",
+        "url": "https://ccs.craftegon.com/",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ]
+      },
+      "about": {
+        "@id": "https://ccs.craftegon.com/#organization"
+      },
+      "inLanguage": "en-IN",
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "h1",
+          ".if-service-hero p"
+        ]
       }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://ccs.craftegon.com/services/trademark-registration.html#service",
+      "name": "Brand Name, Logo & Slogan Trademark Registration (Form TM-A)",
+      "serviceType": "Intellectual Property (IPR) & Compliance Coordination",
+      "category": "Intellectual Property (IPR)",
+      "url": "https://ccs.craftegon.com/services/trademark-registration.html",
+      "description": "Register your brand name, logo, or slogan under the Trade Marks Act, 1999 via IP India Form TM-A with CraftEgon Corporate Services (CCS). Phonetic search, Nice class mapping.",
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://ccs.craftegon.com/#organization",
+        "name": "CraftEgon Corporate Services (CCS)",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ],
+        "url": "https://ccs.craftegon.com/",
+        "logo": "https://ccs.craftegon.com/assets/images/favicon-192x192.png"
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "India"
+        },
+        {
+          "@type": "State",
+          "name": "Kerala"
+        }
+      ],
+      "alternateName": [
+        "Brand Name, Logo & Trademark Registration (Form TM-A)"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ccs.craftegon.com/services/trademark-registration.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "When can I legally start using the ™ symbol?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can start using the ™ symbol immediately upon filing Form TM-A and receiving the official Trademark Application Number from the Registry. The ® symbol can ONLY be used after the Registry issues the final Certificate of Registration."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does it take to get a final Trademark Registration Certificate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "While the ™ rights and application number are obtained within 24–48 hours, the complete statutory process - including examination by the Registrar, advertisement in the official Journal, and the mandatory 4-month public opposition period - typically takes 6 to 12 months."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I apply for a Wordmark or a Logo (Device Mark)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A Wordmark provides the broadest legal protection because it protects the brand name in any style, font, size, or color. A Device Mark protects a specific graphic logo design or stylized artwork. We generally recommend filing a Wordmark first, followed by a Device Mark for key brand symbols."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does a trademark registration remain valid in India?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Under Section 25 of the Trade Marks Act, a registered trademark is valid for 10 years from the application filing date. It can be renewed indefinitely every 10 years by filing Form TM-R with the statutory renewal fee."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does MSME Udyam registration save 50% on government trademark fees?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Under the Trade Marks Rules 2017, the Government of India provides a 50% statutory fee waiver for small enterprises. By attaching a valid Udyam certificate, the statutory filing fee is reduced from ₹9,000 to ₹4,500 per class, creating immediate cost savings."
+          }
+        }
+      ]
     }
   ]
 }
@@ -1209,98 +1306,7 @@
       </div>
     </section>
 
-    <script>
-      function switchTmTab(tabKey) {
-        document.querySelectorAll('.tm-tab-btn').forEach(btn => {
-          btn.style.background = 'rgba(255,255,255,0.12)';
-          btn.style.color = '#FFFFFF';
-          btn.classList.remove('active');
-        });
-        document.querySelectorAll('.tm-pane').forEach(p => p.style.display = 'none');
-        
-        const activeBtn = document.getElementById('tab-btn-' + (tabKey === 'nice-finder' ? 'nice' : tabKey === 'fee-calc' ? 'fee' : tabKey === 'risk-screener' ? 'risk' : tabKey === 'timeline-nav' ? 'timeline' : 'check'));
-        if (activeBtn) {
-          activeBtn.style.background = '#FCD34D';
-          activeBtn.style.color = '#17251F';
-          activeBtn.classList.add('active');
-        }
-        const activePane = document.getElementById('pane-' + tabKey);
-        if (activePane) activePane.style.display = 'block';
-      }
-
-      function filterNiceClasses() {
-        const q = (document.getElementById('tm-nice-search')?.value || '').toLowerCase().trim();
-        const cards = document.querySelectorAll('.nice-class-card');
-        cards.forEach(c => {
-          const text = (c.getAttribute('data-keywords') + ' ' + c.innerText).toLowerCase();
-          c.style.display = !q || text.includes(q) ? 'block' : 'none';
-        });
-      }
-
-      function calculateTmGovFee() {
-        const applicant = document.getElementById('tm-applicant-type')?.value || 'individual';
-        const mode = document.getElementById('tm-filing-mode')?.value || 'e-filing';
-        const count = Math.max(1, parseInt(document.getElementById('tm-class-count')?.value || '1', 10));
-
-        let basePerClass = 9000;
-        let isSubsidized = false;
-
-        if (applicant === 'individual' || applicant === 'startup' || applicant === 'msme') {
-          basePerClass = 4500;
-          isSubsidized = true;
-        }
-
-        if (mode === 'physical') {
-          basePerClass = isSubsidized ? 5000 : 10000;
-        }
-
-        const total = basePerClass * count;
-        const display = document.getElementById('tm-fee-display');
-        const savings = document.getElementById('tm-fee-savings');
-
-        if (display) display.innerHTML = '&#8377;' + total.toLocaleString('en-IN');
-        if (savings) {
-          if (isSubsidized) {
-            const saved = (mode === 'physical' ? 5000 : 4500) * count;
-            savings.style.display = 'block';
-            savings.innerHTML = '&#10003; 50% Statutory Subsidy Applied (Saved &#8377;' + saved.toLocaleString('en-IN') + ')';
-          } else {
-            savings.style.display = 'block';
-            savings.innerHTML = '<span style="color: var(--accent-brass-text, #6E501A);">&#9432; Standard Corporate Rate (Attach MSME Udyam to save 50%)</span>';
-          }
-        }
-      }
-
-      function auditTmDistinctiveness() {
-        const invented = document.getElementById('chk-invented')?.checked;
-        const descriptive = document.getElementById('chk-descriptive')?.checked;
-        const phonetic = document.getElementById('chk-phonetic')?.checked;
-        const verdictBox = document.getElementById('tm-risk-verdict');
-        const verdictText = document.getElementById('tm-risk-text');
-
-        if (descriptive && phonetic) {
-          verdictBox.style.background = '#FEF2F2';
-          verdictBox.style.borderLeftColor = '#EF4444';
-          verdictText.innerHTML = '<strong style="color: #991B1B;">CRITICAL OBJECTION EXPOSURE:</strong> High vulnerability to refusal under both Section 9(1)(b) (descriptiveness) and Section 11(1) (relative conflict). Strongly recommend coining a distinct composite or fanciful mark.';
-        } else if (descriptive) {
-          verdictBox.style.background = '#FFFBEB';
-          verdictBox.style.borderLeftColor = '#F59E0B';
-          verdictText.innerHTML = '<strong style="color: #92400E;">SECTION 9(1)(b) DESCRIPTIVENESS RISK:</strong> Descriptive marks face provisional refusal. To secure registration, you must file a User Affidavit under Rule 25 evidencing extensive prior commercial use and acquired secondary meaning.';
-        } else if (phonetic) {
-          verdictBox.style.background = '#FFFBEB';
-          verdictBox.style.borderLeftColor = '#F59E0B';
-          verdictText.innerHTML = '<strong style="color: #92400E;">SECTION 11(1) SIMILARITY RISK:</strong> Potential conflict with prior registered or pending marks in allied classes. A certified phonetic clearance search across IP India records is required before Form TM-A submission.';
-        } else if (invented) {
-          verdictBox.style.background = '#ECFDF5';
-          verdictBox.style.borderLeftColor = '#10B981';
-          verdictText.innerHTML = '<strong style="color: #065F46;">HIGH DISTINCTIVENESS (PRIMA FACIE REGISTRABLE):</strong> Fanciful/coined terms enjoy the highest legal protection. Low probability of statutory objections under Section 9; smooth pathway to Trade Marks Journal publication.';
-        } else {
-          verdictBox.style.background = '#EFF6FF';
-          verdictBox.style.borderLeftColor = '#3B82F6';
-          verdictText.innerHTML = 'Select the statutory attributes above to evaluate pre-filing distinctiveness and objection probabilities.';
-        }
-      }
-    </script>
+    
 
 
     <!-- Section 12: Frequently Asked Questions -->
@@ -1547,27 +1553,6 @@
   <script src="/assets/js/navigation.js"></script>
   <script src="/assets/js/forms.js"></script>
 
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-  document.querySelectorAll('.tm-tab-btn[data-tm-tab]').forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      if (typeof switchTmTab === 'function') switchTmTab(this.getAttribute('data-tm-tab'));
-    });
-  });
-  var search = document.getElementById('tm-nice-search');
-  if (search) search.addEventListener('input', function() { if (typeof filterNiceClasses === 'function') filterNiceClasses(); });
-  ['tm-applicant-type', 'tm-filing-mode', 'tm-class-count'].forEach(function(id) {
-    var el = document.getElementById(id);
-    if (el) {
-      el.addEventListener('change', function() { if (typeof calculateTmGovFee === 'function') calculateTmGovFee(); });
-      el.addEventListener('input', function() { if (typeof calculateTmGovFee === 'function') calculateTmGovFee(); });
-    }
-  });
-  ['chk-invented', 'chk-descriptive', 'chk-phonetic'].forEach(function(id) {
-    var el = document.getElementById(id);
-    if (el) el.addEventListener('change', function() { if (typeof auditTmDistinctiveness === 'function') auditTmDistinctiveness(); });
-  });
-});
-</script>
+  <script src="/assets/js/pages/services-trademark-registration.js" defer></script>
 </body>
 </html>

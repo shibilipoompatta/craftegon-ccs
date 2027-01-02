@@ -38,93 +38,100 @@
 
   <!-- Structured Schema Data (JSON-LD) -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        "@id": "https://ccs.craftegon.com/knowledge/gst-itc-reconciliation-gstr2b-gstr3b-guide.html#breadcrumb",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://ccs.craftegon.com/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Knowledge Centre",
-            "item": "https://ccs.craftegon.com/knowledge/index.html"
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "GST ITC Reconciliation Guide",
-            "item": "https://ccs.craftegon.com/knowledge/gst-itc-reconciliation-gstr2b-gstr3b-guide.html"
-          }
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ccs.craftegon.com/knowledge/gst-itc-reconciliation-gstr2b-gstr3b-guide.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://ccs.craftegon.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Knowledge Centre",
+          "item": "https://ccs.craftegon.com/knowledge/index.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "GST ITC Reconciliation Guide",
+          "item": "https://ccs.craftegon.com/knowledge/gst-itc-reconciliation-gstr2b-gstr3b-guide.html"
+        }
+      ]
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://ccs.craftegon.com/knowledge/gst-itc-reconciliation-gstr2b-gstr3b-guide.html#article",
+      "headline": "GST Input Tax Credit Reconciliation: GSTR-2B vs GSTR-3B & Section 16 Audit",
+      "url": "https://ccs.craftegon.com/knowledge/gst-itc-reconciliation-gstr2b-gstr3b-guide.html",
+      "description": "Comprehensive guide to Input Tax Credit reconciliation: GSTR-2B vs GSTR-3B variance matching, Section 16(2) statutory conditions, Section 17(5) blocked credits, and Rule 37 180-day reversal compliance.",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Organization",
+        "name": "CraftEgon Indirect Taxation & Corporate Audit Desk",
+        "url": "https://ccs.craftegon.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "CraftEgon Corporate Services (CCS)",
+        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg",
+        "@id": "https://ccs.craftegon.com/#organization",
+        "url": "https://ccs.craftegon.com/",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
         ]
       },
-      {
-        "@type": "TechArticle",
-        "@id": "https://ccs.craftegon.com/knowledge/gst-itc-reconciliation-gstr2b-gstr3b-guide.html#article",
-        "headline": "GST Input Tax Credit Reconciliation: GSTR-2B vs GSTR-3B & Section 16 Audit",
-        "url": "https://ccs.craftegon.com/knowledge/gst-itc-reconciliation-gstr2b-gstr3b-guide.html",
-        "description": "Comprehensive guide to Input Tax Credit reconciliation: GSTR-2B vs GSTR-3B variance matching, Section 16(2) statutory conditions, Section 17(5) blocked credits, and Rule 37 180-day reversal compliance.",
-        "inLanguage": "en",
-        "author": {
-          "@type": "Organization",
-          "name": "CraftEgon Indirect Taxation & Corporate Audit Desk",
-          "url": "https://ccs.craftegon.com"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "CraftEgon Corporate Services (CCS)",
-          "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg"
-        },
-        "datePublished": "2026-11-16",
-        "dateModified": "2026-11-16"
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://ccs.craftegon.com/knowledge/gst-itc-reconciliation-gstr2b-gstr3b-guide.html#faq",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Why is GSTR-2B preferred over GSTR-2A for annual ITC reconciliation?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Form GSTR-2A is a dynamic statement that changes whenever a supplier uploads a return or invoice retrospectively. In contrast, Form GSTR-2B is a static, time-stamped monthly statement generated on the 14th of the following month. Under Section 16(2)(aa), ITC eligibility is legally tied to invoices reflected in GSTR-2B."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What is the consequence of failing to reverse ITC under Rule 37 within 180 days?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Under Rule 37 of the CGST Rules, if a recipient fails to pay the supplier the invoice amount plus GST within 180 days from the invoice date, the availed ITC must be reversed along with interest at 18% per annum under Section 50. Once payment is made, the taxpayer may re-avail the credit without any time limitation under Section 16(4)."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What are the main categories of blocked input tax credits under Section 17(5)?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Section 17(5) bars credit on: motor vehicles for transportation of persons (seating capacity ≤ 13) unless used in specified businesses; food, beverages, outdoor catering, and club memberships; works contract services for construction of immovable property; and goods lost, stolen, destroyed, written off, or disposed of as free samples."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What did the Supreme Court decide in Union of India v. Bharti Airtel regarding ITC reconciliation?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "In Union of India v. Bharti Airtel Ltd. (2022) 4 SCC 328, the Supreme Court held that ITC availment under GST is a self-assessment mechanism rooted in the taxpayer’s own books of accounts and documents. GSTR-2A is an informational facilitation tool, and assessee cannot claim unilateral refund or rectification solely due to portal discrepancies."
-            }
+      "datePublished": "2026-11-16",
+      "dateModified": "2026-11-16"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ccs.craftegon.com/knowledge/gst-itc-reconciliation-gstr2b-gstr3b-guide.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why is GSTR-2B preferred over GSTR-2A for annual ITC reconciliation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Form GSTR-2A is a dynamic statement that changes whenever a supplier uploads a return or invoice retrospectively. In contrast, Form GSTR-2B is a static, time-stamped monthly statement generated on the 14th of the following month. Under Section 16(2)(aa), ITC eligibility is legally tied to invoices reflected in GSTR-2B."
           }
-        ]
-      }
-    ]
-  }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the consequence of failing to reverse ITC under Rule 37 within 180 days?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Under Rule 37 of the CGST Rules, if a recipient fails to pay the supplier the invoice amount plus GST within 180 days from the invoice date, the availed ITC must be reversed along with interest at 18% per annum under Section 50. Once payment is made, the taxpayer may re-avail the credit without any time limitation under Section 16(4)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the main categories of blocked input tax credits under Section 17(5)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Section 17(5) bars credit on: motor vehicles for transportation of persons (seating capacity ≤ 13) unless used in specified businesses; food, beverages, outdoor catering, and club memberships; works contract services for construction of immovable property; and goods lost, stolen, destroyed, written off, or disposed of as free samples."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What did the Supreme Court decide in Union of India v. Bharti Airtel regarding ITC reconciliation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In Union of India v. Bharti Airtel Ltd. (2022) 4 SCC 328, the Supreme Court held that ITC availment under GST is a self-assessment mechanism rooted in the taxpayer’s own books of accounts and documents. GSTR-2A is an informational facilitation tool, and assessee cannot claim unilateral refund or rectification solely due to portal discrepancies."
+          }
+        }
+      ]
+    }
+  ]
+}
   </script>
 
   <style>

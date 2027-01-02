@@ -41,7 +41,7 @@
 
   <!-- Structured Schema Data (JSON-LD) -->
   <script type="application/ld+json">
-  {
+{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -84,8 +84,89 @@
         "@type": "Organization",
         "@id": "https://ccs.craftegon.com/#organization",
         "name": "CraftEgon Corporate Services (CCS)",
-        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg"
+        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg",
+        "url": "https://ccs.craftegon.com/",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ]
+      },
+      "about": {
+        "@id": "https://ccs.craftegon.com/#organization"
+      },
+      "inLanguage": "en-IN",
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "h1",
+          ".if-service-hero p"
+        ]
       }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://ccs.craftegon.com/services/oppression-mismanagement-petitions.html#service",
+      "name": "Section 241 & 242 Oppression and Mismanagement Petitions",
+      "serviceType": "Corporate & Regulatory Compliance & Compliance Coordination",
+      "category": "Corporate & Regulatory Compliance",
+      "url": "https://ccs.craftegon.com/services/oppression-mismanagement-petitions.html",
+      "description": "Statutory guide on shareholder remedies under Sections 241 and 242 of Companies Act 2013. CraftEgon Corporate Services (CCS) provides secretarial record audit only.",
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://ccs.craftegon.com/#organization",
+        "name": "CraftEgon Corporate Services (CCS)",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ],
+        "url": "https://ccs.craftegon.com/",
+        "logo": "https://ccs.craftegon.com/assets/images/favicon-192x192.png"
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "India"
+        },
+        {
+          "@type": "State",
+          "name": "Kerala"
+        }
+      ],
+      "alternateName": [
+        "Section 241 & 242 Oppression and Mismanagement Statutory Guide"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ccs.craftegon.com/services/oppression-mismanagement-petitions.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the boundary between CCS secretarial work and an Advocate's role?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "CraftEgon Corporate Services (CCS) handles corporate governance chronology, statutory notice verification, register extracts, and MCA V3 e-filings (such as DIR-12, MGT-14, or INC-28 post-order filings). Tribunal petitions, Vakalatnama representation, and hearings before NCLT, NCLAT, or Courts are conducted exclusively by independent practicing Advocates under the Advocates Act, 1961."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can CCS assemble the complete MCA & statutory register dossier before we brief counsel?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Our desk compiles verified MCA Master Data, charge indices, shareholder register extracts, past AGM/board minutes, and a clean statutory chronology binder so your independent legal counsel begins with organized corporate records."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do we initiate confidential secretarial dossier scoping?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use our dedicated confidential scoping form below to outline entity CIN/LLPIN, board structure, and urgent notice dates before sharing sensitive pleadings."
+          }
+        }
+      ]
     }
   ]
 }

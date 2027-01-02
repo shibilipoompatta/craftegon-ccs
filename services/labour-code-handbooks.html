@@ -41,7 +41,7 @@
 
   <!-- Structured Schema Data (JSON-LD) -->
   <script type="application/ld+json">
-  {
+{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -84,8 +84,80 @@
         "@type": "Organization",
         "@id": "https://ccs.craftegon.com/#organization",
         "name": "CraftEgon Corporate Services (CCS)",
-        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg"
+        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg",
+        "url": "https://ccs.craftegon.com/",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ]
+      },
+      "about": {
+        "@id": "https://ccs.craftegon.com/#organization"
+      },
+      "inLanguage": "en-IN",
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "h1",
+          ".if-service-hero p",
+          ".if-faq-question",
+          ".if-faq-answer"
+        ]
       }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://ccs.craftegon.com/services/labour-code-handbooks.html#service",
+      "name": "Labour Code Healthcheck & Comprehensive Employee Handbooks",
+      "serviceType": "Employment & HR Compliance & Compliance Coordination",
+      "category": "Employment & HR Compliance",
+      "url": "https://ccs.craftegon.com/services/labour-code-handbooks.html",
+      "description": "Labour Code Healthcheck & Employee Handbooks. Supervised by practicing CS & CA professionals.",
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://ccs.craftegon.com/#organization",
+        "name": "CraftEgon Corporate Services (CCS)",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ],
+        "url": "https://ccs.craftegon.com/",
+        "logo": "https://ccs.craftegon.com/assets/images/favicon-192x192.png"
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "India"
+        },
+        {
+          "@type": "State",
+          "name": "Kerala"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ccs.craftegon.com/services/labour-code-handbooks.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the 50% basic wage rule under the Code on Wages?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The Code on Wages mandates that basic pay plus dearness allowance must constitute at least 50% of the employee's gross monthly remuneration, requiring restructuring of high-allowance CTC models."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are non-compete clauses post-employment enforceable in India?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Under Section 27 of the Indian Contract Act, post-employment non-compete restrictions are void. However, confidentiality, IP assignment, non-solicitation of clients, and non-poaching of employees remain fully enforceable."
+          }
+        }
+      ]
     }
   ]
 }

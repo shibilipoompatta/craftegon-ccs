@@ -818,21 +818,7 @@
       </div>
     </div>
     
-    <script>
-      // Dynamic Keyword / Geo Insertion (DKI) for Google & Meta Ads
-      (function() {
-        try {
-          var sp = new URLSearchParams(window.location.search);
-          var geo = sp.get('location') || sp.get('geo') || sp.get('city');
-          if (geo) {
-            var badges = document.querySelectorAll('.desk-eyebrow-badge span');
-            if (badges.length > 0) {
-              badges[0].textContent += ' • ' + geo.toUpperCase() + ' DESK';
-            }
-          }
-        } catch(e) {}
-      })();
-    </script>
+    
     
   </main>
 
@@ -977,26 +963,7 @@
   <script src="/assets/js/navigation.js" defer></script>
   <script src="/assets/js/forms.js" defer></script>
   <script src="/assets/js/checkout.js" defer></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', function () {
-      var select = document.getElementById('ppc-annual-compliance-service-tier');
-      var btn = document.getElementById('ppc-retainer-checkout-btn');
-      if (!select || !btn) return;
-      var tierMap = {
-        'small-14999': { id: 'retainer-annual-small', label: 'Request Scoped Retainer Invoice (₹15,000)' },
-        'active-24999': { id: 'retainer-annual-active', label: 'Request Scoped Retainer Invoice (₹25,000)' },
-        'dual-39999': { id: 'retainer-annual-dual', label: 'Request Scoped Retainer Invoice (₹40,000)' },
-        'backlog-condonation': { id: 'retainer-annual-small', label: 'Request Custom Backlog Compliance Scope' }
-      };
-      function syncTier() {
-        var meta = tierMap[select.value] || tierMap['small-14999'];
-        btn.setAttribute('data-checkout-tier', meta.id);
-        var span = btn.querySelector('span');
-        if (span) span.textContent = meta.label;
-      }
-      select.addEventListener('change', syncTier);
-      syncTier();
-    });
-  </script>
+    <script src="/assets/js/pages/ppc-dki.js" defer></script>
+  <script src="/assets/js/pages/conversion-ppc-annual-compliance.js" defer></script>
 </body>
 </html>

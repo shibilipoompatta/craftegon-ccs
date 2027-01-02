@@ -41,7 +41,7 @@
 
   <!-- Structured Schema Data (JSON-LD) -->
   <script type="application/ld+json">
-  {
+{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -84,8 +84,83 @@
         "@type": "Organization",
         "@id": "https://ccs.craftegon.com/#organization",
         "name": "CraftEgon Corporate Services (CCS)",
-        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg"
+        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg",
+        "url": "https://ccs.craftegon.com/",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ]
+      },
+      "about": {
+        "@id": "https://ccs.craftegon.com/#organization"
+      },
+      "inLanguage": "en-IN",
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "h1",
+          ".if-service-hero p",
+          ".if-faq-question",
+          ".if-faq-answer"
+        ]
       }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://ccs.craftegon.com/services/proprietorship-tax.html#service",
+      "name": "Proprietorship & SME Income Tax Returns",
+      "serviceType": "Tax & Regulatory Registrations & Compliance Coordination",
+      "category": "Tax & Regulatory Registrations",
+      "url": "https://ccs.craftegon.com/services/proprietorship-tax.html",
+      "description": "Proprietorship & SME Tax Filings coordinated by CraftEgon CCS: structured documentation, statutory e-filing, and compliance support across Kerala & India.",
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://ccs.craftegon.com/#organization",
+        "name": "CraftEgon Corporate Services (CCS)",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ],
+        "url": "https://ccs.craftegon.com/",
+        "logo": "https://ccs.craftegon.com/assets/images/favicon-192x192.png"
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "India"
+        },
+        {
+          "@type": "State",
+          "name": "Kerala"
+        }
+      ],
+      "alternateName": [
+        "Proprietorship & SME Income Tax Returns (ITR-3 & ITR-4)"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ccs.craftegon.com/services/proprietorship-tax.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the benefit of presumptive taxation under Section 44AD?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Eligible businesses can declare net profit at 8% (or 6% for digital turnover) without maintaining cumbersome books of accounts or undergoing tax audit."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a proprietor switch between the old and new tax regimes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Individuals with business income can opt out of the default new tax regime only once by filing Form 10-IEA; switching back later is strictly limited."
+          }
+        }
+      ]
     }
   ]
 }

@@ -696,9 +696,147 @@ const ENRICHMENTS = {
     forms: ['FLA Return (FLAIRS)'],
     entity_types: ['Indian Companies with FDI or ODI'],
     business_stage: 'International Business & FEMA',
-    keywords: ['fla', 'flair', 'rbi', 'fdi', 'odi', 'foreign liabilities', 'july 15']
+    keywords: ['fla', 'flair', 'rbi', 'fdi', 'odi', 'foreign liabilities', 'july 15', 'fema', 'fc-gpr', 'fc-trs', 'nri investment', 'overseas direct investment']
   }
 };
+
+// Comprehensive keyword, statutory form, and synonym enrichment across all 57 routes
+const KEYWORD_EXPANSIONS = {
+  '/services/pvt-ltd-registration.html': {
+    aliases: ['Company Incorporation India', 'New Company Registration', 'Incorporate Company', 'SPICe+ Incorporation'],
+    keywords: ['company registration', 'new company', 'incorporation', 'spice+', 'inc-32', 'inc-35', 'agile-pro', 'moa', 'aoa', 'din', 'tds', 'business setup', 'startup company']
+  },
+  '/services/llp-registration.html': {
+    aliases: ['LLP Incorporation', 'Register an LLP', 'LLPIN Registration'],
+    keywords: ['llpin', 'limited liability partnership', 'designated partner', 'llp agreement', 'form 3', 'dpin', 'fillip', 'partnership firm']
+  },
+  '/services/opc-registration.html': {
+    aliases: ['Single Owner Company', 'Solo Founder Company Registration'],
+    keywords: ['one person company', 'opc', 'nominee', 'inc-3', 'single director', 'solo founder']
+  },
+  '/services/partnership-registration.html': {
+    aliases: ['Registered Partnership Firm', 'Kerala RoF Partnership', 'Partnership Deed Drafting'],
+    keywords: ['partnership firm', 'partnership deed', 'rof kerala', 'registrar of firms', 'partners', 'firm registration']
+  },
+  '/services/proprietorship-registration.html': {
+    aliases: ['Sole Trader Setup', 'Shop License & Udyam Setup', 'Small Business Setup'],
+    keywords: ['proprietorship', 'sole proprietor', 'lsgd', 'saral keralam', 'k-swift', 'shop license', 'udyam', 'gst registration', 'trade license']
+  },
+  '/services/section-8-registration.html': {
+    aliases: ['Non-Profit Company Registration', 'Charitable Section 8 Foundation'],
+    keywords: ['section 8', 'ngo', 'non-profit', 'charity', 'foundation', '12a', '80g', 'fcra', 'inc-12']
+  },
+  '/services/society-registration.html': {
+    aliases: ['Charitable Society Registration Kerala', 'Clubs & Association Registration'],
+    keywords: ['society registration', 'kerala society act', 'travancore cochin', 'ngo society', 'club', 'association', 'bylaws']
+  },
+  '/services/trust-registration.html': {
+    aliases: ['Public Charitable Trust Deed', 'SRO Trust Registration Kerala'],
+    keywords: ['charitable trust', 'trust deed', 'sro', 'sub registrar', 'trustee', 'settlor', 'ngo', 'religious trust', 'endowment']
+  },
+  '/services/dpiit-startup-india.html': {
+    aliases: ['KSUM Startup Recognition', 'Kerala Startup Mission Registration', 'DPIIT Certificate'],
+    keywords: ['ksum', 'kerala startup mission', 'dpiit', 'gsr 108e', 'section 140', '80-iac', 'deep tech', 'ipr rebate', 'patent rebate', 'trademark rebate', 'tds']
+  },
+  '/services/msme-udyam.html': {
+    aliases: ['Udyog Aadhaar to Udyam', 'MSME Delayed Payment Recovery'],
+    keywords: ['msme', 'udyam', 'udyog aadhaar', '43b(h)', '45 days rule', 'samadhaan', 'msefc', 'pollution', 'cgtmse', 'subsidy']
+  },
+  '/services/roc-annual-compliance.html': {
+    aliases: ['CCS Annual Secretarial Retainer', 'Corporate Governance Retainer'],
+    keywords: ['ccs', 'craftegon', 'retainer', 'annual filing', 'aoc-4', 'mgt-7', 'section 403', 'late fee', 'roc compliance', 'secretarial retainer']
+  },
+  '/services/form-mgt14.html': {
+    aliases: ['Company Name Change Filing', 'Registered Office Change Filing', 'MOA Object Clause Alteration'],
+    keywords: ['name change', 'registered office', 'inc-22', 'inc-24', 'office shift', 'address change', 'authorized capital', 'sh-7', 'mgt-14', 'special resolution']
+  },
+  '/services/dir3-kyc.html': {
+    aliases: ['Rule 12A Director KYC', 'Triennial DIR-3 KYC Filing'],
+    keywords: ['dir-3 kyc', 'dir3', 'rule 12a', 'triennial', '30 june', 'din deactivation', 'din', 'director kyc']
+  },
+  '/services/form-aoc4.html': {
+    aliases: ['AOC-4 Financial Statements', 'Balance Sheet & P&L Filing'],
+    keywords: ['aoc-4', 'aoc4', 'section 137', 'balance sheet', 'profit and loss', 'financial statements', 'section 403']
+  },
+  '/services/form-mgt7.html': {
+    aliases: ['MGT-7 & MGT-7A Annual Return'],
+    keywords: ['mgt-7', 'mgt7', 'mgt-7a', 'section 92', 'shareholding pattern', 'annual return']
+  },
+  '/services/form-stk2-strike-off.html': {
+    aliases: ['Close Pvt Ltd Company', 'Wind Up Company Fast Track'],
+    keywords: ['close company', 'wind up company', 'dissolve company', 'strike off', 'stk-2', 'defunct company']
+  },
+  '/services/llp-compliance-forms.html': {
+    aliases: ['LLP Form 8 & Form 11 Filing'],
+    keywords: ['llpin', 'form 8', 'form 11', 'llp annual filing', 'statement of solvency', 'llp late fee']
+  },
+  '/services/llp-form24-strike-off.html': {
+    aliases: ['Wind Up LLP', 'LLP Closure Form 24'],
+    keywords: ['llpin', 'close llp', 'wind up llp', 'form 24', 'llp strike off']
+  },
+  '/services/gst-annual.html': {
+    aliases: ['GST Return & ITC Reconciliation', 'GSTR-9 & GSTR-9C Filing'],
+    keywords: ['gstin', 'gstr-9', 'gstr-9c', 'gst audit', 'tds', 'tcs', 'input tax credit', 'gst annual return']
+  },
+  '/services/form-3ceb.html': {
+    aliases: ['International Tax & Transfer Pricing', 'Section 92E Audit Report'],
+    keywords: ['tds', 'dtaa', 'withholding tax', 'transfer pricing', 'form 3ceb', 'associated enterprise', 'international transaction']
+  },
+  '/services/proprietorship-tax.html': {
+    aliases: ['Business Income Tax & TDS Return Filing'],
+    keywords: ['tds', 'itr', 'itr-3', 'itr-4', 'tax return', '44ad', '44ada', '26as', 'ais', 'income tax']
+  },
+  '/services/trademark-registration.html': {
+    aliases: ['TM-A Brand & Logo Registration', 'IP India Trademark Search & Filing'],
+    keywords: ['trademark', 'trademarks', 'brand name', 'logo', 'wordmark', 'device mark', 'tm-a', 'nice class', 'trademark search', 'ip india']
+  },
+  '/services/software-copyright-patents.html': {
+    aliases: ['Software Copyrights & Patents Filing', 'Tech IP & Patent Advisory'],
+    keywords: ['patents', 'patent', 'copyrights', 'copyright', 'software code', 'provisional patent', 'patent filing', 'invention', 'source code']
+  },
+  '/services/ip-enforcement-cease-desist.html': {
+    aliases: ['Trademark Infringement Notice & Enforcement'],
+    keywords: ['cease and desist', 'trademark infringement', 'brand protection', 'passing off', 'legal notice', 'ip enforcement']
+  },
+  '/services/labour-code-handbooks.html': {
+    aliases: ['Shops & Establishments Compliance & HR Handbooks', 'Gratuity & Wage Code Policies'],
+    keywords: ['shop act', 'shops and commercial establishments', 'kerala shops', 'gratuity', 'labour codes', 'employment contract', 'hr policy', 'appointment letter']
+  },
+  '/services/pf-esic-compliance.html': {
+    aliases: ['EPFO ESIC Payroll & Social Security Registration'],
+    keywords: ['epf', 'epfo', 'esic', 'uan', 'pf registration', 'gratuity', 'payroll', 'labour registration']
+  },
+  '/services/founder-shareholder-agreements.html': {
+    aliases: ['Shareholders Agreement, Cap Table & Share Transfer SH-4'],
+    keywords: ['share transfer', 'sh-4', 'sha', 'ssa', 'vesting', 'esop', 'cap table', 'founder agreement', 'investor agreement']
+  },
+  '/services/master-service-agreements.html': {
+    aliases: ['Commercial Contracts, NDA, Vendor & Service Agreements'],
+    keywords: ['nda', 'non-disclosure agreement', 'msa', 'sow', 'vendor contract', 'consulting agreement', 'service agreement', 'sla']
+  },
+  '/services/board-governance-risk-assessment.html': {
+    aliases: ['Compliance Audit', 'Governance Audit', 'Due Diligence Review'],
+    keywords: ['compliance audit', 'due diligence', 'secretarial audit', 'board governance', 'risk assessment', 'governance']
+  },
+  '/services/dpdp-compliance-audit.html': {
+    aliases: ['DPDP Data Privacy Audit & Consent Compliance'],
+    keywords: ['dpdp', 'privacy audit', 'data privacy', 'consent', 'privacy policy', 'data fiduciary', 'cookie policy']
+  },
+  '/services/cross-border-tech-transfer.html': {
+    aliases: ['FEMA Cross-Border IP, Royalty & Section 195 TDS'],
+    keywords: ['tds', 'section 195', 'dtaa', 'fema', 'royalty', 'cross-border', 'foreign remittance', 'ip licensing']
+  }
+};
+
+Object.entries(KEYWORD_EXPANSIONS).forEach(([route, extra]) => {
+  if (!ENRICHMENTS[route]) return;
+  if (extra.aliases) {
+    ENRICHMENTS[route].aliases = Array.from(new Set([...(ENRICHMENTS[route].aliases || []), ...extra.aliases]));
+  }
+  if (extra.keywords) {
+    ENRICHMENTS[route].keywords = Array.from(new Set([...(ENRICHMENTS[route].keywords || []), ...extra.keywords]));
+  }
+});
 
 const searchRecords = [];
 const coverageCsvRows = [

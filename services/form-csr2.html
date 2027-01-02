@@ -41,7 +41,7 @@
 
   <!-- Structured Schema Data (JSON-LD) -->
   <script type="application/ld+json">
-  {
+{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -84,8 +84,80 @@
         "@type": "Organization",
         "@id": "https://ccs.craftegon.com/#organization",
         "name": "CraftEgon Corporate Services (CCS)",
-        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg"
+        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg",
+        "url": "https://ccs.craftegon.com/",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ]
+      },
+      "about": {
+        "@id": "https://ccs.craftegon.com/#organization"
+      },
+      "inLanguage": "en-IN",
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "h1",
+          ".if-service-hero p",
+          ".if-faq-question",
+          ".if-faq-answer"
+        ]
       }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://ccs.craftegon.com/services/form-csr2.html#service",
+      "name": "Form CSR-2 Annual Corporate Social Responsibility Report",
+      "serviceType": "Governance, Audit & Risk & Compliance Coordination",
+      "category": "Governance, Audit & Risk",
+      "url": "https://ccs.craftegon.com/services/form-csr2.html",
+      "description": "Form CSR-2 Annual Report Filing coordinated by CraftEgon CCS: structured documentation, statutory e-filing, and compliance support across Kerala & India.",
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://ccs.craftegon.com/#organization",
+        "name": "CraftEgon Corporate Services (CCS)",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ],
+        "url": "https://ccs.craftegon.com/",
+        "logo": "https://ccs.craftegon.com/assets/images/favicon-192x192.png"
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "India"
+        },
+        {
+          "@type": "State",
+          "name": "Kerala"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ccs.craftegon.com/services/form-csr2.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can excess CSR expenditure in a year be set off against future obligations?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Excess amounts spent over the mandatory 2% threshold may be set off against CSR spending requirements for up to the immediately succeeding 3 financial years per Rule 7(3)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is impact assessment mandatory for all CSR projects?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Impact assessment by an independent agency is mandatory for companies with an average CSR obligation of ₹10 Crores or more in the 3 preceding financial years, for projects with outlays of ₹1 Crore or more."
+          }
+        }
+      ]
     }
   ]
 }

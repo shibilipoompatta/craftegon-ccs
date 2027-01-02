@@ -41,7 +41,7 @@
 
   <!-- Structured Schema Data (JSON-LD) -->
   <script type="application/ld+json">
-  {
+{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -84,8 +84,83 @@
         "@type": "Organization",
         "@id": "https://ccs.craftegon.com/#organization",
         "name": "CraftEgon Corporate Services (CCS)",
-        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg"
+        "logo": "https://ccs.craftegon.com/assets/images/craftegon-logo.jpg",
+        "url": "https://ccs.craftegon.com/",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ]
+      },
+      "about": {
+        "@id": "https://ccs.craftegon.com/#organization"
+      },
+      "inLanguage": "en-IN",
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "h1",
+          ".if-service-hero p",
+          ".if-faq-question",
+          ".if-faq-answer"
+        ]
       }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://ccs.craftegon.com/services/form-mgt14.html#service",
+      "name": "Form MGT-14 Resolution & Filing Solutions",
+      "serviceType": "Corporate Compliance & Secretarial & Compliance Coordination",
+      "category": "Corporate Compliance & Secretarial",
+      "url": "https://ccs.craftegon.com/services/form-mgt14.html",
+      "description": "Form MGT-14 Filing & Resolution Services. Supervised by practicing CS & CA professionals.",
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://ccs.craftegon.com/#organization",
+        "name": "CraftEgon Corporate Services (CCS)",
+        "alternateName": [
+          "CCS",
+          "CraftEgon CCS",
+          "CraftEgon LLP"
+        ],
+        "url": "https://ccs.craftegon.com/",
+        "logo": "https://ccs.craftegon.com/assets/images/favicon-192x192.png"
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "India"
+        },
+        {
+          "@type": "State",
+          "name": "Kerala"
+        }
+      ],
+      "alternateName": [
+        "Form MGT-14 Resolution Filing"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ccs.craftegon.com/services/form-mgt14.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Are private companies required to file MGT-14 for Section 179(3) board resolutions?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Private companies are exempt from filing MGT-14 for routine Section 179(3) board powers (e.g. borrowing, investing, approving accounts) per MCA Notification G.S.R. 464(E)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens if MGT-14 is not filed within 30 days?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Late fees apply. In certain cases, condonation of delay from the Regional Director (RD) under Section 87 may be required."
+          }
+        }
+      ]
     }
   ]
 }

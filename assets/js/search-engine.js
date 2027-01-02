@@ -477,6 +477,28 @@ async function executeGstinSearch(e) {
   }
 }
 
+function isLiveSearchCapable() {
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) return false;
+  if (typeof window === 'undefined' || !window.CRAFTEGON_CONFIG) return false;
+  if (window.CRAFTEGON_CONFIG.capabilities) {
+    return window.CRAFTEGON_CONFIG.capabilities.liveSearchEdge === true;
+  }
+  return window.CRAFTEGON_CONFIG.isStatic === false;
+}
+
+async function fetchLiveRegistryRecord(endpointPath) {
+  if (!isLiveSearchCapable()) return null;
+  try {
+    const response = await fetch(endpointPath);
+    if (response.ok) {
+      return await response.json();
+    }
+  } catch (err) {
+    console.warn('Live registry search unavailable:', err);
+  }
+  return null;
+}
+
 async function searchCompany(query) {
   const q = query.toLowerCase();
   // Check benchmark data first
@@ -485,17 +507,9 @@ async function searchCompany(query) {
       return { ...entity, source: 'benchmark' };
     }
   }
-  // Try edge function for live data
-  try {
-    const response = await fetch(`/api/v1/search/company?q=${encodeURIComponent(query)}`);
-    if (response.ok) {
-      const data = await response.json();
-      if (data.success && data.entity) {
-        return { ...data.entity, source: 'live' };
-      }
-    }
-  } catch (err) {
-    console.warn('Live company search unavailable, using fallback:', err);
+  const live = await fetchLiveRegistryRecord(`/api/v1/search/company?q=${encodeURIComponent(query)}`);
+  if (live && live.success && live.entity) {
+    return { ...live.entity, source: 'live' };
   }
   // Return transparent unverified notice: do not fabricate synthetic records
   return { notFound: true, query: query, type: 'company' };
@@ -508,16 +522,9 @@ async function searchTrademark(query) {
       return { ...tm, source: 'benchmark' };
     }
   }
-  try {
-    const response = await fetch(`/api/v1/search/trademark?q=${encodeURIComponent(query)}`);
-    if (response.ok) {
-      const data = await response.json();
-      if (data.success && data.trademark) {
-        return { ...data.trademark, source: 'live' };
-      }
-    }
-  } catch (err) {
-    console.warn('Live trademark search unavailable:', err);
+  const live = await fetchLiveRegistryRecord(`/api/v1/search/trademark?q=${encodeURIComponent(query)}`);
+  if (live && live.success && live.trademark) {
+    return { ...live.trademark, source: 'live' };
   }
   // Return transparent unverified notice: do not fabricate synthetic records
   return { notFound: true, query: query, type: 'trademark' };
@@ -528,16 +535,9 @@ async function searchGstin(query) {
   if (BENCHMARK_ENTITIES.gstin[q.toLowerCase()]) {
     return { ...BENCHMARK_ENTITIES.gstin[q.toLowerCase()], source: 'benchmark' };
   }
-  try {
-    const response = await fetch(`/api/v1/search/gstin?gstin=${encodeURIComponent(query)}`);
-    if (response.ok) {
-      const data = await response.json();
-      if (data.success && data.gstin) {
-        return { ...data.gstin, source: 'live' };
-      }
-    }
-  } catch (err) {
-    console.warn('Live GSTIN search unavailable:', err);
+  const live = await fetchLiveRegistryRecord(`/api/v1/search/gstin?gstin=${encodeURIComponent(query)}`);
+  if (live && live.success && live.gstin) {
+    return { ...live.gstin, source: 'live' };
   }
   // Return transparent unverified notice: do not fabricate synthetic records
   return { notFound: true, query: query, type: 'gstin' };
@@ -908,7 +908,7 @@ function renderCompanyResult(entity) {
           </div>
         </div>
         <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center;">
-          <button type="button" class="dossier-print-btn" onclick="window.printCompanyDossier()" style="background: #0F1F24; color: #ffffff; border: none; padding: 0.55rem 0.95rem; border-radius: 6px; font-size: 0.82rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem;">
+          <button type="button" class="dossier-print-btn" data-action="print-dossier" style="background: #0F1F24; color: #ffffff; border: none; padding: 0.55rem 0.95rem; border-radius: 6px; font-size: 0.82rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem;">
             Print Dossier (PDF)
           </button>
           <a href="https://www.mca.gov.in/content/mca/global/en/mca/fo-llp-services/company-llp-name-search.html" target="_blank" rel="noopener noreferrer" style="background: #f8fafc; color: #1e293b; border: 1.5px solid #cbd5e1; padding: 0.55rem 0.95rem; border-radius: 6px; font-size: 0.82rem; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 0.3rem;">
@@ -922,19 +922,19 @@ function renderCompanyResult(entity) {
 
       <!-- Multi-Tab Intelligence Bar -->
       <div class="company-tabs-nav" style="display: flex; gap: 0.4rem; border-bottom: 2px solid #e2e8f0; margin-bottom: 1.25rem; overflow-x: auto; padding-bottom: 2px;">
-        <button type="button" class="comp-tab-btn active" onclick="switchCompanySubTab(this, 'comp-panel-master')" style="background: rgba(22, 91, 68, 0.08); border: none; border-bottom: 2px solid #165B44; color: #0F1F24; font-weight: 700; font-size: 0.85rem; padding: 0.6rem 1rem; cursor: pointer; border-radius: 6px 6px 0 0; white-space: nowrap;">
+        <button type="button" class="comp-tab-btn active" data-comp-tab="comp-panel-master" style="background: rgba(22, 91, 68, 0.08); border: none; border-bottom: 2px solid #165B44; color: #0F1F24; font-weight: 700; font-size: 0.85rem; padding: 0.6rem 1rem; cursor: pointer; border-radius: 6px 6px 0 0; white-space: nowrap;">
           Master Profile &amp; Capital
         </button>
-        <button type="button" class="comp-tab-btn" onclick="switchCompanySubTab(this, 'comp-panel-directors')" style="background: transparent; border: none; border-bottom: 2px solid transparent; color: #64748b; font-weight: 500; font-size: 0.85rem; padding: 0.6rem 1rem; cursor: pointer; border-radius: 6px 6px 0 0; white-space: nowrap;">
+        <button type="button" class="comp-tab-btn" data-comp-tab="comp-panel-directors" style="background: transparent; border: none; border-bottom: 2px solid transparent; color: #64748b; font-weight: 500; font-size: 0.85rem; padding: 0.6rem 1rem; cursor: pointer; border-radius: 6px 6px 0 0; white-space: nowrap;">
           Directors &amp; Signatories
         </button>
-        <button type="button" class="comp-tab-btn" onclick="switchCompanySubTab(this, 'comp-panel-charges')" style="background: transparent; border: none; border-bottom: 2px solid transparent; color: #64748b; font-weight: 500; font-size: 0.85rem; padding: 0.6rem 1rem; cursor: pointer; border-radius: 6px 6px 0 0; white-space: nowrap;">
+        <button type="button" class="comp-tab-btn" data-comp-tab="comp-panel-charges" style="background: transparent; border: none; border-bottom: 2px solid transparent; color: #64748b; font-weight: 500; font-size: 0.85rem; padding: 0.6rem 1rem; cursor: pointer; border-radius: 6px 6px 0 0; white-space: nowrap;">
           Charges &amp; Borrowings
         </button>
-        <button type="button" class="comp-tab-btn" onclick="switchCompanySubTab(this, 'comp-panel-filings')" style="background: transparent; border: none; border-bottom: 2px solid transparent; color: #64748b; font-weight: 500; font-size: 0.85rem; padding: 0.6rem 1rem; cursor: pointer; border-radius: 6px 6px 0 0; white-space: nowrap;">
+        <button type="button" class="comp-tab-btn" data-comp-tab="comp-panel-filings" style="background: transparent; border: none; border-bottom: 2px solid transparent; color: #64748b; font-weight: 500; font-size: 0.85rem; padding: 0.6rem 1rem; cursor: pointer; border-radius: 6px 6px 0 0; white-space: nowrap;">
           RoC Filings Ledger
         </button>
-        <button type="button" class="comp-tab-btn" onclick="switchCompanySubTab(this, 'comp-panel-risks')" style="background: transparent; border: none; border-bottom: 2px solid transparent; color: #64748b; font-weight: 500; font-size: 0.85rem; padding: 0.6rem 1rem; cursor: pointer; border-radius: 6px 6px 0 0; white-space: nowrap;">
+        <button type="button" class="comp-tab-btn" data-comp-tab="comp-panel-risks" style="background: transparent; border: none; border-bottom: 2px solid transparent; color: #64748b; font-weight: 500; font-size: 0.85rem; padding: 0.6rem 1rem; cursor: pointer; border-radius: 6px 6px 0 0; white-space: nowrap;">
           Statutory Risk &amp; Penalties
         </button>
       </div>
@@ -1396,6 +1396,19 @@ function renderGstinResult(gstin) {
 
 // Initialize on DOM ready
 document.addEventListener('DOMContentLoaded', () => {
+  // CSP-safe delegation for company result actions
+  document.addEventListener('click', (e) => {
+    const printBtn = e.target.closest('[data-action="print-dossier"]');
+    if (printBtn && typeof window.printCompanyDossier === 'function') {
+      window.printCompanyDossier();
+      return;
+    }
+    const tabBtn = e.target.closest('[data-comp-tab]');
+    if (tabBtn && typeof window.switchCompanySubTab === 'function') {
+      window.switchCompanySubTab(tabBtn, tabBtn.getAttribute('data-comp-tab'));
+    }
+  });
+
   // Attach form handlers
   if (companyForm) companyForm.addEventListener('submit', executeCompanySearch);
   if (tmForm) tmForm.addEventListener('submit', executeTrademarkSearch);
